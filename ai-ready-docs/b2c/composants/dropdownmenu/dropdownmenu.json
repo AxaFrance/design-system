@@ -528,6 +528,9 @@
         "background": {
           "token": "color/white"
         },
+        "radius": {
+          "token": "border/radius/8"
+        },
         "padding": {
           "top": {
             "token": "spacing/8"
@@ -559,6 +562,9 @@
       "item-2": {
         "background": {
           "token": "color/white"
+        },
+        "radius": {
+          "token": "border/radius/8"
         },
         "padding": {
           "top": {
@@ -592,6 +598,9 @@
         "background": {
           "token": "color/white"
         },
+        "radius": {
+          "token": "border/radius/8"
+        },
         "padding": {
           "top": {
             "token": "spacing/8"
@@ -624,6 +633,9 @@
         "background": {
           "token": "color/white"
         },
+        "radius": {
+          "token": "border/radius/8"
+        },
         "padding": {
           "top": {
             "token": "spacing/8"
@@ -655,6 +667,9 @@
       "item-5": {
         "background": {
           "token": "color/white"
+        },
+        "radius": {
+          "token": "border/radius/8"
         },
         "padding": {
           "top": {

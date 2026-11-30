@@ -189,7 +189,7 @@
           "token": "color/white"
         },
         "radius": {
-          "raw": 0
+          "token": "border/radius/8"
         },
         "padding": {
           "top": {
@@ -318,7 +318,10 @@
             "strokeWeight": {
               "token": "border/width/2"
             },
-            "strokeAlign": "inside"
+            "strokeAlign": "inside",
+            "radius": {
+              "token": "border/radius/8"
+            }
           }
         }
       },
@@ -379,6 +382,11 @@
     ]
   },
   "tokens": {
+    "border/radius/8": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "a1de4b2e8994f5a0b6465f03861f2c845d0c7fe4"
+    },
     "border/width/2": {
       "library": "Fondations Canopée",
       "collection": "Primitive",

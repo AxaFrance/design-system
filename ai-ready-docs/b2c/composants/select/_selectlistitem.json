@@ -212,7 +212,7 @@
           "token": "color/white"
         },
         "radius": {
-          "raw": 0
+          "token": "border/radius/8"
         },
         "padding": {
           "top": {
@@ -283,6 +283,9 @@
               "token": "border/width/2"
             },
             "strokeAlign": "inside",
+            "radius": {
+              "token": "border/radius/8"
+            },
             "layout": {
               "absolute": true,
               "x": 0,
@@ -306,6 +309,11 @@
     ]
   },
   "tokens": {
+    "border/radius/8": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "a1de4b2e8994f5a0b6465f03861f2c845d0c7fe4"
+    },
     "border/width/2": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -347,17 +355,17 @@
   "modeCollections": {},
   "issues": [
     {
-      "level": "warning",
+      "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular, dans un composant inclus."
     },
     {
-      "level": "warning",
+      "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular/line-height, dans un composant inclus."
     }
   ],
-  "_tool": "canopee-export-components 0.7.9"
+  "_tool": "canopee-export-components 0.7.20"
 }
