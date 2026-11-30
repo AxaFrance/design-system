@@ -123,6 +123,7 @@ Ces noms désignent _MenuItem. Le seul nom à employer est _MenuItem.
 - **1.0.0 - 26/11/26.** Le libellé et les deux icônes sont en color/blue/700, la couleur des éléments interactifs. Dans le DataAgent, ce bleu distingue les actions des coordonnées, qui ne se cliquent pas.
 - **1.0.0 - 26/11/26.** La ligne suit le pattern Fond des principes d'interaction : au hover, son fond passe en color/gray/100. Au focus, son contour color/blue/400 de 2 px se trace à l'intérieur de la ligne, comme pour _SelectListItem.
 - **1.0.0 - 26/11/26.** En desktop, le libellé passe à 16 px, comme dans le code, au lieu des 14 px de l'ancien ClickItem.
+- **1.0.0 - 30/11/26.** La ligne a un arrondi border/radius/8, comme le panneau du DropdownMenu, pour que le fond du hover et le contour du focus ne forment pas un rectangle net.
 
 ## Points ouverts
 

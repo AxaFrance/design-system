@@ -94,7 +94,7 @@ Un élément `<small>`.
 - Un message tone=error qui apparaît après une interaction porte `role="alert"`, pour être annoncé tout de suite. Les autres messages, y compris un message tone=error affiché dès le chargement, n'ont pas de rôle ARIA : le lien par `aria-describedby` suffit.
 - L'icône est décorative et masquée au lecteur d'écran avec `aria-hidden="true"`. Le sens passe par le texte, jamais par la couleur ou l'icône seule.
 - Le message commence par un texte masqué à l'écran, lu par le lecteur d'écran, qui donne son ton : « Succès : », « Erreur : », « Attention : » ou « Information : ». Exemple : le lecteur d'écran lit « Erreur : Renseignez votre e-mail. »
-- Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Sur fond blanc, le texte atteint 5,9:1 en tone=error, 5,2:1 en tone=warning et 5,7:1 en tone=neutral. En tone=success, il n'atteint que 3,0:1, voir les points ouverts.
+- Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Sur fond blanc, le texte atteint 5,9:1 en tone=error, 5,2:1 en tone=warning, 5,3:1 en tone=success et 5,7:1 en tone=neutral.
 - Le _FormHelperText ne reçoit pas le focus et n'entre pas dans l'ordre de tabulation.
 - Le message suit le champ dans le DOM, juste après lui.
 
@@ -157,7 +157,6 @@ Ces noms désignent _FormHelperText. Le seul nom à employer est _FormHelperText
 
 ## Points ouverts
 
-- **Contraste de tone=success.** Sur fond blanc, color/green/600 n'atteint que 3,0:1, sous les 4,5:1 que le WCAG demande pour un texte. L'équipe design system prévoit de retravailler la palette verte. En attendant : signaler.
 - **Aide à la saisie dans le code.** Le code affiche l'aide avec la prop `helper` du champ, et non avec ItemMessage (`InputTextCommon.tsx:95`). Le code n'a pas de quoi masquer l'icône d'un ItemMessage. En attendant : signaler.
 - **Lien au champ dans le code.** Le code relie le message tone=error au champ avec `aria-errormessage`, et réserve `aria-describedby` à l'aide et au message tone=success (`InputTextCommon.tsx:62`). En attendant : signaler.
 - **Couleurs dans le code.** Le code affiche tone=error et tone=warning dans un rouge et un orange plus clairs que Figma, à environ 4,7:1 sur fond blanc (`ItemMessageAll.css:3`). En attendant : signaler.

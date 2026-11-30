@@ -103,7 +103,7 @@ Un élément `<section>`. Il porte `role="alert"` en tone=error et en tone=warni
 - Le WCAG demande un contraste de 4,5:1 au moins pour un texte.
 - Sur leur fond, les textes atteignent 7,6:1 en tone=neutral.
 - Ils atteignent 7,8:1 en tone=information.
-- Ils atteignent 4,9:1 en tone=success.
+- Ils atteignent 7,3:1 en tone=success.
 - Ils atteignent 7,3:1 en tone=warning.
 - Ils atteignent 7,8:1 en tone=error.
 - Le lien atteint 12,9:1 au moins, sur tous les fonds.
@@ -217,7 +217,6 @@ Ces noms désignent Alert. Le seul nom à employer est Alert.
 - **Ordre des messages.** L'ordre des messages, et ce que devient un message résolu, ne sont pas définis. En attendant : signaler.
 - **Résultat d'une action sans élément.** Aucun composant n'affiche le résultat d'une action qui ne se rattache à aucun élément, comme une demande envoyée. Un composant qui s'affiche un temps puis disparaît, de type toast, reste à créer. En attendant : signaler.
 - **Neutral ou information.** Aucune source ne dit quand prendre tone=neutral plutôt que tone=information. En attendant : signaler.
-- **Palier de la couleur du texte.** Comme pour le Tag, le texte et l'icône prennent le palier 700 dans tous les tons. L'équipe design system prévoit de retravailler la palette verte, puis de passer le texte en 600, comme celui de _FormHelperText. En attendant : 700.
 - **Fond de tone=success.** Le fond très pâle de tone=success se distingue mal d'une page blanche, comme pour le Tag. En attendant : signaler.
 - **Action sur place.** Une action qui ne mène pas à une autre page, comme réessayer un envoi, demande un Button, que l'Alert n'accepte pas. Le code et le plugin Copilot en acceptent un (`MessageCommon.tsx:24`, `06-message-feedback.md:51`). En attendant : signaler.
 
