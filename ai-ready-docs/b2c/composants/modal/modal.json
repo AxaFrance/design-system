@@ -1547,7 +1547,7 @@
       },
       "background": {
         "background": {
-          "token": "color/gray/050"
+          "token": "color/azure/050"
         },
         "radius": {
           "token": "border/radius/full"
@@ -1586,7 +1586,7 @@
       },
       "icon/vector": {
         "background": {
-          "token": "color/gray/800"
+          "token": "color/gray/900"
         }
       },
       "content-2": {
@@ -2376,15 +2376,15 @@
       "collection": "Primitive",
       "key": "d6066603f0a6830a87efc9e782c85822c718d4ec"
     },
+    "color/azure/050": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "ec904b02238e2af5ea94a55745ccb3e6821e5ace"
+    },
     "color/blue/700": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
-    },
-    "color/gray/050": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "9a7161bb3eb2c89a2754cb33f96c5a8387652a88"
     },
     "color/gray/200": {
       "library": "Fondations Canopée",

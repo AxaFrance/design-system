@@ -157,10 +157,11 @@ Ces noms désignent ContentItem. Le seul nom à employer est ContentItem.
 - **1.0.0 - 26/11/26.** ContentItem est un composant, et non plus un template, car le DataAgent le contient et un composant ne contient pas de template.
 - **1.0.0 - 26/11/26.** ContentItemDuo reste un composant à part, car une paire de libellé et de valeur n'a pas les mêmes propriétés.
 - **1.0.0 - 26/11/26.** Les actions passent par une variante actions, et non par un slot. La variante empêche d'afficher à la fois des Button et un Switch.
-- **1.0.0 - 26/11/26.** En type=icon, l'icône est en color/gray/800, dans un rond color/gray/050 de 48 px, comme celle de la Modal en mobile et comme le fond de l'Avatar sans photo. Le rond a la taille de la photo du type picture.
+- **1.0.0 - 26/11/26.** En type=icon, l'icône est posée dans un rond de 48 px, comme celle de la Modal en mobile et comme le fond de l'Avatar sans photo. Le rond a la taille de la photo du type picture.
 - **1.0.0 - 26/11/26.** En type=stick, le trait garde color/blue/700, la couleur de la marque. C'est une exception à la règle qui réserve ce bleu aux éléments interactifs.
 - **1.0.0 - 26/11/26.** Le title est en color/gray/900, car le ContentItem présente un contenu et ne se clique pas.
 - **1.0.0 - 26/11/26.** ContentItem n'a pas de propriété _theme, sous réserve de validation par les développeurs de Canopée. Figma garde le rendu du thème prospect.
+- **1.0.0 - 30/11/26.** En type=icon, l'icône passe en color/gray/900, dans un rond color/azure/050, comme toute icône posée dans un rond de fond. Elle atteint 16,6:1 sur ce fond.
 
 ## Points ouverts
 
