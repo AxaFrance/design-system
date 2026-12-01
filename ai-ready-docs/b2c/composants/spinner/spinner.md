@@ -27,13 +27,13 @@ Le Spinner indique qu'un contenu est en cours de chargement, ou qu'une action es
 
 Sur un fond clair.
 
-### colorScheme=inverse
-
-Sur un fond foncé, comme le fond bleu d'un Button.
-
 ### colorScheme=gray
 
 Sur un fond neutre, comme la ligne d'un fichier dont l'avancement n'est pas connu.
+
+### colorScheme=inverse
+
+Sur un fond foncé, comme le fond bleu d'un Button.
 
 ### size=x-small
 
