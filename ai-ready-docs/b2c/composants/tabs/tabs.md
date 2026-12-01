@@ -36,6 +36,18 @@ Les _Tab se partagent toute la largeur de Tabs, à parts égales. fullWidth=true
 
 Sur un écran de moins de 1024 px de large. Les _Tab utilisent leur version mobile.
 
+### state=hover
+
+Le pointeur survole un _Tab.
+
+### state=focus
+
+Un _Tab a le focus clavier.
+
+### state=press
+
+L'utilisateur appuie sur un _Tab qui n'est pas sélectionné.
+
 ## Exemples
 
 - Page d'un contrat, en breakpoint=1024 : fullWidth=false, trois _Tab, « Garanties » sélectionné, « Documents » et « Paiements ».

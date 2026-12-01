@@ -21,6 +21,14 @@ Le Link est un texte cliquable qui mène vers une autre page, un autre endroit d
 
 ## Règles selon les propriétés
 
+### state=hover
+
+Le pointeur survole le Link.
+
+### state=focus
+
+Le Link a le focus clavier.
+
 ### colorScheme=default
 
 Sur un fond clair.

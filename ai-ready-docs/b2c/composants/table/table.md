@@ -180,7 +180,7 @@ Exemple :
 | _TableHeaderCell | `Table.Th`, dans `Table.THead` |
 | _TableCell | `Table.Td`, dans `Table.TBody` |
 | value de _TableCell | `children` de `Table.Td` |
-| Le texte secondaire, affiché par showDescription | Sans équivalent |
+| description de _TableCell, affichée par showDescription | Sans équivalent |
 | showHeader=false | Sans équivalent |
 | colorScheme de _TableHeaderCell | `variant` de `Table.THead` |
 | colorScheme de _TableCell | `variant` de `Table.TBody`, pour tout le corps, ou de `Table.Td`, pour une cellule |

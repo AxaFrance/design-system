@@ -41,6 +41,14 @@ La description est masquée. C'est permis seulement quand un autre texte visible
 
 Sur un écran de moins de 1024 px de large. Les barres sont plus hautes, pour être touchées plus facilement.
 
+### state=hover
+
+Le pointeur survole une barre vide. Une barre pleine n'a pas d'état hover.
+
+### state=focus
+
+Une barre a le focus clavier.
+
 ## Exemples
 
 - Protection standard : title « Niveau de protection », stepsCount=2, value=1, description « Protection standard ».

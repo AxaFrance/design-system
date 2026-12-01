@@ -34,6 +34,18 @@ Sur un écran de moins de 1024 px de large. La Pagination affiche le compteur co
 
 Les flèches page précédente et page suivante sont masquées, et seuls les numéros restent. En breakpoint=0, les flèches restent affichées. Quand masquer les flèches : Non documenté.
 
+### state=hover
+
+Le pointeur survole un numéro de page. La page en cours n'a pas d'état hover.
+
+### state=focus
+
+Un numéro de page a le focus clavier.
+
+### state=press
+
+L'utilisateur appuie sur un numéro de page. La page en cours n'a pas d'état press.
+
 ## Exemples
 
 - Résultats de recherche sur 20 pages, en breakpoint=1024, avec la page 10 affichée. items montre 1, « ... », 9, 10 en page en cours, 11, « ... » puis 20.

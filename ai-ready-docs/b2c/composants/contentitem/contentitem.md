@@ -52,6 +52,10 @@ Quand l'information peut se modifier ou se supprimer.
 
 Quand l'information décrit un réglage que l'utilisateur active ou désactive.
 
+### breakpoint=0
+
+Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobile de leur style de texte.
+
 ## Exemples
 
 - Conseiller du client : type=picture, title « Michel Lhote », subtitle « Agent général d'assurance ».

@@ -69,7 +69,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 ## Contenu
 
 - Un titre, obligatoire.
-- Un sous-titre, une description, une légende et un Tag, chacun facultatif.
+- Un sous-titre, une description, une légende et un Tag, chacun facultatif. Chacun s'affiche ou se masque avec sa propriété : showSubtitle, showDescription, showCaption et showTag.
 - À gauche, une icône de la librairie Figma Fondations Canopée ou un Avatar, ou rien.
 - À droite, une flèche dans un rond, un IconButton.
 - Le nombre maximal de ClickItem dans une liste : Non documenté.
