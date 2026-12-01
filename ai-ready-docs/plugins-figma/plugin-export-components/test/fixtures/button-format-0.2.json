@@ -746,10 +746,10 @@
       "leftIcon": {
         "accepts": "Instance",
         "default": {
-          "swap": "account_balance"
+          "swap": "icon/account-balance"
         },
         "preferred": [
-          "account_balance"
+          "icon/account-balance"
         ],
         "controls": [
           {
@@ -761,10 +761,10 @@
       "rightIcon": {
         "accepts": "Instance",
         "default": {
-          "swap": "account_balance"
+          "swap": "icon/account-balance"
         },
         "preferred": [
-          "account_balance"
+          "icon/account-balance"
         ],
         "controls": [
           {
@@ -782,7 +782,7 @@
             "name": "left-icon",
             "type": "instance",
             "hidden": true,
-            "component": "account_balance"
+            "component": "icon/account-balance"
           },
           {
             "name": "label",
@@ -792,7 +792,7 @@
             "name": "right-icon",
             "type": "instance",
             "hidden": true,
-            "component": "account_balance"
+            "component": "icon/account-balance"
           }
         ]
       },
@@ -806,7 +806,7 @@
             "name": "left-icon",
             "type": "instance",
             "hidden": true,
-            "component": "account_balance"
+            "component": "icon/account-balance"
           },
           {
             "name": "label",
@@ -816,7 +816,7 @@
             "name": "right-icon",
             "type": "instance",
             "hidden": true,
-            "component": "account_balance"
+            "component": "icon/account-balance"
           },
           {
             "name": "focus-ring",
@@ -3124,7 +3124,7 @@
     }
   },
   "components": {
-    "account_balance": {
+    "icon/account-balance": {
       "library": null,
       "key": "601fd16fa38fce5c385d55647a62d156336c3eb0"
     }

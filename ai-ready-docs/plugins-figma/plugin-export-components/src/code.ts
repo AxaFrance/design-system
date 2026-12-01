@@ -50,8 +50,8 @@ const post = (message: PluginToUiMessage): void =>
   figma.ui.postMessage(message);
 
 // >>> START EXTRACTION
-const VERSION = "0.7.20";
-const FORMAT = "0.7";
+const VERSION = "0.8.0";
+const FORMAT = "0.8";
 // The library written in the JSON. The Figma file name does not fit: in a Figma
 // branch, it is the name of the branch. To review for the B2B components.
 const LIBRARY = "B2C";
@@ -330,6 +330,10 @@ const componentName = (n: Layer | null | undefined): string | null => {
     ? name.split("/")[0].trim()
     : name;
 };
+// An asset (icon/, pictogram/, logo/, flag/) or an element drawn by the browser (native/):
+// it has no sheet of its own. Any other nested component is described in its own JSON.
+const isAsset = (name: string | null | undefined): boolean =>
+  /^(icon|pictogram|logo|flag|native)\//.test(name || "");
 
 // Context of an extraction: caches, index of the tokens used and read errors.
 // extractDetail creates it, then passes it to every function that reads or writes it.
@@ -368,6 +372,8 @@ interface Context {
   errors: { where: string; message: string }[];
   libraries: Record<string, string> | undefined;
   mainComponents: Map<string, Layer | null>;
+  // components read by their node id, for the swaps of the nested instances
+  componentsById: Map<string, Layer | null>;
 }
 const newContext = (): Context => ({
   vars: {},
@@ -385,6 +391,7 @@ const newContext = (): Context => ({
   errors: [],
   libraries: undefined,
   mainComponents: new Map(),
+  componentsById: new Map(),
 });
 
 // The message of a failure, whatever its kind (an error of another realm included).
@@ -1565,15 +1572,19 @@ async function captureVariant(
     // Figma gives a fixed size to every hidden layer: its size is not an issue
     if (el.visible === false) c.drawn = true;
     // an element drawn by the browser, like the text cursor (native/), keeps its own size
+    let nested: string | null = null;
     if (isInstance(el)) {
       const m = await readMainComponent(ctx, el);
-      if (m && /^native\//.test(componentName(m) || "")) {
+      nested = componentName(m);
+      if (m && /^native\//.test(nested || "")) {
         c.drawn = true;
         // it also keeps the colors and the spacing of the system, without tokens
         c.native = true;
       }
     }
-    if (el.type === "INSTANCE") {
+    // the color of an icon is set by the component, on its vector. The inside of another
+    // component is described in its own JSON: its vectors are not read.
+    if (el.type === "INSTANCE" && (nested === null || isAsset(nested))) {
       const r = await instanceVector(ctx, el, "styles." + nm);
       if (r) {
         c.vec = r.styles;
@@ -1585,7 +1596,64 @@ async function captureVariant(
   return s;
 }
 
-// Layer tree of a variant. An instance names its component, we do not go down into it.
+// A component read by its node id, once per extraction.
+async function readComponentById(
+  ctx: Context,
+  id: string,
+): Promise<Layer | null> {
+  if (!ctx.componentsById.has(id))
+    ctx.componentsById.set(id, await figma.getNodeByIdAsync(id));
+  return ctx.componentsById.get(id) || null;
+}
+
+// What the component sets on a nested instance, besides its variant: the text, boolean and
+// swap properties whose value differs from the default of the nested component. A text gives
+// { text }, a swap { swap } with the name of the component placed, a boolean its value.
+// Sorted by name, so that the order of Figma does not change the file.
+async function instanceProperties(
+  ctx: Context,
+  node: Layer,
+  mc: Layer,
+): Promise<Record<string, Json> | null> {
+  const current = node.componentProperties || {};
+  const keys = Object.keys(current);
+  if (!keys.length) return null;
+  const owner =
+    mc.parent && mc.parent.type === "COMPONENT_SET"
+      ? (mc.parent as unknown as Layer)
+      : mc;
+  const defs = owner.componentPropertyDefinitions || {};
+  const out: Record<string, Json> = {};
+  for (const key of keys) {
+    const p = current[key];
+    if (!isRecord(p)) continue;
+    const def = defs[key];
+    const dv = def ? def.defaultValue : undefined;
+    if (p.type === "BOOLEAN" && typeof p.value === "boolean") {
+      if (p.value !== dv) out[clean(key)] = p.value;
+    } else if (p.type === "TEXT" && typeof p.value === "string") {
+      if (p.value !== dv) out[clean(key)] = { text: p.value };
+    } else if (p.type === "INSTANCE_SWAP" && typeof p.value === "string") {
+      if (p.value === dv) continue;
+      const placed = await readComponentById(ctx, p.value);
+      const name = componentName(placed);
+      if (name === null) continue;
+      // two ids for the same component, as a remote one can give: not a setting
+      const byDefault =
+        typeof dv === "string" ? await readComponentById(ctx, dv) : null;
+      if (byDefault && componentName(byDefault) === name) continue;
+      registerComponent(ctx, placed);
+      out[clean(key)] = { swap: name };
+    }
+  }
+  const sorted: Record<string, Json> = {};
+  for (const name of Object.keys(out).sort(alphaOrder))
+    sorted[name] = out[name];
+  return Object.keys(sorted).length ? sorted : null;
+}
+
+// Layer tree of a variant. An instance names its component, we do not go down into it:
+// it gives the values of its variant and what the component sets on it.
 async function layerTree(ctx: Context, node: Layer): Promise<TreeNode> {
   const t: TreeNode = { name: String(node.name) };
   t.type = String(node.type).toLowerCase().replace(/_/g, "-");
@@ -1598,6 +1666,8 @@ async function layerTree(ctx: Context, node: Layer): Promise<TreeNode> {
         const values = variantValues(mc);
         if (values) t.values = values;
         registerComponent(ctx, mc);
+        const properties = await instanceProperties(ctx, node, mc);
+        if (properties) t.properties = properties;
       }
     } catch (e) {
       readError(ctx, "structure.trees", e);
@@ -1970,7 +2040,7 @@ async function nestedTokens(
         continue;
       }
       const name = componentName(mc) || "";
-      if (!name || /^(icon|pictogram|logo|flag|native)\//.test(name)) continue;
+      if (!name || isAsset(name)) continue;
       const inside =
         typeof n.findAll === "function" ? n.findAll(() => true) : [];
       for (const l of [n, ...inside]) {
@@ -2337,6 +2407,25 @@ async function extractDetail(
     if (!Object.keys(when).length)
       trees.push({ when, configs: g.configs, tree: g.tree });
     else trees.push({ when, tree: g.tree });
+  }
+  // Each tree must apply exactly to its variants, with the rule of applicableTree. The when
+  // computed value by value can take a variant of another tree, more specific or written
+  // first: the tree that loses one of its variants then lists them in configs, with an empty
+  // when. The base keeps its empty when: the tree that takes one of its variants gives way.
+  const owned = [...groups.values()].map((g) => g.configs);
+  for (;;) {
+    const losers = new Set<number>();
+    owned.forEach((configs, i) => {
+      for (const cfg of configs) {
+        const got = applicableTree(trees, cfg);
+        if (got === trees[i]) continue;
+        const k = i === 0 && got ? trees.indexOf(got) : i;
+        if (k > 0 && !trees[k].configs) losers.add(k);
+      }
+    });
+    if (!losers.size) break;
+    for (const k of losers)
+      trees[k] = { when: {}, configs: owned[k], tree: trees[k].tree };
   }
 
   // nested components, quoted by reference
@@ -2815,12 +2904,158 @@ function withBreakpointsInMeta(sheet: SheetLike): SheetLike {
   return s;
 }
 
+// Since the plugin 0.8.0, a nested instance gives what the component sets on it (properties).
+// A base exported by an older plugin does not have them: compared with it, they do not count,
+// so that the new field is not taken for a change of the component.
+const PROPERTIES_SINCE = [0, 8, 0];
+function beforeProperties(previous: SheetLike | null | undefined): boolean {
+  const m = /(\d+)\.(\d+)\.(\d+)\s*$/.exec(
+    String((previous && previous._tool) || ""),
+  );
+  if (!m) return false;
+  for (let i = 0; i < 3; i++) {
+    const n = Number(m[i + 1]);
+    if (n !== PROPERTIES_SINCE[i]) return n < PROPERTIES_SINCE[i];
+  }
+  return false;
+}
+
+// The names of the variables quoted in a value, at any depth.
+function tokenNames(x: unknown, out: Set<string>): void {
+  if (Array.isArray(x)) for (const v of x) tokenNames(v, out);
+  else if (isRecord(x)) {
+    if (typeof x.token === "string") out.add(x.token);
+    for (const v of Object.values(x)) tokenNames(v, out);
+  }
+}
+
+// The layers that are instances of a component with its own JSON, by name, in all the trees.
+// A name also given to an asset (an icon, for example) is left aside.
+function nestedComponentLayers(trees: Tree[] | undefined): Set<string> {
+  const components = new Set<string>();
+  const assets = new Set<string>();
+  const rec = (list: TreeNode[] | undefined): void => {
+    for (const n of list || []) {
+      if (n.type === "instance" && n.component)
+        (isAsset(n.component) ? assets : components).add(n.name);
+      rec(n.children);
+    }
+  };
+  for (const t of trees || []) rec(t.tree);
+  for (const name of assets) components.delete(name);
+  return components;
+}
+
+// What the component sets on a nested instance in its own layout: kept in the comparison.
+const PLACEMENT = ["sizingH", "sizingV", "absolute", "x", "y", "constraints"];
+
+// The part of a sheet that belongs to the component itself, compared from one version to the
+// next. A nested component is described in its own JSON: of its instance, only what the
+// component sets on it counts. That is its variant values and its properties in the trees, its
+// sizing and its position in the layout, and its opacity. Its other styles (colors, paddings,
+// size, the vectors inside it) and the variables quoted only there come from the nested
+// component, and so do the properties that api.exposed lists for it.
+// legacy: compared with a base exported before the plugin 0.8.0, the properties do not count.
+function ownPart(
+  sheet: SheetLike | null | undefined,
+  legacy: boolean,
+): SheetLike {
+  const s: SheetLike = JSON.parse(
+    JSON.stringify(withBreakpointsInMeta(sheet || {})),
+  );
+  const trees = (s.structure && s.structure.trees) || [];
+  const nested = nestedComponentLayers(trees);
+  const removed = new Set<string>();
+  const strip = (layers: Record<string, unknown> | undefined): void => {
+    for (const key of Object.keys(layers || {})) {
+      if (!layers || key === "when" || key === "modes" || key === "root")
+        continue;
+      const base = key.replace(/\/vector$/, "");
+      const name = nested.has(base) ? base : base.replace(/-\d+$/, "");
+      if (!nested.has(name)) continue;
+      const fields = layers[key];
+      if (key !== base || !isRecord(fields)) {
+        tokenNames(fields, removed);
+        delete layers[key];
+        continue;
+      }
+      for (const f of Object.keys(fields)) {
+        const v = fields[f];
+        if (f === "opacity" || (f === "layout" && !isRecord(v))) continue;
+        if (f === "layout" && isRecord(v)) {
+          for (const l of Object.keys(v))
+            if (PLACEMENT.indexOf(l) < 0) {
+              tokenNames(v[l], removed);
+              delete v[l];
+            }
+          if (Object.keys(v).length) continue;
+        }
+        tokenNames(v, removed);
+        delete fields[f];
+      }
+      if (!Object.keys(fields).length) delete layers[key];
+    }
+  };
+  if (s.styles) {
+    strip(s.styles.default);
+    for (const o of s.styles.overrides || []) strip(o.styles);
+    const kept = new Set<string>();
+    tokenNames(s.styles, kept);
+    for (const name of removed)
+      if (!kept.has(name) && s.tokens) delete s.tokens[name];
+  }
+  if (s.api && Array.isArray(s.api.exposed))
+    s.api.exposed = s.api.exposed.map((e) => ({ from: e.from, props: [] }));
+  if (legacy) {
+    // the components placed only by a property, absent from the older base
+    const swaps = new Set<string>();
+    const others = new Set<string>((s.structure && s.structure.uses) || []);
+    const rec = (list: TreeNode[] | undefined): void => {
+      for (const n of list || []) {
+        for (const v of Object.values(n.properties || {}))
+          if (isRecord(v) && typeof v.swap === "string") swaps.add(v.swap);
+        delete n.properties;
+        if (n.component) others.add(n.component);
+        rec(n.children);
+      }
+    };
+    for (const t of trees) rec(t.tree);
+    for (const slot of Object.values((s.structure && s.structure.slots) || {}))
+      for (const name of [
+        slot.default && slot.default.swap,
+        ...(slot.preferred || []),
+      ])
+        if (name) others.add(name);
+    for (const name of swaps)
+      if (!others.has(name) && s.components) delete s.components[name];
+  }
+  return s;
+}
+
+// The tree of each variant, by its values: two ways of grouping the same trees (by when or by
+// configs) give the same result. keys: the variants to keep, all of them by default.
+function treesByVariant(
+  sheet: SheetLike,
+  keys?: Set<string>,
+): Record<string, TreeNode[] | null> {
+  const trees = (sheet.structure && sheet.structure.trees) || [];
+  const out: Record<string, TreeNode[] | null> = {};
+  for (const v of sheet.variants || []) {
+    const k = canonical(v.values);
+    if (keys && !keys.has(k)) continue;
+    const t = applicableTree(trees, v.values);
+    out[k] = t ? t.tree : null;
+  }
+  return out;
+}
+
 function classifyChanges(
   previous: SheetLike | null | undefined,
   next: SheetLike | null | undefined,
 ): Change[] {
-  const a: SheetLike = withBreakpointsInMeta(previous || {});
-  const b: SheetLike = withBreakpointsInMeta(next || {});
+  const legacy = beforeProperties(previous);
+  const a: SheetLike = ownPart(previous, legacy);
+  const b: SheetLike = ownPart(next, legacy);
   const keys = (o: object | undefined): string[] => Object.keys(o || {});
   const list = (t: string[]): string => t.join(", ");
   const byCount = (n: number, one: string, many: string): string =>
@@ -3172,10 +3407,15 @@ function classifyChanges(
     });
   }
 
-  // structure, variables, issues
+  // structure, variables, issues. The trees are compared variant by variant, on the variants
+  // common to both sheets: the way they are grouped does not count.
+  const commonKeys = new Set(common);
   if (
-    canonical(a.structure && a.structure.trees) !==
-    canonical(b.structure && b.structure.trees)
+    commonKeys.size
+      ? canonical(treesByVariant(a, commonKeys)) !==
+        canonical(treesByVariant(b, commonKeys))
+      : canonical(a.structure && a.structure.trees) !==
+        canonical(b.structure && b.structure.trees)
   )
     note("modified", "Structure des calques modifiée");
   const ta = keys(a.tokens);
@@ -3267,7 +3507,8 @@ function classifyChanges(
   if (
     previous &&
     !sentences.some((p) => p.category !== "excluded") &&
-    canonical(sheetForVersion(a)) !== canonical(sheetForVersion(b))
+    canonical(sheetForVersion(a, legacy)) !==
+      canonical(sheetForVersion(b, legacy))
   )
     note("modified", "Autre changement dans le JSON");
 
@@ -3586,12 +3827,15 @@ interface SubChange {
 }
 
 // The sheet without what never counts in a change: the format, the issues, the tool,
-// the versions, the Figma file name and the Figma keys, the position of the variants on the canvas
-// and the way style overrides are grouped (only the styles of each variant count).
-function sheetForVersion(sheet: SheetLike | null | undefined): ComparableSheet {
-  const c: SheetLike = JSON.parse(
-    JSON.stringify(withBreakpointsInMeta(sheet || {})),
-  );
+// the versions, the Figma file name and the Figma keys, the position of the variants on the canvas,
+// the inside of the nested components (see ownPart) and the way style overrides and trees are
+// grouped (only the styles and the tree of each variant count).
+// legacy: compared with a base exported before the plugin 0.8.0 (see beforeProperties).
+function sheetForVersion(
+  sheet: SheetLike | null | undefined,
+  legacy = false,
+): ComparableSheet {
+  const c: SheetLike = ownPart(sheet, legacy);
   delete c.formatVersion;
   delete c.issues;
   delete c._tool;
@@ -3621,6 +3865,8 @@ function sheetForVersion(sheet: SheetLike | null | undefined): ComparableSheet {
       );
     out.styles = effectiveByVariant;
   }
+  if (c.structure && Array.isArray(c.variants) && c.variants.length)
+    out.structure = { ...c.structure, trees: treesByVariant(c) };
   if (Array.isArray(c.variants))
     out.variants = c.variants.map((v) => ({ values: v.values }));
   return out;
@@ -3633,8 +3879,9 @@ function changeLevel(
   previous: SheetLike | null | undefined,
   next: SheetLike | null | undefined,
 ): "minor" | "patch" | null {
-  const a = sheetForVersion(previous);
-  const b = sheetForVersion(next);
+  const legacy = beforeProperties(previous);
+  const a = sheetForVersion(previous, legacy);
+  const b = sheetForVersion(next, legacy);
   // properties are compared in their order, as compareSheets does
   const properties = (f: ComparableSheet): string =>
     canonical(Object.entries((f.api && f.api.props) || {}));

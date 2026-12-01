@@ -3,8 +3,8 @@
 // component set (or of a single component). Returns the JSON of the sheet, as text.
 const ID_COMPONENT_SET = "COMPONENT_SET_ID"
 
-const VERSION = "0.7.20";
-const FORMAT = "0.7";
+const VERSION = "0.8.0";
+const FORMAT = "0.8";
 // The library written in the JSON. The Figma file name does not fit: in a Figma
 // branch, it is the name of the branch. To review for the B2B components.
 const LIBRARY = "B2C";
@@ -266,6 +266,9 @@ const componentName = (n) => {
         ? name.split("/")[0].trim()
         : name;
 };
+// An asset (icon/, pictogram/, logo/, flag/) or an element drawn by the browser (native/):
+// it has no sheet of its own. Any other nested component is described in its own JSON.
+const isAsset = (name) => /^(icon|pictogram|logo|flag|native)\//.test(name || "");
 const newContext = () => ({
     vars: {},
     tokens: {},
@@ -282,6 +285,7 @@ const newContext = () => ({
     errors: [],
     libraries: undefined,
     mainComponents: new Map(),
+    componentsById: new Map(),
 });
 // The message of a failure, whatever its kind (an error of another realm included).
 const messageOf = (e) => String((isRecord(e) && e.message) || e);
@@ -1184,15 +1188,19 @@ async function captureVariant(ctx, prep, variant, list) {
         if (el.visible === false)
             c.drawn = true;
         // an element drawn by the browser, like the text cursor (native/), keeps its own size
+        let nested = null;
         if (isInstance(el)) {
             const m = await readMainComponent(ctx, el);
-            if (m && /^native\//.test(componentName(m) || "")) {
+            nested = componentName(m);
+            if (m && /^native\//.test(nested || "")) {
                 c.drawn = true;
                 // it also keeps the colors and the spacing of the system, without tokens
                 c.native = true;
             }
         }
-        if (el.type === "INSTANCE") {
+        // the color of an icon is set by the component, on its vector. The inside of another
+        // component is described in its own JSON: its vectors are not read.
+        if (el.type === "INSTANCE" && (nested === null || isAsset(nested))) {
             const r = await instanceVector(ctx, el, "styles." + nm);
             if (r) {
                 c.vec = r.styles;
@@ -1203,7 +1211,62 @@ async function captureVariant(ctx, prep, variant, list) {
     }
     return s;
 }
-// Layer tree of a variant. An instance names its component, we do not go down into it.
+// A component read by its node id, once per extraction.
+async function readComponentById(ctx, id) {
+    if (!ctx.componentsById.has(id))
+        ctx.componentsById.set(id, await figma.getNodeByIdAsync(id));
+    return ctx.componentsById.get(id) || null;
+}
+// What the component sets on a nested instance, besides its variant: the text, boolean and
+// swap properties whose value differs from the default of the nested component. A text gives
+// { text }, a swap { swap } with the name of the component placed, a boolean its value.
+// Sorted by name, so that the order of Figma does not change the file.
+async function instanceProperties(ctx, node, mc) {
+    const current = node.componentProperties || {};
+    const keys = Object.keys(current);
+    if (!keys.length)
+        return null;
+    const owner = mc.parent && mc.parent.type === "COMPONENT_SET"
+        ? mc.parent
+        : mc;
+    const defs = owner.componentPropertyDefinitions || {};
+    const out = {};
+    for (const key of keys) {
+        const p = current[key];
+        if (!isRecord(p))
+            continue;
+        const def = defs[key];
+        const dv = def ? def.defaultValue : undefined;
+        if (p.type === "BOOLEAN" && typeof p.value === "boolean") {
+            if (p.value !== dv)
+                out[clean(key)] = p.value;
+        }
+        else if (p.type === "TEXT" && typeof p.value === "string") {
+            if (p.value !== dv)
+                out[clean(key)] = { text: p.value };
+        }
+        else if (p.type === "INSTANCE_SWAP" && typeof p.value === "string") {
+            if (p.value === dv)
+                continue;
+            const placed = await readComponentById(ctx, p.value);
+            const name = componentName(placed);
+            if (name === null)
+                continue;
+            // two ids for the same component, as a remote one can give: not a setting
+            const byDefault = typeof dv === "string" ? await readComponentById(ctx, dv) : null;
+            if (byDefault && componentName(byDefault) === name)
+                continue;
+            registerComponent(ctx, placed);
+            out[clean(key)] = { swap: name };
+        }
+    }
+    const sorted = {};
+    for (const name of Object.keys(out).sort(alphaOrder))
+        sorted[name] = out[name];
+    return Object.keys(sorted).length ? sorted : null;
+}
+// Layer tree of a variant. An instance names its component, we do not go down into it:
+// it gives the values of its variant and what the component sets on it.
 async function layerTree(ctx, node) {
     const t = { name: String(node.name) };
     t.type = String(node.type).toLowerCase().replace(/_/g, "-");
@@ -1218,6 +1281,9 @@ async function layerTree(ctx, node) {
                 if (values)
                     t.values = values;
                 registerComponent(ctx, mc);
+                const properties = await instanceProperties(ctx, node, mc);
+                if (properties)
+                    t.properties = properties;
             }
         }
         catch (e) {
@@ -1503,7 +1569,7 @@ async function nestedTokens(ctx, nodes) {
                 continue;
             }
             const name = componentName(mc) || "";
-            if (!name || /^(icon|pictogram|logo|flag|native)\//.test(name))
+            if (!name || isAsset(name))
                 continue;
             const inside = typeof n.findAll === "function" ? n.findAll(() => true) : [];
             for (const l of [n, ...inside]) {
@@ -1872,6 +1938,28 @@ async function extractDetail(target, opts) {
             trees.push({ when, configs: g.configs, tree: g.tree });
         else
             trees.push({ when, tree: g.tree });
+    }
+    // Each tree must apply exactly to its variants, with the rule of applicableTree. The when
+    // computed value by value can take a variant of another tree, more specific or written
+    // first: the tree that loses one of its variants then lists them in configs, with an empty
+    // when. The base keeps its empty when: the tree that takes one of its variants gives way.
+    const owned = [...groups.values()].map((g) => g.configs);
+    for (;;) {
+        const losers = new Set();
+        owned.forEach((configs, i) => {
+            for (const cfg of configs) {
+                const got = applicableTree(trees, cfg);
+                if (got === trees[i])
+                    continue;
+                const k = i === 0 && got ? trees.indexOf(got) : i;
+                if (k > 0 && !trees[k].configs)
+                    losers.add(k);
+            }
+        });
+        if (!losers.size)
+            break;
+        for (const k of losers)
+            trees[k] = { when: {}, configs: owned[k], tree: trees[k].tree };
     }
     // nested components, quoted by reference
     const uses = new Set();

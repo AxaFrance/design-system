@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "Button",
     "version": null,
@@ -85,11 +85,11 @@
       "leftIcon": {
         "accepts": "Instance",
         "default": {
-          "swap": "account_balance"
+          "swap": "icon/account-balance"
         },
         "preferred": [
           "Avatar",
-          "account_balance"
+          "icon/account-balance"
         ],
         "controls": [
           {
@@ -106,7 +106,7 @@
           {
             "name": "left-icon",
             "type": "instance",
-            "component": "account_balance"
+            "component": "icon/account-balance"
           },
           {
             "name": "label",
@@ -134,7 +134,7 @@
           {
             "name": "left-icon",
             "type": "instance",
-            "component": "account_balance"
+            "component": "icon/account-balance"
           },
           {
             "name": "label",
@@ -161,7 +161,7 @@
     ],
     "uses": [
       "Badge",
-      "account_balance"
+      "icon/account-balance"
     ]
   },
   "styles": {
@@ -340,7 +340,7 @@
       "library": "B2C",
       "key": "KEY-BADGE"
     },
-    "account_balance": {
+    "icon/account-balance": {
       "library": null,
       "key": "KEY-ICON"
     }

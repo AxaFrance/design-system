@@ -2,7 +2,7 @@
 
 Le JSON est la partie de la fiche qui décrit le composant tel qu'il existe dans Figma : ses propriétés, ses variantes, sa structure et ses styles. Il est généré depuis Figma par le plugin « Canopée, composants », jamais écrit à la main. L'usage, le fonctionnel et le code sont dans le Markdown, qui suit la trame commune à toutes les fiches. Les deux fichiers restent séparés.
 
-Version du format : 0.7.
+Version du format : 0.8.
 
 ## Les principes
 
@@ -20,7 +20,7 @@ Version du format : 0.7.
 
 ```json
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": { },
   "api": { },
   "variants": [ ],
@@ -31,7 +31,7 @@ Version du format : 0.7.
   "components": { },
   "modeCollections": { },
   "issues": [ ],
-  "_tool": "canopee-export-components 0.7.5"
+  "_tool": "canopee-export-components 0.8.0"
 }
 ```
 
@@ -53,7 +53,7 @@ L'identité du composant.
 }
 ```
 
-- `version` est la version du composant, propre à lui. Le plugin la calcule à chaque export, en comparant le composant et ses sous-composants sans Markdown au dernier export. Un tel sous-composant exporté seul reçoit aussi une version dans son JSON, mais cette version ne compte pas : seule celle de son composant fait foi.
+- `version` est la version du composant, propre à lui. Le plugin la calcule à chaque export, en comparant le composant et ses sous-composants sans Markdown au dernier export. Un tel sous-composant exporté seul reçoit aussi une version dans son JSON, mais cette version ne compte pas : seule celle de son composant fait foi. Un composant imbriqué qui a sa propre fiche, comme le Button d'une Modal, garde sa propre version. Une modification à l'intérieur du Button ne change pas la version de la Modal : seul compte ce que la Modal règle sur l'instance du Button, comme sa variante ou son texte.
 - `tokensVersion` est la première version publiée de Canopée dont le fichier de design tokens contient tous les tokens et styles de texte du composant, avec les mêmes valeurs que dans Figma. Elle vaut `null` quand aucune version ne convient ou que le plugin n'a pas pu la calculer, et un défaut dit pourquoi.
 - `templateLevel` vaut `block`, `section` ou `page` pour un template, selon sa page dans la librairie Figma. Un composant n'a pas ce champ.
 - `type` vaut `atom`, ou `composed` quand le composant expose une autre instance dans le panneau de Figma. `extends` nomme alors la première instance exposée qui porte un texte ou dépasse 48 px, comme un Button, et sinon la première instance exposée. Pour un template, il vaut `template`, et `extends` reste écrit si le template est bâti sur un autre composant.
@@ -120,11 +120,12 @@ Les calques, les contenus que l'usage remplit, et les composants imbriqués.
 - `as` vaut `children` pour un texte et `slot` pour un slot de Figma. `accepts` vaut `Instance` pour un swap : la propriété échange une instance de composant.
 - `controls` relie une propriété au calque qu'elle règle, par le nom du calque (`layer`) et ce qu'elle y règle (`attribute`) : `text` pour le contenu d'un texte, `visible` pour l'affichage, `component` pour le composant d'une instance, et `slotContentId` pour le contenu d'un slot.
 - `trees` donne l'arbre des calques. Quand la structure change selon les variantes, un arbre par cas, conditionné par `when`. Une valeur de `when` peut être une liste : la condition vaut alors pour toute variante dont la valeur figure dans la liste. Exemple : `"size": ["large", "medium"]`. L'arbre dont le `when` correspond le plus précisément à la variante s'applique en entier, et l'arbre de `when` vide vaut pour les autres. L'anneau de focus n'existe par exemple qu'en focus.
-- Quand aucune valeur de propriété ne distingue un arbre, il porte la liste exacte des variantes qui l'utilisent dans `configs`, avec un `when` vide, et ne vaut que pour elles. Pour une variante dont les valeurs égalent une de ces configurations, cet arbre passe avant le choix par `when`.
+- Un arbre s'applique aux seules variantes qui ont sa structure de calques. Quand le choix par `when` ne donne pas à un arbre exactement ses variantes, l'arbre porte un `when` vide et liste ses variantes dans `configs`, avec leurs valeurs, comme dans `variants`. Ce `when` vide n'en fait pas l'arbre des autres variantes : l'arbre ne vaut que pour celles de `configs`, et passe avant les arbres choisis par leur `when`. Exemple : dans un Button en chargement, la couleur du Spinner, notée dans ses `values`, dépend à la fois de hierarchy et de colorScheme, et aucun `when` ne désigne ces combinaisons.
 - `hidden: true` signale un calque masqué par défaut.
 - `uses` liste tous les composants imbriqués dans les calques propres du composant, qu'ils soient ou non dans un ensemble de variantes, sans doublon et triés par nom. Ils sont cités par référence, leur intérieur est décrit dans leur propre JSON.
 - Les arbres et les slots nomment les composants. Leur clé se lit dans l'index `components`.
 - Une instance d'un composant à variantes porte aussi `values`, les valeurs de la variante utilisée. Exemple : `{ "name": "spinner", "type": "instance", "component": "Spinner", "values": { "colorScheme": "white", "size": "small", "_animation": "1" } }`.
+- Quand le composant change un texte, un booléen ou un swap de l'instance par rapport à sa valeur par défaut, l'instance porte aussi `properties`. Un texte s'écrit `{ "text": … }`, un swap `{ "swap": … }` avec le nom du composant placé, et un booléen par sa valeur. Les propriétés sont triées par nom. Exemple : `"properties": { "label": { "text": "Importer fichier" }, "leftIcon": { "swap": "icon/arrow-forward" }, "showLeftIcon": true }`. Une instance laissée à ses valeurs par défaut n'a pas ce champ.
 
 ## styles
 
@@ -159,7 +160,8 @@ Les styles en cascade : ceux de la variante par défaut, puis ce qui change selo
 - `layout.clip` dit si la racine coupe ce qui dépasse. Il est toujours écrit sur la racine.
 - Un calque posé en absolu porte ses `constraints`, par exemple `{ "horizontal": "stretch", "vertical": "stretch" }`, à côté de `absolute`, `x` et `y`.
 - Un calque de texte porte son `layout` quand il s'écarte des valeurs par défaut de Figma : `sizingH` et `sizingV` (`fixed`, `hug` ou `fill`, `hug` par défaut), et `textAlignVertical` (`top` par défaut). Un texte sans `layout` est en `hug` et aligné en haut.
-- La couleur d'une icône se note sur son vecteur : `left-icon/vector` désigne le premier vecteur de l'instance placée dans le calque `left-icon`, là où Figma pose la couleur.
+- La couleur d'une icône se note sur son vecteur : `left-icon/vector` désigne le premier vecteur de l'instance placée dans le calque `left-icon`, là où Figma pose la couleur. Seule une icône, ou un autre élément sans JSON, porte une clé en `/vector`. Le nom de ces éléments commence par `icon/`, `pictogram/`, `logo/`, `flag/` ou `native/`. Le JSON d'une Modal ne note donc pas la couleur des icônes de son Button : c'est le JSON du Button qui la donne.
+- Le calque d'une instance imbriquée porte tous les styles que Figma lit sur l'instance. Le composant n'en règle que trois : la taille dans la mise en page (`sizingH`, `sizingV`), la position en absolu et l'opacité. Les autres, comme le fond ou les marges, recopient ceux du composant imbriqué.
 - Les modes de variables fixés sur le composant, comme le thème, se notent aussi ici. La clé de leur collection se lit dans l'index `modeCollections`.
 - Pour un composant qui a des breakpoints, le style par défaut est celui du plus petit, le mobile, même si Figma propose le desktop par défaut. Une surcharge dont le `when` cite un breakpoint plus grand vaut à partir de cette largeur, comme une media query du code.
 
@@ -185,7 +187,7 @@ Chaque style de texte utilisé, une seule fois, avec sa clé.
 
 ## components
 
-Chaque composant imbriqué ou proposé dans un swap, une seule fois, trié par nom.
+Chaque composant cité dans le JSON y figure une seule fois, avec sa clé, et la liste est triée par nom. Un composant est cité s'il est imbriqué dans les calques, proposé dans un swap, ou placé par un swap dans les `properties` d'une instance imbriquée.
 
 ```json
 "components": {

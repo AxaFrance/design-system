@@ -104,6 +104,8 @@ export interface TreeNode {
   hidden?: boolean;
   component?: string | null;
   values?: Record<string, string>;
+  // what the component sets on a nested instance: { text }, { swap } or a boolean
+  properties?: Record<string, Json>;
   children?: TreeNode[];
 }
 
@@ -158,10 +160,14 @@ export interface Sheet {
 // A sheet reduced to what counts in a change of version.
 export interface ComparableSheet extends Omit<
   SheetLike,
-  "styles" | "variants"
+  "styles" | "variants" | "structure"
 > {
   styles?: Partial<Styles> | Record<string, VariantStyles>;
   variants?: { values: Config }[];
+  // the trees as written, or the tree of each variant, by its values
+  structure?: Omit<Partial<Structure>, "trees"> & {
+    trees?: Tree[] | Record<string, TreeNode[] | null>;
+  };
 }
 
 // A sheet read from the file or from a JSON of an older format: any part may be absent.

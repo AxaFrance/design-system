@@ -44,7 +44,13 @@ Chaque composant a sa propre version `X.Y.Z`, indépendante de celle du code. Un
 - Majeure : une refonte complète. Le plugin ne la devine pas, le designer coche « Refonte complète ».
 - Mineure : une différence dans les propriétés (propriété ou valeur ajoutée, retirée ou renommée, valeur par défaut, ordre), dans les slots, dans les calques, ou dans la liste des variantes.
 - Patch : toute autre différence, par exemple les styles, les variables, les styles de texte, les composants imbriqués, le niveau d'un template ou les liens de documentation.
-- Ne comptent pas : la position des variantes sur le canevas, `issues`, `_tool`, `formatVersion`, `meta.version`, `meta.tokensVersion`, la librairie (`meta.library`), `meta.figmaKey`, et les `library` et `key` des index `tokens`, `textStyles`, `components` et `modeCollections`. La manière de regrouper les surcharges de style ne compte pas non plus : le plugin compare les styles effectifs de chaque variante.
+- Ne comptent pas : la position des variantes sur le canevas, `issues`, `_tool`, `formatVersion`, `meta.version`, `meta.tokensVersion`, la librairie (`meta.library`), `meta.figmaKey`, et les `library` et `key` des index `tokens`, `textStyles`, `components` et `modeCollections`. La manière de regrouper les surcharges de style et les arbres de calques ne compte pas non plus : le plugin compare les styles effectifs et l'arbre de chaque variante.
+- Un composant imbriqué qui a son propre JSON, comme le Button d'une Modal, ne compte que par ce que la Modal règle sur l'instance :
+  - dans les arbres, les valeurs de sa variante et ses `properties` ;
+  - dans les styles, sa taille dans la mise en page (`sizingH`, `sizingV`), sa position en absolu (`absolute`, `x`, `y`, `constraints`) et son opacité.
+
+  Le reste vient du Button et ne compte pas, comme son fond, ses marges, une taille fixe ou la couleur de ses vecteurs. Les variables citées seulement dans ce reste ne comptent pas non plus, ni les propriétés de l'instance listées dans `api.exposed`. Un sous-composant rattaché, décrit plus bas, compte par sa propre comparaison. Une icône, ou un autre élément sans JSON (`icon/`, `pictogram/`, `logo/`, `flag/`, `native/`), compte en entier.
+- Si le dernier export enregistré date d'avant la version 0.8.0 du plugin, les `properties` des instances imbriquées ne comptent pas. Ces exports ne les écrivaient pas encore, et leur apparition ne change pas le composant. Un composant placé seulement par une de ces `properties` ne compte pas non plus.
 - Rien n'a changé : la version reste la même. Si seule la fiche Markdown a changé, la case « Fiche md modifiée » donne un patch.
 - Tant que rien n'est livré aux devs, la réponse « Non, garder » exporte les changements sous la version courante. L'export remplace la base enregistrée, donc ces changements ne comptent plus à l'export suivant.
 
@@ -135,6 +141,8 @@ Les clés de premier niveau sont toujours dans cet ordre : `formatVersion`, `met
 - Un texte relié à un style de texte s'écrit `"textStyle"`. Sans style, la typo détaillée est reprise et signalée.
 - `issues` regroupe tous les défauts : écarts à la nomenclature, valeurs brutes, textes sans style, doublons de variables. Un niveau `info` n'est pas un défaut, par exemple une propriété qui commence par un tiret bas.
 - Les différences de style entre variantes sont regroupées en surcharges dont le `when` ne cite que les propriétés utiles, sans `precedence`.
+- Chaque arbre de calques s'applique aux seules variantes qui ont sa structure. Si le choix par `when` ne donne pas à un arbre exactement ses variantes, le plugin écrit un `when` vide et liste les variantes de l'arbre dans `configs`.
+- Une instance imbriquée porte son composant et les valeurs de sa variante (`values`). Quand le composant change un texte, un booléen ou un swap de l'instance, la valeur va dans `properties`. Le plugin ne lit pas l'intérieur d'un composant imbriqué qui a son propre JSON. Pour une icône, ou un autre élément sans JSON, il écrit la couleur du premier vecteur, sous la clé `<calque>/vector`.
 - Le même composant, dans le même état de la base et des versions publiées, donne le même fichier, octet pour octet. Aucune date n'y figure.
 - Une lecture qui échoue dans Figma devient un défaut de niveau `error`, règle `read-failed`, au lieu de laisser un JSON incomplet sans signal.
 - Version du plugin : les deux premiers chiffres sont ceux du format produit, le dernier monte à chaque changement de la sortie ou du comportement du plugin.

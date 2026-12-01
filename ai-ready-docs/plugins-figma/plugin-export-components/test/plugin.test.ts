@@ -126,7 +126,7 @@ const COLLECTIONS = [
 const iconSource = {
   id: "I:1",
   type: "COMPONENT",
-  name: "account_balance",
+  name: "icon/account-balance",
   key: "KEY-ICON",
   remote: true,
   parent: null,
@@ -401,7 +401,10 @@ const deviationsDocument = (): MockData => {
             layer("FRAME", "label-and-icon"),
             layer("FRAME", "Wrapper"),
             layer("FRAME", "Left Icon"),
-            layer("INSTANCE", "account_balance", { mainComponent: iconSource }),
+            // an instance named after its component
+            layer("INSTANCE", "account_balance", {
+              mainComponent: { ...iconSource, name: "account_balance" },
+            }),
           ],
         ),
       ],
@@ -551,7 +554,7 @@ describe("The fake button", () => {
       "issues",
       "_tool",
     ]);
-    expect(sheet.formatVersion).toBe("0.7");
+    expect(sheet.formatVersion).toBe("0.8");
     expect(sheet._tool).toMatch(/^canopee-export-components \d/);
   });
   it("meta: name, version, tokens version, type, Figma key, library, documentation links", async () => {
@@ -655,8 +658,8 @@ describe("The fake button", () => {
     });
     expect(sheet.structure.slots.leftIcon).toStrictEqual({
       accepts: "Instance",
-      default: { swap: "account_balance" },
-      preferred: ["Avatar", "account_balance"],
+      default: { swap: "icon/account-balance" },
+      preferred: ["Avatar", "icon/account-balance"],
       controls: [{ layer: "left-icon", attribute: "component" }],
     });
   });
@@ -786,13 +789,16 @@ describe("The fake button", () => {
     expect(sheet.structure.trees[0].tree[0]).toStrictEqual({
       name: "left-icon",
       type: "instance",
-      component: "account_balance",
+      component: "icon/account-balance",
     });
     expect(sheet.structure.trees[1].tree.slice(-1)[0]).toStrictEqual({
       name: "focus-ring",
       type: "frame",
     });
-    expect(sheet.structure.uses).toStrictEqual(["Badge", "account_balance"]);
+    expect(sheet.structure.uses).toStrictEqual([
+      "Badge",
+      "icon/account-balance",
+    ]);
     for (const name of sheet.structure.uses)
       expect(
         sheet.components[name],
@@ -830,12 +836,12 @@ describe("The fake button", () => {
     expect(sheet.components).toStrictEqual({
       Avatar: { library: null, key: "KEY-AVATAR" },
       Badge: { library: "B2C", key: "KEY-BADGE" },
-      account_balance: { library: null, key: "KEY-ICON" },
+      "icon/account-balance": { library: null, key: "KEY-ICON" },
     });
     expect(Object.keys(sheet.components)).toStrictEqual([
       "Avatar",
       "Badge",
-      "account_balance",
+      "icon/account-balance",
     ]);
     for (const name of sheet.structure.slots.leftIcon.preferred)
       expect(sheet.components[name]).toBeTruthy();
@@ -4051,6 +4057,480 @@ describe("The extraction context", () => {
   });
 });
 
+// ------------------------------------------------------------ the nested instances
+// A nested Button, with a text, two booleans and a swap, and two icons to place in it.
+const nestedIcon = (id: string, name: string, key: string): MockData => ({
+  id,
+  type: "COMPONENT",
+  name,
+  key,
+  remote: true,
+  parent: null,
+});
+const ICON_DEFAULT = nestedIcon("IC:1", "icon/account-balance", "KEY-IC-1");
+const ICON_ARROW = nestedIcon("IC:2", "icon/arrow-forward", "KEY-IC-2");
+// the same icon as IC:1, read under another id
+const ICON_DEFAULT_AGAIN = nestedIcon(
+  "IC:3",
+  "icon/account-balance",
+  "KEY-IC-1",
+);
+const nestedButtonSet = {
+  type: "COMPONENT_SET",
+  name: "Button",
+  key: "KEY-NB-SET",
+  componentPropertyDefinitions: {
+    state: {
+      type: "VARIANT",
+      defaultValue: "default",
+      variantOptions: ["default", "hover"],
+    },
+    "label#1:1": { type: "TEXT", defaultValue: "Label" },
+    "showLeftIcon#1:2": { type: "BOOLEAN", defaultValue: false },
+    "showRightIcon#1:3": { type: "BOOLEAN", defaultValue: false },
+    "leftIcon#1:4": { type: "INSTANCE_SWAP", defaultValue: "IC:1" },
+  },
+};
+const nestedButton = {
+  id: "NB:1",
+  type: "COMPONENT",
+  name: "state=default",
+  key: "KEY-NB-V",
+  remote: false,
+  parent: nestedButtonSet,
+};
+// What a component sets on its nested Button, in the order Figma gives it.
+const buttonSettings = (over: MockData = {}): MockData => ({
+  "showRightIcon#1:3": { type: "BOOLEAN", value: false },
+  "leftIcon#1:4": { type: "INSTANCE_SWAP", value: "IC:1" },
+  "label#1:1": { type: "TEXT", value: "Label" },
+  state: { type: "VARIANT", value: "default" },
+  "showLeftIcon#1:2": { type: "BOOLEAN", value: false },
+  ...over,
+});
+
+// A component with a nested Button and an icon. inside: what the nested Button holds, as the
+// instance shows it (its root fill and padding, the variable of its vector), all of it set
+// in the Button itself. settings: what the component sets on the Button.
+const withNestedButton = (
+  options: {
+    inside?: { fill?: string; padding?: number; vector?: string };
+    settings?: MockData;
+    sizing?: string;
+  } = {},
+): MockData => {
+  const inside = {
+    fill: "v-b7",
+    padding: 12,
+    vector: "v-w",
+    ...(options.inside || {}),
+  };
+  const set = connect(
+    layer(
+      "COMPONENT_SET",
+      "FileInput",
+      {
+        id: "S:700",
+        key: "KEY-FILE",
+        componentPropertyDefinitions: {
+          state: {
+            type: "VARIANT",
+            defaultValue: "default",
+            variantOptions: ["default"],
+          },
+        },
+      },
+      [
+        layer(
+          "COMPONENT",
+          "state=default",
+          { id: "V:700", x: 0, y: 0, layoutMode: "VERTICAL" },
+          [
+            layer(
+              "INSTANCE",
+              "button",
+              {
+                id: "BT:700",
+                mainComponent: nestedButton,
+                componentProperties: buttonSettings(options.settings),
+                fills: [solid(0, 0, 0.56)],
+                boundVariables: {
+                  fills: [alias(inside.fill)],
+                  paddingTop: alias("v-s"),
+                },
+                layoutMode: "HORIZONTAL",
+                paddingTop: inside.padding,
+                paddingBottom: 0,
+                paddingLeft: 0,
+                paddingRight: 0,
+                layoutSizingHorizontal: options.sizing || "FILL",
+                layoutSizingVertical: "HUG",
+              },
+              [
+                layer("VECTOR", "Vector", {
+                  id: "BTV:700",
+                  fills: [solid(1, 1, 1)],
+                  boundVariables: { fills: [alias(inside.vector)] },
+                }),
+              ],
+            ),
+            layer(
+              "INSTANCE",
+              "icon",
+              {
+                id: "IN:700",
+                mainComponent: ICON_DEFAULT,
+                layoutSizingHorizontal: "HUG",
+                layoutSizingVertical: "HUG",
+              },
+              [
+                layer("VECTOR", "Vector", {
+                  id: "INV:700",
+                  fills: [solid(0, 0, 0.56)],
+                  boundVariables: { fills: [alias("v-b8")] },
+                }),
+              ],
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+  return {
+    fileName: "Test",
+    collections: COLLECTIONS,
+    variables: VARIABLES,
+    libraries: [{ key: "CKR", libraryName: "Fondations Canopée" }],
+    nodes: [ICON_DEFAULT, ICON_ARROW, ICON_DEFAULT_AGAIN, set],
+    selection: [set],
+  };
+};
+
+// A component in loading with a nested Spinner, white or blue according to a function of
+// hierarchy and colorScheme, as in Button and IconButton.
+const spinnerOf = (color: string): MockData => ({
+  id: "SP:" + color,
+  type: "COMPONENT",
+  name: "colorScheme=" + color,
+  key: "KEY-SP-" + color,
+  remote: false,
+  parent: { type: "COMPONENT_SET", name: "Spinner", key: "KEY-SP" },
+});
+const loadingDocument = (
+  schemes: string[],
+  exists: (hierarchy: string, scheme: string) => boolean,
+  color: (hierarchy: string, scheme: string) => string,
+): MockData => {
+  const variants: MockData[] = [];
+  let y = 0;
+  for (const loading of ["false", "true"])
+    for (const hierarchy of ["primary", "secondary"])
+      for (const scheme of schemes) {
+        if (!exists(hierarchy, scheme)) continue;
+        const children = [layer("TEXT", "label", { characters: "Label" })];
+        if (loading === "true")
+          children.push(
+            layer("INSTANCE", "spinner", {
+              mainComponent: spinnerOf(color(hierarchy, scheme)),
+            }),
+          );
+        variants.push(
+          layer(
+            "COMPONENT",
+            "loading=" +
+              loading +
+              ", hierarchy=" +
+              hierarchy +
+              ", colorScheme=" +
+              scheme,
+            { x: 0, y: (y += 100) },
+            children,
+          ),
+        );
+      }
+  const set = connect(
+    layer(
+      "COMPONENT_SET",
+      "LoadingButton",
+      {
+        id: "S:800",
+        key: "KEY-LOADING",
+        componentPropertyDefinitions: {
+          loading: {
+            type: "VARIANT",
+            defaultValue: "false",
+            variantOptions: ["false", "true"],
+          },
+          hierarchy: {
+            type: "VARIANT",
+            defaultValue: "primary",
+            variantOptions: ["primary", "secondary"],
+          },
+          colorScheme: {
+            type: "VARIANT",
+            defaultValue: "default",
+            variantOptions: schemes,
+          },
+        },
+      },
+      variants,
+    ),
+  );
+  return {
+    fileName: "Test",
+    collections: [],
+    variables: [],
+    nodes: [set],
+    selection: [set],
+  };
+};
+// The color of the Spinner that the trees of the sheet give to each variant in loading.
+const spinnerColors = (plugin: MockData, sheet: MockData) => {
+  const out: Record<string, string> = {};
+  for (const v of sheet.variants) {
+    if (v.values.loading !== "true") continue;
+    const tree = plugin.__test.applicableTree(sheet.structure.trees, v.values);
+    const spinner = tree.tree.find((n: MockData) => n.name === "spinner");
+    out[v.values.hierarchy + "/" + v.values.colorScheme] =
+      spinner.values.colorScheme;
+  }
+  return out;
+};
+
+describe("The nested instances", () => {
+  it("what the component sets on a nested instance: text, boolean and swap that differ from the default, sorted by name", async () => {
+    const { sheet } = await exportSheet(
+      withNestedButton({
+        settings: {
+          "label#1:1": { type: "TEXT", value: "Importer fichier" },
+          "showLeftIcon#1:2": { type: "BOOLEAN", value: true },
+          "leftIcon#1:4": { type: "INSTANCE_SWAP", value: "IC:2" },
+        },
+      }),
+    );
+    const button = sheet.structure.trees[0].tree[0];
+    expect(button).toStrictEqual({
+      name: "button",
+      type: "instance",
+      component: "Button",
+      values: { state: "default" },
+      properties: {
+        label: { text: "Importer fichier" },
+        leftIcon: { swap: "icon/arrow-forward" },
+        showLeftIcon: true,
+      },
+    });
+    expect(Object.keys(button.properties)).toStrictEqual([
+      "label",
+      "leftIcon",
+      "showLeftIcon",
+    ]);
+    // the component placed by the swap is in the index, with its key, but not in uses
+    expect(sheet.components["icon/arrow-forward"]).toStrictEqual({
+      library: null,
+      key: "KEY-IC-2",
+    });
+    expect(sheet.structure.uses).toStrictEqual([
+      "Button",
+      "icon/account-balance",
+    ]);
+  });
+  it("a nested instance left at its defaults has no properties, nor a swap to the same component under another id", async () => {
+    const { sheet } = await exportSheet(
+      withNestedButton({
+        settings: {
+          "leftIcon#1:4": { type: "INSTANCE_SWAP", value: "IC:3" },
+        },
+      }),
+    );
+    expect(sheet.structure.trees[0].tree[0]).toStrictEqual({
+      name: "button",
+      type: "instance",
+      component: "Button",
+      values: { state: "default" },
+    });
+    expect(sheet.components["icon/arrow-forward"]).toBe(undefined);
+  });
+  it("trees: a when that takes the variants of another tree gives way to configs (Spinner of Button)", async () => {
+    // white for primary in default or business, and for secondary in inverse; blue otherwise.
+    // secondary has no business variant: the when of the blue Spinner names default and
+    // inverse, and took the variant primary/default from the white one.
+    const white = (h: string, s: string) =>
+      (h === "primary" && s !== "inverse") ||
+      (h === "secondary" && s === "inverse");
+    const doc = loadingDocument(
+      ["default", "inverse", "business"],
+      (h, s) => !(h === "secondary" && s === "business"),
+      (h, s) => (white(h, s) ? "white" : "blue"),
+    );
+    const { plugin, sheet } = await exportSheet(doc);
+    expect(spinnerColors(plugin, sheet)).toStrictEqual({
+      "primary/default": "white",
+      "primary/inverse": "blue",
+      "primary/business": "white",
+      "secondary/default": "blue",
+      "secondary/inverse": "white",
+    });
+    // the white Spinner lost primary/default: it lists its variants, the blue one keeps its when
+    const trees = sheet.structure.trees;
+    expect(trees.length).toBe(3);
+    expect(trees[1]).toStrictEqual({
+      when: {},
+      configs: [
+        { loading: "true", hierarchy: "primary", colorScheme: "default" },
+        { loading: "true", hierarchy: "primary", colorScheme: "business" },
+        { loading: "true", hierarchy: "secondary", colorScheme: "inverse" },
+      ],
+      tree: trees[1].tree,
+    });
+    expect(trees[2].when).toStrictEqual({
+      loading: "true",
+      colorScheme: ["default", "inverse"],
+    });
+    expect(trees[2].configs).toBe(undefined);
+  });
+  it("trees: two trees with the same when, the second is told apart by configs (Spinner of IconButton)", async () => {
+    const doc = loadingDocument(
+      ["default", "inverse"],
+      () => true,
+      (h, s) => ((h === "primary") === (s === "default") ? "white" : "blue"),
+    );
+    const { plugin, sheet } = await exportSheet(doc);
+    expect(spinnerColors(plugin, sheet)).toStrictEqual({
+      "primary/default": "white",
+      "primary/inverse": "blue",
+      "secondary/default": "blue",
+      "secondary/inverse": "white",
+    });
+    expect(
+      plain(sheet.structure.trees.map((t: MockData) => t.when)),
+    ).toStrictEqual([{}, { loading: "true" }, {}]);
+    expect(sheet.structure.trees[2].configs).toStrictEqual([
+      { loading: "true", hierarchy: "primary", colorScheme: "inverse" },
+      { loading: "true", hierarchy: "secondary", colorScheme: "default" },
+    ]);
+  });
+  it("trees grouped by when or by configs: the same trees for each variant, no change", async () => {
+    const doc = loadingDocument(
+      ["default", "inverse"],
+      () => true,
+      (h, s) => ((h === "primary") === (s === "default") ? "white" : "blue"),
+    );
+    const { plugin, sheet } = await exportSheet(doc);
+    const { changeLevel, compareSheets, applicableTree } = plugin.__test;
+    const regrouped = plain(sheet);
+    // every tree but the base becomes the list of its variants
+    regrouped.structure.trees = sheet.structure.trees.map(
+      (t: MockData, i: number) =>
+        i === 0
+          ? t
+          : {
+              when: {},
+              configs: sheet.variants
+                .map((v: MockData) => v.values)
+                .filter(
+                  (cfg: MockData) =>
+                    applicableTree(sheet.structure.trees, cfg) === t ||
+                    key(applicableTree(sheet.structure.trees, cfg)) === key(t),
+                ),
+              tree: t.tree,
+            },
+    );
+    expect(changeLevel(sheet, regrouped)).toBe(null);
+    expect(plain(compareSheets(sheet, regrouped))).toStrictEqual([]);
+    // a real difference in the tree of a variant is still seen
+    const other = plain(regrouped);
+    other.structure.trees[2].tree.pop();
+    expect(changeLevel(sheet, other)).toBe("minor");
+    expect(compareSheets(sheet, other)).toContain(
+      "Structure des calques modifiée",
+    );
+  });
+  it("the vectors inside a nested component are not exported, those of an icon are", async () => {
+    const { sheet } = await exportSheet(withNestedButton());
+    expect(sheet.styles.default["icon/vector"]).toStrictEqual({
+      background: { token: "color/blue/800" },
+    });
+    expect(sheet.styles.default["button/vector"]).toBe(undefined);
+    // color/white is only used inside the nested Button
+    expect(sheet.tokens["color/white"]).toBe(undefined);
+  });
+  it("only the inside of a nested component changes: no change, and nothing in the changelog", async () => {
+    const plugin = createFakePlugin(withNestedButton());
+    const { changeLevel, compareSheets, serialize, extract } = plugin.__test;
+    const sheetOf = async (doc: MockData) =>
+      JSON.parse(serialize(await extract(doc.selection[0])));
+    const base = await sheetOf(withNestedButton());
+    // the Button changed: its fill, its padding and the color of its icon
+    const next = await sheetOf(
+      withNestedButton({
+        inside: { fill: "v-b8", padding: 16, vector: "v-b7" },
+      }),
+    );
+    expect(base.styles.default.button.background).toStrictEqual({
+      token: "color/blue/700",
+    });
+    expect(next.styles.default.button.background).toStrictEqual({
+      token: "color/blue/800",
+    });
+    expect(changeLevel(base, next)).toBe(null);
+    expect(plain(compareSheets(base, next))).toStrictEqual([]);
+    // what the component sets on the Button counts: its sizing, its texts
+    const hug = await sheetOf(withNestedButton({ sizing: "HUG" }));
+    expect(changeLevel(base, hug)).toBe("patch");
+    const label = await sheetOf(
+      withNestedButton({
+        settings: { "label#1:1": { type: "TEXT", value: "Importer" } },
+      }),
+    );
+    expect(changeLevel(base, label)).toBe("minor");
+    expect(compareSheets(base, label)).toContain(
+      "Structure des calques modifiée",
+    );
+  });
+  it("a base exported before 0.8.0: the vectors of a nested component and the properties it lacks do not count", async () => {
+    const plugin = createFakePlugin(withNestedButton());
+    const { changeLevel, compareSheets, serialize, extract } = plugin.__test;
+    const doc = withNestedButton({
+      settings: {
+        "label#1:1": { type: "TEXT", value: "Importer fichier" },
+        "leftIcon#1:4": { type: "INSTANCE_SWAP", value: "IC:2" },
+      },
+    });
+    const next = JSON.parse(serialize(await extract(doc.selection[0])));
+    // the same component, as the plugin 0.7.20 exported it
+    const old = plain(next);
+    old._tool = "canopee-export-components 0.7.20";
+    delete old.structure.trees[0].tree[0].properties;
+    delete old.components["icon/arrow-forward"];
+    old.styles.default["button/vector"] = {
+      background: { token: "color/white" },
+    };
+    old.tokens["color/white"] = {
+      library: "Fondations Canopée",
+      collection: "Primitive",
+      key: "K-white",
+    };
+    expect(changeLevel(old, next)).toBe(null);
+    expect(plain(compareSheets(old, next))).toStrictEqual([]);
+    // from a base of the plugin 0.8.0, the properties count
+    const recent = plain(old);
+    recent._tool = "canopee-export-components 0.8.0";
+    expect(changeLevel(recent, next)).toBe("minor");
+  });
+  it("api.exposed: the properties of a nested component do not count, the component exposed does", async () => {
+    const { changeLevel } = (await button()).plugin.__test;
+    const a = plain(real03());
+    a.api.exposed = [{ from: "FormLabel", props: ["label"] }];
+    const b = plain(a);
+    b.api.exposed[0].props.push("showTooltip");
+    expect(changeLevel(a, b)).toBe(null);
+    const c = plain(a);
+    c.api.exposed[0].from = "Link";
+    expect(changeLevel(a, c)).toBe("patch");
+  });
+});
+
 // ------------------------------------------------------------ the templates
 describe("A template, recognized by its page in the library", () => {
   const TEMPLATE_LEVELS = [
@@ -5217,7 +5697,7 @@ describe("The version level and the lines of the changelog", () => {
         b.textStyles["label/2/semibold"] = { library: null, key: "k" };
       },
       "composant imbriqué retiré": (b: MockData) => {
-        delete b.components.account_balance;
+        delete b.components["icon/account-balance"];
       },
       "collection de modes ajoutée": (b: MockData) => {
         b.modeCollections.Theme = { library: null, key: "k" };
@@ -6165,9 +6645,9 @@ describe("The version in the plugin", () => {
     await p.send({ type: "generate" });
     expect(p.lastMessage().version.none).toBe(true);
   });
-  it("the format is 0.7, and the plugin version starts with the format", async () => {
+  it("the format is 0.8, and the plugin version starts with the format", async () => {
     const { p } = await openPlugin();
-    expect(p.__test.FORMAT).toBe("0.7");
+    expect(p.__test.FORMAT).toBe("0.8");
     expect(p.__test.VERSION.startsWith(p.__test.FORMAT + ".")).toBeTruthy();
   });
 });
