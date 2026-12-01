@@ -145,7 +145,7 @@ Ces noms désignent Stepper. Le seul nom à employer est Stepper.
 - **1.0.0 - 17/11/26.** Le Stepper garde ses deux thèmes, prospect et client, car leurs espacements diffèrent, comme dans le code.
 - **1.0.0 - 17/11/26.** Le Stepper n'a qu'un texte sous les barres, un FormHelperText neutre et sans icône par défaut, qui porte l'aide comme le message. L'ancien texte d'aide gris disparaît.
 - **1.0.0 - 17/11/26.** Le Stepper n'a pas d'icône devant son titre. Le code retirera la sienne quand il suivra ce composant.
-- **1.0.0 - 25/11/26.** Le titre et le sous-titre passent en color/gray/900, car color/blue/700 est réservé aux éléments interactifs.
+- **1.0.0 - 01/12/26.** Le sous-titre est en color/gray/900. Le titre est en color/gray/900 en titleLevel=1, et en color/blue/700 en titleLevel=2, comme tout titre en heading/h2, par exception à la règle des couleurs.
 - **1.0.0 - 01/12/26.** Toute la liste des barres est masquée aux lecteurs d'écran, et non chaque barre. Une liste nommée mais vide ferait entendre « liste » sans contenu, puis le titre une seconde fois.
 
 ## Points ouverts

@@ -1,0 +1,210 @@
+{
+  "formatVersion": "0.8",
+  "meta": {
+    "name": "_IconCircle",
+    "version": "1.0.0",
+    "tokensVersion": null,
+    "type": "atom",
+    "figmaKey": "66f2f2b091244d7763a8ffed628a6005853fd719",
+    "library": "B2C",
+    "documentationLinks": [
+      "https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/_iconcircle/_iconcircle.md"
+    ]
+  },
+  "api": {
+    "props": {
+      "size": {
+        "type": "enum",
+        "enum": [
+          "medium",
+          "large"
+        ],
+        "default": "medium"
+      }
+    }
+  },
+  "variants": [
+    {
+      "values": {
+        "size": "medium"
+      },
+      "position": [
+        40,
+        40
+      ]
+    },
+    {
+      "values": {
+        "size": "large"
+      },
+      "position": [
+        128,
+        40
+      ]
+    }
+  ],
+  "structure": {
+    "slots": {
+      "icon": {
+        "accepts": "Instance",
+        "default": {
+          "swap": "icon/account-balance"
+        },
+        "controls": [
+          {
+            "layer": "icon",
+            "attribute": "component"
+          }
+        ]
+      }
+    },
+    "trees": [
+      {
+        "when": {},
+        "tree": [
+          {
+            "name": "icon",
+            "type": "instance",
+            "component": "icon/account-balance"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      "icon/account-balance"
+    ]
+  },
+  "styles": {
+    "default": {
+      "when": {
+        "size": "medium"
+      },
+      "root": {
+        "background": {
+          "token": "color/azure/050"
+        },
+        "radius": {
+          "token": "border/radius/full"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/12"
+          },
+          "right": {
+            "token": "spacing/12"
+          },
+          "bottom": {
+            "token": "spacing/12"
+          },
+          "left": {
+            "token": "spacing/12"
+          }
+        },
+        "gap": {
+          "raw": 0
+        },
+        "layout": {
+          "direction": "row",
+          "mainAlign": "center",
+          "crossAlign": "center",
+          "clip": true,
+          "sizingH": "hug",
+          "sizingV": "hug"
+        }
+      },
+      "icon": {
+        "layout": {
+          "sizingH": "fixed",
+          "width": {
+            "token": "icon/size/small"
+          },
+          "sizingV": "fixed",
+          "height": {
+            "token": "icon/size/small"
+          }
+        }
+      },
+      "icon/vector": {
+        "background": {
+          "token": "color/gray/900"
+        }
+      }
+    },
+    "overrides": [
+      {
+        "when": {
+          "size": "large"
+        },
+        "styles": {
+          "icon": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "token": "icon/size/medium"
+              },
+              "sizingV": "fixed",
+              "height": {
+                "token": "icon/size/medium"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "tokens": {
+    "border/radius/full": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "1fcf11522d356a0d693232bf2ced5fbcc75d781a"
+    },
+    "color/azure/050": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "ec904b02238e2af5ea94a55745ccb3e6821e5ace"
+    },
+    "color/gray/900": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "d79e9ad46847476669d7028a19c83d08c1bdfa1c"
+    },
+    "icon/size/medium": {
+      "library": "Fondations Canopée",
+      "collection": "Size",
+      "key": "ebb4b656e42b227b6d082b8a9ef0951f75bdc872"
+    },
+    "icon/size/small": {
+      "library": "Fondations Canopée",
+      "collection": "Size",
+      "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
+    },
+    "spacing/12": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "6cfd5a3c3e9c964463b4b26cce753ba1aec30649"
+    }
+  },
+  "textStyles": {},
+  "components": {
+    "icon/account-balance": {
+      "library": null,
+      "key": "b3851c784ccef4c351dfa539b744499293b1b010"
+    }
+  },
+  "modeCollections": {},
+  "issues": [
+    {
+      "level": "info",
+      "rule": "token-unpublished",
+      "where": "tokens.icon/size/medium",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium."
+    },
+    {
+      "level": "info",
+      "rule": "token-unpublished",
+      "where": "tokens.icon/size/small",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small."
+    }
+  ],
+  "_tool": "canopee-export-components 0.8.1"
+}

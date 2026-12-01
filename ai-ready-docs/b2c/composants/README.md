@@ -52,3 +52,4 @@ Le Markdown suit la [trame de la fiche d'un composant](trame-fiche-composant.md)
 | Accordion | [accordion.md](accordion/accordion.md) | [accordion.json](accordion/accordion.json) | [accordion-changelog.md](accordion/accordion-changelog.md) |
 | ContentItem | [contentitem.md](contentitem/contentitem.md) | [contentitem.json](contentitem/contentitem.json) | [contentitem-changelog.md](contentitem/contentitem-changelog.md) |
 | ContentItemDuo | [contentitemduo.md](contentitemduo/contentitemduo.md) | [contentitemduo.json](contentitemduo/contentitemduo.json) | [contentitemduo-changelog.md](contentitemduo/contentitemduo-changelog.md) |
+| _IconCircle | [_iconcircle.md](_iconcircle/_iconcircle.md) | [_iconcircle.json](_iconcircle/_iconcircle.json) | [_iconcircle-changelog.md](_iconcircle/_iconcircle-changelog.md) |

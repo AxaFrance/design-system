@@ -147,13 +147,14 @@ Ces noms désignent Checkbox. Le seul nom à employer est Checkbox.
 
 - **1.0.0 - 18/11/26.** Dans Figma, les thèmes prospect et client partagent une seule Checkbox, avec l'arrondi de prospect, border/radius/6. Le client avait un arrondi de 4 px, comme dans le code.
 - **1.0.0 - 18/11/26.** La Checkbox a une propriété state : default, hover et focus. Au hover et au focus, un halo, un cercle de couleur claire, apparaît derrière la case. La Checkbox n'a pas de press, car elle se coche dès l'appui.
-- **1.0.0 - 18/11/26.** En checked=true, la case prend color/blue/600, la couleur réservée aux éléments interactifs, au lieu du color/blue/700 de l'ancienne version. La coche vient de Fondations Canopée, icon/check, à la taille icon/size/extra-small.
+- **1.0.0 - 18/11/26.** En checked=true, la case prend color/blue/700, la couleur réservée aux éléments interactifs. La coche vient de Fondations Canopée.
 - **1.0.0 - 18/11/26.** La Checkbox a une propriété disabled, absente du code, pour qu'une option indisponible reste visible.
 - **1.0.0 - 18/11/26.** tone=error et tone=warning n'existent qu'en checked=false. Une Checkbox ou un groupe en erreur n'a aucune option cochée.
 - **1.0.0 - 18/11/26.** La Checkbox porte son libellé, à droite, comme `CheckboxText` dans le code. showLabel=false masque ce libellé quand un autre texte visible nomme déjà l'option, comme dans FormCard. La case seule n'est plus un composant à part.
 - **1.0.0 - 18/11/26.** Le message d'erreur ne fait pas partie de la Checkbox. Un FormHelperText se pose sous la Checkbox ou sous le groupe, pour qu'un groupe n'ait qu'un seul message.
 - **1.0.0 - 18/11/26.** Une Checkbox de consentement n'est jamais cochée au départ : le RGPD ne reconnaît pas une case précochée comme un consentement (considérant 32).
 - **1.0.0 - 25/11/26.** En checked=true, la case reprend color/blue/700, la couleur de la marque, comme tous les éléments interactifs. Cette décision remplace la couleur choisie le 18/11/26.
+- **1.0.0 - 01/12/26.** La coche est l'icône icon/check-small, en icon/size/small, qui remplit la case de 24 px avec un trait plus fin que icon/check.
 
 ## Points ouverts
 

@@ -167,7 +167,6 @@ Ces noms désignent Modal. Le seul nom à employer est Modal.
 - **1.0.0 - 24/11/26.** scrollable remplace l'ancienne propriété _scrollable, qui ne servait qu'au prototype. En scrollable=true, le body a une hauteur fixe qui défile dans un prototype, avec une barre native/Scrollbar et un trait au-dessus des Button. Les marges autour des Button se resserrent comme dans le code.
 - **1.0.0 - 24/11/26.** Dans Figma, la fenêtre a une largeur d'exemple de 720 px en desktop. Dans une maquette, la hauteur suit le contenu posé dans le slot.
 - **1.0.0 - 24/11/26.** En mobile, les Button restent sur une ligne et se partagent la largeur, comme dans le code, alors qu'ailleurs ils s'empilent en colonne.
-- **1.0.0 - 25/11/26.** Le titre passe en color/gray/900, car color/blue/700 est réservé aux éléments interactifs.
 - **1.0.0 - 27/11/26.** La Modal a une propriété _theme, car ses Button changent de forme et de typographie d'un thème à l'autre. La croix reste ronde dans les deux thèmes, comme dans le code (`ClickIconCommon.css:7`). Le designer règle les Button dans le panneau de la Modal, où ils sont exposés. La croix y est exposée aussi, mais sa forme ronde ne change pas d'un thème à l'autre.
 - **1.0.0 - 27/11/26.** Le voile est un calque overlay en color/gray/800, à 48 % d'opacité, comme le voile du thème client dans le code (`ModalLF.css:9`). L'opacité est portée par le calque, pour que les instances la gardent.
 - **1.0.0 - 27/11/26.** Le slot children a un auto layout vertical et suit la hauteur de son contenu, avec 100 px au minimum pour qu'un slot vide reste visible.
@@ -176,6 +175,7 @@ Ces noms désignent Modal. Le seul nom à employer est Modal.
 - **1.0.0 - 01/12/26.** Le rond de l'icône et son icône sont un sous-composant, _IconCircle, partagé par la Modal et ContentItem. Il ne se modifie qu'à un seul endroit. Le designer choisit l'icône dans le panneau du _IconCircle, exposé dans celui du composant.
 
 - **1.0.0 - 01/12/26.** Le titre prend le style heading/h2, car le code donne à la fenêtre un titre de niveau 2 (`ModalCoreHeaderCommon.tsx:37`), qui devient un `<h2>` (`HeadingCommon.tsx:73`).
+- **1.0.0 - 01/12/26.** Le titre est en color/blue/700, comme tout titre en heading/h2, par exception à la règle des couleurs. Le code le met aussi en bleu (`HeadingApollo.css:19`).
 
 ## Points ouverts
 
@@ -189,7 +189,7 @@ Ces noms désignent Modal. Le seul nom à employer est Modal.
 - **Attribut title dans le code.** Le code pose aussi `title` en attribut HTML sur le `<dialog>` (`ModalCore.tsx:18`), ce qui peut afficher une infobulle au survol de la fenêtre. En attendant : signaler.
 - **Action en cours ou en échec.** L'effet du Button tertiary, et ce que fait la Modal quand l'action du Button primary charge ou échoue, ne sont pas définis. En attendant : signaler.
 - **Clic hors de la fenêtre pendant une saisie.** Fermer la Modal sur un clic hors de la fenêtre peut faire perdre une saisie en cours. En attendant : signaler.
-- **Couleurs du titre et de l'icône dans le code.** Le Heading du code met un titre de niveau 2 en `--blue-1000` (`HeadingApollo.css:19`), et son icône aussi (`IconCommon.css:64`), alors que Figma les met en color/gray/900. En attendant : signaler.
+- **Couleur de l'icône dans le code.** Le Heading du code met l'icône d'un titre de niveau 2 en `--blue-1000` (`IconCommon.css:64`), alors que Figma la met en color/gray/900, dans le _IconCircle. En attendant : signaler.
 - **Dialog sur une Modal.** Aucune règle de Canopée ne dit si un Dialog peut s'ouvrir par-dessus une Modal, par exemple pour confirmer l'abandon d'une saisie. En attendant : signaler.
 - **Voile du thème prospect dans le code.** Le code du thème prospect a un voile bleu à 40 % (`ModalApollo.css:8`), alors que Figma garde le voile gris des deux thèmes. En attendant : signaler.
 

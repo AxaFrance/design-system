@@ -93,10 +93,10 @@ Ces noms désignent Dialog. Le seul nom à employer est Dialog.
 - **1.0.0 - 24/11/26.** Les Button du Dialog gardent la grande taille, comme ceux de la Modal, car la fiche Button réserve la taille moyenne au Header.
 - **1.0.0 - 24/11/26.** En mobile, le Dialog reste centré, alors que la Modal se pose en bas de l'écran. Une question courte n'a pas besoin de toute la largeur.
 - **1.0.0 - 24/11/26.** Dans Figma, la fenêtre a une largeur d'exemple de 480 px en desktop. Dans une maquette, sa hauteur suit le titre et la description.
-- **1.0.0 - 25/11/26.** Le titre passe en color/gray/900, car color/blue/700 est réservé aux éléments interactifs.
 - **1.0.0 - 27/11/26.** Le Dialog a une propriété _theme, car ses Button changent de forme et de typographie d'un thème à l'autre. Le designer règle les Button dans le panneau du Dialog, où ils sont exposés.
 - **1.0.0 - 27/11/26.** Le voile reprend celui de la Modal : un calque overlay en color/gray/800, à 48 % d'opacité. L'opacité est portée par le calque, pour que les instances la gardent.
 - **1.0.0 - 01/12/26.** Le composant garde le nom Dialog, même si plusieurs design systems appellent AlertDialog une fenêtre de confirmation (Radix, React Aria) et Dialog la fenêtre générique (MUI). Dans Canopée, Dialog est la fenêtre de confirmation, avec un titre, une description et deux Button. Une fenêtre à contenu libre est une Modal, et un Dialog ne se confond pas avec elle.
+- **1.0.0 - 01/12/26.** Le titre est en color/blue/700, comme tout titre en heading/h2, par exception à la règle des couleurs.
 
 ## Points ouverts
 
