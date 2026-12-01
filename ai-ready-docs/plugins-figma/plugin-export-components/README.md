@@ -159,6 +159,23 @@ Le script retire les types et produit `scripts/extract.bridge.js`, à coller tel
 
 Le cœur contient aussi un bloc plus petit, entre `// >>> START RULES` et `// <<< END RULES` : les règles d'expansion des surcharges (`matches`, `effectiveStyles`, `canonical`). `scripts/build-round-trip.mjs` le recopie dans le script de reconstruction, à la place du marqueur `__RULES__` de `scripts/rebuild.template.js`.
 
+## Exporter tous les composants depuis le bridge
+
+Le bridge est le plugin Desktop Bridge du serveur MCP Figma Console. Il exécute dans Figma le code qu'un agent IA lui envoie avec l'outil `figma_execute`. L'export groupé passe par lui pour faire tourner le plugin sans son interface, sur tous les composants de plusieurs pages. Chaque JSON est identique à celui du plugin. Comme dans le plugin, l'export de chaque composant enregistre aussi le JSON dans son component set, pour que l'export suivant calcule la version à partir de lui.
+
+Le bridge ne peut appeler que des adresses du poste lui-même (localhost). Un serveur lancé sur le poste sert donc d'intermédiaire. Il fournit au bridge le code du plugin et écrit les JSON sur le disque. Il lit aussi GitHub à la place du plugin, seulement dans le repo `AxaFrance/design-system`. Après `npm run build` :
+
+```
+node scripts/batch-server.mjs --file "<nom du fichier Figma>" --pages Actions,Forms --docs ../../b2c/composants --out /tmp/export --keep-version
+```
+
+- `--file` donne le nom du fichier Figma attendu. Le script refuse de tourner dans un autre fichier.
+- `--pages` donne les pages dont tous les composants sont exportés. `--ids` les remplace pour exporter quelques composants seulement.
+- `--docs` donne le dossier des fiches. Le serveur y cherche un fichier du même nom que le JSON, par exemple `button.json`, et le remplace. À défaut, il écrit le JSON dans le dossier `button/`, s'il existe. Sinon, ou si plusieurs fichiers portent ce nom, le JSON va dans le dossier `--out`.
+- Par défaut, un composant qui a changé passe à la version suivante, comme avec « Oui, passer en X.Y.Z » dans le plugin. Avec `--keep-version`, il garde la version de son dernier export, comme avec « Non, garder X.Y.Z ».
+
+Le serveur reste ouvert pendant tout l'export. L'agent IA envoie le contenu de `scripts/export-batch.bridge.js`, tel quel, avec `figma_execute`. Le script s'arrête au bout de 200 secondes et renvoie dans `remaining` le nombre de composants restants. Tant que ce nombre n'est pas 0, l'agent relance le même script. Le serveur garde la liste des composants déjà exportés, et la relance reprend après eux. Il affiche une ligne par composant, avec sa version, le chemin du JSON et les erreurs éventuelles.
+
 ## Tester
 
 ```
@@ -168,7 +185,7 @@ npm test            # construit le plugin, puis lance toutes les vérifications
 npm run format      # formate le code avec Prettier
 ```
 
-Les tests utilisent Vitest. Chaque test prépare son propre état, et un échec n'arrête pas les suivants, tous sont listés. Ils font tourner `dist/code.js` sur un Figma simulé (un bouton à deux variantes, une variable de couleur, des valeurs brutes, une icône imbriquée) et sur un GitHub simulé : aucun test n'appelle le vrai réseau. Ils vérifient le niveau de changement, la version suivante, le calcul de la version des design tokens et la base partagée, puis le script du bridge, qui doit être celui que génère le code actuel. Ils couvrent `scripts/check-sheet.mjs` sur une fiche minimale, et deux garde-fous du script de reconstruction : il refuse un autre fichier que celui de sa configuration, et son étape `delete` ne retire que ce qui porte sa marque. La reconstruction complète se vérifie dans Figma, par l'aller-retour. Un dernier test cherche les tirets longs et le point médian dans tous les fichiers du plugin. Un test d'intégration fait tourner `dist/ui.html` dans jsdom, relié au plugin simulé, et compare les textes de l'interface à des instantanés. Un test compare le JSON du bouton à `test/fixtures/reference-output.json`. Un test de garde compare une empreinte de la sortie du bouton à `test/fixtures/guard-fingerprint.json` : si la sortie change, monter `VERSION` puis mettre ce fichier à jour. Un autre test lit les tableaux de `03-proprietes.md` et les compare aux constantes de `src/code.ts` (ordre, valeurs imposées, variantes vrai ou faux) : la documentation fait foi, et c'est le code qui se corrige.
+Les tests utilisent Vitest. Chaque test prépare son propre état, et un échec n'arrête pas les suivants, tous sont listés. Ils font tourner `dist/code.js` sur un Figma simulé (un bouton à deux variantes, une variable de couleur, des valeurs brutes, une icône imbriquée) et sur un GitHub simulé : aucun test n'appelle le vrai réseau. Ils vérifient le niveau de changement, la version suivante, le calcul de la version des design tokens et la base partagée, puis le script du bridge, qui doit être celui que génère le code actuel. Pour l'export groupé, les tests vérifient que le JSON écrit sur le disque est identique à celui du plugin. Ils vérifient aussi que l'export enregistre le JSON dans le component set, et que le serveur ne lit que le repo `AxaFrance/design-system`. Un autre fichier Figma est refusé, et une relance n'exporte rien de plus. Ils couvrent `scripts/check-sheet.mjs` sur une fiche minimale, et deux garde-fous du script de reconstruction : il refuse un autre fichier que celui de sa configuration, et son étape `delete` ne retire que ce qui porte sa marque. La reconstruction complète se vérifie dans Figma, par l'aller-retour. Un dernier test cherche les tirets longs et le point médian dans tous les fichiers du plugin. Un test d'intégration fait tourner `dist/ui.html` dans jsdom, relié au plugin simulé, et compare les textes de l'interface à des instantanés. Un test compare le JSON du bouton à `test/fixtures/reference-output.json`. Un test de garde compare une empreinte de la sortie du bouton à `test/fixtures/guard-fingerprint.json` : si la sortie change, monter `VERSION` puis mettre ce fichier à jour. Un autre test lit les tableaux de `03-proprietes.md` et les compare aux constantes de `src/code.ts` (ordre, valeurs imposées, variantes vrai ou faux) : la documentation fait foi, et c'est le code qui se corrige.
 
 ## Crédit
 

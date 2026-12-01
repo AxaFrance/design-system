@@ -3941,6 +3941,125 @@ describe("The bridge", () => {
   });
 });
 
+// ------------------------------------------------------------ the batch export
+describe("The batch export", () => {
+  // The server on a free port, and the bridge script pointed at it.
+  const startServer = async (options: MockData = {}) => {
+    const { startBatchServer } = (await import(
+      path.join(SCRIPTS, "batch-server.mjs")
+    )) as MockData;
+    const network = fakeNetwork(BUTTON_NETWORK);
+    const server = await startBatchServer({
+      out: tempFolder("batch"),
+      ids: ["S:100"],
+      keepVersion: true,
+      port: 0,
+      fetch: network.fetch,
+      log: () => {},
+      ...options,
+    });
+    const code = fs
+      .readFileSync(path.join(SCRIPTS, "export-batch.bridge.js"), "utf8")
+      .replace(
+        'const SERVER = "http://localhost:9232"',
+        'const SERVER = "http://localhost:' + server.port + '"',
+      );
+    return { server, network, code };
+  };
+  // The JSON that the plugin gives to a designer who answers « non » to the version question.
+  const pluginJson = async (): Promise<string> => {
+    const { p } = await openPlugin();
+    await p.send({ type: "generate" });
+    await p.send({
+      type: "choose-version",
+      id: "S:100",
+      keep: true,
+      overhaul: false,
+      sheetMd: false,
+    });
+    return p.lastMessage().json;
+  };
+
+  it("writes the JSON of the plugin, stores the base and sends nothing to an interface", async () => {
+    const { server, network, code } = await startServer();
+    try {
+      const doc = buttonDocument();
+      let posted = 0;
+      doc.onMessage = () => posted++;
+      const result = await runBridge(doc, code);
+      expect(result.exported).toBe(1);
+      expect(result.remaining).toBe(0);
+      const written = server.results[0];
+      expect(written.errors).toEqual([]);
+      expect(fs.readFileSync(written.path, "utf8")).toBe(await pluginJson());
+      const base = doc.nodes[1].getSharedPluginData("canopee_sheets", "export");
+      expect(JSON.parse(base).meta.version).toBe("1.0.0");
+      expect(posted, "message sent to the window of the bridge").toBe(0);
+      expect(
+        network.calls.length,
+        "the GitHub reads went through the server",
+      ).toBeGreaterThan(0);
+    } finally {
+      await server.close();
+    }
+  });
+  it("a second run exports nothing more", async () => {
+    const { server, code } = await startServer();
+    try {
+      const doc = buttonDocument();
+      await runBridge(doc, code);
+      const again = await runBridge(doc, code);
+      expect(again.exported).toBe(0);
+      expect(again.remaining).toBe(0);
+    } finally {
+      await server.close();
+    }
+  });
+  it("another Figma file: clear error, nothing written", async () => {
+    const { server, code } = await startServer({ file: "Autre fichier" });
+    try {
+      await expect(runBridge(buttonDocument(), code)).rejects.toThrow(
+        /Fichier Figma ouvert/,
+      );
+      expect(server.results).toEqual([]);
+    } finally {
+      await server.close();
+    }
+  });
+  it("the JSON replaces the file of the same name in the sheets", async () => {
+    const docs = tempFolder("docs");
+    fs.mkdirSync(path.join(docs, "button"));
+    fs.writeFileSync(path.join(docs, "button", "button.json"), "{}");
+    const { server, code } = await startServer({ docs });
+    try {
+      await runBridge(buttonDocument(), code);
+      expect(server.results[0].path).toBe(
+        path.join(docs, "button", "button.json"),
+      );
+      expect(server.results[0].placed).toBe(true);
+      expect(
+        fs.readFileSync(path.join(docs, "button", "button.json"), "utf8"),
+      ).toBe(await pluginJson());
+    } finally {
+      await server.close();
+    }
+  });
+  it("the server relays only the Canopée repo", async () => {
+    const { server } = await startServer();
+    try {
+      const r = await fetch(
+        "http://localhost:" +
+          server.port +
+          "/github?url=" +
+          encodeURIComponent("https://example.com/secret"),
+      );
+      expect(r.status).toBe(403);
+    } finally {
+      await server.close();
+    }
+  });
+});
+
 // ------------------------------------------------------------ the rebuild
 describe("The rebuild", () => {
   const DEFAULT_FILE = "UWk4fT45i82ESNhGaAnj6p";
