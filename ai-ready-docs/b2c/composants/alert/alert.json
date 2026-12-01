@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "Alert",
     "version": "1.0.0",
@@ -39,7 +39,7 @@
           }
         ]
       },
-      "showActions": {
+      "showFooter": {
         "type": "boolean",
         "default": true,
         "controls": [
@@ -1020,11 +1020,6 @@
           "crossAlign": "center"
         }
       },
-      "pagination/vector": {
-        "background": {
-          "token": "color/gray/400"
-        }
-      },
       "actions": {
         "gap": {
           "token": "spacing/16"
@@ -1044,11 +1039,6 @@
         "layout": {
           "direction": "row",
           "crossAlign": "center"
-        }
-      },
-      "action/vector": {
-        "background": {
-          "token": "color/blue/700"
         }
       }
     },
@@ -1259,11 +1249,6 @@
       "collection": "Primitive",
       "key": "e4db7baec72ca931eb5b6964f7a1b3dd69c6384f"
     },
-    "color/blue/700": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
-    },
     "color/gray/050": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -1273,11 +1258,6 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "a221368bce559430e99d794dd8575360a84e91a2"
-    },
-    "color/gray/400": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "eaff1ed01f768ac5086ba33fed8a6e56d3c91536"
     },
     "color/gray/700": {
       "library": "Fondations Canopée",
@@ -1416,7 +1396,19 @@
       "rule": "token-value-unpublished",
       "where": "textStyles.title/1/semibold",
       "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "tokens.color/green/050",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : color/green/050."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "tokens.color/green/700",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : color/green/700."
     }
   ],
-  "_tool": "canopee-export-components 0.7.20"
+  "_tool": "canopee-export-components 0.8.1"
 }

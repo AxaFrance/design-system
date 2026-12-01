@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "Checkbox",
     "version": "1.0.0",
@@ -472,7 +472,7 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/check"
+                "component": "icon/check-small"
               }
             ]
           },
@@ -522,7 +522,7 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/check"
+                "component": "icon/check-small"
               }
             ]
           },
@@ -576,7 +576,7 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/check"
+                "component": "icon/check-small"
               }
             ]
           },
@@ -592,7 +592,7 @@
       }
     ],
     "uses": [
-      "icon/check"
+      "icon/check-small"
     ]
   },
   "styles": {
@@ -734,11 +734,11 @@
             "layout": {
               "sizingH": "fixed",
               "width": {
-                "token": "icon/size/extra-small"
+                "token": "icon/size/small"
               },
               "sizingV": "fixed",
               "height": {
-                "token": "icon/size/extra-small"
+                "token": "icon/size/small"
               }
             }
           },
@@ -1033,10 +1033,10 @@
       "collection": "Primitive",
       "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
     },
-    "icon/size/extra-small": {
+    "icon/size/small": {
       "library": "Fondations Canopée",
       "collection": "Size",
-      "key": "e519598c6039fae5541d56b0787ac7c1c0ca7673"
+      "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
     },
     "size/24": {
       "library": "Fondations Canopée",
@@ -1061,9 +1061,9 @@
     }
   },
   "components": {
-    "icon/check": {
+    "icon/check-small": {
       "library": null,
-      "key": "25f6b9c78953f72ec91ab4874c16ff60ca8aacd3"
+      "key": "036ce61927adaf9fb45c8b6871af386fd9017272"
     }
   },
   "modeCollections": {
@@ -1076,8 +1076,8 @@
     {
       "level": "info",
       "rule": "token-unpublished",
-      "where": "tokens.icon/size/extra-small",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/extra-small."
+      "where": "tokens.icon/size/small",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small."
     },
     {
       "level": "info",
@@ -1086,5 +1086,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular."
     }
   ],
-  "_tool": "canopee-export-components 0.7.15"
+  "_tool": "canopee-export-components 0.8.1"
 }

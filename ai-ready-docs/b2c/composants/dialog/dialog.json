@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "Dialog",
     "version": "1.0.0",
@@ -152,20 +152,8 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "content",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "content",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "title",
-                            "type": "text"
-                          }
-                        ]
-                      }
-                    ]
+                    "name": "title",
+                    "type": "text"
                   }
                 ]
               },
@@ -238,20 +226,8 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "content",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "content",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "title",
-                            "type": "text"
-                          }
-                        ]
-                      }
-                    ]
+                    "name": "title",
+                    "type": "text"
                   }
                 ]
               },
@@ -324,20 +300,8 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "content",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "content",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "title",
-                            "type": "text"
-                          }
-                        ]
-                      }
-                    ]
+                    "name": "title",
+                    "type": "text"
                   }
                 ]
               },
@@ -410,20 +374,8 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "content",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "content",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "title",
-                            "type": "text"
-                          }
-                        ]
-                      }
-                    ]
+                    "name": "title",
+                    "type": "text"
                   }
                 ]
               },
@@ -585,33 +537,14 @@
           "sizingH": "fill"
         }
       },
-      "content-1": {
-        "gap": {
-          "token": "spacing/8"
-        },
-        "layout": {
-          "direction": "row",
-          "crossAlign": "center",
-          "sizingH": "fill",
-          "sizingV": "fill"
-        }
-      },
-      "content-2": {
-        "gap": {
-          "token": "spacing/4"
-        },
-        "layout": {
-          "direction": "column",
-          "sizingH": "fill"
-        }
-      },
       "title": {
         "textColor": {
-          "token": "color/gray/900"
+          "token": "color/blue/700"
         },
         "textStyle": "heading/h2",
         "layout": {
           "sizingH": "fill",
+          "sizingV": "fill",
           "textAlignVertical": "center"
         }
       },
@@ -707,11 +640,6 @@
           "sizingH": "fill"
         }
       },
-      "secondary-button/vector": {
-        "background": {
-          "token": "color/blue/700"
-        }
-      },
       "primary-button": {
         "background": {
           "token": "color/blue/700"
@@ -744,11 +672,6 @@
             "token": "size/48"
           },
           "sizingH": "fill"
-        }
-      },
-      "primary-button/vector": {
-        "background": {
-          "token": "color/white"
         }
       }
     },
@@ -819,11 +742,6 @@
           "header": {
             "gap": {
               "token": "spacing/24"
-            }
-          },
-          "content-1": {
-            "gap": {
-              "token": "spacing/12"
             }
           },
           "secondary-button": {
@@ -1032,11 +950,6 @@
       "collection": "Primitive",
       "key": "fe28dbe1aed177067927c271ad02e997ffda2c24"
     },
-    "color/gray/900": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "d79e9ad46847476669d7028a19c83d08c1bdfa1c"
-    },
     "color/white": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -1066,11 +979,6 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "4344572ea5671cb93751381dd4d4db2d8ee60144"
-    },
-    "spacing/4": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "ece7a179702a367a2194768137236fd4d4231725"
     },
     "spacing/8": {
       "library": "Fondations Canopée",
@@ -1145,5 +1053,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : heading/h2."
     }
   ],
-  "_tool": "canopee-export-components 0.7.20"
+  "_tool": "canopee-export-components 0.8.1"
 }

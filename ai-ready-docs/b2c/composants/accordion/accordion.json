@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "Accordion",
     "version": "1.0.0",
@@ -775,6 +775,11 @@
                   "colorScheme": "default",
                   "size": "small",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/keyboard-arrow-down"
+                  }
                 }
               }
             ]
@@ -823,6 +828,11 @@
                   "colorScheme": "inverse",
                   "size": "small",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/keyboard-arrow-down"
+                  }
                 }
               }
             ]
@@ -871,6 +881,11 @@
                   "colorScheme": "default",
                   "size": "small",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/keyboard-arrow-up"
+                  }
                 }
               }
             ]
@@ -918,6 +933,11 @@
                   "colorScheme": "inverse",
                   "size": "small",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/keyboard-arrow-up"
+                  }
                 }
               }
             ]
@@ -1076,11 +1096,6 @@
           }
         }
       },
-      "expand-button/vector": {
-        "background": {
-          "token": "color/blue/700"
-        }
-      },
       "children": {
         "padding": {
           "top": {
@@ -1121,11 +1136,6 @@
           },
           "title": {
             "textColor": {
-              "token": "color/white"
-            }
-          },
-          "expand-button/vector": {
-            "background": {
               "token": "color/white"
             }
           }
@@ -1431,6 +1441,14 @@
     "icon/account-balance": {
       "library": null,
       "key": "b3851c784ccef4c351dfa539b744499293b1b010"
+    },
+    "icon/keyboard-arrow-down": {
+      "library": null,
+      "key": "d2ac02b1eff15e300cf7c280ae508d0b4ff0e7d0"
+    },
+    "icon/keyboard-arrow-up": {
+      "library": null,
+      "key": "566ccf26732ad7266edfeff796a9a95b2692a04f"
     }
   },
   "modeCollections": {
@@ -1453,5 +1471,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.7.17"
+  "_tool": "canopee-export-components 0.8.1"
 }

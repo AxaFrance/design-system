@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "Button",
     "version": "1.0.0",
@@ -8234,15 +8234,329 @@
         ]
       },
       {
-        "when": {
-          "state": "default",
-          "disabled": "false",
-          "loading": "true",
-          "size": [
-            "large",
-            "medium"
-          ]
-        },
+        "when": {},
+        "configs": [
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "default",
+            "size": "large",
+            "breakpoint": "1024",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "default",
+            "size": "large",
+            "breakpoint": "1024",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "default",
+            "size": "large",
+            "breakpoint": "0",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "default",
+            "size": "large",
+            "breakpoint": "0",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "default",
+            "size": "medium",
+            "breakpoint": "1024",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "default",
+            "size": "medium",
+            "breakpoint": "1024",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "default",
+            "size": "medium",
+            "breakpoint": "0",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "default",
+            "size": "medium",
+            "breakpoint": "0",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "business",
+            "size": "large",
+            "breakpoint": "1024",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "business",
+            "size": "large",
+            "breakpoint": "1024",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "business",
+            "size": "large",
+            "breakpoint": "0",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "business",
+            "size": "large",
+            "breakpoint": "0",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "business",
+            "size": "medium",
+            "breakpoint": "1024",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "business",
+            "size": "medium",
+            "breakpoint": "1024",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "business",
+            "size": "medium",
+            "breakpoint": "0",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "business",
+            "size": "medium",
+            "breakpoint": "0",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "secondary",
+            "colorScheme": "inverse",
+            "size": "large",
+            "breakpoint": "1024",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "secondary",
+            "colorScheme": "inverse",
+            "size": "large",
+            "breakpoint": "1024",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "secondary",
+            "colorScheme": "inverse",
+            "size": "large",
+            "breakpoint": "0",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "secondary",
+            "colorScheme": "inverse",
+            "size": "large",
+            "breakpoint": "0",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "secondary",
+            "colorScheme": "inverse",
+            "size": "medium",
+            "breakpoint": "1024",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "secondary",
+            "colorScheme": "inverse",
+            "size": "medium",
+            "breakpoint": "1024",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "secondary",
+            "colorScheme": "inverse",
+            "size": "medium",
+            "breakpoint": "0",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "secondary",
+            "colorScheme": "inverse",
+            "size": "medium",
+            "breakpoint": "0",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "tertiary",
+            "colorScheme": "inverse",
+            "size": "large",
+            "breakpoint": "1024",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "tertiary",
+            "colorScheme": "inverse",
+            "size": "large",
+            "breakpoint": "1024",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "tertiary",
+            "colorScheme": "inverse",
+            "size": "large",
+            "breakpoint": "0",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "tertiary",
+            "colorScheme": "inverse",
+            "size": "large",
+            "breakpoint": "0",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "tertiary",
+            "colorScheme": "inverse",
+            "size": "medium",
+            "breakpoint": "1024",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "tertiary",
+            "colorScheme": "inverse",
+            "size": "medium",
+            "breakpoint": "1024",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "tertiary",
+            "colorScheme": "inverse",
+            "size": "medium",
+            "breakpoint": "0",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "tertiary",
+            "colorScheme": "inverse",
+            "size": "medium",
+            "breakpoint": "0",
+            "_theme": "client"
+          }
+        ],
         "tree": [
           {
             "name": "left-icon",
@@ -8265,7 +8579,7 @@
             "type": "instance",
             "component": "Spinner",
             "values": {
-              "colorScheme": "white",
+              "colorScheme": "inverse",
               "size": "small",
               "_animation": "1"
             }
@@ -8273,12 +8587,169 @@
         ]
       },
       {
-        "when": {
-          "state": "default",
-          "disabled": "false",
-          "loading": "true",
-          "size": "small"
-        },
+        "when": {},
+        "configs": [
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "default",
+            "size": "small",
+            "breakpoint": "1024",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "default",
+            "size": "small",
+            "breakpoint": "1024",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "default",
+            "size": "small",
+            "breakpoint": "0",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "default",
+            "size": "small",
+            "breakpoint": "0",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "business",
+            "size": "small",
+            "breakpoint": "1024",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "business",
+            "size": "small",
+            "breakpoint": "1024",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "business",
+            "size": "small",
+            "breakpoint": "0",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "primary",
+            "colorScheme": "business",
+            "size": "small",
+            "breakpoint": "0",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "secondary",
+            "colorScheme": "inverse",
+            "size": "small",
+            "breakpoint": "1024",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "secondary",
+            "colorScheme": "inverse",
+            "size": "small",
+            "breakpoint": "1024",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "secondary",
+            "colorScheme": "inverse",
+            "size": "small",
+            "breakpoint": "0",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "secondary",
+            "colorScheme": "inverse",
+            "size": "small",
+            "breakpoint": "0",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "tertiary",
+            "colorScheme": "inverse",
+            "size": "small",
+            "breakpoint": "1024",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "tertiary",
+            "colorScheme": "inverse",
+            "size": "small",
+            "breakpoint": "1024",
+            "_theme": "client"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "tertiary",
+            "colorScheme": "inverse",
+            "size": "small",
+            "breakpoint": "0",
+            "_theme": "prospect"
+          },
+          {
+            "state": "default",
+            "disabled": "false",
+            "loading": "true",
+            "hierarchy": "tertiary",
+            "colorScheme": "inverse",
+            "size": "small",
+            "breakpoint": "0",
+            "_theme": "client"
+          }
+        ],
         "tree": [
           {
             "name": "left-icon",
@@ -8301,7 +8772,7 @@
             "type": "instance",
             "component": "Spinner",
             "values": {
-              "colorScheme": "white",
+              "colorScheme": "inverse",
               "size": "x-small",
               "_animation": "1"
             }
@@ -8344,7 +8815,7 @@
             "type": "instance",
             "component": "Spinner",
             "values": {
-              "colorScheme": "blue",
+              "colorScheme": "default",
               "size": "small",
               "_animation": "1"
             }
@@ -8384,7 +8855,7 @@
             "type": "instance",
             "component": "Spinner",
             "values": {
-              "colorScheme": "blue",
+              "colorScheme": "default",
               "size": "x-small",
               "_animation": "1"
             }
@@ -10023,5 +10494,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.7.15"
+  "_tool": "canopee-export-components 0.8.1"
 }

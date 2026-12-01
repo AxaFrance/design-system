@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "ContentItem",
     "version": "1.0.0",
@@ -49,7 +49,7 @@
         "default": true,
         "controls": [
           {
-            "layer": "background",
+            "layer": "icon",
             "attribute": "visible"
           }
         ]
@@ -137,6 +137,13 @@
           "disabled",
           "checked",
           "breakpoint"
+        ]
+      },
+      {
+        "from": "_IconCircle",
+        "props": [
+          "icon",
+          "size"
         ]
       }
     ]
@@ -468,18 +475,6 @@
             "attribute": "text"
           }
         ]
-      },
-      "icon": {
-        "accepts": "Instance",
-        "default": {
-          "swap": "icon/account-balance"
-        },
-        "controls": [
-          {
-            "layer": "icon",
-            "attribute": "component"
-          }
-        ]
       }
     },
     "trees": [
@@ -531,6 +526,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -546,6 +546,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -560,6 +565,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -616,6 +624,11 @@
                   "size": "small",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -631,6 +644,11 @@
                   "size": "small",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -645,6 +663,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -700,6 +721,11 @@
                   "size": "small",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -715,6 +741,11 @@
                   "size": "small",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -729,6 +760,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -785,6 +819,11 @@
                   "size": "small",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -800,6 +839,11 @@
                   "size": "small",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -813,6 +857,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -868,6 +915,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -883,6 +935,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -897,6 +954,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -953,6 +1013,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -968,6 +1033,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -981,6 +1051,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -994,15 +1067,12 @@
         },
         "tree": [
           {
-            "name": "background",
-            "type": "frame",
-            "children": [
-              {
-                "name": "icon",
-                "type": "instance",
-                "component": "icon/account-balance"
-              }
-            ]
+            "name": "icon",
+            "type": "instance",
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
           },
           {
             "name": "content",
@@ -1041,6 +1111,11 @@
                   "size": "small",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -1056,6 +1131,11 @@
                   "size": "small",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -1070,6 +1150,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -1083,15 +1166,12 @@
         },
         "tree": [
           {
-            "name": "background",
-            "type": "frame",
-            "children": [
-              {
-                "name": "icon",
-                "type": "instance",
-                "component": "icon/account-balance"
-              }
-            ]
+            "name": "icon",
+            "type": "instance",
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
           },
           {
             "name": "content",
@@ -1129,6 +1209,11 @@
                   "size": "small",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -1144,6 +1229,11 @@
                   "size": "small",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -1158,6 +1248,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -1171,15 +1264,12 @@
         },
         "tree": [
           {
-            "name": "background",
-            "type": "frame",
-            "children": [
-              {
-                "name": "icon",
-                "type": "instance",
-                "component": "icon/account-balance"
-              }
-            ]
+            "name": "icon",
+            "type": "instance",
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
           },
           {
             "name": "content",
@@ -1218,6 +1308,11 @@
                   "size": "small",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -1233,6 +1328,11 @@
                   "size": "small",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -1246,6 +1346,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -1259,15 +1362,12 @@
         },
         "tree": [
           {
-            "name": "background",
-            "type": "frame",
-            "children": [
-              {
-                "name": "icon",
-                "type": "instance",
-                "component": "icon/account-balance"
-              }
-            ]
+            "name": "icon",
+            "type": "instance",
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
           },
           {
             "name": "content",
@@ -1306,6 +1406,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -1321,6 +1426,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -1335,6 +1445,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -1348,15 +1461,12 @@
         },
         "tree": [
           {
-            "name": "background",
-            "type": "frame",
-            "children": [
-              {
-                "name": "icon",
-                "type": "instance",
-                "component": "icon/account-balance"
-              }
-            ]
+            "name": "icon",
+            "type": "instance",
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
           },
           {
             "name": "content",
@@ -1394,6 +1504,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -1409,6 +1524,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -1423,6 +1543,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -1436,15 +1559,12 @@
         },
         "tree": [
           {
-            "name": "background",
-            "type": "frame",
-            "children": [
-              {
-                "name": "icon",
-                "type": "instance",
-                "component": "icon/account-balance"
-              }
-            ]
+            "name": "icon",
+            "type": "instance",
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
           },
           {
             "name": "content",
@@ -1483,6 +1603,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -1498,6 +1623,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -1511,6 +1641,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -1520,250 +1653,6 @@
           "size": "medium",
           "type": "stick",
           "breakpoint": "1024",
-          "actions": "none"
-        },
-        "tree": [
-          {
-            "name": "stick",
-            "type": "rectangle"
-          },
-          {
-            "name": "content",
-            "type": "frame",
-            "children": [
-              {
-                "name": "title",
-                "type": "text"
-              },
-              {
-                "name": "subtitle",
-                "type": "text"
-              },
-              {
-                "name": "description",
-                "type": "text",
-                "hidden": true
-              }
-            ]
-          },
-          {
-            "name": "actions",
-            "type": "frame",
-            "hidden": true,
-            "children": [
-              {
-                "name": "action",
-                "type": "instance",
-                "component": "Button",
-                "values": {
-                  "state": "default",
-                  "disabled": "false",
-                  "loading": "false",
-                  "hierarchy": "tertiary",
-                  "colorScheme": "default",
-                  "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
-                }
-              },
-              {
-                "name": "action",
-                "type": "instance",
-                "component": "Button",
-                "values": {
-                  "state": "default",
-                  "disabled": "false",
-                  "loading": "false",
-                  "hierarchy": "tertiary",
-                  "colorScheme": "default",
-                  "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
-                }
-              }
-            ]
-          },
-          {
-            "name": "switch",
-            "type": "instance",
-            "hidden": true,
-            "component": "Switch",
-            "values": {
-              "state": "default",
-              "disabled": "false",
-              "checked": "false",
-              "breakpoint": "1024"
-            }
-          }
-        ]
-      },
-      {
-        "when": {
-          "size": "medium",
-          "type": "stick",
-          "breakpoint": "1024",
-          "actions": "buttons"
-        },
-        "tree": [
-          {
-            "name": "stick",
-            "type": "rectangle"
-          },
-          {
-            "name": "content",
-            "type": "frame",
-            "children": [
-              {
-                "name": "title",
-                "type": "text"
-              },
-              {
-                "name": "subtitle",
-                "type": "text"
-              },
-              {
-                "name": "description",
-                "type": "text",
-                "hidden": true
-              }
-            ]
-          },
-          {
-            "name": "actions",
-            "type": "frame",
-            "children": [
-              {
-                "name": "action",
-                "type": "instance",
-                "component": "Button",
-                "values": {
-                  "state": "default",
-                  "disabled": "false",
-                  "loading": "false",
-                  "hierarchy": "tertiary",
-                  "colorScheme": "default",
-                  "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
-                }
-              },
-              {
-                "name": "action",
-                "type": "instance",
-                "component": "Button",
-                "values": {
-                  "state": "default",
-                  "disabled": "false",
-                  "loading": "false",
-                  "hierarchy": "tertiary",
-                  "colorScheme": "default",
-                  "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
-                }
-              }
-            ]
-          },
-          {
-            "name": "switch",
-            "type": "instance",
-            "hidden": true,
-            "component": "Switch",
-            "values": {
-              "state": "default",
-              "disabled": "false",
-              "checked": "false",
-              "breakpoint": "1024"
-            }
-          }
-        ]
-      },
-      {
-        "when": {
-          "size": "medium",
-          "type": "stick",
-          "breakpoint": "1024",
-          "actions": "switch"
-        },
-        "tree": [
-          {
-            "name": "stick",
-            "type": "rectangle"
-          },
-          {
-            "name": "content",
-            "type": "frame",
-            "children": [
-              {
-                "name": "title",
-                "type": "text"
-              },
-              {
-                "name": "subtitle",
-                "type": "text"
-              },
-              {
-                "name": "description",
-                "type": "text",
-                "hidden": true
-              }
-            ]
-          },
-          {
-            "name": "actions",
-            "type": "frame",
-            "hidden": true,
-            "children": [
-              {
-                "name": "action",
-                "type": "instance",
-                "component": "Button",
-                "values": {
-                  "state": "default",
-                  "disabled": "false",
-                  "loading": "false",
-                  "hierarchy": "tertiary",
-                  "colorScheme": "default",
-                  "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
-                }
-              },
-              {
-                "name": "action",
-                "type": "instance",
-                "component": "Button",
-                "values": {
-                  "state": "default",
-                  "disabled": "false",
-                  "loading": "false",
-                  "hierarchy": "tertiary",
-                  "colorScheme": "default",
-                  "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
-                }
-              }
-            ]
-          },
-          {
-            "name": "switch",
-            "type": "instance",
-            "component": "Switch",
-            "values": {
-              "state": "default",
-              "disabled": "false",
-              "checked": "false",
-              "breakpoint": "1024"
-            }
-          }
-        ]
-      },
-      {
-        "when": {
-          "size": "medium",
-          "type": "stick",
-          "breakpoint": "0",
           "actions": "none"
         },
         "tree": [
@@ -1806,8 +1695,296 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
+                  "breakpoint": "1024",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
+                }
+              },
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "1024",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "switch",
+            "type": "instance",
+            "hidden": true,
+            "component": "Switch",
+            "values": {
+              "state": "default",
+              "disabled": "false",
+              "checked": "false",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showLabel": false
+            }
+          }
+        ]
+      },
+      {
+        "when": {
+          "size": "medium",
+          "type": "stick",
+          "breakpoint": "1024",
+          "actions": "buttons"
+        },
+        "tree": [
+          {
+            "name": "stick",
+            "type": "rectangle"
+          },
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "title",
+                "type": "text"
+              },
+              {
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "name": "actions",
+            "type": "frame",
+            "children": [
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "1024",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
+                }
+              },
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "1024",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "switch",
+            "type": "instance",
+            "hidden": true,
+            "component": "Switch",
+            "values": {
+              "state": "default",
+              "disabled": "false",
+              "checked": "false",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showLabel": false
+            }
+          }
+        ]
+      },
+      {
+        "when": {
+          "size": "medium",
+          "type": "stick",
+          "breakpoint": "1024",
+          "actions": "switch"
+        },
+        "tree": [
+          {
+            "name": "stick",
+            "type": "rectangle"
+          },
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "title",
+                "type": "text"
+              },
+              {
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "name": "actions",
+            "type": "frame",
+            "hidden": true,
+            "children": [
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "1024",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
+                }
+              },
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "1024",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "switch",
+            "type": "instance",
+            "component": "Switch",
+            "values": {
+              "state": "default",
+              "disabled": "false",
+              "checked": "false",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showLabel": false
+            }
+          }
+        ]
+      },
+      {
+        "when": {
+          "size": "medium",
+          "type": "stick",
+          "breakpoint": "0",
+          "actions": "none"
+        },
+        "tree": [
+          {
+            "name": "stick",
+            "type": "rectangle"
+          },
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "title",
+                "type": "text"
+              },
+              {
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "name": "actions",
+            "type": "frame",
+            "hidden": true,
+            "children": [
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -1823,6 +2000,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -1837,6 +2019,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -1889,6 +2074,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -1904,6 +2094,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -1918,6 +2113,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -1971,6 +2169,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               },
               {
@@ -1986,6 +2189,11 @@
                   "size": "small",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
                 }
               }
             ]
@@ -1999,6 +2207,9 @@
               "disabled": "false",
               "checked": "false",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showLabel": false
             }
           }
         ]
@@ -2008,7 +2219,7 @@
       "Avatar",
       "Button",
       "Switch",
-      "icon/account-balance"
+      "_IconCircle"
     ]
   },
   "styles": {
@@ -2150,11 +2361,6 @@
           }
         }
       },
-      "action-1/vector": {
-        "background": {
-          "token": "color/blue/700"
-        }
-      },
       "action-2": {
         "radius": {
           "token": "border/radius/full"
@@ -2185,22 +2391,12 @@
           }
         }
       },
-      "action-2/vector": {
-        "background": {
-          "token": "color/blue/700"
-        }
-      },
       "switch": {
         "gap": {
           "token": "spacing/8"
         },
         "layout": {
           "direction": "row"
-        }
-      },
-      "switch/vector": {
-        "background": {
-          "token": "color/gray/500"
         }
       }
     },
@@ -2224,7 +2420,7 @@
             },
             "textStyle": "subtitle/1/regular"
           },
-          "background": {
+          "icon": {
             "background": {
               "token": "color/azure/050"
             },
@@ -2249,23 +2445,6 @@
               "direction": "row",
               "mainAlign": "center",
               "crossAlign": "center"
-            }
-          },
-          "icon": {
-            "layout": {
-              "sizingH": "fixed",
-              "width": {
-                "token": "icon/size/small"
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "icon/size/small"
-              }
-            }
-          },
-          "icon/vector": {
-            "background": {
-              "token": "color/gray/900"
             }
           }
         }
@@ -2495,11 +2674,6 @@
       "collection": "Primitive",
       "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
     },
-    "color/gray/500": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "b70dd74bd6ce12b6892e6bf6f0bcaca0e74ffe5a"
-    },
     "color/gray/600": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -2509,11 +2683,6 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "d79e9ad46847476669d7028a19c83d08c1bdfa1c"
-    },
-    "icon/size/small": {
-      "library": "Fondations Canopée",
-      "collection": "Size",
-      "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
     },
     "size/32": {
       "library": "Fondations Canopée",
@@ -2587,9 +2756,9 @@
       "library": "B2C",
       "key": "87be75e4b6a4d6d35a7c71451d39f33bb18bc455"
     },
-    "icon/account-balance": {
-      "library": null,
-      "key": "b3851c784ccef4c351dfa539b744499293b1b010"
+    "_IconCircle": {
+      "library": "B2C",
+      "key": "66f2f2b091244d7763a8ffed628a6005853fd719"
     }
   },
   "modeCollections": {
@@ -2622,8 +2791,8 @@
     {
       "level": "info",
       "rule": "token-unpublished",
-      "where": "tokens.icon/size/small",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small."
+      "where": "structure.uses",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small, dans un composant inclus."
     },
     {
       "level": "info",
@@ -2674,5 +2843,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : title/2/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.7.20"
+  "_tool": "canopee-export-components 0.8.1"
 }

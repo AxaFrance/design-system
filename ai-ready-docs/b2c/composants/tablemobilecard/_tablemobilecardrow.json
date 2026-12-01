@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "_TableMobileCardRow",
     "version": "1.0.0",
@@ -315,7 +315,7 @@
         "textColor": {
           "token": "color/gray/900"
         },
-        "textStyle": "body/2/regular",
+        "textStyle": "body/1/regular",
         "layout": {
           "sizingH": "fill"
         }
@@ -324,7 +324,7 @@
         "textColor": {
           "token": "color/gray/900"
         },
-        "textStyle": "body/2/semibold",
+        "textStyle": "body/1/semibold",
         "textAlign": "right",
         "layout": {
           "sizingH": "fill"
@@ -566,13 +566,13 @@
     }
   },
   "textStyles": {
-    "body/2/regular": {
+    "body/1/regular": {
       "library": null,
-      "key": "432b58a5d1fb9849fccebcd3a81e25ac571b6947"
+      "key": "4f1ce1e577bd77712c8f60a2fd9d0510e72fcbe2"
     },
-    "body/2/semibold": {
+    "body/1/semibold": {
       "library": null,
-      "key": "30159f4182b8120f1db33dba6c3bdc6ebfab204c"
+      "key": "f8cfaeac6c5c58690e6b59867b741a2e6a2a5374"
     }
   },
   "components": {
@@ -586,15 +586,15 @@
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "textStyles.body/2/regular",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/regular."
+      "where": "textStyles.body/1/regular",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : body/1/regular."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "textStyles.body/2/semibold",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/semibold."
+      "where": "textStyles.body/1/semibold",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : body/1/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.7.15"
+  "_tool": "canopee-export-components 0.8.1"
 }

@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "Tag",
     "version": "1.0.0",
@@ -458,11 +458,23 @@
   },
   "issues": [
     {
-      "level": "warning",
+      "level": "info",
       "rule": "token-value-unpublished",
       "where": "textStyles.label/2/semibold",
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "tokens.color/green/050",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : color/green/050."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "tokens.color/green/700",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : color/green/700."
     }
   ],
-  "_tool": "canopee-export-components 0.7.6"
+  "_tool": "canopee-export-components 0.8.1"
 }

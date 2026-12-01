@@ -1,11 +1,11 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "Modal",
     "version": "1.0.0",
     "tokensVersion": null,
     "type": "composed",
-    "extends": "Button",
+    "extends": "_IconCircle",
     "figmaKey": "ade937be6f0a1c369b9a9a49da040b4ec9cebdb1",
     "library": "B2C",
     "breakpoints": [
@@ -31,7 +31,7 @@
         "default": true,
         "controls": [
           {
-            "layer": "background",
+            "layer": "icon",
             "attribute": "visible"
           }
         ]
@@ -86,6 +86,13 @@
       }
     },
     "exposed": [
+      {
+        "from": "_IconCircle",
+        "props": [
+          "icon",
+          "size"
+        ]
+      },
       {
         "from": "IconButton",
         "props": [
@@ -271,18 +278,6 @@
           }
         ]
       },
-      "icon": {
-        "accepts": "Instance",
-        "default": {
-          "swap": "icon/account-balance"
-        },
-        "controls": [
-          {
-            "layer": "icon",
-            "attribute": "component"
-          }
-        ]
-      },
       "children": {
         "as": "slot",
         "controls": [
@@ -314,15 +309,12 @@
                     "type": "frame",
                     "children": [
                       {
-                        "name": "background",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "icon",
-                            "type": "instance",
-                            "component": "icon/account-balance"
-                          }
-                        ]
+                        "name": "icon",
+                        "type": "instance",
+                        "component": "_IconCircle",
+                        "values": {
+                          "size": "medium"
+                        }
                       },
                       {
                         "name": "content",
@@ -352,6 +344,11 @@
                       "colorScheme": "default",
                       "size": "small",
                       "_theme": "prospect"
+                    },
+                    "properties": {
+                      "icon": {
+                        "swap": "icon/cross"
+                      }
                     }
                   }
                 ]
@@ -446,15 +443,12 @@
                     "type": "frame",
                     "children": [
                       {
-                        "name": "background",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "icon",
-                            "type": "instance",
-                            "component": "icon/account-balance"
-                          }
-                        ]
+                        "name": "icon",
+                        "type": "instance",
+                        "component": "_IconCircle",
+                        "values": {
+                          "size": "large"
+                        }
                       },
                       {
                         "name": "content",
@@ -484,6 +478,11 @@
                       "colorScheme": "default",
                       "size": "small",
                       "_theme": "prospect"
+                    },
+                    "properties": {
+                      "icon": {
+                        "swap": "icon/cross"
+                      }
                     }
                   }
                 ]
@@ -578,15 +577,12 @@
                     "type": "frame",
                     "children": [
                       {
-                        "name": "background",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "icon",
-                            "type": "instance",
-                            "component": "icon/account-balance"
-                          }
-                        ]
+                        "name": "icon",
+                        "type": "instance",
+                        "component": "_IconCircle",
+                        "values": {
+                          "size": "large"
+                        }
                       },
                       {
                         "name": "content",
@@ -616,6 +612,11 @@
                       "colorScheme": "default",
                       "size": "small",
                       "_theme": "prospect"
+                    },
+                    "properties": {
+                      "icon": {
+                        "swap": "icon/cross"
+                      }
                     }
                   }
                 ]
@@ -710,15 +711,12 @@
                     "type": "frame",
                     "children": [
                       {
-                        "name": "background",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "icon",
-                            "type": "instance",
-                            "component": "icon/account-balance"
-                          }
-                        ]
+                        "name": "icon",
+                        "type": "instance",
+                        "component": "_IconCircle",
+                        "values": {
+                          "size": "medium"
+                        }
                       },
                       {
                         "name": "content",
@@ -748,6 +746,11 @@
                       "colorScheme": "default",
                       "size": "small",
                       "_theme": "prospect"
+                    },
+                    "properties": {
+                      "icon": {
+                        "swap": "icon/cross"
+                      }
                     }
                   }
                 ]
@@ -842,15 +845,12 @@
                     "type": "frame",
                     "children": [
                       {
-                        "name": "background",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "icon",
-                            "type": "instance",
-                            "component": "icon/account-balance"
-                          }
-                        ]
+                        "name": "icon",
+                        "type": "instance",
+                        "component": "_IconCircle",
+                        "values": {
+                          "size": "large"
+                        }
                       },
                       {
                         "name": "content",
@@ -880,6 +880,11 @@
                       "colorScheme": "default",
                       "size": "small",
                       "_theme": "prospect"
+                    },
+                    "properties": {
+                      "icon": {
+                        "swap": "icon/cross"
+                      }
                     }
                   }
                 ]
@@ -990,15 +995,12 @@
                     "type": "frame",
                     "children": [
                       {
-                        "name": "background",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "icon",
-                            "type": "instance",
-                            "component": "icon/account-balance"
-                          }
-                        ]
+                        "name": "icon",
+                        "type": "instance",
+                        "component": "_IconCircle",
+                        "values": {
+                          "size": "large"
+                        }
                       },
                       {
                         "name": "content",
@@ -1028,6 +1030,11 @@
                       "colorScheme": "default",
                       "size": "small",
                       "_theme": "prospect"
+                    },
+                    "properties": {
+                      "icon": {
+                        "swap": "icon/cross"
+                      }
                     }
                   }
                 ]
@@ -1138,15 +1145,12 @@
                     "type": "frame",
                     "children": [
                       {
-                        "name": "background",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "icon",
-                            "type": "instance",
-                            "component": "icon/account-balance"
-                          }
-                        ]
+                        "name": "icon",
+                        "type": "instance",
+                        "component": "_IconCircle",
+                        "values": {
+                          "size": "medium"
+                        }
                       },
                       {
                         "name": "content",
@@ -1176,6 +1180,11 @@
                       "colorScheme": "default",
                       "size": "small",
                       "_theme": "prospect"
+                    },
+                    "properties": {
+                      "icon": {
+                        "swap": "icon/cross"
+                      }
                     }
                   }
                 ]
@@ -1286,15 +1295,12 @@
                     "type": "frame",
                     "children": [
                       {
-                        "name": "background",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "icon",
-                            "type": "instance",
-                            "component": "icon/account-balance"
-                          }
-                        ]
+                        "name": "icon",
+                        "type": "instance",
+                        "component": "_IconCircle",
+                        "values": {
+                          "size": "medium"
+                        }
                       },
                       {
                         "name": "content",
@@ -1324,6 +1330,11 @@
                       "colorScheme": "default",
                       "size": "small",
                       "_theme": "prospect"
+                    },
+                    "properties": {
+                      "icon": {
+                        "swap": "icon/cross"
+                      }
                     }
                   }
                 ]
@@ -1415,7 +1426,7 @@
       "Button",
       "Divider",
       "IconButton",
-      "icon/account-balance",
+      "_IconCircle",
       "native/Scrollbar"
     ]
   },
@@ -1545,7 +1556,7 @@
           "sizingV": "fill"
         }
       },
-      "background": {
+      "icon": {
         "background": {
           "token": "color/azure/050"
         },
@@ -1572,23 +1583,6 @@
           "crossAlign": "center"
         }
       },
-      "icon": {
-        "layout": {
-          "sizingH": "fixed",
-          "width": {
-            "token": "icon/size/small"
-          },
-          "sizingV": "fixed",
-          "height": {
-            "token": "icon/size/small"
-          }
-        }
-      },
-      "icon/vector": {
-        "background": {
-          "token": "color/gray/900"
-        }
-      },
       "content-2": {
         "gap": {
           "token": "spacing/4"
@@ -1600,7 +1594,7 @@
       },
       "title": {
         "textColor": {
-          "token": "color/gray/900"
+          "token": "color/blue/700"
         },
         "textStyle": "heading/h2",
         "layout": {
@@ -1648,11 +1642,6 @@
           "height": {
             "token": "size/40"
           }
-        }
-      },
-      "close-button/vector": {
-        "background": {
-          "token": "color/blue/700"
         }
       },
       "body": {
@@ -1743,11 +1732,6 @@
           }
         }
       },
-      "tertiary-button/vector": {
-        "background": {
-          "token": "color/blue/700"
-        }
-      },
       "secondary-button": {
         "stroke": {
           "token": "color/blue/700"
@@ -1786,11 +1770,6 @@
           "sizingH": "fill"
         }
       },
-      "secondary-button/vector": {
-        "background": {
-          "token": "color/blue/700"
-        }
-      },
       "primary-button": {
         "background": {
           "token": "color/blue/700"
@@ -1823,11 +1802,6 @@
             "token": "size/48"
           },
           "sizingH": "fill"
-        }
-      },
-      "primary-button/vector": {
-        "background": {
-          "token": "color/white"
         }
       }
     },
@@ -1906,18 +1880,6 @@
           "content-1": {
             "gap": {
               "token": "spacing/12"
-            }
-          },
-          "icon": {
-            "layout": {
-              "sizingH": "fixed",
-              "width": {
-                "token": "icon/size/medium"
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "icon/size/medium"
-              }
             }
           },
           "body": {
@@ -2401,25 +2363,10 @@
       "collection": "Primitive",
       "key": "fe28dbe1aed177067927c271ad02e997ffda2c24"
     },
-    "color/gray/900": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "d79e9ad46847476669d7028a19c83d08c1bdfa1c"
-    },
     "color/white": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
-    },
-    "icon/size/medium": {
-      "library": "Fondations Canopée",
-      "collection": "Size",
-      "key": "ebb4b656e42b227b6d082b8a9ef0951f75bdc872"
-    },
-    "icon/size/small": {
-      "library": "Fondations Canopée",
-      "collection": "Size",
-      "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
     },
     "size/40": {
       "library": "Fondations Canopée",
@@ -2490,9 +2437,13 @@
       "library": "B2C",
       "key": "921b5fa9be9ebca368ea2a027222ebc806a6dad6"
     },
-    "icon/account-balance": {
+    "_IconCircle": {
+      "library": "B2C",
+      "key": "66f2f2b091244d7763a8ffed628a6005853fd719"
+    },
+    "icon/cross": {
       "library": null,
-      "key": "b3851c784ccef4c351dfa539b744499293b1b010"
+      "key": "a00941610fd7d9c5487caf18b45b447da2641fd6"
     },
     "native/Scrollbar": {
       "library": "B2C",
@@ -2529,14 +2480,14 @@
     {
       "level": "info",
       "rule": "token-unpublished",
-      "where": "tokens.icon/size/medium",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium."
+      "where": "structure.uses",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium, dans un composant inclus."
     },
     {
       "level": "info",
       "rule": "token-unpublished",
-      "where": "tokens.icon/size/small",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small."
+      "where": "structure.uses",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small, dans un composant inclus."
     },
     {
       "level": "info",
@@ -2563,5 +2514,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/1/regular."
     }
   ],
-  "_tool": "canopee-export-components 0.7.20"
+  "_tool": "canopee-export-components 0.8.1"
 }

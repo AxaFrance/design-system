@@ -1,10 +1,11 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "Pagination",
     "version": "1.0.0",
     "tokensVersion": null,
-    "type": "atom",
+    "type": "composed",
+    "extends": "IconButton",
     "figmaKey": "9a12f970154602267e0d6822b7b650b645f4d517",
     "library": "B2C",
     "breakpoints": [
@@ -31,7 +32,35 @@
           }
         ]
       }
-    }
+    },
+    "exposed": [
+      {
+        "from": "IconButton",
+        "props": [
+          "icon",
+          "state",
+          "disabled",
+          "loading",
+          "hierarchy",
+          "colorScheme",
+          "size",
+          "_theme"
+        ]
+      },
+      {
+        "from": "IconButton",
+        "props": [
+          "icon",
+          "state",
+          "disabled",
+          "loading",
+          "hierarchy",
+          "colorScheme",
+          "size",
+          "_theme"
+        ]
+      }
+    ]
   },
   "variants": [
     {
@@ -93,6 +122,11 @@
               "colorScheme": "default",
               "size": "small",
               "_theme": "prospect"
+            },
+            "properties": {
+              "icon": {
+                "swap": "icon/keyboard-arrow-left"
+              }
             }
           },
           {
@@ -120,6 +154,11 @@
                 "values": {
                   "state": "default",
                   "current": "false"
+                },
+                "properties": {
+                  "page": {
+                    "text": "2"
+                  }
                 }
               },
               {
@@ -129,6 +168,11 @@
                 "values": {
                   "state": "default",
                   "current": "false"
+                },
+                "properties": {
+                  "page": {
+                    "text": "3"
+                  }
                 }
               },
               {
@@ -138,6 +182,11 @@
                 "values": {
                   "state": "default",
                   "current": "false"
+                },
+                "properties": {
+                  "page": {
+                    "text": "4"
+                  }
                 }
               },
               {
@@ -147,6 +196,11 @@
                 "values": {
                   "state": "default",
                   "current": "false"
+                },
+                "properties": {
+                  "page": {
+                    "text": "5"
+                  }
                 }
               },
               {
@@ -156,6 +210,11 @@
                 "values": {
                   "state": "default",
                   "current": "false"
+                },
+                "properties": {
+                  "page": {
+                    "text": "6"
+                  }
                 }
               },
               {
@@ -165,6 +224,11 @@
                 "values": {
                   "state": "default",
                   "current": "false"
+                },
+                "properties": {
+                  "page": {
+                    "text": "7"
+                  }
                 }
               }
             ]
@@ -181,6 +245,11 @@
               "colorScheme": "default",
               "size": "small",
               "_theme": "prospect"
+            },
+            "properties": {
+              "icon": {
+                "swap": "icon/keyboard-arrow-right"
+              }
             }
           }
         ]
@@ -202,6 +271,11 @@
               "colorScheme": "default",
               "size": "small",
               "_theme": "prospect"
+            },
+            "properties": {
+              "icon": {
+                "swap": "icon/keyboard-arrow-left"
+              }
             }
           },
           {
@@ -229,6 +303,11 @@
                 "values": {
                   "state": "default",
                   "current": "false"
+                },
+                "properties": {
+                  "page": {
+                    "text": "2"
+                  }
                 }
               },
               {
@@ -238,6 +317,11 @@
                 "values": {
                   "state": "default",
                   "current": "false"
+                },
+                "properties": {
+                  "page": {
+                    "text": "3"
+                  }
                 }
               },
               {
@@ -247,6 +331,11 @@
                 "values": {
                   "state": "default",
                   "current": "false"
+                },
+                "properties": {
+                  "page": {
+                    "text": "4"
+                  }
                 }
               },
               {
@@ -256,6 +345,11 @@
                 "values": {
                   "state": "default",
                   "current": "false"
+                },
+                "properties": {
+                  "page": {
+                    "text": "5"
+                  }
                 }
               },
               {
@@ -265,6 +359,11 @@
                 "values": {
                   "state": "default",
                   "current": "false"
+                },
+                "properties": {
+                  "page": {
+                    "text": "6"
+                  }
                 }
               },
               {
@@ -274,6 +373,11 @@
                 "values": {
                   "state": "default",
                   "current": "false"
+                },
+                "properties": {
+                  "page": {
+                    "text": "7"
+                  }
                 }
               }
             ]
@@ -290,6 +394,11 @@
               "colorScheme": "default",
               "size": "small",
               "_theme": "prospect"
+            },
+            "properties": {
+              "icon": {
+                "swap": "icon/keyboard-arrow-right"
+              }
             }
           }
         ]
@@ -381,11 +490,6 @@
           "height": {
             "token": "size/40"
           }
-        }
-      },
-      "prev-button/vector": {
-        "background": {
-          "token": "color/gray/400"
         }
       },
       "counter": {
@@ -574,11 +678,6 @@
             "token": "size/40"
           }
         }
-      },
-      "next-button/vector": {
-        "background": {
-          "token": "color/blue/700"
-        }
       }
     },
     "overrides": [
@@ -625,11 +724,6 @@
       "collection": "Primitive",
       "key": "a221368bce559430e99d794dd8575360a84e91a2"
     },
-    "color/gray/400": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "eaff1ed01f768ac5086ba33fed8a6e56d3c91536"
-    },
     "color/gray/600": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -670,6 +764,14 @@
     "_PaginationItem": {
       "library": "B2C",
       "key": "60e1f1ee99851583a144b108c0783c361084ec62"
+    },
+    "icon/keyboard-arrow-left": {
+      "library": null,
+      "key": "c4281341ffec0ff57bf9f10d91b69ebd2f6d1b56"
+    },
+    "icon/keyboard-arrow-right": {
+      "library": null,
+      "key": "27c4726fe74c127e547cc245632abfefd16f67af"
     }
   },
   "modeCollections": {
@@ -698,5 +800,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.7.20"
+  "_tool": "canopee-export-components 0.8.1"
 }

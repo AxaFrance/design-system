@@ -1,7 +1,7 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
-    "name": "_FormHelperText",
+    "name": "FormHelperText",
     "version": "1.0.0",
     "tokensVersion": null,
     "type": "atom",
@@ -12,7 +12,7 @@
       1024
     ],
     "documentationLinks": [
-      "https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/_formhelpertext/_formhelpertext.md"
+      "https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/formhelpertext/formhelpertext.md"
     ]
   },
   "api": {
@@ -400,17 +400,23 @@
   },
   "issues": [
     {
-      "level": "warning",
+      "level": "info",
       "rule": "token-unpublished",
       "where": "tokens.icon/size/extra-small",
       "message": "Token absent de toutes les versions publiées de Canopée : icon/size/extra-small."
     },
     {
-      "level": "warning",
+      "level": "info",
       "rule": "token-value-unpublished",
       "where": "textStyles.caption/2/regular",
       "message": "Valeur absente de toutes les versions publiées de Canopée : caption/2/regular."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "tokens.color/green/600",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : color/green/600."
     }
   ],
-  "_tool": "canopee-export-components 0.7.4"
+  "_tool": "canopee-export-components 0.8.1"
 }

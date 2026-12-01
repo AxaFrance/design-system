@@ -1,11 +1,11 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "Select",
     "version": "1.0.0",
     "tokensVersion": null,
     "type": "composed",
-    "extends": "_FormLabel",
+    "extends": "FormLabel",
     "figmaKey": "8845b7fd9ee6326656694d5346fd6c9ce0e5f8d8",
     "library": "B2C",
     "breakpoints": [
@@ -91,7 +91,7 @@
     },
     "exposed": [
       {
-        "from": "_FormLabel",
+        "from": "FormLabel",
         "props": [
           "showSideButton",
           "showMoreButton",
@@ -103,7 +103,7 @@
         ]
       },
       {
-        "from": "_FormHelperText",
+        "from": "FormHelperText",
         "props": [
           "showIcon",
           "message",
@@ -112,7 +112,7 @@
         ]
       },
       {
-        "from": "_FormHelperText",
+        "from": "FormHelperText",
         "props": [
           "showIcon",
           "message",
@@ -1418,7 +1418,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -1447,17 +1447,23 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -1476,7 +1482,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -1505,17 +1511,23 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -1535,7 +1547,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -1573,17 +1585,23 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -1603,7 +1621,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -1641,17 +1659,23 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -1671,7 +1695,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -1700,16 +1724,22 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "warning",
               "breakpoint": "1024"
@@ -1730,7 +1760,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -1768,16 +1798,22 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "warning",
               "breakpoint": "1024"
@@ -1797,7 +1833,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -1826,16 +1862,22 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "warning",
               "breakpoint": "0"
@@ -1856,7 +1898,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -1894,16 +1936,22 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "warning",
               "breakpoint": "0"
@@ -1923,7 +1971,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -1952,16 +2000,22 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "error",
               "breakpoint": "1024"
@@ -1982,7 +2036,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -2020,16 +2074,22 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "error",
               "breakpoint": "1024"
@@ -2049,7 +2109,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -2078,16 +2138,22 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "error",
               "breakpoint": "0"
@@ -2108,7 +2174,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -2146,16 +2212,22 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "error",
               "breakpoint": "0"
@@ -2175,7 +2247,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -2212,17 +2284,23 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -2242,7 +2320,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -2279,17 +2357,23 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -2310,7 +2394,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -2347,16 +2431,22 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "warning",
               "breakpoint": "1024"
@@ -2377,7 +2467,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -2414,16 +2504,22 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "warning",
               "breakpoint": "0"
@@ -2444,7 +2540,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -2481,16 +2577,22 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "error",
               "breakpoint": "1024"
@@ -2511,7 +2613,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -2548,16 +2650,22 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "error",
               "breakpoint": "0"
@@ -2579,7 +2687,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -2616,17 +2724,23 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -2648,7 +2762,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -2694,17 +2808,23 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -2726,7 +2846,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -2763,17 +2883,23 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -2795,7 +2921,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -2841,17 +2967,23 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "message": {
+                "text": "Information complémentaire"
+              },
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -2861,8 +2993,8 @@
       }
     ],
     "uses": [
-      "_FormHelperText",
-      "_FormLabel",
+      "FormHelperText",
+      "FormLabel",
       "_SelectList",
       "_SelectTagList",
       "icon/keyboard-arrow-down",
@@ -2922,11 +3054,6 @@
           "direction": "column",
           "mainAlign": "center",
           "sizingH": "fill"
-        }
-      },
-      "label/vector": {
-        "background": {
-          "token": "color/blue/700"
         }
       },
       "input": {
@@ -3016,11 +3143,6 @@
           "sizingH": "fill"
         }
       },
-      "helper/vector": {
-        "background": {
-          "token": "color/gray/600"
-        }
-      },
       "message": {
         "gap": {
           "token": "spacing/4"
@@ -3032,11 +3154,6 @@
           "width": {
             "raw": 328
           }
-        }
-      },
-      "message/vector": {
-        "background": {
-          "token": "color/gray/600"
         }
       }
     },
@@ -3052,11 +3169,6 @@
               "crossAlign": "center",
               "sizingH": "fill"
             }
-          },
-          "message/vector": {
-            "background": {
-              "token": "color/orange/600"
-            }
           }
         }
       },
@@ -3070,11 +3182,6 @@
               "direction": "row",
               "crossAlign": "center",
               "sizingH": "fill"
-            }
-          },
-          "message/vector": {
-            "background": {
-              "token": "color/red/600"
             }
           }
         }
@@ -3461,11 +3568,6 @@
       "collection": "Primitive",
       "key": "7cf31063821d1c4cfafc6be64eb8dc1485d91077"
     },
-    "color/blue/700": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
-    },
     "color/gray/050": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -3544,11 +3646,11 @@
     }
   },
   "components": {
-    "_FormHelperText": {
+    "FormHelperText": {
       "library": "B2C",
       "key": "ff44f9fe2270f928a96a8ca2b509b56c7d45cc74"
     },
-    "_FormLabel": {
+    "FormLabel": {
       "library": "B2C",
       "key": "ce6bf2d97aff5d9deefb5aa4d0763b09325bca29"
     },
@@ -3655,5 +3757,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular."
     }
   ],
-  "_tool": "canopee-export-components 0.7.20"
+  "_tool": "canopee-export-components 0.8.1"
 }

@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "_TableCell",
     "version": "1.0.0",
@@ -505,18 +505,6 @@
   ],
   "structure": {
     "slots": {
-      "label": {
-        "as": "children",
-        "default": {
-          "text": "Label"
-        },
-        "controls": [
-          {
-            "layer": "label",
-            "attribute": "text"
-          }
-        ]
-      },
       "description": {
         "as": "children",
         "default": {
@@ -535,6 +523,10 @@
           "text": "000,00"
         },
         "controls": [
+          {
+            "layer": "label",
+            "attribute": "text"
+          },
           {
             "layer": "value",
             "attribute": "text"
@@ -1073,5 +1065,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/2/regular."
     }
   ],
-  "_tool": "canopee-export-components 0.7.15"
+  "_tool": "canopee-export-components 0.8.1"
 }

@@ -1,11 +1,11 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "FileInput",
     "version": "1.0.0",
     "tokensVersion": null,
     "type": "composed",
-    "extends": "_FormLabel",
+    "extends": "FormLabel",
     "figmaKey": "26e7f1ce23698609d5895348a83783b2d6cfa33e",
     "library": "B2C",
     "breakpoints": [
@@ -66,7 +66,7 @@
     },
     "exposed": [
       {
-        "from": "_FormLabel",
+        "from": "FormLabel",
         "props": [
           "showSideButton",
           "showMoreButton",
@@ -96,7 +96,7 @@
         ]
       },
       {
-        "from": "_FormHelperText",
+        "from": "FormHelperText",
         "props": [
           "showIcon",
           "message",
@@ -105,7 +105,7 @@
         ]
       },
       {
-        "from": "_FormHelperText",
+        "from": "FormHelperText",
         "props": [
           "showIcon",
           "message",
@@ -294,7 +294,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -331,6 +331,15 @@
                   "size": "large",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Importer fichier"
+                  },
+                  "leftIcon": {
+                    "swap": "icon/add-circle-fill"
+                  },
+                  "showLeftIcon": true
                 }
               }
             ]
@@ -338,17 +347,20 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -367,7 +379,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -403,6 +415,15 @@
                   "size": "large",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Importer fichier"
+                  },
+                  "leftIcon": {
+                    "swap": "icon/add-circle-fill"
+                  },
+                  "showLeftIcon": true
                 }
               }
             ]
@@ -410,17 +431,20 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -439,7 +463,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -475,6 +499,15 @@
                   "size": "large",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Importer fichier"
+                  },
+                  "leftIcon": {
+                    "swap": "icon/add-circle-fill"
+                  },
+                  "showLeftIcon": true
                 }
               }
             ]
@@ -482,16 +515,19 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "error",
               "breakpoint": "1024"
@@ -510,7 +546,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -547,6 +583,15 @@
                   "size": "large",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Importer fichier"
+                  },
+                  "leftIcon": {
+                    "swap": "icon/add-circle-fill"
+                  },
+                  "showLeftIcon": true
                 }
               }
             ]
@@ -554,16 +599,19 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "error",
               "breakpoint": "0"
@@ -582,7 +630,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -618,6 +666,15 @@
                   "size": "large",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Importer fichier"
+                  },
+                  "leftIcon": {
+                    "swap": "icon/add-circle-fill"
+                  },
+                  "showLeftIcon": true
                 }
               }
             ]
@@ -625,17 +682,20 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -654,7 +714,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -691,6 +751,15 @@
                   "size": "large",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Importer fichier"
+                  },
+                  "leftIcon": {
+                    "swap": "icon/add-circle-fill"
+                  },
+                  "showLeftIcon": true
                 }
               }
             ]
@@ -698,17 +767,20 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -730,7 +802,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -766,6 +838,15 @@
                   "size": "large",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Importer fichier"
+                  },
+                  "leftIcon": {
+                    "swap": "icon/add-circle-fill"
+                  },
+                  "showLeftIcon": true
                 }
               }
             ]
@@ -773,17 +854,20 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -805,7 +889,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -842,6 +926,15 @@
                   "size": "large",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Importer fichier"
+                  },
+                  "leftIcon": {
+                    "swap": "icon/add-circle-fill"
+                  },
+                  "showLeftIcon": true
                 }
               }
             ]
@@ -849,17 +942,20 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -881,7 +977,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "1024"
             }
@@ -917,6 +1013,15 @@
                   "size": "large",
                   "breakpoint": "1024",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Importer fichier"
+                  },
+                  "leftIcon": {
+                    "swap": "icon/add-circle-fill"
+                  },
+                  "showLeftIcon": true
                 }
               }
             ]
@@ -924,16 +1029,19 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "error",
               "breakpoint": "1024"
@@ -955,7 +1063,7 @@
           {
             "name": "label",
             "type": "instance",
-            "component": "_FormLabel",
+            "component": "FormLabel",
             "values": {
               "breakpoint": "0"
             }
@@ -992,6 +1100,15 @@
                   "size": "large",
                   "breakpoint": "0",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Importer fichier"
+                  },
+                  "leftIcon": {
+                    "swap": "icon/add-circle-fill"
+                  },
+                  "showLeftIcon": true
                 }
               }
             ]
@@ -999,16 +1116,19 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
+            },
+            "properties": {
+              "showIcon": false
             }
           },
           {
             "name": "message",
             "type": "instance",
-            "component": "_FormHelperText",
+            "component": "FormHelperText",
             "values": {
               "tone": "error",
               "breakpoint": "0"
@@ -1019,8 +1139,8 @@
     ],
     "uses": [
       "Button",
-      "_FormHelperText",
-      "_FormLabel"
+      "FormHelperText",
+      "FormLabel"
     ]
   },
   "styles": {
@@ -1073,11 +1193,6 @@
           "direction": "column",
           "mainAlign": "center",
           "sizingH": "fill"
-        }
-      },
-      "label/vector": {
-        "background": {
-          "token": "color/blue/700"
         }
       },
       "dropzone": {
@@ -1170,11 +1285,6 @@
           "sizingH": "fill"
         }
       },
-      "button/vector": {
-        "background": {
-          "token": "color/blue/700"
-        }
-      },
       "helper": {
         "gap": {
           "token": "spacing/4"
@@ -1183,11 +1293,6 @@
           "direction": "row",
           "crossAlign": "center",
           "sizingH": "fill"
-        }
-      },
-      "helper/vector": {
-        "background": {
-          "token": "color/gray/600"
         }
       },
       "message": {
@@ -1202,11 +1307,6 @@
             "raw": 328
           }
         }
-      },
-      "message/vector": {
-        "background": {
-          "token": "color/gray/600"
-        }
       }
     },
     "overrides": [
@@ -1220,11 +1320,6 @@
               "direction": "row",
               "crossAlign": "center",
               "sizingH": "fill"
-            }
-          },
-          "message/vector": {
-            "background": {
-              "token": "color/red/600"
             }
           }
         }
@@ -1349,11 +1444,6 @@
             "background": {
               "token": "color/gray/050"
             }
-          },
-          "button/vector": {
-            "background": {
-              "token": "color/gray/400"
-            }
           }
         }
       },
@@ -1441,11 +1531,6 @@
       "collection": "Primitive",
       "key": "b70dd74bd6ce12b6892e6bf6f0bcaca0e74ffe5a"
     },
-    "color/gray/600": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "d12a13846395d779ce6239438a435137917d7841"
-    },
     "color/red/600": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -1508,13 +1593,17 @@
       "library": "B2C",
       "key": "cbe527a60bc95af0ec43a05d55103c699fa75f2d"
     },
-    "_FormHelperText": {
+    "FormHelperText": {
       "library": "B2C",
       "key": "ff44f9fe2270f928a96a8ca2b509b56c7d45cc74"
     },
-    "_FormLabel": {
+    "FormLabel": {
       "library": "B2C",
       "key": "ce6bf2d97aff5d9deefb5aa4d0763b09325bca29"
+    },
+    "icon/add-circle-fill": {
+      "library": null,
+      "key": "73990158d86d6e344b32216e37d7e35c54e629c3"
     }
   },
   "modeCollections": {
@@ -1609,5 +1698,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : body/1/regular."
     }
   ],
-  "_tool": "canopee-export-components 0.7.20"
+  "_tool": "canopee-export-components 0.8.1"
 }

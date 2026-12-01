@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "_SelectTagList",
     "version": "1.0.0",
@@ -66,6 +66,11 @@
                   "tone": "neutral",
                   "disabled": "false",
                   "breakpoint": "0"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Tag"
+                  }
                 }
               },
               {
@@ -76,6 +81,11 @@
                   "tone": "neutral",
                   "disabled": "false",
                   "breakpoint": "0"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Tag"
+                  }
                 }
               },
               {
@@ -86,6 +96,11 @@
                   "tone": "neutral",
                   "disabled": "false",
                   "breakpoint": "0"
+                },
+                "properties": {
+                  "label": {
+                    "text": "+1"
+                  }
                 }
               }
             ]
@@ -109,6 +124,11 @@
                   "tone": "neutral",
                   "disabled": "false",
                   "breakpoint": "1024"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Tag"
+                  }
                 }
               },
               {
@@ -119,6 +139,11 @@
                   "tone": "neutral",
                   "disabled": "false",
                   "breakpoint": "1024"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Tag"
+                  }
                 }
               },
               {
@@ -129,6 +154,11 @@
                   "tone": "neutral",
                   "disabled": "false",
                   "breakpoint": "1024"
+                },
+                "properties": {
+                  "label": {
+                    "text": "+1"
+                  }
                 }
               }
             ]
@@ -358,17 +388,17 @@
   "modeCollections": {},
   "issues": [
     {
-      "level": "warning",
+      "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold, dans un composant inclus."
     },
     {
-      "level": "warning",
+      "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
     }
   ],
-  "_tool": "canopee-export-components 0.7.9"
+  "_tool": "canopee-export-components 0.8.1"
 }

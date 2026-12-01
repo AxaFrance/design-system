@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "_SelectList",
     "version": "1.0.0",
@@ -232,6 +232,9 @@
         "background": {
           "token": "color/white"
         },
+        "radius": {
+          "token": "border/radius/8"
+        },
         "padding": {
           "top": {
             "token": "spacing/16"
@@ -258,6 +261,9 @@
       "item-2": {
         "background": {
           "token": "color/white"
+        },
+        "radius": {
+          "token": "border/radius/8"
         },
         "padding": {
           "top": {
@@ -286,6 +292,9 @@
         "background": {
           "token": "color/white"
         },
+        "radius": {
+          "token": "border/radius/8"
+        },
         "padding": {
           "top": {
             "token": "spacing/16"
@@ -313,6 +322,9 @@
         "background": {
           "token": "color/white"
         },
+        "radius": {
+          "token": "border/radius/8"
+        },
         "padding": {
           "top": {
             "token": "spacing/16"
@@ -339,6 +351,9 @@
       "item-5": {
         "background": {
           "token": "color/white"
+        },
+        "radius": {
+          "token": "border/radius/8"
         },
         "padding": {
           "top": {
@@ -404,17 +419,17 @@
       "occurrences": 2
     },
     {
-      "level": "warning",
+      "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular, dans un composant inclus."
     },
     {
-      "level": "warning",
+      "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular/line-height, dans un composant inclus."
     }
   ],
-  "_tool": "canopee-export-components 0.7.9"
+  "_tool": "canopee-export-components 0.8.1"
 }

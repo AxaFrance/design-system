@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "Spinner",
     "version": "1.0.0",
@@ -16,11 +16,11 @@
       "colorScheme": {
         "type": "enum",
         "enum": [
-          "blue",
-          "white",
-          "gray"
+          "default",
+          "gray",
+          "inverse"
         ],
-        "default": "blue"
+        "default": "default"
       },
       "size": {
         "type": "enum",
@@ -46,7 +46,7 @@
   "variants": [
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "x-small",
         "_animation": "1"
       },
@@ -57,7 +57,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "x-small",
         "_animation": "2"
       },
@@ -68,7 +68,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "x-small",
         "_animation": "3"
       },
@@ -79,7 +79,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "x-small",
         "_animation": "4"
       },
@@ -90,7 +90,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "small",
         "_animation": "1"
       },
@@ -101,7 +101,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "small",
         "_animation": "2"
       },
@@ -112,7 +112,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "small",
         "_animation": "3"
       },
@@ -123,7 +123,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "small",
         "_animation": "4"
       },
@@ -134,7 +134,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "large",
         "_animation": "1"
       },
@@ -145,7 +145,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "large",
         "_animation": "2"
       },
@@ -156,7 +156,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "large",
         "_animation": "3"
       },
@@ -167,145 +167,13 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "large",
         "_animation": "4"
       },
       "position": [
         190,
         40
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "x-small",
-        "_animation": "1"
-      },
-      "position": [
-        44,
-        424
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "x-small",
-        "_animation": "2"
-      },
-      "position": [
-        94,
-        424
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "x-small",
-        "_animation": "3"
-      },
-      "position": [
-        144,
-        424
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "x-small",
-        "_animation": "4"
-      },
-      "position": [
-        194,
-        424
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "small",
-        "_animation": "1"
-      },
-      "position": [
-        40,
-        376
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "small",
-        "_animation": "2"
-      },
-      "position": [
-        90,
-        376
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "small",
-        "_animation": "3"
-      },
-      "position": [
-        140,
-        376
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "small",
-        "_animation": "4"
-      },
-      "position": [
-        190,
-        376
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "large",
-        "_animation": "1"
-      },
-      "position": [
-        40,
-        328
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "large",
-        "_animation": "2"
-      },
-      "position": [
-        90,
-        328
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "large",
-        "_animation": "3"
-      },
-      "position": [
-        140,
-        328
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "large",
-        "_animation": "4"
-      },
-      "position": [
-        190,
-        328
       ]
     },
     {
@@ -438,6 +306,138 @@
       "position": [
         190,
         184
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "inverse",
+        "size": "x-small",
+        "_animation": "1"
+      },
+      "position": [
+        44,
+        424
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "inverse",
+        "size": "x-small",
+        "_animation": "2"
+      },
+      "position": [
+        94,
+        424
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "inverse",
+        "size": "x-small",
+        "_animation": "3"
+      },
+      "position": [
+        144,
+        424
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "inverse",
+        "size": "x-small",
+        "_animation": "4"
+      },
+      "position": [
+        194,
+        424
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "inverse",
+        "size": "small",
+        "_animation": "1"
+      },
+      "position": [
+        40,
+        376
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "inverse",
+        "size": "small",
+        "_animation": "2"
+      },
+      "position": [
+        90,
+        376
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "inverse",
+        "size": "small",
+        "_animation": "3"
+      },
+      "position": [
+        140,
+        376
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "inverse",
+        "size": "small",
+        "_animation": "4"
+      },
+      "position": [
+        190,
+        376
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "inverse",
+        "size": "large",
+        "_animation": "1"
+      },
+      "position": [
+        40,
+        328
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "inverse",
+        "size": "large",
+        "_animation": "2"
+      },
+      "position": [
+        90,
+        328
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "inverse",
+        "size": "large",
+        "_animation": "3"
+      },
+      "position": [
+        140,
+        328
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "inverse",
+        "size": "large",
+        "_animation": "4"
+      },
+      "position": [
+        190,
+        328
       ]
     }
   ],
@@ -469,7 +469,7 @@
   "styles": {
     "default": {
       "when": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "large",
         "_animation": "1"
       },
@@ -544,23 +544,6 @@
     "overrides": [
       {
         "when": {
-          "colorScheme": "white"
-        },
-        "styles": {
-          "track": {
-            "stroke": {
-              "token": "color/white"
-            }
-          },
-          "arc": {
-            "stroke": {
-              "token": "color/white"
-            }
-          }
-        }
-      },
-      {
-        "when": {
           "colorScheme": "gray"
         },
         "styles": {
@@ -572,6 +555,23 @@
           "arc": {
             "stroke": {
               "token": "color/gray/800"
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "colorScheme": "inverse"
+        },
+        "styles": {
+          "track": {
+            "stroke": {
+              "token": "color/white"
+            }
+          },
+          "arc": {
+            "stroke": {
+              "token": "color/white"
             }
           }
         }
@@ -749,5 +749,5 @@
       "message": "Propriété hors nomenclature (tiret bas) : un outil qui relie Figma au code l'ignore."
     }
   ],
-  "_tool": "canopee-export-components 0.7.20"
+  "_tool": "canopee-export-components 0.8.1"
 }

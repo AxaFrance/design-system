@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "Banner",
     "version": "1.0.0",
@@ -369,7 +369,7 @@
         "when": {},
         "tree": [
           {
-            "name": "container",
+            "name": "content",
             "type": "frame",
             "children": [
               {
@@ -384,6 +384,11 @@
                   "colorScheme": "inverse",
                   "size": "small",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/cross"
+                  }
                 }
               },
               {
@@ -422,6 +427,15 @@
                           "colorScheme": "inverse",
                           "size": "small",
                           "breakpoint": "0"
+                        },
+                        "properties": {
+                          "label": {
+                            "text": "Voir moins"
+                          },
+                          "rightIcon": {
+                            "swap": "icon/keyboard-arrow-up"
+                          },
+                          "showRightIcon": true
                         }
                       }
                     ]
@@ -449,12 +463,13 @@
       },
       {
         "when": {
+          "open": "false",
           "breakpoint": "1024",
           "_theme": "prospect"
         },
         "tree": [
           {
-            "name": "container",
+            "name": "content",
             "type": "frame",
             "children": [
               {
@@ -469,6 +484,11 @@
                   "colorScheme": "inverse",
                   "size": "small",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/cross"
+                  }
                 }
               },
               {
@@ -507,6 +527,15 @@
                           "colorScheme": "inverse",
                           "size": "small",
                           "breakpoint": "1024"
+                        },
+                        "properties": {
+                          "label": {
+                            "text": "Voir plus"
+                          },
+                          "rightIcon": {
+                            "swap": "icon/keyboard-arrow-down"
+                          },
+                          "showRightIcon": true
                         }
                       }
                     ]
@@ -534,12 +563,13 @@
       },
       {
         "when": {
+          "open": "false",
           "breakpoint": "1024",
           "_theme": "client"
         },
         "tree": [
           {
-            "name": "container",
+            "name": "content",
             "type": "frame",
             "children": [
               {
@@ -554,6 +584,11 @@
                   "colorScheme": "inverse",
                   "size": "small",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/cross"
+                  }
                 }
               },
               {
@@ -592,6 +627,15 @@
                           "colorScheme": "inverse",
                           "size": "small",
                           "breakpoint": "1024"
+                        },
+                        "properties": {
+                          "label": {
+                            "text": "Voir plus"
+                          },
+                          "rightIcon": {
+                            "swap": "icon/keyboard-arrow-down"
+                          },
+                          "showRightIcon": true
                         }
                       }
                     ]
@@ -619,12 +663,13 @@
       },
       {
         "when": {
+          "open": "false",
           "breakpoint": "0",
-          "_theme": "client"
+          "_theme": "prospect"
         },
         "tree": [
           {
-            "name": "container",
+            "name": "content",
             "type": "frame",
             "children": [
               {
@@ -639,6 +684,11 @@
                   "colorScheme": "inverse",
                   "size": "small",
                   "_theme": "prospect"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/cross"
+                  }
                 }
               },
               {
@@ -677,6 +727,415 @@
                           "colorScheme": "inverse",
                           "size": "small",
                           "breakpoint": "0"
+                        },
+                        "properties": {
+                          "label": {
+                            "text": "Voir plus"
+                          },
+                          "rightIcon": {
+                            "swap": "icon/keyboard-arrow-down"
+                          },
+                          "showRightIcon": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "button",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "primary",
+                  "colorScheme": "inverse",
+                  "size": "large",
+                  "breakpoint": "0",
+                  "_theme": "prospect"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "open": "false",
+          "breakpoint": "0",
+          "_theme": "client"
+        },
+        "tree": [
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "close-button",
+                "type": "instance",
+                "component": "IconButton",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "inverse",
+                  "size": "small",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/cross"
+                  }
+                }
+              },
+              {
+                "name": "body",
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "icon",
+                    "type": "instance",
+                    "component": "icon/account-balance"
+                  },
+                  {
+                    "name": "content",
+                    "type": "frame",
+                    "children": [
+                      {
+                        "name": "heading",
+                        "type": "frame",
+                        "children": [
+                          {
+                            "name": "title",
+                            "type": "text"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "description",
+                        "type": "text"
+                      },
+                      {
+                        "name": "expand-button",
+                        "type": "instance",
+                        "component": "Link",
+                        "values": {
+                          "state": "default",
+                          "colorScheme": "inverse",
+                          "size": "small",
+                          "breakpoint": "0"
+                        },
+                        "properties": {
+                          "label": {
+                            "text": "Voir plus"
+                          },
+                          "rightIcon": {
+                            "swap": "icon/keyboard-arrow-down"
+                          },
+                          "showRightIcon": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "button",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "primary",
+                  "colorScheme": "inverse",
+                  "size": "large",
+                  "breakpoint": "0",
+                  "_theme": "client"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "open": "true",
+          "breakpoint": "1024",
+          "_theme": "prospect"
+        },
+        "tree": [
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "close-button",
+                "type": "instance",
+                "component": "IconButton",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "inverse",
+                  "size": "small",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/cross"
+                  }
+                }
+              },
+              {
+                "name": "body",
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "icon",
+                    "type": "instance",
+                    "component": "icon/account-balance"
+                  },
+                  {
+                    "name": "content",
+                    "type": "frame",
+                    "children": [
+                      {
+                        "name": "heading",
+                        "type": "frame",
+                        "children": [
+                          {
+                            "name": "title",
+                            "type": "text"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "description",
+                        "type": "text"
+                      },
+                      {
+                        "name": "expand-button",
+                        "type": "instance",
+                        "component": "Link",
+                        "values": {
+                          "state": "default",
+                          "colorScheme": "inverse",
+                          "size": "small",
+                          "breakpoint": "1024"
+                        },
+                        "properties": {
+                          "label": {
+                            "text": "Voir moins"
+                          },
+                          "rightIcon": {
+                            "swap": "icon/keyboard-arrow-up"
+                          },
+                          "showRightIcon": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "button",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "primary",
+                  "colorScheme": "inverse",
+                  "size": "large",
+                  "breakpoint": "1024",
+                  "_theme": "prospect"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "open": "true",
+          "breakpoint": "1024",
+          "_theme": "client"
+        },
+        "tree": [
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "close-button",
+                "type": "instance",
+                "component": "IconButton",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "inverse",
+                  "size": "small",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/cross"
+                  }
+                }
+              },
+              {
+                "name": "body",
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "icon",
+                    "type": "instance",
+                    "component": "icon/account-balance"
+                  },
+                  {
+                    "name": "content",
+                    "type": "frame",
+                    "children": [
+                      {
+                        "name": "heading",
+                        "type": "frame",
+                        "children": [
+                          {
+                            "name": "title",
+                            "type": "text"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "description",
+                        "type": "text"
+                      },
+                      {
+                        "name": "expand-button",
+                        "type": "instance",
+                        "component": "Link",
+                        "values": {
+                          "state": "default",
+                          "colorScheme": "inverse",
+                          "size": "small",
+                          "breakpoint": "1024"
+                        },
+                        "properties": {
+                          "label": {
+                            "text": "Voir moins"
+                          },
+                          "rightIcon": {
+                            "swap": "icon/keyboard-arrow-up"
+                          },
+                          "showRightIcon": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "button",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "primary",
+                  "colorScheme": "inverse",
+                  "size": "large",
+                  "breakpoint": "1024",
+                  "_theme": "client"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "open": "true",
+          "breakpoint": "0",
+          "_theme": "client"
+        },
+        "tree": [
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "close-button",
+                "type": "instance",
+                "component": "IconButton",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "inverse",
+                  "size": "small",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/cross"
+                  }
+                }
+              },
+              {
+                "name": "body",
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "icon",
+                    "type": "instance",
+                    "component": "icon/account-balance"
+                  },
+                  {
+                    "name": "content",
+                    "type": "frame",
+                    "children": [
+                      {
+                        "name": "heading",
+                        "type": "frame",
+                        "children": [
+                          {
+                            "name": "title",
+                            "type": "text"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "description",
+                        "type": "text"
+                      },
+                      {
+                        "name": "expand-button",
+                        "type": "instance",
+                        "component": "Link",
+                        "values": {
+                          "state": "default",
+                          "colorScheme": "inverse",
+                          "size": "small",
+                          "breakpoint": "0"
+                        },
+                        "properties": {
+                          "label": {
+                            "text": "Voir moins"
+                          },
+                          "rightIcon": {
+                            "swap": "icon/keyboard-arrow-up"
+                          },
+                          "showRightIcon": true
                         }
                       }
                     ]
@@ -755,7 +1214,7 @@
           "sizingV": "hug"
         }
       },
-      "container": {
+      "content-1": {
         "gap": {
           "token": "spacing/24"
         },
@@ -803,11 +1262,6 @@
           }
         }
       },
-      "close-button/vector": {
-        "background": {
-          "token": "color/white"
-        }
-      },
       "body": {
         "gap": {
           "token": "spacing/8"
@@ -834,7 +1288,7 @@
           "token": "color/white"
         }
       },
-      "content": {
+      "content-2": {
         "gap": {
           "token": "spacing/8"
         },
@@ -894,11 +1348,6 @@
           "crossAlign": "center"
         }
       },
-      "expand-button/vector": {
-        "background": {
-          "token": "color/white"
-        }
-      },
       "button": {
         "background": {
           "token": "color/white"
@@ -931,11 +1380,6 @@
             "token": "size/48"
           },
           "sizingH": "fill"
-        }
-      },
-      "button/vector": {
-        "background": {
-          "token": "color/blue/700"
         }
       }
     },
@@ -984,7 +1428,7 @@
               "sizingV": "hug"
             }
           },
-          "container": {
+          "content-1": {
             "gap": {
               "token": "spacing/64"
             },
@@ -1184,11 +1628,6 @@
       "collection": "Primitive",
       "key": "e4db7baec72ca931eb5b6964f7a1b3dd69c6384f"
     },
-    "color/blue/700": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
-    },
     "color/red/700": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -1281,6 +1720,18 @@
     "icon/account-balance": {
       "library": null,
       "key": "b3851c784ccef4c351dfa539b744499293b1b010"
+    },
+    "icon/cross": {
+      "library": null,
+      "key": "a00941610fd7d9c5487caf18b45b447da2641fd6"
+    },
+    "icon/keyboard-arrow-down": {
+      "library": null,
+      "key": "d2ac02b1eff15e300cf7c280ae508d0b4ff0e7d0"
+    },
+    "icon/keyboard-arrow-up": {
+      "library": null,
+      "key": "566ccf26732ad7266edfeff796a9a95b2692a04f"
     }
   },
   "modeCollections": {
@@ -1359,5 +1810,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.7.20"
+  "_tool": "canopee-export-components 0.8.1"
 }

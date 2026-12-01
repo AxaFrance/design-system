@@ -1,7 +1,7 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
-    "name": "_FormLabel",
+    "name": "FormLabel",
     "version": "1.0.0",
     "tokensVersion": null,
     "type": "composed",
@@ -13,7 +13,7 @@
       1024
     ],
     "documentationLinks": [
-      "https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/_formlabel/_formlabel.md"
+      "https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/formlabel/formlabel.md"
     ]
   },
   "api": {
@@ -179,6 +179,11 @@
                   "colorScheme": "default",
                   "size": "small",
                   "breakpoint": "0"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               }
             ]
@@ -192,6 +197,15 @@
               "colorScheme": "default",
               "size": "small",
               "breakpoint": "0"
+            },
+            "properties": {
+              "label": {
+                "text": "En savoir plus"
+              },
+              "leftIcon": {
+                "swap": "icon/info-outline"
+              },
+              "showLeftIcon": true
             }
           }
         ]
@@ -239,6 +253,11 @@
                   "colorScheme": "default",
                   "size": "small",
                   "breakpoint": "1024"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
                 }
               }
             ]
@@ -252,6 +271,15 @@
               "colorScheme": "default",
               "size": "small",
               "breakpoint": "1024"
+            },
+            "properties": {
+              "label": {
+                "text": "En savoir plus"
+              },
+              "leftIcon": {
+                "swap": "icon/info-outline"
+              },
+              "showLeftIcon": true
             }
           }
         ]
@@ -366,11 +394,6 @@
           "crossAlign": "center"
         }
       },
-      "side-button/vector": {
-        "background": {
-          "token": "color/blue/700"
-        }
-      },
       "more-button": {
         "gap": {
           "token": "spacing/4"
@@ -378,11 +401,6 @@
         "layout": {
           "direction": "row",
           "crossAlign": "center"
-        }
-      },
-      "more-button/vector": {
-        "background": {
-          "token": "color/blue/700"
         }
       }
     },
@@ -400,11 +418,6 @@
     ]
   },
   "tokens": {
-    "color/blue/700": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
-    },
     "color/gray/600": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -440,6 +453,10 @@
     "Link": {
       "library": "B2C",
       "key": "21dffdf1d3f75cb371d309d059f95d8242b53557"
+    },
+    "icon/info-outline": {
+      "library": null,
+      "key": "7b8cd4a7d02be7128707785e9b5d8adb614e2a81"
     }
   },
   "modeCollections": {
@@ -486,5 +503,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.7.15"
+  "_tool": "canopee-export-components 0.8.1"
 }

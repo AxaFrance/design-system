@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "_TableColumn",
     "version": "1.0.0",
@@ -36,7 +36,8 @@
           "label",
           "colorScheme",
           "size",
-          "placement"
+          "placement",
+          "sort"
         ]
       }
     ]
@@ -73,7 +74,8 @@
             "values": {
               "colorScheme": "blue",
               "size": "medium",
-              "placement": "left"
+              "placement": "left",
+              "sort": "none"
             }
           },
           {
@@ -89,6 +91,11 @@
                   "size": "medium",
                   "colorScheme": "white",
                   "placement": "center"
+                },
+                "properties": {
+                  "value": {
+                    "text": "Label"
+                  }
                 }
               },
               {
@@ -100,6 +107,11 @@
                   "size": "medium",
                   "colorScheme": "white",
                   "placement": "center"
+                },
+                "properties": {
+                  "value": {
+                    "text": "Label"
+                  }
                 }
               },
               {
@@ -111,6 +123,11 @@
                   "size": "medium",
                   "colorScheme": "white",
                   "placement": "center"
+                },
+                "properties": {
+                  "value": {
+                    "text": "Label"
+                  }
                 }
               },
               {
@@ -122,6 +139,11 @@
                   "size": "medium",
                   "colorScheme": "white",
                   "placement": "center"
+                },
+                "properties": {
+                  "value": {
+                    "text": "Label"
+                  }
                 }
               }
             ]
@@ -178,11 +200,6 @@
           "height": {
             "token": "size/56"
           }
-        }
-      },
-      "header/vector": {
-        "background": {
-          "token": "color/blue/700"
         }
       },
       "children": {
@@ -250,11 +267,6 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "3fb21c8df55ccf7a7df6229f6fb763554f92899b"
-    },
-    "color/blue/700": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
     },
     "color/white": {
       "library": "Fondations Canopée",
@@ -335,5 +347,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold/line-height, dans un composant inclus."
     }
   ],
-  "_tool": "canopee-export-components 0.7.15"
+  "_tool": "canopee-export-components 0.8.1"
 }

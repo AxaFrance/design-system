@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "Skeleton",
     "version": "1.0.0",
@@ -477,5 +477,5 @@
   },
   "modeCollections": {},
   "issues": [],
-  "_tool": "canopee-export-components 0.7.7"
+  "_tool": "canopee-export-components 0.8.1"
 }

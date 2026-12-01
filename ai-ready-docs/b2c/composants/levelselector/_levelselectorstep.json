@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "_LevelSelectorStep",
     "version": "1.0.0",
@@ -26,7 +26,7 @@
         ],
         "default": "default"
       },
-      "checked": {
+      "filled": {
         "type": "enum",
         "enum": [
           "false",
@@ -40,7 +40,7 @@
     {
       "values": {
         "state": "default",
-        "checked": "false",
+        "filled": "false",
         "breakpoint": "1024"
       },
       "position": [
@@ -51,7 +51,7 @@
     {
       "values": {
         "state": "default",
-        "checked": "false",
+        "filled": "false",
         "breakpoint": "0"
       },
       "position": [
@@ -62,7 +62,7 @@
     {
       "values": {
         "state": "default",
-        "checked": "true",
+        "filled": "true",
         "breakpoint": "1024"
       },
       "position": [
@@ -73,7 +73,7 @@
     {
       "values": {
         "state": "default",
-        "checked": "true",
+        "filled": "true",
         "breakpoint": "0"
       },
       "position": [
@@ -84,7 +84,7 @@
     {
       "values": {
         "state": "hover",
-        "checked": "false",
+        "filled": "false",
         "breakpoint": "1024"
       },
       "position": [
@@ -95,7 +95,7 @@
     {
       "values": {
         "state": "hover",
-        "checked": "false",
+        "filled": "false",
         "breakpoint": "0"
       },
       "position": [
@@ -106,7 +106,7 @@
     {
       "values": {
         "state": "focus",
-        "checked": "false",
+        "filled": "false",
         "breakpoint": "1024"
       },
       "position": [
@@ -117,7 +117,7 @@
     {
       "values": {
         "state": "focus",
-        "checked": "false",
+        "filled": "false",
         "breakpoint": "0"
       },
       "position": [
@@ -128,7 +128,7 @@
     {
       "values": {
         "state": "focus",
-        "checked": "true",
+        "filled": "true",
         "breakpoint": "1024"
       },
       "position": [
@@ -139,7 +139,7 @@
     {
       "values": {
         "state": "focus",
-        "checked": "true",
+        "filled": "true",
         "breakpoint": "0"
       },
       "position": [
@@ -158,7 +158,7 @@
       {
         "when": {
           "state": "focus",
-          "checked": "true"
+          "filled": "true"
         },
         "tree": [
           {
@@ -174,7 +174,7 @@
     "default": {
       "when": {
         "state": "default",
-        "checked": "false",
+        "filled": "false",
         "breakpoint": "0"
       },
       "modes": {
@@ -249,7 +249,7 @@
       },
       {
         "when": {
-          "checked": "true"
+          "filled": "true"
         },
         "styles": {
           "root": {
@@ -289,7 +289,7 @@
       {
         "when": {
           "state": "focus",
-          "checked": "false"
+          "filled": "false"
         },
         "styles": {
           "root": {
@@ -302,7 +302,7 @@
       {
         "when": {
           "state": "default",
-          "checked": "true"
+          "filled": "true"
         },
         "styles": {
           "root": {
@@ -315,7 +315,7 @@
       {
         "when": {
           "state": "focus",
-          "checked": "true"
+          "filled": "true"
         },
         "styles": {
           "focus-ring": {
@@ -335,7 +335,7 @@
       {
         "when": {
           "state": "focus",
-          "checked": "true",
+          "filled": "true",
           "breakpoint": "1024"
         },
         "styles": {
@@ -363,7 +363,7 @@
       {
         "when": {
           "state": "focus",
-          "checked": "true",
+          "filled": "true",
           "breakpoint": "0"
         },
         "styles": {
@@ -446,5 +446,5 @@
     }
   },
   "issues": [],
-  "_tool": "canopee-export-components 0.7.15"
+  "_tool": "canopee-export-components 0.8.1"
 }

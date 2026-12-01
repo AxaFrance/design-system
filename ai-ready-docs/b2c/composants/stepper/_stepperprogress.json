@@ -1,5 +1,5 @@
 {
-  "formatVersion": "0.7",
+  "formatVersion": "0.8",
   "meta": {
     "name": "_StepperProgress",
     "version": "1.0.0",
@@ -33,56 +33,64 @@
         "from": "ProgressBar",
         "props": [
           "showPercentage",
-          "value"
+          "value",
+          "breakpoint"
         ]
       },
       {
         "from": "ProgressBar",
         "props": [
           "showPercentage",
-          "value"
+          "value",
+          "breakpoint"
         ]
       },
       {
         "from": "ProgressBar",
         "props": [
           "showPercentage",
-          "value"
+          "value",
+          "breakpoint"
         ]
       },
       {
         "from": "ProgressBar",
         "props": [
           "showPercentage",
-          "value"
+          "value",
+          "breakpoint"
         ]
       },
       {
         "from": "ProgressBar",
         "props": [
           "showPercentage",
-          "value"
+          "value",
+          "breakpoint"
         ]
       },
       {
         "from": "ProgressBar",
         "props": [
           "showPercentage",
-          "value"
+          "value",
+          "breakpoint"
         ]
       },
       {
         "from": "ProgressBar",
         "props": [
           "showPercentage",
-          "value"
+          "value",
+          "breakpoint"
         ]
       },
       {
         "from": "ProgressBar",
         "props": [
           "showPercentage",
-          "value"
+          "value",
+          "breakpoint"
         ]
       }
     ]
@@ -163,7 +171,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "15"
+              "value": "15",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -171,7 +183,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           }
         ]
@@ -186,7 +202,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "15"
+              "value": "15",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -194,7 +214,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -202,7 +226,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           }
         ]
@@ -217,7 +245,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "15"
+              "value": "15",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -225,7 +257,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -233,7 +269,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -241,7 +281,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           }
         ]
@@ -256,7 +300,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "15"
+              "value": "15",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -264,7 +312,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -272,7 +324,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -280,7 +336,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -288,7 +348,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           }
         ]
@@ -303,7 +367,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "15"
+              "value": "15",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -311,7 +379,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -319,7 +391,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -327,7 +403,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -335,7 +415,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -343,7 +427,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           }
         ]
@@ -358,7 +446,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "15"
+              "value": "15",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -366,7 +458,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -374,7 +470,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -382,7 +482,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -390,7 +494,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -398,7 +506,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -406,7 +518,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           }
         ]
@@ -421,7 +537,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "15"
+              "value": "15",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -429,7 +549,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -437,7 +561,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -445,7 +573,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -453,7 +585,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -461,7 +597,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -469,7 +609,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           },
           {
@@ -477,7 +621,11 @@
             "type": "instance",
             "component": "ProgressBar",
             "values": {
-              "value": "0"
+              "value": "0",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showPercentage": false
             }
           }
         ]
@@ -876,5 +1024,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
     }
   ],
-  "_tool": "canopee-export-components 0.7.20"
+  "_tool": "canopee-export-components 0.8.1"
 }
