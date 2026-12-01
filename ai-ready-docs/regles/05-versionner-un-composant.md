@@ -1,6 +1,6 @@
 # Versionner un composant
 
-Chaque composant de Canopée a son propre numéro de version, sous la forme X.Y.Z. Ce numéro porte sur le composant dans Figma et sur sa fiche. Ce numéro monte seulement quand le composant lui-même change. Une nouvelle version de Canopée ou d'un autre composant ne le modifie pas, sauf celle d'un sous-composant qui n'a pas de Markdown à lui. Il indique à tout le monde l'ampleur de chaque changement.
+Chaque composant de Canopée a son propre numéro de version, sous la forme X.Y.Z. Ce numéro est purement design. Il porte sur le composant dans Figma et sur sa fiche, sans lien avec le versionnement du code de Canopée. Il monte seulement quand le composant lui-même change. Une nouvelle version de Canopée ou d'un autre composant ne le modifie pas, sauf celle d'un sous-composant qui n'a pas de Markdown à lui. Il indique à tout le monde l'ampleur de chaque changement.
 
 Un template est un assemblage de composants de Canopée. Son numéro de version suit les mêmes règles que celui d'un composant, et il a sa propre fiche et son propre changelog. Ce numéro monte quand l'assemblage change, pas quand un composant assemblé change.
 
@@ -47,11 +47,11 @@ Un designer de l'équipe design system qui modifie un composant suit ces étapes
 
 1. Il modifie le composant dans la librairie Figma de Canopée.
 2. Il génère le JSON avec le plugin « Canopée, composants ». Le plugin compare le composant à la dernière version enregistrée, et indique si le changement donne une version mineure ou un patch.
-3. Si le composant a changé depuis le dernier export, le plugin demande si la dernière version a déjà été livrée aux développeurs.
-   - Version déjà livrée : le designer répond « Oui », et le composant passe à la version suivante.
-   - Version pas encore livrée : il répond « Non », et le composant garde son numéro.
+3. Si le composant a changé depuis le dernier export, le plugin demande si la dernière version a déjà été publiée dans la librairie Figma.
+   - Version déjà publiée : le designer répond « Oui », et le composant passe à la version suivante.
+   - Version pas encore publiée : il répond « Non », et le composant garde son numéro.
 
-   Une version est livrée quand son JSON et son Markdown sont publiés dans le repo Canopée, puis transmis aux développeurs pour être intégrés.
+   Une version est publiée quand la librairie Figma de Canopée a été publiée avec cette version du composant.
 4. Pour deux cas spécifiques, que le plugin ne détecte pas seul, le designer coche une case.
    - « Refonte complète » : le composant passe à la version majeure suivante.
    - « Fiche md modifiée » : si seul le Markdown a changé, le composant passe au patch suivant.
@@ -71,4 +71,4 @@ Chaque version y a une entrée, datée du jour de son premier export. Ses change
 - Propriété size, valeurs ajoutées : medium, small
 ```
 
-Quand seul le Markdown a changé, l'entrée tient en une ligne : « Fiche Markdown modifiée ». Si la dernière version n'a pas encore été livrée aux développeurs, le composant garde son numéro. Le plugin réécrit alors l'entrée de cette version, au lieu d'en créer une nouvelle, et garde sa date.
+Quand seul le Markdown a changé, l'entrée tient en une ligne : « Fiche Markdown modifiée ». Si la dernière version n'a pas encore été publiée dans la librairie Figma, le composant garde son numéro. Le plugin réécrit alors l'entrée de cette version, au lieu d'en créer une nouvelle, et garde sa date.

@@ -695,7 +695,7 @@ describe("Interface and plugin: end-to-end journeys", () => {
     expect(ui.text()).toContain("dernière version 1.0.0");
     await ui.clickOn(ui.button("Générer le JSON"));
     expect(ui.text()).toContain(
-      "La version 1.0.0 a-t-elle été livrée aux devs ?",
+      "La version 1.0.0 a-t-elle été publiée dans la librairie Figma ?",
     );
     expect(ui.text()).toContain("à choisir");
     expect(ui.button("Répondre à la question").disabled).toBe(true);

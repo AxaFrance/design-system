@@ -582,7 +582,9 @@ function updateQuestion(): void {
   $("question-delivered").hidden = !asked;
   if (asked) {
     $("question-title").textContent =
-      "La version " + v.current + " a-t-elle été livrée aux devs ?";
+      "La version " +
+      v.current +
+      " a-t-elle été publiée dans la librairie Figma ?";
     $("delivered-yes-label").textContent =
       "Oui, passer en " + (v.next || v.version);
     $("delivered-no-label").textContent = "Non, garder " + v.current;

@@ -2850,7 +2850,7 @@ describe("The interface", () => {
     expect(ui.el.question.hidden).toBe(false);
     expect(ui.el.question.classList.contains("to-answer")).toBe(true);
     expect(ui.el["question-title"].textContent).toBe(
-      "La version 1.0.0 a-t-elle été livrée aux devs ?",
+      "La version 1.0.0 a-t-elle été publiée dans la librairie Figma ?",
     );
     expect(ui.el["delivered-yes-label"].textContent).toBe(
       "Oui, passer en 1.1.0",
