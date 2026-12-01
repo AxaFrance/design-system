@@ -132,6 +132,7 @@ Ces noms désignent DropdownMenu. Le seul nom à employer est DropdownMenu.
 - **1.0.0 - 26/11/26.** En desktop, le panneau garde une bordure, comme dans le code, pour se détacher de la page qu'il recouvre. MUI et Radix utilisent plutôt une ombre, qui demanderait un token d'ombre et une évolution du code.
 - **1.0.0 - 26/11/26.** Le panneau a un padding de 8 px à gauche et à droite, et children ajoute 8 px de chaque côté. Au hover, le fond gris d'un _MenuItem s'arrête à 8 px du bord du panneau, et son icône reste alignée sur les Button de children.
 - **1.0.0 - 26/11/26.** Le DropdownMenu ne contient pas les liens de navigation du Header, comme `MenuBurger` dans le code. En mobile, ces liens s'affichent au-dessus de lui, dans le menu de l'en-tête, séparés par un trait.
+- **1.0.0 - 30/11/26.** Le DropdownMenu est un panneau de liens et de boutons, qui se parcourt avec la touche Tab. Ce n'est pas un menu au sens ARIA, qui se parcourt avec les flèches du clavier : son déclencheur n'annonce donc pas de menu, seulement l'ouverture du panneau.
 
 ## Points ouverts
 

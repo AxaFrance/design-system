@@ -57,11 +57,11 @@ La ligne n'affiche que son libellé et son chevron. Quand afficher l'icône : No
 
 ## Accessibilité
 
-Un élément `<button>`, que le DropdownMenu ou le DataAgent place dans un `<li>`.
+Un élément `<a href>` quand l'entrée mène vers une page, un `<button>` quand elle lance une action. Le DropdownMenu ou le DataAgent le place dans un `<li>`.
 
 - Le nom accessible est le libellé. Quand le libellé est peu explicite, le développeur donne un nom accessible plus complet, qui commence par le libellé visible.
 - L'icône et le chevron sont décoratifs et ne sont pas annoncés.
-- Chaque ligne s'atteint avec la touche Tab. La touche Entrée ou Espace la déclenche.
+- Chaque ligne s'atteint avec la touche Tab. Entrée ouvre la page d'un lien, et Entrée ou Espace déclenche l'action d'un bouton.
 - Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Le libellé atteint 15:1 sur fond blanc, et 11,9:1 sur le fond gris du hover.
 - La ligne mesure 40 px de haut, au-dessus des 24 px que demande le WCAG 2.2 pour une zone cliquable.
 

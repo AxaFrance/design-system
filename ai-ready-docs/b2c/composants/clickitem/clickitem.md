@@ -80,15 +80,14 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - Désactivé, le ClickItem ne réagit ni au clic ni au clavier.
 - En chargement, le ClickItem ne réagit plus, et son IconButton reste en chargement jusqu'à l'ouverture du contenu.
 - Un ClickItem sans action : Non documenté.
-- Un ClickItem qui mène vers une autre page : Non documenté.
 
 ## Accessibilité
 
-Un élément `<button type="button">` qui contient tout le ClickItem. Sans action, le code rend un `<div>`, qui n'est pas interactif. Plusieurs ClickItem se posent dans une liste, `<ul>`, avec un `<li>` par ClickItem.
+Un élément `<a href>` qui contient tout le ClickItem quand il mène vers une page, un `<button type="button">` quand il lance une action. Sans action, le code rend un `<div>`, qui n'est pas interactif. Plusieurs ClickItem se posent dans une liste, `<ul>`, avec un `<li>` par ClickItem.
 
 - Le nom accessible du ClickItem reprend son titre, puis le détail utile. Exemple : « Assurance Auto, échéance le 01/03/2027 ».
 - La flèche et l'icône sont décoratives et ne sont pas annoncées. La photo n'a pas de texte alternatif, car le nom accessible présente déjà la personne.
-- La touche Tab atteint le ClickItem, et Entrée ou Espace déclenche son action.
+- La touche Tab atteint le ClickItem. Entrée ouvre la page d'un lien, et Entrée ou Espace déclenche l'action d'un bouton.
 - Le focus clavier reste toujours visible.
 - Pendant le chargement, ce que le lecteur d'écran annonce et la place du focus : Non documenté.
 - Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Le titre en color/gray/900 atteint 19,3:1 sur fond blanc. La description et la légende, en color/gray/600, atteignent 5,7:1.
@@ -168,7 +167,7 @@ Ces noms désignent ClickItem. Le seul nom à employer est ClickItem.
 - **1.0.0 - 25/11/26.** Le titre passe en color/gray/900 et l'icône en color/gray/800, car color/blue/700 est réservé aux éléments interactifs. Dans le ClickItem, seul l'IconButton garde color/blue/700.
 - **1.0.0 - 25/11/26.** Les textes s'appellent title, subtitle, description et caption, selon la nomenclature, au lieu des anciens textes secondaire et tertiaire.
 - **1.0.0 - 25/11/26.** Le ClickItem n'a pas de propriété _theme, sous réserve de validation par les développeurs de Canopée. Figma garde le rendu du thème prospect.
-- **1.0.0 - 26/11/26.** La flèche garde la taille small d'IconButton, soit 40 px, comme le rond du code. Elle n'a pas d'action propre et signale seulement que tout le ClickItem se clique. La taille x-small, qu'IconButton prévoit pour un IconButton qui a sa propre action, ne s'applique donc pas.
+- **1.0.0 - 26/11/26.** La flèche garde la taille small d'IconButton, soit 40 px, comme le rond du code. Elle n'a pas d'action propre et signale seulement que tout le ClickItem se clique.
 - **1.0.0 - 26/11/26.** Le ClickItem suit le pattern Fond des principes d'interaction, avec trois exceptions : son fond ne change pas au hover, il prend une outline au focus, et il n'a pas de press.
 
 ## Points ouverts
@@ -186,6 +185,7 @@ Ces noms désignent ClickItem. Le seul nom à employer est ClickItem.
 - **Navigation.** Un ClickItem qui mène vers une autre page est rendu en `<button>`, et non en lien. En attendant : signaler.
 - **Contenus non définis.** Le nombre maximal de ClickItem dans une liste, la longueur maximale des textes et le comportement d'un ClickItem sans action ne sont pas définis. En attendant : signaler.
 - **Propriété _theme à valider.** Le ClickItem n'a pas de propriété _theme, et Figma montre le rendu du thème prospect. Ce choix reste à valider avec les développeurs de Canopée. En attendant : signaler.
+- **Navigation.** Un ClickItem qui mène vers une autre page est rendu en `<button>`, et non en lien (`ClickItemWrapper.tsx:14`). En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

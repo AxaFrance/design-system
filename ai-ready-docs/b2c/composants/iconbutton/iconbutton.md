@@ -46,11 +46,11 @@ Sur un fond foncé ou coloré. Les trois valeurs de hierarchy existent en colorS
 
 ### size=small
 
-La taille par défaut, dans tous les cas, sauf un IconButton qui a sa propre action dans un composant cliquable en entier. Exemple : la croix qui ferme une fenêtre modale.
+La taille par défaut, dans tous les cas. Exemple : la croix qui ferme une fenêtre modale.
 
 ### size=x-small
 
-Un IconButton qui a sa propre action, placé dans un composant déjà cliquable en entier. Exemple : l'action à droite d'une ligne de liste cliquable en entier.
+Une taille plus petite, de 24 px. Son usage : Non documenté.
 
 ## Exemples
 
@@ -63,6 +63,7 @@ Un IconButton qui a sa propre action, placé dans un composant déjà cliquable 
 ## Interdits
 
 - loading=true avec disabled=true, state=hover ou state=press.
+- Un IconButton qui a sa propre action dans un composant cliquable en entier, comme une ligne de liste qui ouvre une page. L'utilisateur ne saurait pas ce que fait son clic, et le HTML interdit un bouton dans un bouton.
 - Une icône prise ailleurs que dans la bibliothèque d'icônes de Canopée, Material Symbols dans le code.
 - Modifier localement la taille ou les couleurs du bouton, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 
@@ -91,7 +92,7 @@ Un élément `<button>` natif, de rôle ARIA button.
 
 - `type="button"` par défaut.
 - Le nom accessible passe par `aria-label`. `aria-labelledby` le remplace quand un texte de la page, même masqué, nomme déjà l'action. `title` peut compléter le nom, jamais le remplacer.
-- `aria-haspopup="menu"` quand il ouvre un menu, `aria-haspopup="dialog"` quand il ouvre une fenêtre modale.
+- `aria-haspopup="dialog"` quand il ouvre une fenêtre modale. Quand il ouvre un panneau, comme le DropdownMenu, `aria-expanded` dit s'il est ouvert, et `aria-controls` le relie au panneau. `aria-haspopup="menu"` ne sert qu'à un menu qui se parcourt avec les flèches du clavier.
 - `aria-expanded` et `aria-controls` quand il ouvre ou ferme une zone de la page.
 - Le lecteur d'écran annonce le rôle et le nom du bouton quand il reçoit le focus.
 - L'indicateur de focus reste toujours visible.
@@ -160,7 +161,6 @@ Ces noms désignent IconButton. Le seul nom à employer est IconButton.
 - **1.0.0 - 27/10/26.** IconButton reprend les propriétés, les couleurs et l'anneau de focus de Button, pour que les deux composants restent cohérents.
 - **1.0.0 - 30/10/26.** Comme pour Button, le secondary redevient un bouton à contour. Au survol et à l'appui, il prend le fond du tertiary dans le même état.
 - **1.0.0 - 30/10/26.** IconButton reprend les deux tailles de l'ancien ClickIcon : size=small (40 px), la valeur par défaut, et size=x-small (24 px). La taille de 56 px disparaît.
-- **1.0.0 - 02/11/26.** size=small sert quand le composant qui contient l'IconButton n'est pas cliquable lui-même, comme une fenêtre modale. size=x-small sert dans un composant déjà cliquable en entier, comme une ligne de liste cliquable en entier.
 - **1.0.0 - 02/11/26.** IconButton n'a pas de colorScheme business, contrairement à Button. Une souscription demande un libellé, donc un Button.
 - **1.0.0 - 04/11/26.** Comme pour Button, le secondary et le tertiary n'ont pas de fond au repos. Le bouton désactivé garde son fond gris.
 - **1.0.0 - 17/11/26.** L'IconButton prend la couleur réservée aux éléments interactifs, color/blue/600, au lieu du color/blue/700 de la marque. En hierarchy=primary, son fond passe en color/blue/700 au hover et au focus, puis en color/blue/800 au press. Dans les autres cas, l'icône et la border passent en color/blue/600.
@@ -168,7 +168,7 @@ Ces noms désignent IconButton. Le seul nom à employer est IconButton.
 - **1.0.0 - 24/11/26.** Comme pour Button, hierarchy=secondary et hierarchy=tertiary ont aussi une variante colorScheme=inverse. Ils suivent les états du colorScheme=default : seul le fond change, et l'icône et la border du secondary restent en color/white. Au hover et au focus, le fond passe en color/blue/800, puis en color/blue/900 au press. Désactivés, ils prennent le rendu du colorScheme=default : un fond color/gray/050, sans border, et une icône color/gray/400.
 - **1.0.0 - 25/11/26.** L'IconButton reprend color/blue/700, la couleur de la marque, déjà utilisée par le code. En hierarchy=primary, son fond passe en color/blue/800 au hover et au focus, puis en color/blue/900 au press. Dans les autres cas, l'icône et la border passent en color/blue/700. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 25/11/26.** L'IconButton a une variante loading, comme Button : un Spinner remplace l'icône, en size=small (24 px) pour l'IconButton size=small et en size=x-small (16 px) pour l'IconButton size=x-small. En loading=true, l'icône est rangée dans un cadre content masqué. Masquée seule, elle réapparaîtrait dès que le designer change d'icône. Le ClickItem l'utilise pendant son chargement.
-- **1.0.0 - 26/11/26.** size=x-small ne sert qu'à un IconButton qui a sa propre action dans un composant cliquable en entier. La flèche du ClickItem n'a pas d'action propre et garde donc size=small. Cette précision complète la décision du 02/11/26.
+- **1.0.0 - 30/11/26.** Un IconButton qui a sa propre action ne se place pas dans un composant cliquable en entier. L'usage de size=x-small, qui servait à ce cas, n'est plus défini. La flèche du ClickItem, qui n'est qu'un décor, garde size=small.
 
 ## Points ouverts
 

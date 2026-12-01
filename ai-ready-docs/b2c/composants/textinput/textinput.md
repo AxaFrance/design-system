@@ -194,6 +194,7 @@ Ces noms désignent TextInput. Le seul nom à employer est TextInput.
 - **Lien des messages dans le code.** Le code relie le message d'erreur avec `aria-errormessage`, au lieu de `aria-describedby`. Le code ne met pas le message d'avertissement dans `aria-describedby` (`InputTextCommon.tsx:64`). Il le relie par `aria-errormessage`, mais ce lien reste sans effet sans `aria-invalid="true"` (`InputTextAtomCommon.tsx:46`). Le lecteur d'écran annonce le message quand il apparaît, mais ne le relit pas quand le champ reprend le focus. En attendant : signaler.
 - **Focus après « Modifier ».** La place du focus après un clic sur « Modifier » n'est pas définie. En attendant : signaler.
 - **Texte saisi et interligne dans le code.** Le code affiche le texte saisi en semi-gras (`InputTextAtomCommon.css:24`), alors que Figma l'affiche en regular. Son interligne de 1,25 (`InputTextAtomCommon.css:25`) est plus serré que celui du style label/1/regular. En attendant : signaler.
+- **Valeur bloquée en disabled.** Pour montrer une valeur bloquée, le champ passe en disabled=true. La valeur est alors peu lisible, sort de la tabulation et ne part pas avec le formulaire. Une propriété readOnly, comme chez MUI ou Carbon, est envisagée plus tard. En attendant : disabled=true.
 
 ## Pour l'IA qui lit cette fiche
 

@@ -73,8 +73,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 Un élément `<div>`. Le titre est une balise de titre HTML, `<h1>` ou `<h2>` selon titleLevel.
 
-- Les barres forment une liste ordonnée `<ol>`, avec une barre `<progress>` dans chaque `<li>`. La liste est reliée au titre et au sous-titre de l'étape avec `aria-labelledby`, et ne s'atteint pas avec la touche Tab.
-- Les barres sont masquées aux lecteurs d'écran avec `aria-hidden`.
+- Les barres forment une liste ordonnée `<ol>`, avec une barre `<progress>` dans chaque `<li>`. Toute la liste est masquée aux lecteurs d'écran avec `aria-hidden`, et ne s'atteint pas avec la touche Tab.
+- Le titre et le sous-titre annoncent la progression. Exemple : « Étape 2 sur 4 ».
 - Le texte contraste avec le fond à 4,5:1 au moins (WCAG).
 - Le message suit les règles de _FormHelperText : seul un message d'erreur apparu après une action de l'utilisateur porte `role="alert"`.
 - L'annonce d'un changement d'étape aux lecteurs d'écran : Non documenté.
@@ -145,6 +145,7 @@ Ces noms désignent Stepper. Le seul nom à employer est Stepper.
 - **1.0.0 - 17/11/26.** Le Stepper n'a qu'un texte sous les barres, un _FormHelperText neutre et sans icône par défaut, qui porte l'aide comme le message. L'ancien texte d'aide gris disparaît.
 - **1.0.0 - 17/11/26.** Le Stepper n'a pas d'icône devant son titre. Le code retirera la sienne quand il suivra ce composant.
 - **1.0.0 - 25/11/26.** Le titre et le sous-titre passent en color/gray/900, car color/blue/700 est réservé aux éléments interactifs.
+- **1.0.0 - 01/12/26.** Toute la liste des barres est masquée aux lecteurs d'écran, et non chaque barre. Une liste nommée mais vide ferait entendre « liste » sans contenu, puis le titre une seconde fois.
 
 ## Points ouverts
 

@@ -238,6 +238,7 @@ Ces noms désignent Select. Le seul nom à employer est Select.
 - **Focus après « Modifier ».** La place du focus après un clic sur « Modifier » n'est pas définie. En attendant : signaler.
 - **Focus dans la liste en multiple=true.** La fiche ne dit pas ce qui se passe quand le focus quitte la liste. Elle ne dit pas non plus le rendu du champ pendant que le focus est dans la liste. En attendant : signaler.
 - **Annonce du nombre d'options choisies.** Le moyen d'annoncer au lecteur d'écran le nombre d'options choisies en multiple=true n'est pas défini. En attendant : signaler.
+- **Valeur bloquée en disabled.** Pour montrer un choix bloqué, le champ passe en disabled=true. La valeur est alors peu lisible, sort de la tabulation et ne part pas avec le formulaire. Une propriété readOnly, comme chez MUI ou Carbon, est envisagée plus tard. En attendant : disabled=true.
 
 ## Pour l'IA qui lit cette fiche
 

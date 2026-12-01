@@ -56,6 +56,7 @@ Les flèches page précédente et page suivante sont masquées, et seuls les num
   - Quand la page en cours est une des 5 premières, items montre les pages 1 à 6, des « ... », puis la dernière page.
   - Sinon, quand la page en cours est une des 5 dernières, items montre la première page, des « ... », puis les 6 dernières pages.
   - Ailleurs, items montre la première page, des « ... », la page en cours entre ses deux voisines, des « ... », puis la dernière page.
+  - Des « ... » ne remplacent jamais une seule page : son numéro s'affiche à leur place, comme chez MUI. Exemple : avec 8 pages et la page 1 en cours, items montre les pages 1 à 8.
 - counter dit la page en cours et le nombre de pages.
 - La Pagination se place sous la liste qu'elle découpe, comme le recommande Carbon.
 
@@ -76,7 +77,7 @@ Les flèches page précédente et page suivante sont masquées, et seuls les num
 
 ## Accessibilité
 
-Un élément `<nav>` qui porte un nom accessible et contient une liste `<ol>`. Chaque numéro est un lien `<a>`. Celui de la page en cours porte `aria-current="page"`. Les « ... » sont un simple texte, que le clavier ne parcourt pas. Les flèches sont des `<button type="button">`. Sur la première et la dernière page, la flèche inactive porte l'attribut `disabled`.
+Un élément `<nav>` qui porte un nom accessible et contient une liste `<ol>`. Quand chaque page a sa propre adresse, les numéros et les flèches sont des liens `<a>`. Sinon, ce sont tous des `<button type="button">`. Le numéro de la page en cours porte `aria-current="page"`. Les « ... » sont un simple texte, que le clavier ne parcourt pas. Sur la première et la dernière page, la flèche inactive est désactivée : `disabled` pour un bouton, `aria-disabled="true"` sans `href` pour un lien.
 
 - Le nom accessible de la Pagination dit ce qu'elle découpe. Exemple : `aria-label="Pages des résultats"`. Deux Pagination d'un même écran n'ont jamais le même nom.
 - Le nom accessible d'un numéro dit sa page, comme le fait MUI. Exemple : « Page 3 ».
@@ -167,6 +168,9 @@ Ces noms désignent Pagination. Le seul nom à employer est Pagination.
 - **1.0.0 - 23/11/26.** Toutes les variantes contiennent les numéros et le compteur, comme le code : le compteur est masqué en breakpoint=1024, et les numéros en breakpoint=0. Le compteur vaut « Page 1 sur 7 » par défaut, comme les 7 numéros d'items.
 - **1.0.0 - 26/11/26.** Les « ... » gardent color/blue/700 sans être cliquables, comme dans le code (`ItemPaginationApollo.css:5`). Ils prennent la couleur des numéros qu'ils remplacent, et la page des principes d'interaction en fait une exception à la règle du bleu.
 - **1.0.0 - 27/11/26.** La Pagination n'a pas de propriété _theme : son contour et ses flèches restent ronds dans les deux thèmes, comme dans le code (`PaginationCommon.css:6`, `ClickIconCommon.css:7`).
+- **1.0.0 - 30/11/26.** Les flèches sont exposées dans le panneau de la Pagination, pour que le designer désactive la flèche de la première ou de la dernière page.
+- **1.0.0 - 30/11/26.** Des « ... » ne remplacent jamais une seule page, comme chez MUI. Le numéro prend la même place que les « ... », et dit quelle page se trouve là.
+- **1.0.0 - 30/11/26.** Les numéros et les flèches sont du même type d'élément : tous des liens quand chaque page a son adresse, tous des boutons sinon. Un lecteur d'écran annonce ainsi la même chose pour toute la Pagination.
 
 ## Points ouverts
 
@@ -183,6 +187,8 @@ Ces noms désignent Pagination. Le seul nom à employer est Pagination.
 - **Suite d'une liste.** La fiche ne dit pas quel composant prendre pour charger la suite d'une liste sur la même page, avec un bouton « Afficher plus » ou au défilement. En attendant : signaler.
 - **Clic sur la page en cours.** L'effet d'un clic sur la page en cours n'est pas défini. En attendant : signaler.
 - **Chargement de la page choisie.** Ce qui s'affiche pendant le chargement de la page choisie n'est pas défini. En attendant : signaler.
+- **Liens et boutons dans le code.** Le code rend les numéros en liens et les flèches en `<button>`, quel que soit le cas. En attendant : signaler.
+- **« ... » dans le code.** Avec 8 pages et la page 1 en cours, le code affiche 1 à 6, des « ... », puis 8 : les « ... » ne cachent que la page 7 (`Pagination.helper.ts:37`). En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

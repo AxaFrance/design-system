@@ -178,6 +178,7 @@ Ces noms désignent TextArea. Le seul nom à employer est TextArea.
 - **Message de succès.** Le code accepte `messageType="success"`, que Figma n'a pas. En attendant : signaler.
 - **Lien des messages dans le code.** Le code relie le message d'erreur avec `aria-errormessage`, au lieu de `aria-describedby`. Le code ne relie pas le message d'avertissement au champ. `aria-describedby` ne pointe que vers l'aide (`TextAreaCommon.tsx:91`), et `aria-errormessage` ne sert qu'en erreur (`TextAreaCommon.tsx:90`). Le lecteur d'écran annonce l'avertissement quand il apparaît, mais ne le relit pas quand le champ reprend le focus. En attendant : signaler.
 - **Focus après « Modifier ».** La place du focus après un clic sur « Modifier » n'est pas définie. En attendant : signaler.
+- **Valeur bloquée en disabled.** Pour montrer un texte bloqué, le champ passe en disabled=true. La valeur est alors peu lisible, sort de la tabulation et ne part pas avec le formulaire. Une propriété readOnly, comme chez MUI ou Carbon, est envisagée plus tard. En attendant : disabled=true.
 
 ## Pour l'IA qui lit cette fiche
 
