@@ -67,6 +67,14 @@ La colonne est triée, dans l'ordre croissant ou décroissant. L'icône du bouto
 
 Une _TableColumn sans en-tête. Dans quel cas : Non documenté.
 
+### showDivider=false
+
+Le _TableCell ou le _TableHeaderCell perd le trait posé sous la cellule. Ce trait se masque sur la dernière ligne du tableau, pour ne pas doubler le bord du Table.
+
+### showLabel=false
+
+Le _TableHeaderCell n'affiche pas son libellé. Ce réglage sert seulement pour une colonne de Checkbox, où l'en-tête porte la Checkbox (showCheckbox=true) sans texte.
+
 ## Exemples
 
 - Liste de contrats : quatre _TableColumn. « Référence » et « Client » en type=text, « Montant » en type=number avec un en-tête en placement=right, et « Statut » en type=children avec un Tag.
@@ -80,6 +88,7 @@ Une _TableColumn sans en-tête. Dans quel cas : Non documenté.
 - showDescription=true sur un _TableCell en size=small ou size=medium, car le texte secondaire n'y tient pas.
 - Des cellules de size différentes sur une même ligne, car les lignes se décaleraient d'une colonne à l'autre.
 - Des colorScheme différents sur une même ligne.
+- showHeader=false sur une partie seulement des _TableColumn d'un Table, car les lignes ne s'aligneraient plus.
 - Modifier localement la taille, l'espacement ou les couleurs du Table, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 
 ## Contenu
@@ -88,6 +97,8 @@ Une _TableColumn sans en-tête. Dans quel cas : Non documenté.
 - Une _TableColumn porte un _TableHeaderCell ([_tableheadercell.json](_tableheadercell.json)), masquable avec showHeader. Elle reçoit dans son slot un _TableCell ([_tablecell.json](_tablecell.json)) par ligne.
 - Un _TableHeaderCell porte un libellé, et en option une Checkbox et un bouton de tri.
 - Un _TableCell porte, selon son type, un texte avec un texte secondaire facultatif, un nombre ou un composant.
+- Le _TableHeaderCell prend la même size que les _TableCell de sa colonne, pour que la hauteur de l'en-tête suive celle des lignes.
+- La largeur des colonnes : Non documenté.
 - Le nombre maximal de colonnes et de lignes : Non documenté.
 
 ## Rédaction
@@ -213,6 +224,7 @@ Ces noms désignent Table. Le seul nom à employer est Table.
 - **Tri.** Le bouton de tri du code n'a pas de nom accessible (`Th.tsx:36`), et son icône ne montre pas l'ordre du tri. Le composant ne pose pas `aria-sort`, mais `Table.Th` le transmet à son `<th>` (`Th.tsx:31`). L'ordre du tri n'est pas défini. En attendant : passer `aria-sort` à l'en-tête de la colonne triée, et signaler le reste.
 - **Checkbox de l'en-tête.** Son usage n'est pas défini. Le code la pose sans nom accessible, et la page ne peut ni la cocher ni la mettre en état intermédiaire (`Th.tsx:33`). La page d'exemple de Storybook s'en sert pour surligner une colonne, pas pour sélectionner des lignes. En attendant : signaler.
 - **Usages non définis.** Une mise en page en colonnes sans données à comparer, l'en-tête gris plutôt que bleu, et une colonne sans en-tête n'ont pas de règle. En attendant : signaler.
+- **Largeur des colonnes.** Aucune règle ne dit comment fixer la largeur des _TableColumn dans un Table. En attendant : signaler.
 - **Contenus non définis.** Le nombre maximal de colonnes et de lignes, le format des nombres, des montants et des dates, et le contenu d'une cellule sans donnée ne sont pas définis. En attendant : signaler.
 - **États du tableau.** Le rendu d'un tableau sans ligne, ou pendant le chargement des données, n'est pas défini. En attendant : signaler.
 - **Tableau plus large que l'écran.** Le défilement horizontal, ou l'adaptation des colonnes, n'est pas défini. En attendant : signaler.

@@ -33,6 +33,10 @@ Sur un écran de moins de 1024 px de large. La fenêtre prend toute la largeur d
 
 Une troisième action, moins importante que les deux autres, placée à leur gauche.
 
+### showPrimaryButton=false
+
+Le Button primary est masqué. Une Modal sans Button primary : Non documenté.
+
 ### _theme=client
 
 Dans cette variante, les Button sont en _theme=client. La croix reste ronde, comme dans le thème prospect, et la fenêtre garde l'arrondi et les marges du thème prospect.
@@ -171,8 +175,11 @@ Ces noms désignent Modal. Le seul nom à employer est Modal.
 - **1.0.0 - 30/11/26.** L'icône passe en color/gray/900, dans un rond color/azure/050, comme toute icône posée dans un rond de fond. Elle atteint 16,6:1 sur ce fond.
 - **1.0.0 - 01/12/26.** Le rond de l'icône et son icône sont un sous-composant, _IconCircle, partagé par la Modal et ContentItem. Il ne se modifie qu'à un seul endroit. Le designer choisit l'icône dans le panneau du _IconCircle, exposé dans celui du composant.
 
+- **1.0.0 - 01/12/26.** Le titre prend le style heading/h2, car le code donne à la fenêtre un titre de niveau 2 (`ModalCoreHeaderCommon.tsx:37`), qui devient un `<h2>` (`HeadingCommon.tsx:73`).
+
 ## Points ouverts
 
+- **Une Modal sans Button primary.** Aucune règle ne dit si une Modal peut s'afficher sans Button primary. En attendant : signaler.
 - **Thème client dans le code.** Le code du thème client a un arrondi de 8 px (`ModalLF.css:10`) et des marges plus serrées (`ModalLF.css:11`), alors que Figma garde ceux du thème prospect. En attendant : signaler.
 - **Trait en desktop.** Le code ne pose le trait au-dessus des Button que sur mobile (`ModalApollo.css:34`), alors que Figma l'affiche aussi en desktop. En attendant : signaler.
 - **Croix dans le code.** Le code dessine la croix avec un ClickIcon à fond bleu clair (`ModalCoreHeaderCommon.tsx:30`), alors que Figma prend un IconButton tertiary, sans fond. En attendant : signaler.

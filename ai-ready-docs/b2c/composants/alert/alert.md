@@ -90,6 +90,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent leur taille mob
 - Avec showPagination=true, la pagination et le lien restent sur la même ligne en desktop comme en mobile. Quand la place manque, le lien passe sous la pagination.
 - Un clic sur le lien mène vers l'action ou la page qu'il annonce.
 - L'ordre des messages quand il y en a plusieurs, et ce que devient un message résolu : Non documenté.
+- Dans une maquette, l'Alert se pose en Fill container, car elle prend la largeur de son conteneur dans le code (`MessageCommon.css:3`).
 
 ## Accessibilité
 

@@ -32,6 +32,10 @@ Quand la personne présentée a une photo. C'est la valeur par défaut.
 
 Pour une coordonnée ou une information courte, avec une icône de la librairie Figma Fondations Canopée.
 
+### showIcon=false
+
+En type=icon, le rond et son icône sont masqués.
+
 ### type=stick
 
 Pour une information liée à celle du dessus.
@@ -80,6 +84,7 @@ Quand l'information décrit un réglage que l'utilisateur active ou désactive.
 ## Comportement
 
 - Le ContentItem ne réagit pas au clic. Seuls ses Button et son Switch se cliquent.
+- Dans une maquette, le ContentItem se pose en Fill container, car il prend la largeur de son conteneur dans le code (`ContentItemMonoCommon.css:3`).
 
 ## Accessibilité
 

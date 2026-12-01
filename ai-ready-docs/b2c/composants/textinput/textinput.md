@@ -84,6 +84,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - Une icône ou une unité à droite, facultative.
 - Une aide, facultative : un FormHelperText neutre et sans icône, sous le champ.
 - Un message, obligatoire en tone=warning ou tone=error : un second FormHelperText, du même ton que le champ, sous l'aide.
+- L'aide et le message sont deux FormHelperText, et chacun se remplit par sa propriété message.
 
 ## Rédaction
 

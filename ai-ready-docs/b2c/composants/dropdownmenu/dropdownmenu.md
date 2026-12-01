@@ -59,6 +59,7 @@ Dans cette variante, les Button de children sont en _theme=client.
 - En mobile, le panneau reste affiché tant que le menu de l'en-tête est ouvert.
 - Un clic sur un _MenuItem mène vers sa page ou lance son action. Ce que devient le panneau ensuite : Non documenté.
 - La place du focus à l'ouverture et à la fermeture : Non documenté.
+- Dans une maquette, le DropdownMenu garde une largeur propre en desktop, 300 px, car le code fixe la largeur du panneau (`MenuBurgerAll.css:46`). En mobile, il se pose en Fill container, car le panneau prend la largeur du menu de l'en-tête (`MenuBurgerAll.css:17`).
 
 ## Accessibilité
 

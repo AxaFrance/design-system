@@ -80,6 +80,7 @@ Pour ouvrir un complément d'information sur la donnée.
 ## Comportement
 
 - Le ContentItemDuo ne réagit pas au clic. Seul son Link se clique.
+- Dans une maquette, le ContentItemDuo se pose en Fill container, car il prend la largeur de son conteneur dans le code (`ContentItemDuoCommon.css:9`).
 
 ## Accessibilité
 

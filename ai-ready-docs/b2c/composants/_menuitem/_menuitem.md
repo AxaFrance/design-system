@@ -54,6 +54,7 @@ La ligne n'affiche que son libellé et son chevron. Quand afficher l'icône : No
 
 - Un clic n'importe où sur la ligne mène vers sa page ou lance son action.
 - Le _MenuItem n'a pas d'état désactivé. Une entrée indisponible : Non documenté.
+- Dans une maquette, le _MenuItem se pose en Fill container, car il prend la largeur de son conteneur dans le code (`ClickItemCommon.css:4`).
 
 ## Accessibilité
 

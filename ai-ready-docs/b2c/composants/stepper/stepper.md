@@ -68,6 +68,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - Les barres des étapes passées sont pleines, et les suivantes sont vides. La page fait avancer la barre de l'étape en cours à mesure que l'utilisateur la remplit.
 - Quand l'étape change, les barres se remplissent ou se vident l'une après l'autre, avec une animation.
 - Le Stepper ne réagit ni au clic ni au clavier.
+- Dans une maquette, le Stepper se pose en Fill container, car il prend la largeur de son conteneur dans le code (`StepperCommon.css:4`).
 
 ## Accessibilité
 

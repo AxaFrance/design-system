@@ -75,6 +75,7 @@ Une propriété texte a pour valeur par défaut son propre nom, avec une majuscu
 ### Les éléments d'un composant
 
 - Quand un composant en contient un autre, les propriétés du composant contenu sont exposées dans le panneau de celui qui le contient. Elles gardent leur nom et ne sont pas recréées. Exemple : un champ contient un libellé, le texte du libellé se règle depuis le panneau du champ.
+- Depuis le panneau du parent, le designer règle les contenus d'une instance exposée (textes, icônes, booléens d'affichage) et les choix que sa fiche autorise. Il ne règle pas ce que le parent règle déjà, comme l'état, le ton, le breakpoint, la taille ou le thème de l'instance.
 - Une propriété qui ne règle qu'un élément porte le nom de cet élément en préfixe. Exemple : iconPlacement pour placer l'icon d'un titre.
 - Une liste d'éléments devient un slot, avec le nom du code, même quand Figma l'affiche aujourd'hui avec des booléens numérotés. Exemple : items pour les _Tab de Tabs, comme dans le code.
 - Quand le code ne reçoit qu'un nombre et construit lui-même les éléments, ce nombre devient une variante, avec le nom du code. Exemple : stepsCount pour les barres de LevelSelector. Quand Figma ne sait pas calculer les éléments affichés, ils passent quand même par un slot. Exemple : items de Pagination, que le code calcule à partir de `numberPages` et `currentPage`.

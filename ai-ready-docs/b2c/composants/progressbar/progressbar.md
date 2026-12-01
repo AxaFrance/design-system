@@ -54,6 +54,7 @@ Sur un écran de moins de 1024 px de large. Le pourcentage utilise la version mo
 - La barre n'avance pas seule : la page met à jour sa valeur à chaque progrès de la tâche.
 - À la fin, la barre atteint 100 %, puis la page affiche le résultat.
 - Si la tâche échoue, la barre s'arrête à sa valeur, et la page affiche un message d'erreur qui dit quoi faire.
+- Dans une maquette, la ProgressBar se pose en Fill container, car elle prend la largeur de son conteneur dans le code (`ProgressBarCommon.css:13`).
 
 ## Accessibilité
 
