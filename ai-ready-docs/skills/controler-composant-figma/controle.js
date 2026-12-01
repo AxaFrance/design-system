@@ -20,7 +20,7 @@ const ASSET = /^(icon|pictogram|logo|flag)\//;
 const ROLES = [
   { nom: /^mask$/, test: (n) => n.isMask === true, attendu: "un masque" },
   { nom: /^focus-ring$/, test: (n) => n.type === "FRAME" && n.layoutPositioning === "ABSOLUTE", attendu: "un cadre posé en absolu" },
-  // Un texte, ou l'instance d'un sous-composant qui porte ce texte, comme le message d'un Stepper, un _FormHelperText.
+  // Un texte, ou l'instance d'un sous-composant qui porte ce texte, comme le message d'un Stepper, un FormHelperText.
   {
     nom: /^(label|title|subtitle|description|caption|helper|message|value)$/,
     test: (n) => n.type === "TEXT" || (n.type === "INSTANCE" && !!n.findOne((x) => x.type === "TEXT")),

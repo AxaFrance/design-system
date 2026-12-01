@@ -16,8 +16,8 @@ L'Alert affiche un message court et important, sans interrompre ce que fait l'ut
 ### À ne pas utiliser pour
 
 - Un message qui concerne toute la page ou tout le service, comme une maintenance prévue : prendre Banner.
-- L'erreur d'un seul champ de formulaire : prendre le _FormHelperText d'erreur du champ.
-- Le résultat d'une action : prendre le _FormHelperText de l'élément concerné. Une action qui ne se rattache à aucun élément, comme une demande envoyée : Non documenté.
+- L'erreur d'un seul champ de formulaire : prendre le FormHelperText d'erreur du champ.
+- Le résultat d'une action : prendre le FormHelperText de l'élément concerné. Une action qui ne se rattache à aucun élément, comme une demande envoyée : Non documenté.
 - Une information qui demande une réponse avant de continuer : prendre Dialog pour une question courte à deux réponses, Modal sinon.
 
 ## Règles selon les propriétés
@@ -62,7 +62,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent leur taille mob
 ## Interdits
 
 - showPagination=true avec un seul message.
-- showPagination=true avec showActions=false : la pagination disparaît avec le pied de l'Alert. Voir les points ouverts.
+- showPagination=true avec showFooter=false : la pagination disparaît avec le pied de l'Alert. Voir les points ouverts.
 - Un Button à la place du lien, même si le code l'accepte. Voir les points ouverts.
 - Un ton qui ne correspond pas au message, comme tone=success pour annoncer une erreur.
 - Modifier localement la couleur, l'icône ou l'arrondi, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
@@ -175,7 +175,7 @@ const messages: MultiMessageItem[] = [
 | title | `title` |
 | description | `children` |
 | showTitle | Sans équivalent, `title` est omis |
-| showActions et le lien | `action`, qui accepte un Link ou un Button |
+| showFooter et le lien | `action`, qui accepte un Link ou un Button |
 | showPagination | Sans équivalent, MultiMessage affiche la pagination dès que `items` contient plus d'un message |
 | L'icône | Sans équivalent, le code la choisit selon `variant` |
 | La taille de l'icône, 24 px | `iconSize`, 24 par défaut, à ne pas changer |
@@ -198,7 +198,7 @@ Ces noms désignent Alert. Le seul nom à employer est Alert.
 - **1.0.0 - 23/11/26.** L'Alert n'a qu'un lien, comme le code n'accepte qu'une action, et comme Carbon le fait pour ses notifications. Le deuxième lien de l'ancienne Alert de Figma est retiré.
 - **1.0.0 - 23/11/26.** showPagination remplace l'ancienne Alert à plusieurs messages de Figma, qui est supprimée. La pagination reste en compteur, comme le code l'impose même en desktop.
 - **1.0.0 - 23/11/26.** En mobile, l'ancienne Alert à plusieurs messages de Figma plaçait le lien au-dessus de la pagination. L'Alert suit le code, avec la pagination d'abord et le lien à sa droite, ou en dessous quand la place manque.
-- **1.0.0 - 23/11/26.** showActions affiche ou masque tout le pied de l'Alert, avec le lien et la pagination. Figma ne replie pas un cadre dont tout le contenu est masqué.
+- **1.0.0 - 01/12/26.** showFooter affiche ou masque tout le pied de l'Alert, avec le lien et la pagination. Il remplace showActions, dont le nom laissait croire qu'il ne masquait que le lien. Le pied reste un seul calque, car Figma ne replie pas un cadre dont tout le contenu est masqué.
 - **1.0.0 - 23/11/26.** Toutes les variantes ont les mêmes calques. La pagination est masquée tant que showPagination=false.
 - **1.0.0 - 23/11/26.** L'Alert a une propriété breakpoint, avec une variante par largeur d'écran : breakpoint=1024 pour desktop et breakpoint=0 pour mobile. La valeur par défaut est breakpoint=1024.
 - **1.0.0 - 23/11/26.** Par défaut, le lien n'a pas d'icône, et son texte est « Label », comme celui de tout composant. L'icône icon/open-in-new reste à afficher pour un lien qui ouvre un nouvel onglet.
@@ -206,7 +206,7 @@ Ces noms désignent Alert. Le seul nom à employer est Alert.
 ## Points ouverts
 
 - **Deux actions.** Le code n'accepte qu'une action par message (`MessageCommon.tsx:24`). Un message qui aurait besoin de deux actions n'a pas de réponse. En attendant : signaler.
-- **Pagination sans lien.** Dans Figma, la pagination ne s'affiche qu'avec showActions=true. Le code permet plusieurs messages sans action (`MultiMessageFooter.tsx:36`). En attendant : signaler.
+- **Pagination sans lien.** Dans Figma, la pagination ne s'affiche qu'avec showFooter=true. Le code permet plusieurs messages sans action (`MultiMessageFooter.tsx:36`). En attendant : signaler.
 - **Compteur des messages.** Le compteur dit « Page 1 sur 3 » pour des messages, car MultiMessage reprend le texte de la Pagination (`PaginationCommon.tsx:68`). En attendant : signaler.
 - **Nom de la pagination.** Le code impose le nom « Pagination des messages » (`MultiMessageFooter.tsx:43`). Deux Alert à plusieurs messages sur un même écran ont une pagination du même nom. En attendant : signaler.
 - **Rôle dans le plugin Copilot.** Le plugin n'annonce aucun rôle hors tone=error et tone=warning (`06-message-feedback.md:39`). Le code pose `role="status"` (`Message.helpers.ts:10`). Le plugin ne documente pas MultiMessage. En attendant : le code fait foi.

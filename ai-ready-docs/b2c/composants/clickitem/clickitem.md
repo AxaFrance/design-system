@@ -38,9 +38,17 @@ Le ClickItem existe mais n'est pas disponible pour l'instant. Un texte à côté
 
 Le ClickItem a été choisi, et son contenu est en cours de chargement. Son IconButton passe en loading=true : un Spinner remplace la flèche dans le rond.
 
-### showAvatar=true
+### type=icon
+
+Le ClickItem affiche une icône à gauche. C'est la valeur par défaut.
+
+### type=picture
 
 Le ClickItem affiche une photo, dans un Avatar, à la place de l'icône. Elle sert à présenter une personne, comme le conseiller du client.
+
+### type=none
+
+Le ClickItem n'affiche rien à gauche.
 
 ### breakpoint=0
 
@@ -49,12 +57,11 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 ## Exemples
 
 - Contrat d'un client : title « Assurance Auto », subtitle « Volkswagen Golf, AB-123-CD », description « Échéance le 01/03/2027 », caption « 45 € par mois », un Tag « Actif » au ton success, une icône de Fondations.
-- Conseiller du client : showIcon=false, showAvatar=true, title « Jean Martin », subtitle « Votre conseiller », showDescription=false, showCaption=false, showTag=false.
+- Conseiller du client : type=picture, title « Jean Martin », subtitle « Votre conseiller », showDescription=false, showCaption=false, showTag=false.
 - Contrat en cours de chargement : loading=true, après le clic de l'utilisateur.
 
 ## Interdits
 
-- showIcon=true et showAvatar=true en même temps.
 - Un Button, un Link ou un autre élément interactif dans le ClickItem.
 - loading=true avec disabled=true.
 - Modifier localement la taille, l'espacement ou les couleurs du ClickItem, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
@@ -141,8 +148,8 @@ import accountBalance from "@material-symbols/svg-400/rounded/account_balance-fi
 | description | `textSecondary` |
 | caption | `textTertiary` |
 | Le Tag, affiché par showTag | `tagLabel` et `tagProps` |
-| icon, affichée par showIcon | `icon`, l'adresse du fichier SVG |
-| L'Avatar, affiché par showAvatar | `variant="agent"` et `basePictureProps`. Ce format n'affiche que title et subtitle |
+| icon, en type=icon | `icon`, l'adresse du fichier SVG |
+| L'Avatar, en type=picture | `variant="agent"` et `basePictureProps`. Ce format n'affiche que title et subtitle |
 | disabled=true | `state="disabled"` |
 | loading=true | `state="loading"` |
 | L'action | `onClick` |
@@ -159,8 +166,8 @@ Ces noms désignent ClickItem. Le seul nom à employer est ClickItem.
 ## Décisions
 
 - **1.0.0 - 25/11/26.** Le ClickItem ne garde que le grand format. Le petit format, une entrée de menu avec un chevron et un titre souligné au survol, est devenu _MenuItem, qui sert au DropdownMenu, car son rendu et son comportement sont trop différents.
-- **1.0.0 - 25/11/26.** L'ancien type agent disparaît. Une photo s'affiche avec showAvatar, à la place de l'icône, dans le même ClickItem.
-- **1.0.0 - 25/11/26.** L'icône et la photo passent par deux booléens, showIcon et showAvatar, et non par un slot, car l'élément de gauche n'a que ces deux contenus.
+- **1.0.0 - 25/11/26.** L'ancien type agent disparaît. Une photo s'affiche en type=picture, à la place de l'icône, dans le même ClickItem.
+- **1.0.0 - 01/12/26.** L'élément de gauche se choisit par une variante type, icon, picture ou none, comme dans ContentItem. Elle remplace les booléens showIcon et showAvatar, qui permettaient d'afficher les deux à la fois. Le calque de la photo s'appelle picture, comme dans ContentItem.
 - **1.0.0 - 25/11/26.** La flèche est un IconButton secondary, avec l'icône icon/arrow-forward. Il remplace l'ancien ClickIcon de Figma, archivé. Dans le code, ce rond n'est qu'un décor, car tout le ClickItem est le bouton.
 - **1.0.0 - 25/11/26.** D'habitude, quand un composant est cliquable en entier, lui seul prend le hover et le focus, et le composant qu'il contient ne change pas. Le ClickItem fait exception : son IconButton passe en state=hover au survol, et le garde au focus. Le ClickItem n'a pas d'état press.
 - **1.0.0 - 25/11/26.** En chargement, l'IconButton passe en loading=true, au lieu d'un Spinner posé à part, pour garder le même rond dans tous les états.

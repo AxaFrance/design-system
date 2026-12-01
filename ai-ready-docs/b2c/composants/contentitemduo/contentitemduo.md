@@ -45,7 +45,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 Pour un message sur cette donnée, comme le résultat d'une action ou un point d'attention.
 
-### showButton=true
+### showMoreButton=true
 
 Pour ouvrir un complément d'information sur la donnée.
 
@@ -54,20 +54,20 @@ Pour ouvrir un complément d'information sur la donnée.
 - Numéro de contrat : orientation=horizontal, label « Numéro de contrat », value « AB-123-CD ».
 - Adresse : orientation=vertical, label « Adresse », value « 15 rue de la Paix, 75001 Paris ».
 - Récapitulatif dans un panneau étroit : size=small, label « Date d'effet », value « 01/03/2027 ».
-- Donnée à vérifier : showMessage=true, avec un _FormHelperText au ton warning.
-- Date d'effet expliquée : showButton=true, label « Date d'effet », value « 01/03/2027 ».
+- Donnée à vérifier : showMessage=true, avec un FormHelperText au ton warning.
+- Date d'effet expliquée : showMoreButton=true, label « Date d'effet », value « 01/03/2027 ».
 
 ## Interdits
 
 - size=small avec orientation=vertical.
-- Un autre composant qu'un Link pour l'action, ou un autre message qu'un _FormHelperText.
-- Un _FormHelperText au ton neutral, car le code ne propose pas ce ton ici.
+- Un autre composant qu'un Link pour l'action, ou un autre message qu'un FormHelperText.
+- Un FormHelperText au ton neutral, car le code ne propose pas ce ton ici.
 - Modifier localement la taille, l'espacement ou les couleurs du ContentItemDuo, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 
 ## Contenu
 
 - Un libellé et une valeur, tous deux obligatoires.
-- Un _FormHelperText sous la valeur, facultatif.
+- Un FormHelperText sous la valeur, facultatif.
 - Un Link « En savoir plus », facultatif.
 
 ## Rédaction
@@ -83,7 +83,7 @@ Pour ouvrir un complément d'information sur la donnée.
 
 ## Accessibilité
 
-Un élément `<div>`, placé dans un `<dl>` avec les autres ContentItemDuo. Le libellé est dans un `<dt>`, la valeur et le _FormHelperText dans un `<dd>`, et le Link est un `<button>`.
+Un élément `<div>`, placé dans un `<dl>` avec les autres ContentItemDuo. Le libellé est dans un `<dt>`, la valeur et le FormHelperText dans un `<dd>`, et le Link est un `<button>`.
 
 - Le lecteur d'écran lit le libellé, puis la valeur.
 - Le ContentItemDuo ne reçoit pas le focus. La touche Tab atteint seulement son Link.
@@ -129,9 +129,9 @@ Exemple :
 | value | `value` |
 | orientation | `position` |
 | size | `size` |
-| Le _FormHelperText, affiché par showMessage | `message` et `messageType` |
-| Le Link, affiché par showButton | `buttonText` et `onButtonClick`, tous deux nécessaires. Le code affiche un Button en `variant="ghost"` |
-| Le ton du _FormHelperText | `messageType`, error par défaut, sans valeur neutre |
+| Le FormHelperText, affiché par showMessage | `message` et `messageType` |
+| Le Link, affiché par showMoreButton | `buttonText` et `onButtonClick`, tous deux nécessaires. Le code affiche un Button en `variant="ghost"` |
+| Le ton du FormHelperText | `messageType`, error par défaut, sans valeur neutre |
 | breakpoint | Sans équivalent. Le code agrandit les textes à partir de 1024 px (`ContentItemDuoCommon.css:45`), sauf en size=small (`ContentItemDuoCommon.css:63`) |
 
 Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. Sans équivalent dans Figma : `className`.
@@ -148,8 +148,9 @@ Ces noms désignent ContentItemDuo. Le seul nom à employer est ContentItemDuo.
 - **1.0.0 - 27/11/26.** ContentItemDuo reste à part de ContentItem et de _TableMobileCardRow, car leurs propriétés diffèrent. ContentItemDuo a un message et un Link. ContentItem a une photo, une icône ou un trait vertical, et _TableMobileCardRow un fond bleu et un trait de séparation.
 - **1.0.0 - 27/11/26.** Les booléens showLabel et showValue disparaissent, car le code exige le libellé et la valeur.
 - **1.0.0 - 27/11/26.** size=small n'existe qu'en orientation=horizontal, comme dans le code. L'ancienne variante mobile verticale, notée small, devient size=large, sans changer de rendu.
-- **1.0.0 - 27/11/26.** Le bouton « En savoir plus » devient un Link small, rendu en `<button>` dans le code, comme l'action « En savoir plus » de _FormLabel. Il n'a pas d'icône pour le moment.
+- **1.0.0 - 27/11/26.** Le bouton « En savoir plus » devient un Link small, rendu en `<button>` dans le code, comme l'action « En savoir plus » de FormLabel. Il n'a pas d'icône pour le moment.
 - **1.0.0 - 27/11/26.** ContentItemDuo n'a pas de propriété _theme, car le code a le même rendu dans les deux thèmes, sous réserve de validation par les développeurs de Canopée.
+- **1.0.0 - 01/12/26.** Le booléen du Link s'appelle showMoreButton, et son calque more-button, comme dans FormLabel, car les deux affichent le même lien « En savoir plus ».
 
 ## Points ouverts
 
@@ -157,7 +158,7 @@ Ces noms désignent ContentItemDuo. Le seul nom à employer est ContentItemDuo.
 - **Link hors du `<dt>` et du `<dd>`.** Le code place le bouton directement dans le `<div>` (`ContentItemDuoCommon.tsx:59`), ce que le HTML n'autorise pas dans un `<dl>`. En attendant : signaler.
 - **Nom du Link dans le code.** Le code ne transmet au bouton que son texte et son action (`ContentItemDuoCommon.tsx:60`). Aucun attribut ne peut compléter « En savoir plus » pour un lecteur d'écran. En attendant : signaler.
 - **Couleurs dans le code.** Le code affiche le libellé dans un gris plus foncé que Figma, et la valeur dans un gris plus clair (`ContentItemDuoApollo.css:5`). Les deux restent au-dessus de 4,5:1. En attendant : signaler.
-- **Message aligné à droite.** En size=small, le _FormHelperText est aligné à droite par une surcharge de mise en page dans Figma, faute de propriété pour l'aligner. En attendant : rien ne change à l'usage, le code aligne aussi le message à droite.
+- **Message aligné à droite.** En size=small, le FormHelperText est aligné à droite par une surcharge de mise en page dans Figma, faute de propriété pour l'aligner. En attendant : rien ne change à l'usage, le code aligne aussi le message à droite.
 - **Plugin Copilot.** Sa page ContentItemDuo présente le bouton comme une action « Modifier ». Son exemple associe aussi position="vertical" et size="small", ce que le code refuse (`ContentItemDuoCommon.tsx:11`). En attendant : la fiche fait foi, et signaler.
 - **Contenus non définis.** Le format des montants et des dates, la longueur maximale des textes, ce qu'ouvre « En savoir plus » et l'espace entre deux ContentItemDuo ne sont pas définis. En attendant : signaler.
 - **Propriété _theme à valider.** Les développeurs de Canopée n'ont pas encore validé l'absence de _theme. En attendant : signaler.

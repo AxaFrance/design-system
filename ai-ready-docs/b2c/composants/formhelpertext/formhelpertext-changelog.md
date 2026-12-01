@@ -1,4 +1,4 @@
-# Changelog de _FormHelperText
+# Changelog de FormHelperText
 
 ## 1.0.0 - 17/11/26
 

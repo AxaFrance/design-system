@@ -72,15 +72,15 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Contenu
 
-- Un libellé, un _FormLabel, obligatoire sauf dans le cas de showLabel=false.
+- Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
 - Un indicatif à gauche, facultatif. Il montre le drapeau du pays (propriété flag), le code du pays (propriété code) et une flèche qui ouvre la liste des pays.
 - Un champ pour le numéro, avec un placeholder facultatif que la valeur saisie remplace.
-- Une aide, facultative : un _FormHelperText neutre et sans icône, sous le champ.
-- Un message, obligatoire en tone=warning ou tone=error : un second _FormHelperText, du même ton que le champ, sous l'aide.
+- Une aide, facultative : un FormHelperText neutre et sans icône, sous le champ.
+- Un message, obligatoire en tone=warning ou tone=error : un second FormHelperText, du même ton que le champ, sous l'aide.
 
 ## Rédaction
 
-- **Libellé.** Il suit les règles de rédaction de _FormLabel.
+- **Libellé.** Il suit les règles de rédaction de FormLabel.
 - **Placeholder.** Un exemple du format attendu, comme « 06 12 34 56 78 ». Une consigne dont l'utilisateur a besoin pendant la saisie va dans l'aide, car le placeholder disparaît dès le premier chiffre.
 - **Aide.** Les consignes indispensables, comme le type de numéro attendu.
 - **Message.** En tone=error, comment corriger la saisie, avec un verbe à l'impératif. Exemple : « Saisissez un numéro de téléphone valide, comme 06 12 34 56 78. » En tone=warning, pourquoi le numéro mérite l'attention.
@@ -161,7 +161,7 @@ const [phone, setPhone] = useState("");
 | Figma | Code |
 |---|---|
 | PhoneInput | `InputPhone` |
-| Le libellé, un _FormLabel réglable depuis le PhoneInput | `label`, `description`, `required`, `moreButtonLabel` et `sideButtonLabel` |
+| Le libellé, un FormLabel réglable depuis le PhoneInput | `label`, `description`, `required`, `moreButtonLabel` et `sideButtonLabel` |
 | showLabel=false | `label=""`, car `label` est obligatoire dans le code, et `aria-labelledby` sur le champ |
 | showSelect | `showSelect`, sans lequel le code n'affiche pas l'indicatif |
 | code et flag | `defaultCountry`, parmi les `countryCodeOptions`, chacune avec un `code` et un `flag` |
@@ -182,11 +182,11 @@ Ces noms désignent PhoneInput. Le seul nom à employer est PhoneInput.
 
 ## Décisions
 
-- **1.0.0 - 19/11/26.** Le PhoneInput reprend les choix du TextInput pour le champ du numéro, sans l'icône ni le chargement : mêmes états, mêmes couleurs, même libellé, même aide et même message. La propriété editable disparaît : un numéro bloqué est un champ en disabled=true, et l'action « Modifier » vient du _FormLabel inclus.
+- **1.0.0 - 19/11/26.** Le PhoneInput reprend les choix du TextInput pour le champ du numéro, sans l'icône ni le chargement : mêmes états, mêmes couleurs, même libellé, même aide et même message. La propriété editable disparaît : un numéro bloqué est un champ en disabled=true, et l'action « Modifier » vient du FormLabel inclus.
 - **1.0.0 - 19/11/26.** Les états suivent les principes d'interaction du pattern Contour, sur le champ du numéro. Au hover, la bordure passe à 2 px sans changer de couleur, et au focus en color/blue/400, 2 px. Une valeur saisie passe en color/gray/900 sans toucher à la bordure. L'ancienne version et le code mettent du bleu foncé au hover, au focus et en filled=true.
 - **1.0.0 - 19/11/26.** L'indicatif reste toujours rempli, avec son code et sa flèche en color/gray/900.
 - **1.0.0 - 19/11/26.** Le drapeau et la flèche viennent de Fondations Canopée, à la taille icon/size/small. Les propriétés flag et code règlent le pays, comme `defaultCountry` dans le code.
-- **1.0.0 - 19/11/26.** L'aide et le message sont deux _FormHelperText inclus dans le PhoneInput et réglables depuis lui, comme `helper` et `message` dans le code.
+- **1.0.0 - 19/11/26.** L'aide et le message sont deux FormHelperText inclus dans le PhoneInput et réglables depuis lui, comme `helper` et `message` dans le code.
 - **1.0.0 - 19/11/26.** En disabled=true, l'indicatif et le champ passent en gris. Le libellé et l'aide restent lisibles, car un champ désactivé montre aussi un numéro bloqué.
 - **1.0.0 - 19/11/26.** Le PhoneInput a 40 variantes : toutes les combinaisons de state, filled et tone, et deux variantes en disabled=true, pour chaque breakpoint.
 - **1.0.0 - 19/11/26.** Dans Figma, les thèmes prospect et client partagent un seul PhoneInput, celui du thème prospect, avec un arrondi de 8 px. Celui du thème client n'en différait que par son arrondi de 4 px.

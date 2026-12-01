@@ -12,7 +12,7 @@ Le Link est un texte cliquable qui mène vers une autre page, un autre endroit d
 
 - Mener vers une autre page, un autre endroit de la page ou une ressource, comme un document à télécharger.
 - Proposer un autre chemin quand l'utilisateur est bloqué. Exemple : « Trouver le numéro Siret » sous le champ Siret.
-- Une action secondaire, posée à côté du texte qu'elle complète, comme « En savoir plus », « Modifier » ou « Voir plus ». Exemples : les actions d'un _FormLabel, d'un Banner ou d'un ContentItemDuo. Dans le code, le Link se rend alors en `<button>`, avec `as="button"`.
+- Une action secondaire, posée à côté du texte qu'elle complète, comme « En savoir plus », « Modifier » ou « Voir plus ». Exemples : les actions d'un FormLabel, d'un Banner ou d'un ContentItemDuo. Dans le code, le Link se rend alors en `<button>`, avec `as="button"`.
 
 ### À ne pas utiliser pour
 
@@ -35,7 +35,7 @@ La taille par défaut, pour la plupart des Link.
 
 ### size=small
 
-Un Link placé dans un composant compact, à côté d'un texte plus petit. Exemple : les actions « Modifier » et « En savoir plus » de _FormLabel, ou « Voir plus » d'un Banner.
+Un Link placé dans un composant compact, à côté d'un texte plus petit. Exemple : les actions « Modifier » et « En savoir plus » de FormLabel, ou « Voir plus » d'un Banner.
 
 ### breakpoint=0
 
@@ -47,7 +47,7 @@ Pour un Link qui ouvre sa destination dans un nouvel onglet, avec l'icône icon/
 
 ### showLeftIcon=true
 
-Pour l'action « En savoir plus » d'un _FormLabel, avec l'icône icon/info-outline. Les autres usages : Non documenté.
+Pour l'action « En savoir plus » d'un FormLabel, avec l'icône icon/info-outline. Les autres usages : Non documenté.
 
 ## Exemples
 
@@ -74,7 +74,7 @@ Le libellé se construit d'une de ces façons :
 
 - Un verbe d'action et le sujet de la destination. Exemple : « Consulter la FAQ ».
 - Le nom complet d'un document, puis son sigle entre parenthèses.
-- Un verbe à l'infinitif seul, quand le Link mène vers la page où l'utilisateur modifie un élément. Exemple : « Modifier ». Une modification sur place passe par un Button, sauf une action secondaire posée à côté du texte qu'elle complète, comme « Modifier » dans un _FormLabel, qui reste un Link.
+- Un verbe à l'infinitif seul, quand le Link mène vers la page où l'utilisateur modifie un élément. Exemple : « Modifier ». Une modification sur place passe par un Button, sauf une action secondaire posée à côté du texte qu'elle complète, comme « Modifier » dans un FormLabel, qui reste un Link.
 - « En savoir plus » seul, quand sa place dans l'interface dit le sujet.
 - Une adresse e-mail seule, dans une phrase ou sous un titre qui dit l'action.
 
@@ -149,13 +149,13 @@ Ces noms désignent Link. Le seul nom à employer est Link.
 - **1.0.0 - 10/11/26.** Le libellé garde la même graisse, semibold, dans toutes les variantes, parce que Figma ne laisse pas non plus la graisse d'un texte relié à une propriété changer d'une variante à l'autre. Il est en label/1/semibold en size=medium, et en label/2/semibold en size=small.
 - **1.0.0 - 10/11/26.** Les icônes viennent de la librairie Fondations Canopée, comme tous les assets. Elles prennent la taille icon/size/small en size=medium, et icon/size/extra-small en size=small.
 - **1.0.0 - 10/11/26.** La hauteur du Link suit son contenu, comme dans le code. Sans icône, il mesure l'interligne de son style de texte.
-- **1.0.0 - 17/11/26.** Link a deux tailles : size=medium, la valeur par défaut, et size=small, avec un texte et des icônes plus petits, pour les actions de _FormLabel.
-- **1.0.0 - 17/11/26.** Les actions « Modifier » et « En savoir plus » de _FormLabel passent par Link, rendu en `<button>` dans le code. Sans marge, elles s'alignent sur le libellé, comme le recommandent Primer, Atlassian et Polaris pour une action placée dans du texte.
+- **1.0.0 - 17/11/26.** Link a deux tailles : size=medium, la valeur par défaut, et size=small, avec un texte et des icônes plus petits, pour les actions de FormLabel.
+- **1.0.0 - 17/11/26.** Les actions « Modifier » et « En savoir plus » de FormLabel passent par Link, rendu en `<button>` dans le code. Sans marge, elles s'alignent sur le libellé, comme le recommandent Primer, Atlassian et Polaris pour une action placée dans du texte.
 - **1.0.0 - 17/11/26.** Le texte, le soulignement et l'icône du Link prennent la couleur réservée aux éléments interactifs, color/blue/600, au lieu du color/blue/700 de la marque. En colorScheme=inverse, ils restent en color/white.
 - **1.0.0 - 17/11/26.** Une navigation qui doit avoir l'apparence d'un bouton passe par Button dans la maquette, et par un Link en variante `button-primary`, `button-secondary`… dans le code, pour rester un lien. MUI et Polaris font de même, avec un bouton qui accepte une adresse.
-- **1.0.0 - 24/11/26.** « Voir plus » et « Voir moins » d'un Banner passent aussi par un Link small, rendu en `<button>` dans le code, comme les actions de _FormLabel.
+- **1.0.0 - 24/11/26.** « Voir plus » et « Voir moins » d'un Banner passent aussi par un Link small, rendu en `<button>` dans le code, comme les actions de FormLabel.
 - **1.0.0 - 25/11/26.** Le texte, le soulignement et l'icône du Link reprennent color/blue/700, la couleur de la marque, déjà utilisée par le code. Cette décision remplace celle du 17/11/26.
-- **1.0.0 - 27/11/26.** Un Link peut déclencher une action secondaire, posée à côté du texte qu'elle complète, et non plus seulement dans _FormLabel et Banner. Le « En savoir plus » de ContentItemDuo en est un exemple. Une action principale reste un Button.
+- **1.0.0 - 27/11/26.** Un Link peut déclencher une action secondaire, posée à côté du texte qu'elle complète, et non plus seulement dans FormLabel et Banner. Le « En savoir plus » de ContentItemDuo en est un exemple. Une action principale reste un Button.
 
 ## Points ouverts
 
@@ -165,7 +165,7 @@ Ces noms désignent Link. Le seul nom à employer est Link.
 - **Focus en inverse.** En colorScheme=inverse, l'anneau de focus color/blue/400 atteint 2,19:1 sur un fond color/blue/700, sous les 3:1 demandés par les principes d'interaction. En attendant : signaler.
 - **Fenêtre modale.** Dans l'ancienne documentation du B2C, un Link comme « En savoir plus » ouvre une fenêtre modale. Le plugin Copilot réserve Button à l'ouverture d'une fenêtre modale. Rien ne dit encore si une action secondaire en Link peut ouvrir une fenêtre modale. En attendant : signaler.
 - **Taille small dans le code.** Le code n'a qu'une taille de Link (`LinkCommon.css:8`). En attendant : signaler.
-- **Icônes.** Aucune source ne dit quand utiliser l'icône de gauche hors d'un _FormLabel, ni une autre icône que icon/open-in-new à droite. En attendant : signaler.
+- **Icônes.** Aucune source ne dit quand utiliser l'icône de gauche hors d'un FormLabel, ni une autre icône que icon/open-in-new à droite. En attendant : signaler.
 - **Nouvel onglet.** L'icône open_in_new du code n'a pas de texte alternatif : un lecteur d'écran n'annonce pas l'ouverture dans un nouvel onglet. En attendant : signaler.
 - **Libellé peu explicite.** L'ancienne documentation propose l'attribut `title` pour le compléter, alors que `title` n'est pas lu de façon fiable. En attendant : signaler.
 

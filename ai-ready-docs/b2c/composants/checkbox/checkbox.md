@@ -30,7 +30,7 @@ L'option est cochée. Dans un groupe, chaque Checkbox se coche indépendamment d
 
 ### tone=error
 
-Après l'envoi du formulaire, une Checkbox obligatoire n'est pas cochée, ou aucune option d'un groupe obligatoire ne l'est. La Checkbox, ou toutes les Checkbox du groupe, passent en tone=error. Un seul _FormHelperText tone=error, sous la Checkbox ou sous le groupe, dit quoi faire. Dès qu'une option est cochée, la Checkbox ou le groupe repasse en tone=neutral.
+Après l'envoi du formulaire, une Checkbox obligatoire n'est pas cochée, ou aucune option d'un groupe obligatoire ne l'est. La Checkbox, ou toutes les Checkbox du groupe, passent en tone=error. Un seul FormHelperText tone=error, sous la Checkbox ou sous le groupe, dit quoi faire. Dès qu'une option est cochée, la Checkbox ou le groupe repasse en tone=neutral.
 
 ### tone=warning
 
@@ -51,7 +51,7 @@ Sur un écran de moins de 1024 px de large. Le libellé utilise la version mobil
 ## Exemples
 
 - Conditions à accepter avant l'envoi : une Checkbox seule, label « J'accepte les conditions générales », checked=false au départ.
-- Conditions non acceptées, après l'envoi du formulaire : tone=error, avec le _FormHelperText tone=error « Acceptez les conditions générales pour continuer. » sous la Checkbox.
+- Conditions non acceptées, après l'envoi du formulaire : tone=error, avec le FormHelperText tone=error « Acceptez les conditions générales pour continuer. » sous la Checkbox.
 - Garanties à ajouter : un groupe de Checkbox, labels « Bris de glace », « Assistance 0 km », « Véhicule de remplacement ».
 - Garantie indisponible pour ce contrat : disabled=true, label « Véhicule de remplacement », avec un texte qui dit pourquoi.
 - Ligne de tableau dont le titre nomme déjà l'option : showLabel=false, dans une cellule de tableau.
@@ -151,7 +151,7 @@ Ces noms désignent Checkbox. Le seul nom à employer est Checkbox.
 - **1.0.0 - 18/11/26.** La Checkbox a une propriété disabled, absente du code, pour qu'une option indisponible reste visible.
 - **1.0.0 - 18/11/26.** tone=error et tone=warning n'existent qu'en checked=false. Une Checkbox ou un groupe en erreur n'a aucune option cochée.
 - **1.0.0 - 18/11/26.** La Checkbox porte son libellé, à droite, comme `CheckboxText` dans le code. showLabel=false masque ce libellé quand un autre texte visible nomme déjà l'option, comme dans FormCard. La case seule n'est plus un composant à part.
-- **1.0.0 - 18/11/26.** Le message d'erreur ne fait pas partie de la Checkbox. Un _FormHelperText se pose sous la Checkbox ou sous le groupe, pour qu'un groupe n'ait qu'un seul message.
+- **1.0.0 - 18/11/26.** Le message d'erreur ne fait pas partie de la Checkbox. Un FormHelperText se pose sous la Checkbox ou sous le groupe, pour qu'un groupe n'ait qu'un seul message.
 - **1.0.0 - 18/11/26.** Une Checkbox de consentement n'est jamais cochée au départ : le RGPD ne reconnaît pas une case précochée comme un consentement (considérant 32).
 - **1.0.0 - 25/11/26.** En checked=true, la case reprend color/blue/700, la couleur de la marque, comme tous les éléments interactifs. Cette décision remplace la couleur choisie le 18/11/26.
 
@@ -169,7 +169,7 @@ Ces noms désignent Checkbox. Le seul nom à employer est Checkbox.
 - **Groupe de Checkbox.** Aucun composant ne regroupe des Checkbox avec un titre. Le Fieldset du code est une carte avec un titre, pas un groupe d'options. En attendant : écrire le `<fieldset>` et sa `<legend>` à la main.
 - **Nombre d'options imposé.** Quand un groupe demande un nombre minimal ou maximal d'options, la fiche ne dit pas comment signaler l'erreur, car une Checkbox cochée ne peut pas passer en tone=error. En attendant : signaler.
 - **Contraste au hover.** Au hover, le contour color/gray/500 atteint 2,57:1 sur le halo color/blue/100, sous les 3:1 du WCAG. En attendant : signaler.
-- **Message sous la Checkbox ou le groupe.** Le _FormHelperText n'est pas publié dans la librairie Figma, comme tout sous-composant. Le designer ne peut donc pas le poser seul sous une Checkbox ou un groupe. En attendant : signaler.
+- **Message sous la Checkbox ou le groupe.** Le FormHelperText n'est pas publié dans la librairie Figma, comme tout sous-composant. Le designer ne peut donc pas le poser seul sous une Checkbox ou un groupe. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

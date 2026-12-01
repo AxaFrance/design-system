@@ -79,15 +79,15 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Contenu
 
-- Un libellé, un _FormLabel, obligatoire sauf dans le cas de showLabel=false.
+- Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
 - Un placeholder, facultatif, que la valeur saisie remplace.
 - Une icône ou une unité à droite, facultative.
-- Une aide, facultative : un _FormHelperText neutre et sans icône, sous le champ.
-- Un message, obligatoire en tone=warning ou tone=error : un second _FormHelperText, du même ton que le champ, sous l'aide.
+- Une aide, facultative : un FormHelperText neutre et sans icône, sous le champ.
+- Un message, obligatoire en tone=warning ou tone=error : un second FormHelperText, du même ton que le champ, sous l'aide.
 
 ## Rédaction
 
-- **Libellé.** Il suit les règles de rédaction de _FormLabel.
+- **Libellé.** Il suit les règles de rédaction de FormLabel.
 - **Placeholder.** Une consigne courte, comme « Saisissez votre numéro de contrat », ou un exemple du format attendu, comme « Exemple : nom@domaine.fr ». Une consigne dont l'utilisateur a besoin pendant la saisie va dans l'aide, car le placeholder disparaît dès le premier caractère.
 - **Aide.** Les consignes indispensables pour remplir le champ, comme le nombre de caractères attendu.
 - **Message.** En tone=error, comment corriger la saisie, avec un verbe à l'impératif. Exemple : « Saisissez une adresse e-mail valide, comme nom@domaine.fr. » En tone=warning, pourquoi la valeur mérite l'attention.
@@ -154,7 +154,7 @@ Exemple :
 | Figma | Code |
 |---|---|
 | TextInput | `InputText` |
-| Le libellé, un _FormLabel réglable depuis le TextInput | `label`, `description`, `required`, `moreButtonLabel` et `sideButtonLabel` |
+| Le libellé, un FormLabel réglable depuis le TextInput | `label`, `description`, `required`, `moreButtonLabel` et `sideButtonLabel` |
 | showLabel=false | `label` absent, et `aria-labelledby` sur le champ |
 | L'aide, affichée par showHelper | `helper` |
 | Le message et tone | `message` et `messageType` |
@@ -175,10 +175,10 @@ Ces noms désignent TextInput. Le seul nom à employer est TextInput.
 
 ## Décisions
 
-- **1.0.0 - 18/11/26.** La propriété editable disparaît. L'action « Modifier » vient du _FormLabel inclus dans le TextInput, dont les propriétés se règlent depuis le TextInput, comme dans le code. Une valeur bloquée est un champ en disabled=true, et la saisie en cours un champ en state=focus et filled=true.
+- **1.0.0 - 18/11/26.** La propriété editable disparaît. L'action « Modifier » vient du FormLabel inclus dans le TextInput, dont les propriétés se règlent depuis le TextInput, comme dans le code. Une valeur bloquée est un champ en disabled=true, et la saisie en cours un champ en state=focus et filled=true.
 - **1.0.0 - 18/11/26.** Les états suivent les principes d'interaction du pattern Contour. Au hover, la bordure passe à 2 px sans changer de couleur, et au focus en color/blue/400, 2 px. Une valeur saisie passe en color/gray/900 sans toucher à la bordure. L'ancienne version et le code mettent du bleu foncé au hover, au focus et en filled=true.
 - **1.0.0 - 18/11/26.** En tone=warning et tone=error, la bordure prend la couleur du ton, en 1 px au repos et en 2 px au hover, comme en tone=neutral. Le message porte le sens, en plus de la couleur.
-- **1.0.0 - 18/11/26.** L'aide et le message sont deux _FormHelperText inclus dans le TextInput et réglables depuis lui, comme `helper` et `message` dans le code. Une consigne et une erreur peuvent ainsi s'afficher ensemble.
+- **1.0.0 - 18/11/26.** L'aide et le message sont deux FormHelperText inclus dans le TextInput et réglables depuis lui, comme `helper` et `message` dans le code. Une consigne et une erreur peuvent ainsi s'afficher ensemble.
 - **1.0.0 - 18/11/26.** En disabled=true, seul le champ passe en gris. Le libellé et l'aide restent lisibles, car un champ désactivé montre aussi une valeur bloquée.
 - **1.0.0 - 18/11/26.** L'icône est un asset de Fondations Canopée, masquée par défaut. Elle correspond à l'emplacement `unit` du code.
 - **1.0.0 - 18/11/26.** loading=true affiche un Spinner small à droite de la valeur, à la place de l'icône.

@@ -1,10 +1,10 @@
-# _FormLabel 1.0.0
+# FormLabel 1.0.0
 
 Utilise des design tokens qui ne sont pas encore dans une version publiée de Canopée.
 
 ## Description
 
-Le _FormLabel est le libellé d'un champ de formulaire, qui dit à l'utilisateur ce qu'il doit renseigner. Une description peut préciser la demande, et deux actions servent à modifier la valeur ou à en savoir plus.
+Le FormLabel est le libellé d'un champ de formulaire, qui dit à l'utilisateur ce qu'il doit renseigner. Une description peut préciser la demande, et deux actions servent à modifier la valeur ou à en savoir plus.
 
 ## Quand l'utiliser
 
@@ -15,8 +15,8 @@ Le _FormLabel est le libellé d'un champ de formulaire, qui dit à l'utilisateur
 
 ### À ne pas utiliser pour
 
-- Ajouter un libellé au-dessus d'un champ de Canopée : le champ a déjà son _FormLabel.
-- L'aide ou le message sous un champ : prendre _FormHelperText.
+- Ajouter un libellé au-dessus d'un champ de Canopée : le champ a déjà son FormLabel.
+- L'aide ou le message sous un champ : prendre FormHelperText.
 - Un titre de page ou de section : prendre Heading.
 
 ## Règles selon les propriétés
@@ -56,7 +56,7 @@ Sur un écran de moins de 1024 px de large. Le libellé et la description utilis
 ## Interdits
 
 - Masquer le libellé en dehors de la propriété showLabel du composant qui le contient, ou le remplacer par un placeholder ou une icône.
-- Modifier localement la taille, l'espacement ou les couleurs du _FormLabel, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
+- Modifier localement la taille, l'espacement ou les couleurs du FormLabel, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 
 ## Contenu
 
@@ -93,7 +93,7 @@ Code source : [dossier ItemLabel sur GitHub](https://github.com/AxaFrance/design
 
 Détail de l'implémentation : [page ItemLabel du plugin Copilot](https://github.com/AxaFrance/design-system/blob/main/plugins/canopee-prospect-client/skills/canopee-prospect-client/references/04-form-misc.md#itemlabel).
 
-Cette fiche sur GitHub : [_formlabel.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/_formlabel/_formlabel.md).
+Cette fiche sur GitHub : [formlabel.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/formlabel/formlabel.md).
 
 Import, selon le thème :
 
@@ -122,7 +122,7 @@ import { InputText } from "@axa-fr/canopee-react/prospect";
 
 | Figma | Code |
 |---|---|
-| _FormLabel | `ItemLabel` |
+| FormLabel | `ItemLabel` |
 | label | `children`, ou `label` dans un champ |
 | description, affichée par showDescription | `description` |
 | required | `required` |
@@ -136,17 +136,18 @@ Dans le code, une action s'affiche dès que son texte est renseigné, et le comp
 
 Item Label, Item_Label, intitulé de champ.
 
-Ces noms désignent _FormLabel. Le seul nom à employer est _FormLabel.
+Ces noms désignent FormLabel. Le seul nom à employer est FormLabel.
 
 ## Décisions
 
 - **1.0.0 - 02/11/26.** Les actions « Modifier » et « En savoir plus » passent par un Button tertiary small, et non par l'ancien ButtonGhost.
-- **1.0.0 - 16/11/26.** Dans Figma, les thèmes prospect et client partagent un seul _FormLabel, celui du thème prospect, car leurs deux versions ne différaient que par le thème des actions.
+- **1.0.0 - 16/11/26.** Dans Figma, les thèmes prospect et client partagent un seul FormLabel, celui du thème prospect, car leurs deux versions ne différaient que par le thème des actions.
 - **1.0.0 - 16/11/26.** showSideButton est un booléen, et non une variante. Les deux actions peuvent s'afficher ensemble, comme dans le code.
 - **1.0.0 - 16/11/26.** Dans Figma, « Modifier » est centré en hauteur à côté du libellé et de la description, dans tous les cas.
 - **1.0.0 - 17/11/26.** Les actions « Modifier » et « En savoir plus » passent par un Link small, rendu en `<button>` dans le code. Sans marge, elles s'alignent sur le libellé et gardent la hauteur du texte. Cette décision remplace celle du 02/11/26, qui les faisait passer par Button.
 - **1.0.0 - 17/11/26.** Les actions « Modifier » et « En savoir plus » prennent color/blue/600, la couleur réservée aux éléments interactifs, comme tout Link.
 - **1.0.0 - 25/11/26.** Les actions « Modifier » et « En savoir plus » reprennent color/blue/700, comme tout Link. Cette décision remplace celle du 17/11/26.
+- **1.0.0 - 01/12/26.** FormLabel devient un composant publié, et non plus un sous-composant nommé _FormLabel, car il se pose aussi seul, pour nommer un groupe de champs ou un champ propre à un produit. Son nom suit le FormLabel de MUI, et le code l'exporte déjà à part, sous le nom ItemLabel.
 
 ## Points ouverts
 
@@ -157,7 +158,6 @@ Ces noms désignent _FormLabel. Le seul nom à employer est _FormLabel.
 - **Champ facultatif.** Le code n'ajoute pas « (facultatif) » de lui-même, et aucun champ ne le fait. En attendant : écrire la mention dans le libellé.
 - **Longueur.** L'ancienne documentation du B2C limitait aussi le libellé à cinq mots, alors que ses propres exemples en ont six. En attendant : 120 caractères et deux lignes au plus.
 - **Plugin Copilot.** Sa page ItemLabel dit que `required` ajoute l'attribut HTML `required`. Dans le code, `required` n'affiche que l'astérisque, et c'est le champ qui porte l'attribut, sauf Dropdown et DropdownMultiSelect. En attendant : la fiche fait foi.
-- **Usage seul dans Figma.** Le _FormLabel n'est pas publié dans la librairie Figma, comme tout sous-composant. Le designer ne peut donc pas le poser seul pour nommer un champ propre à un produit, alors que le code l'exporte (`ItemLabel`, `prospect.ts:74`). En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

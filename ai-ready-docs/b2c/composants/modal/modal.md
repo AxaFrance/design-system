@@ -53,7 +53,7 @@ Dans cette variante, les Button sont en _theme=client. La croix reste ronde, com
 ## Contenu
 
 - Un titre, obligatoire, et un sous-titre facultatif.
-- Une icône facultative, un asset de la librairie Figma Fondations Canopée, posée dans un rond.
+- Une icône facultative, un asset de la librairie Figma Fondations Canopée, posée dans un rond, le sous-composant _IconCircle.
 - Une croix, toujours présente, un IconButton.
 - Un slot children, pour n'importe quel contenu : un texte, des champs, une liste.
 - Trois Button au plus, du moins important au plus important de gauche à droite : tertiary, secondary, puis primary.
@@ -138,7 +138,7 @@ const modalRef = useRef<HTMLDialogElement>(null);
 | Modal | `Modal` |
 | title | `title`, qui sert aussi de nom accessible |
 | subtitle, affiché par showSubtitle | `headingProps.firstSubtitle` |
-| icon, affichée par showIcon | `headingProps.icon`, avec `headingProps.iconProps` |
+| L'icône du _IconCircle, affiché par showIcon | `headingProps.icon`, avec `headingProps.iconProps` |
 | children | `children` |
 | Les Button primary, secondary et tertiary | `primaryButtonProps`, `secondaryButtonProps` et `tertiaryButtonProps` |
 | La croix, un IconButton | `ClickIcon`, nommé par `closeButtonAriaLabel` |
@@ -169,6 +169,7 @@ Ces noms désignent Modal. Le seul nom à employer est Modal.
 - **1.0.0 - 27/11/26.** Le slot children a un auto layout vertical et suit la hauteur de son contenu, avec 100 px au minimum pour qu'un slot vide reste visible.
 - **1.0.0 - 27/11/26.** Le titre et la croix sont centrés verticalement dans le header, pour que le titre seul, sans icône ni subtitle, reste aligné sur la croix.
 - **1.0.0 - 30/11/26.** L'icône passe en color/gray/900, dans un rond color/azure/050, comme toute icône posée dans un rond de fond. Elle atteint 16,6:1 sur ce fond.
+- **1.0.0 - 01/12/26.** Le rond de l'icône et son icône sont un sous-composant, _IconCircle, partagé par la Modal et ContentItem. Il ne se modifie qu'à un seul endroit. Le designer choisit l'icône dans le panneau du _IconCircle, exposé dans celui du composant.
 
 ## Points ouverts
 

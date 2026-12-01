@@ -117,7 +117,7 @@ Ces noms désignent _MenuItem. Le seul nom à employer est _MenuItem.
 ## Décisions
 
 - **1.0.0 - 25/11/26.** Le petit format de l'ancien ClickItem devient un sous-composant à part, car son rendu et son comportement sont trop différents de ceux du ClickItem.
-- **1.0.0 - 26/11/26.** _MenuItem sert au DropdownMenu et au DataAgent. Il a donc sa propre fiche, comme _FormLabel. Son nom suit le MenuItem de MUI et l'Item du DropdownMenu de Radix.
+- **1.0.0 - 26/11/26.** _MenuItem sert au DropdownMenu et au DataAgent. Il a donc sa propre fiche, comme FormLabel. Son nom suit le MenuItem de MUI et l'Item du DropdownMenu de Radix.
 - **1.0.0 - 26/11/26.** _MenuItem n'a pas de propriété _theme : il garde un seul rendu dans les deux thèmes.
 - **1.0.0 - 26/11/26.** Le texte de la ligne s'appelle label, comme dans Button et Link, car c'est le texte court d'un élément cliquable, et non le titre d'un bloc. Le code l'appelle `title`.
 - **1.0.0 - 26/11/26.** Le libellé et les deux icônes sont en color/blue/700, la couleur des éléments interactifs. Dans le DataAgent, ce bleu distingue les actions des coordonnées, qui ne se cliquent pas.

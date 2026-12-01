@@ -30,7 +30,7 @@ L'option est sélectionnée. Dans un même groupe, un Radio au plus est en check
 
 ### tone=error
 
-Après l'envoi du formulaire, le choix est obligatoire et aucune option n'est sélectionnée. Tous les Radio du groupe passent en tone=error. Sous le groupe, un seul _FormHelperText tone=error dit quoi faire. Dès qu'une option est sélectionnée, le groupe repasse en tone=neutral.
+Après l'envoi du formulaire, le choix est obligatoire et aucune option n'est sélectionnée. Tous les Radio du groupe passent en tone=error. Sous le groupe, un seul FormHelperText tone=error dit quoi faire. Dès qu'une option est sélectionnée, le groupe repasse en tone=neutral.
 
 ### tone=warning
 
@@ -51,7 +51,7 @@ Sur un écran de moins de 1024 px de large. Le libellé utilise la version mobil
 ## Exemples
 
 - Fréquence de paiement : deux Radio, label « Mensuel » en checked=true et label « Annuel » en checked=false.
-- Choix obligatoire laissé vide, après l'envoi du formulaire : tous les Radio du groupe en tone=error, avec le _FormHelperText tone=error « Choisissez une fréquence de paiement. » sous le groupe.
+- Choix obligatoire laissé vide, après l'envoi du formulaire : tous les Radio du groupe en tone=error, avec le FormHelperText tone=error « Choisissez une fréquence de paiement. » sous le groupe.
 - Option indisponible pour ce contrat : disabled=true, label « Trimestriel », avec un texte qui dit pourquoi.
 - Carte d'option : FormCard, dont le Radio est en showLabel=false, car le titre de la carte nomme déjà l'option.
 
@@ -82,7 +82,7 @@ Sur un écran de moins de 1024 px de large. Le libellé utilise la version mobil
 - Un clic sur le bouton radio ou sur son libellé sélectionne l'option. L'option qui était sélectionnée dans le groupe passe en checked=false.
 - Un clic sur une option déjà sélectionnée ne fait rien. Seule la sélection d'une autre option du groupe décoche un Radio.
 - Sélectionner une option n'envoie pas le formulaire et ne change pas de page. La sélection peut seulement afficher ou masquer des champs liés, juste sous le groupe.
-- Quand une option est recommandée ou la plus courante, elle est sélectionnée au départ. Sinon, aucune option ne l'est.
+- Par défaut, aucune option n'est sélectionnée au départ. Une option peut l'être quand le choix n'engage à rien, comme un mode de tri. Une option payante, comme une garantie, ne l'est jamais.
 - En disabled=true, le Radio ne réagit ni au clic ni au clavier.
 
 ## Accessibilité
@@ -157,6 +157,7 @@ Ces noms désignent Radio. Le seul nom à employer est Radio.
 - **1.0.0 - 17/11/26.** tone=error et tone=warning n'existent qu'en checked=false. Un groupe en erreur est un groupe où aucune option n'est sélectionnée.
 - **1.0.0 - 18/11/26.** Le Radio porte son libellé, à droite, comme `RadioText` dans le code. showLabel=false masque ce libellé quand un autre texte visible nomme déjà l'option, comme dans FormCard. Le bouton radio seul n'est plus un composant à part.
 - **1.0.0 - 25/11/26.** En checked=true, le contour et le point reprennent color/blue/700, la couleur de la marque, comme tous les éléments interactifs. Cette décision remplace celle du 17/11/26.
+- **1.0.0 - 01/12/26.** Aucune option n'est sélectionnée au départ, sauf pour un choix qui n'engage à rien. Un utilisateur pressé garderait sinon le choix fait pour lui, sans voir la question. Le GOV.UK Design System le déconseille pour la même raison.
 
 ## Points ouverts
 
@@ -169,7 +170,8 @@ Ces noms désignent Radio. Le seul nom à employer est Radio.
 - **Groupe de Radio.** Aucun composant ne regroupe des Radio avec un titre. Le Fieldset du code est une carte avec un titre, pas un groupe d'options. En attendant : écrire le `<fieldset>` et sa `<legend>` à la main, comme dans l'exemple.
 - **Contraste au hover.** Au hover, le contour color/gray/500 atteint 2,57:1 sur le halo color/blue/100, sous les 3:1 du WCAG. En attendant : signaler.
 - **Plugin Copilot.** Le plugin Copilot décrit le bouton radio seul, pas `RadioText`. En attendant : suivre l'exemple de cette fiche.
-- **Message sous le groupe.** Le _FormHelperText n'est pas publié dans la librairie Figma, comme tout sous-composant. Le designer ne peut donc pas le poser seul sous un groupe de Radio. En attendant : signaler.
+- **Message sous le groupe.** Le FormHelperText n'est pas publié dans la librairie Figma, comme tout sous-composant. Le designer ne peut donc pas le poser seul sous un groupe de Radio. En attendant : signaler.
+- **Option payante.** L'interdiction de présélectionner une option payante reste à faire confirmer par le service juridique. En attendant : aucune option payante sélectionnée au départ.
 
 ## Pour l'IA qui lit cette fiche
 

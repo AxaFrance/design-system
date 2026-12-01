@@ -78,17 +78,17 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Contenu
 
-- Un libellé, un _FormLabel, obligatoire sauf dans le cas de showLabel=false.
+- Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
 - Un placeholder, affiché tant qu'aucune option n'est choisie. En multiple=false, il est obligatoire, sauf quand une option est choisie par défaut : sans lui, le navigateur choisit la première option, et le champ ne peut pas rester vide.
 - L'option choisie. En multiple=true, le nombre d'options choisies dans le champ, et les options choisies en Tags sous le champ : c'est un _SelectTagList, le groupe de Tags du Select ([_selecttaglist.json](_selecttaglist.json)).
 - Une flèche, à droite, qui ouvre la liste.
 - La liste des options. En multiple=false, c'est la liste du navigateur. En multiple=true, c'est un _SelectList ([_selectlist.json](_selectlist.json)), dont chaque ligne est un _SelectListItem ([_selectlistitem.json](_selectlistitem.json)) : une option et sa Checkbox.
-- Une aide, facultative : un _FormHelperText neutre et sans icône, sous le champ.
-- Un message, obligatoire en tone=warning ou tone=error : un second _FormHelperText, du même ton que le champ, sous l'aide.
+- Une aide, facultative : un FormHelperText neutre et sans icône, sous le champ.
+- Un message, obligatoire en tone=warning ou tone=error : un second FormHelperText, du même ton que le champ, sous l'aide.
 
 ## Rédaction
 
-- **Libellé.** Il suit les règles de rédaction de _FormLabel.
+- **Libellé.** Il suit les règles de rédaction de FormLabel.
 - **Placeholder.** Une consigne courte, avec un verbe à l'impératif, comme « Sélectionnez un pays ».
 - **Résumé.** En multiple=true, value suit le motif « X éléments sélectionnés », où X est le nombre d'options choisies, et « 1 élément sélectionné » pour une seule. C'est le texte du code (`useDropdownMultiSelect.hook.tsx:36`).
 - **Options.** Un libellé court par option, qui se comprend seul. Les options suivent leur ordre naturel quand elles en ont un, comme du plus petit au plus grand. Sinon, elles vont de la plus courante à la plus rare. Leur longueur maximale : Non documenté.
@@ -179,7 +179,7 @@ Exemple :
 |---|---|
 | Select | `Dropdown`, et `DropdownMultiSelect` en multiple=true |
 | multiple | Deux composants, `Dropdown` et `DropdownMultiSelect` |
-| Le libellé, un _FormLabel réglable depuis le Select | `label`, `description`, `required`, `moreButtonLabel` et `sideButtonLabel` |
+| Le libellé, un FormLabel réglable depuis le Select | `label`, `description`, `required`, `moreButtonLabel` et `sideButtonLabel` |
 | showLabel=false | `label` absent, et `aria-labelledby` sur le champ dans `Dropdown`. Sans équivalent dans `DropdownMultiSelect`, voir les points ouverts |
 | L'aide, affichée par showHelper | `helper` |
 | Le message et tone | `message` et `messageType` |
@@ -207,13 +207,14 @@ Ces noms désignent Select. Le seul nom à employer est Select.
 - **1.0.0 - 20/11/26.** Les Tags sont en tone=neutral, car une option choisie n'a pas de statut. En disabled=true, ils passent aussi en disabled=true.
 - **1.0.0 - 20/11/26.** En multiple=true, les lignes de la liste sont blanches, sans trait entre elles, comme dans Material UI. La case cochée suffit à montrer le choix. L'ancienne version alternait un fond bleu clair et un fond blanc, comme le code.
 - **1.0.0 - 20/11/26.** Une seule variante par breakpoint et par valeur de multiple montre la liste ouverte, au moment où l'utilisateur l'ouvre : sur un champ au focus, vide et neutre. La liste s'ouvre aussi sur un champ rempli ou en erreur, sans variante dédiée dans Figma.
-- **1.0.0 - 20/11/26.** L'aide et le message sont deux _FormHelperText inclus dans le Select et réglables depuis lui, comme `helper` et `message` dans le code.
+- **1.0.0 - 20/11/26.** L'aide et le message sont deux FormHelperText inclus dans le Select et réglables depuis lui, comme `helper` et `message` dans le code.
 - **1.0.0 - 20/11/26.** En disabled=true, seul le champ passe en gris. Le libellé et l'aide restent lisibles, car un champ désactivé montre aussi un choix bloqué.
 - **1.0.0 - 20/11/26.** Le Select a 84 variantes. Pour chaque breakpoint et chaque valeur de multiple, il a toutes les combinaisons de state, filled et tone, deux variantes en disabled=true et une en open=true.
 - **1.0.0 - 20/11/26.** Dans Figma, les thèmes prospect et client avaient chacun leur Select. Un seul Select sert maintenant aux deux thèmes, celui du thème prospect, avec un arrondi de 8 px.
 - **1.0.0 - 23/11/26.** Au focus, une ligne de la liste garde le fond color/gray/100 du hover, et prend un anneau color/blue/400 de 2 px à l'intérieur de la ligne.
 - **1.0.0 - 30/11/26.** Le _SelectListItem a un arrondi border/radius/8, comme le _MenuItem, pour que le fond du hover et le contour du focus ne forment pas un rectangle net.
 - **1.0.0 - 30/11/26.** En multiple=true, le champ affiche le nombre d'options choisies, et les Tags se placent sous le champ, comme dans le code. Cette décision remplace celle du 20/11/26, qui plaçait les Tags dans le champ.
+- **1.0.0 - 01/12/26.** Le Select n'a pas de propriété loading, par exception à la règle des propriétés : ses options sont connues d'avance dans les parcours actuels. La propriété s'ajoutera au premier besoin réel d'une liste qui charge.
 
 ## Points ouverts
 

@@ -23,11 +23,11 @@ Le Spinner indique qu'un contenu est en cours de chargement, ou qu'une action es
 
 ## Règles selon les propriétés
 
-### colorScheme=blue
+### colorScheme=default
 
 Sur un fond clair.
 
-### colorScheme=white
+### colorScheme=inverse
 
 Sur un fond foncé, comme le fond bleu d'un Button.
 
@@ -49,8 +49,8 @@ Posé seul, ou dans un Loader.
 
 ## Exemples
 
-- Chargement d'une liste de résultats : colorScheme=blue, size=large.
-- Envoi d'un formulaire : le Button à fond bleu passe en chargement, et son Spinner est en colorScheme=white, size=small.
+- Chargement d'une liste de résultats : colorScheme=default, size=large.
+- Envoi d'un formulaire : le Button à fond bleu passe en chargement, et son Spinner est en colorScheme=inverse, size=small.
 - Chargement d'un petit Button : son Spinner est en size=x-small.
 
 ## Interdits
@@ -112,7 +112,7 @@ Exemple :
 
 | Figma | Code |
 |---|---|
-| colorScheme | `variant` |
+| colorScheme | `variant` : `blue` pour colorScheme=default, `white` pour colorScheme=inverse, `gray` pour colorScheme=gray |
 | size=x-small | Aucun équivalent, le Button du code garde `size={24}` |
 | size=small | `size={24}` |
 | Aucun équivalent | `size={32}` |
@@ -131,13 +131,14 @@ Ces noms désignent Spinner. Le seul nom à employer est Spinner.
 ## Décisions
 
 - **1.0.0 - 10/11/26.** Dans Figma, les thèmes prospect et client partagent un seul Spinner, celui du thème prospect. Il est construit avec des traits, comme le code des deux thèmes, alors que celui du thème client était fait de formes pleines.
-- **1.0.0 - 10/11/26.** L'anneau fixe prend la couleur de l'arc qui tourne, à 20 % d'opacité, comme dans le code, sauf pour le gris du thème prospect : l'anneau y est en `--gray-500-20` et l'arc en `--gray-1000` (`SpinnerApollo.css:15`). En colorScheme=white, l'arc blanc reste ainsi visible sur l'anneau.
+- **1.0.0 - 10/11/26.** L'anneau fixe prend la couleur de l'arc qui tourne, à 20 % d'opacité, comme dans le code, sauf pour le gris du thème prospect : l'anneau y est en `--gray-500-20` et l'arc en `--gray-1000` (`SpinnerApollo.css:15`). En colorScheme=inverse, l'arc blanc reste ainsi visible sur l'anneau.
 - **1.0.0 - 10/11/26.** L'anneau laisse 4 px de marge dans son cadre, pour suivre une grille de 4 px, comme le code du thème prospect. size=x-small, ajoutée ensuite, fait exception.
-- **1.0.0 - 10/11/26.** size=large et colorScheme=blue sont les valeurs par défaut, comme dans le code.
+- **1.0.0 - 10/11/26.** size=large et colorScheme=default sont les valeurs par défaut, comme dans le code.
 - **1.0.0 - 10/11/26.** La taille moyenne est retirée de Figma : elle ne servait que dans un ancien composant de liste, qui n'est plus publié.
 - **1.0.0 - 10/11/26.** _animation ne sert qu'à animer le Spinner dans un prototype Figma.
 - **1.0.0 - 17/11/26.** size=x-small ajoute un Spinner de 16 px, pour le petit Button. Sa marge passe à 2 px et son trait à 2 px, pour que l'anneau reste lisible à cette taille.
-- **1.0.0 - 25/11/26.** En colorScheme=blue, le Spinner reprend color/blue/700, comme le Button qui le contient pendant un chargement.
+- **1.0.0 - 25/11/26.** En colorScheme=default, le Spinner reprend color/blue/700, comme le Button qui le contient pendant un chargement.
+- **1.0.0 - 01/12/26.** Les valeurs blue et white de colorScheme deviennent default et inverse, comme pour Button, IconButton, Link et Accordion. Sur un fond foncé, tous ces composants prennent ainsi colorScheme=inverse.
 
 ## Points ouverts
 

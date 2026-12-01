@@ -20,9 +20,13 @@ La ProgressBar montre l'avancement mesurable d'une tâche. Son remplissage se r�
 
 ## Règles selon les propriétés
 
-### showPercentage=true
+### showPercentage=false
 
-Quand la tâche dure assez longtemps pour que l'utilisateur suive sa progression, comme le téléversement d'un gros fichier.
+Quand le pourcentage n'apporte rien, comme dans les barres d'un Stepper, qui comptent des étapes et non un pourcentage.
+
+### breakpoint=0
+
+Sur un écran de moins de 1024 px de large. Le pourcentage utilise la version mobile de son style de texte.
 
 ## Exemples
 
@@ -121,6 +125,7 @@ Ces noms désignent ProgressBar. Le seul nom à employer est ProgressBar.
 - **1.0.0 - 16/11/26.** Le pourcentage s'affiche quand la tâche dure assez longtemps pour être suivie. Aucune source ne le disait : la règle reprend les pratiques courantes.
 - **1.0.0 - 16/11/26.** À la fin de la tâche, la barre atteint 100 %. Quand la tâche échoue, elle s'arrête à sa valeur, sans état d'erreur, et la page affiche un message. Aucune source ne le disait : la règle reprend les pratiques courantes.
 - **1.0.0 - 24/11/26.** La description parle d'un avancement mesurable, et non plus d'une durée connue : un envoi de fichier a un pourcentage connu, mais rarement une durée.
+- **1.0.0 - 01/12/26.** La ProgressBar a une propriété breakpoint, comme les autres composants qui ont du texte : le pourcentage prend la taille mobile en breakpoint=0. Le pourcentage s'affiche par défaut, et les instances déjà posées gardent leur réglage.
 
 ## Points ouverts
 

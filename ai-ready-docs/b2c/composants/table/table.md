@@ -59,6 +59,10 @@ Le _TableHeaderCell porte une Checkbox. Son usage, comme sélectionner les ligne
 
 Le _TableHeaderCell porte un bouton de tri, pour une colonne que l'utilisateur peut trier.
 
+### sort=ascending et sort=descending
+
+La colonne est triée, dans l'ordre croissant ou décroissant. L'icône du bouton de tri montre le sens : une flèche vers le haut, ou vers le bas. En sort=none, la colonne n'est pas triée, et l'icône montre les deux sens.
+
 ### showHeader=false
 
 Une _TableColumn sans en-tête. Dans quel cas : Non documenté.
@@ -96,7 +100,7 @@ Une _TableColumn sans en-tête. Dans quel cas : Non documenté.
 
 - Le Table prend toute la largeur de son conteneur.
 - Le Table ne se change pas seul en cartes. Sous 1024 px de large, la page affiche des TableMobileCard à sa place.
-- Un clic sur le bouton de tri d'un en-tête demande le tri des lignes selon cette colonne. L'ordre du tri, et la façon de le montrer : Non documenté.
+- Un clic sur le bouton de tri d'un en-tête demande le tri des lignes selon cette colonne. Le sens du tri se montre par sort, sur l'en-tête de la colonne triée. Un second clic inverse le sens : Non documenté.
 - Ce qu'affiche le Table sans aucune ligne, ou pendant le chargement des données : Non documenté.
 - Quand le tableau dépasse la largeur de l'écran : Non documenté.
 
@@ -164,7 +168,7 @@ Exemple :
 | _TableColumn | Sans équivalent, le code construit le tableau par lignes, avec `Table.Tr` |
 | _TableHeaderCell | `Table.Th`, dans `Table.THead` |
 | _TableCell | `Table.Td`, dans `Table.TBody` |
-| label et value | `children` de `Table.Td` |
+| value de _TableCell | `children` de `Table.Td` |
 | Le texte secondaire, affiché par showDescription | Sans équivalent |
 | showHeader=false | Sans équivalent |
 | colorScheme de _TableHeaderCell | `variant` de `Table.THead` |
@@ -176,6 +180,7 @@ Exemple :
 | type=number | `position="right"` de `Table.Td` |
 | showCheckbox | `onCheck` de `Table.Th` |
 | showSortButton | `onSort` de `Table.Th` |
+| sort | Sans équivalent, le code n'affiche que l'icône des deux sens, voir les points ouverts |
 
 Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. `Table.THead` vaut `blue` par défaut, `Table.TBody` vaut `white`, et `Table.Tr` vaut `S`, alors que Figma prend size=medium par défaut. `size` de `Table.Tr` ne change que la hauteur des `Table.Td` (`TableCommon.css:102`). `onSort` ne reçoit aucun argument et ne trie rien : la page trie ses données et garde l'ordre en cours. Le composant ne pose pas `scope="col"`, et le développeur le passe à chaque `Table.Th`. Sans équivalent dans Figma : `position="center"` de `Table.Th` et `Table.Td`, `checkboxPosition` de `Table.Th`, et `size` de `Table.Td`.
 
@@ -196,6 +201,9 @@ Ces noms désignent Table. Le seul nom à employer est Table.
 - **1.0.0 - 25/11/26.** _TableHeaderCell et _TableCell restent deux composants, comme `Table.Th` et `Table.Td`, car leurs propriétés diffèrent. Par défaut, l'en-tête n'affiche que son libellé. Son bouton de tri est un IconButton tertiary, avec l'icône icon/unfold-more de Fondations.
 - **1.0.0 - 25/11/26.** Les parties du Table n'ont pas de propriété _theme, sous réserve de validation par les développeurs de Canopée. Dans le code, seul le fond bleu de l'en-tête change entre les thèmes. Les composants posés dans les cellules gardent leur propre _theme.
 - **1.0.0 - 25/11/26.** Sur un écran de moins de 1024 px de large, le Table laisse la place à TableMobileCard, un composant à part, comme dans le code. Dans Figma, une variante de breakpoint garderait les colonnes du Table, sans pouvoir les changer en cartes.
+- **1.0.0 - 01/12/26.** Dans un _TableCell, la donnée passe toujours par value, en type=text comme en type=number. La propriété label disparaît, car dans TableMobileCard label désigne le nom de la colonne, et non la donnée.
+- **1.0.0 - 01/12/26.** placement règle le calage vertical d'un _TableCell et le calage horizontal d'un _TableHeaderCell. La règle des propriétés donne à placement les deux axes.
+- **1.0.0 - 01/12/26.** Le _TableHeaderCell a une variante sort, none, ascending ou descending, comme le prévoit la règle des propriétés. L'icône du bouton de tri suit le sens : icon/unfold-more, icon/keyboard-arrow-up ou icon/keyboard-arrow-down.
 
 ## Points ouverts
 
@@ -210,6 +218,7 @@ Ces noms désignent Table. Le seul nom à employer est Table.
 - **Tableau plus large que l'écran.** Le défilement horizontal, ou l'adaptation des colonnes, n'est pas défini. En attendant : signaler.
 - **Largeur de bascule.** La page d'exemple de Storybook passe aux TableMobileCard à 667 px de large ou moins (`Table.tsx:241`), et non sous 1024 px. En attendant : 1024 px.
 - **Plugin Copilot.** Sa page Table nomme `colorVariant` et `sizeVariant` des propriétés que le code appelle `variant` et `size`. En attendant : la fiche fait foi.
+- **Sens du tri dans le code.** Le bouton de tri du code n'affiche que l'icône des deux sens (`Th.tsx:2`), quel que soit le tri. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

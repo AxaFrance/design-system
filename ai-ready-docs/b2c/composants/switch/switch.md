@@ -65,7 +65,7 @@ Sur un écran de moins de 1024 px de large. Le libellé utilise la version mobil
 
 - Un clic sur le Switch ou sur son libellé fait passer checked de false à true, ou l'inverse. La poignée glisse de gauche à droite, ou l'inverse.
 - Le changement s'applique tout de suite, sans bouton de validation.
-- Si le changement ne peut pas s'appliquer, par exemple après une erreur du serveur, le Switch revient à sa position d'avant, et un _FormHelperText d'erreur, sous le Switch, dit pourquoi.
+- Si le changement ne peut pas s'appliquer, par exemple après une erreur du serveur, le Switch revient à sa position d'avant, et un FormHelperText d'erreur, sous le Switch, dit pourquoi.
 - En disabled=true, le Switch ne réagit ni au clic ni au clavier.
 
 ## Accessibilité
@@ -141,6 +141,7 @@ Ces noms désignent Switch. Le seul nom à employer est Switch.
 - **1.0.0 - 17/11/26.** Les icônes de la poignée viennent de Fondations Canopée, à la taille icon/size/extra-small.
 - **1.0.0 - 18/11/26.** L'anneau de focus entoure la piste et le libellé, comme celui de Checkbox et Radio, car un clic sur le libellé bascule aussi le Switch.
 - **1.0.0 - 25/11/26.** En checked=true, la piste reprend color/blue/700, la couleur de la marque et du code. Au hover et au focus, elle passe en color/blue/800. Cette décision remplace celle du 17/11/26.
+- **1.0.0 - 01/12/26.** Le Switch n'a pas de propriété loading pour le moment, par exception à la règle des propriétés. Pendant l'enregistrement d'un réglage, rien ne montre que l'action est en cours.
 
 ## Points ouverts
 
@@ -149,7 +150,7 @@ Ces noms désignent Switch. Le seul nom à employer est Switch.
 - **Hover dans le code.** Le code n'a pas de hover (`ToggleCommon.css`). En attendant : signaler.
 - **Anneau de focus dans le code.** Le code trace l'anneau autour de la piste seule (`ToggleCommon.css:69`), car le libellé s'écrit à part. En attendant : signaler.
 - **Couleurs dans le code.** Le code diffère de Figma sur trois couleurs. La piste en checked=false est d'un gris plus clair (`ToggleCommon.css:3`). L'anneau de focus est bleu foncé (`ToggleCommon.css:5`). En disabled=true, la piste et l'icône sont en gris moyen (`ToggleCommon.css:22`). Les couleurs de Figma font foi. En attendant : signaler.
-- **Message sous le Switch.** Le _FormHelperText n'est pas publié dans la librairie Figma, comme tout sous-composant. Le designer ne peut donc pas le poser seul sous un Switch. En attendant : signaler.
+- **Message sous le Switch.** Le FormHelperText n'est pas publié dans la librairie Figma, comme tout sous-composant. Le designer ne peut donc pas le poser seul sous un Switch. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

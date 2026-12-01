@@ -137,7 +137,7 @@ Exemple :
 | subtitle | `subtitle`, ou `subtitle1` en `type="icon"` |
 | description | `subtitle2`, en `type="icon"` seulement |
 | La photo de l'Avatar, exposé dans le panneau | `picture`, l'adresse de l'image |
-| icon, affichée par showIcon | `iconProps` |
+| L'icône du _IconCircle, affiché par showIcon en type=icon | `iconProps` |
 | actions=buttons | `state="edit"` et `buttons` |
 | actions=switch | `state="toggle"` et `toggleProps`, les props du `Toggle`, le Switch du code |
 | Le texte alternatif de la photo | `basePictureProps.alt`, vide par défaut |
@@ -153,7 +153,7 @@ Ces noms désignent ContentItem. Le seul nom à employer est ContentItem.
 
 ## Décisions
 
-- **1.0.0 - 26/11/26.** ContentItem réunit les anciens ContentItemMono et ContentItemDuoAction, qui avaient les mêmes propriétés, à part les actions. Les deux anciens composants restent sur la page Legacy de la librairie Figma, sous les noms Legacy/ContentItemMono et Legacy/ContentItemDuoAction.
+- **1.0.0 - 26/11/26.** ContentItem réunit les anciens ContentItemMono et ContentItemDuoAction, qui avaient les mêmes propriétés, à part les actions. Les deux anciens composants restent sur la page Legacy de la librairie Figma, sous les noms _legacy/ContentItemMono et _legacy/ContentItemDuoAction.
 - **1.0.0 - 26/11/26.** ContentItem est un composant, et non plus un template, car le DataAgent le contient et un composant ne contient pas de template.
 - **1.0.0 - 26/11/26.** ContentItemDuo reste un composant à part, car une paire de libellé et de valeur n'a pas les mêmes propriétés.
 - **1.0.0 - 26/11/26.** Les actions passent par une variante actions, et non par un slot. La variante empêche d'afficher à la fois des Button et un Switch.
@@ -162,6 +162,7 @@ Ces noms désignent ContentItem. Le seul nom à employer est ContentItem.
 - **1.0.0 - 26/11/26.** Le title est en color/gray/900, car le ContentItem présente un contenu et ne se clique pas.
 - **1.0.0 - 26/11/26.** ContentItem n'a pas de propriété _theme, sous réserve de validation par les développeurs de Canopée. Figma garde le rendu du thème prospect.
 - **1.0.0 - 30/11/26.** En type=icon, l'icône passe en color/gray/900, dans un rond color/azure/050, comme toute icône posée dans un rond de fond. Elle atteint 16,6:1 sur ce fond.
+- **1.0.0 - 01/12/26.** En type=icon, le rond et son icône sont un sous-composant, _IconCircle, partagé par la Modal et ContentItem. Il ne se modifie qu'à un seul endroit. Le designer choisit l'icône dans le panneau du _IconCircle, exposé dans celui du composant.
 
 ## Points ouverts
 

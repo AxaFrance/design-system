@@ -140,8 +140,10 @@ Ces noms désignent TableMobileCard. Le seul nom à employer est TableMobileCard
 
 - **1.0.0 - 25/11/26.** La TableMobileCard est un composant à part, comme dans le code, et non une variante de Table. Dans Figma, une variante de breakpoint garderait les colonnes du Table, sans pouvoir les changer en cartes.
 - **1.0.0 - 25/11/26.** La TableMobileCard reçoit ses _TableMobileCardRow dans un slot. Elle n'a pas de colorScheme, car une carte ne peut pas colorer les lignes posées dans son slot : chaque _TableMobileCardRow porte le sien.
-- **1.0.0 - 25/11/26.** Le _TableMobileCardRow porte ses propres textes, au lieu de l'ancienne cellule de valeur à 16 types. Le libellé est en body/2/regular et la valeur en body/2/semibold, à 16 px comme dans le code. Le type=children remplace la valeur par un slot.
+- **1.0.0 - 25/11/26.** Le _TableMobileCardRow porte ses propres textes, au lieu de l'ancienne cellule de valeur à 16 types. Le libellé est en body/1/regular et la valeur en body/1/semibold, qui font 16 px en mobile, comme dans le code. Le type=children remplace la valeur par un slot.
 - **1.0.0 - 25/11/26.** Le _TableMobileCardRow n'a pas de propriété _theme, comme les parties du Table, sous réserve de validation par les développeurs de Canopée.
+- **1.0.0 - 01/12/26.** Les textes du _TableMobileCardRow passent de body/2 à body/1. La TableMobileCard ne sert qu'en mobile, où body/2 fait 14 px : body/1 y fait 16 px, la taille du code.
+- **1.0.0 - 01/12/26.** Le contour de la carte passe en color/gray/200, comme les autres traits de Canopée. Le color/blue/200 qu'il gardait était l'ancienne couleur des traits du code.
 
 ## Points ouverts
 

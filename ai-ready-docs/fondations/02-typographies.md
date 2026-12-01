@@ -23,7 +23,7 @@ Tous les styles sont en Source Sans Pro, sauf heading/h1 et heading/h2, en Publi
 
 ## Un style s'adapte au B2C ou au B2B, au thème et à l'écran
 
-Le designer garde le même style et choisit le mode de la collection Typography sur son cadre : prospect ou client, desktop ou mobile en B2C, distributeur en B2B. Le texte prend les bonnes valeurs tout seul.
+Le designer garde le même style et choisit le mode de la collection Typography sur son cadre : prospect ou client, desktop ou mobile en B2C, distributeur en B2B. Le texte prend les bonnes valeurs tout seul. Un composant qui a une propriété breakpoint fixe lui-même le mode de chaque variante, desktop ou mobile. Un composant sans breakpoint suit le mode de la maquette où il est posé.
 
 En B2C, la taille ne dépend que de l'écran, prospect et client ont les mêmes valeurs. Le desktop commence à 1024 px, comme dans le code. Le B2B n'a qu'un mode.
 

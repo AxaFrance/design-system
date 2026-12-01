@@ -34,17 +34,17 @@ Dans cette variante, les Button de children sont en _theme=client.
 
 ## Exemples
 
-- Accès au compte en desktop : breakpoint=1024, des _MenuItem dans clickItems, comme « Mon profil », et un Button tertiary « Se déconnecter » dans children.
+- Accès au compte en desktop : breakpoint=1024, des _MenuItem dans items, comme « Mon profil », et un Button tertiary « Se déconnecter » dans children.
 - Le même menu en mobile : breakpoint=0, dans le menu ouvert de l'en-tête.
 
 ## Interdits
 
-- Autre chose que des _MenuItem dans clickItems.
+- Autre chose que des _MenuItem dans items.
 - Modifier localement la taille, l'espacement ou les couleurs du DropdownMenu, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 
 ## Contenu
 
-- clickItems reçoit les _MenuItem, l'un sous l'autre. Un _MenuItem est une entrée cliquable, avec un libellé, une icône facultative et un chevron.
+- items reçoit les _MenuItem, l'un sous l'autre. Un _MenuItem est une entrée cliquable, avec un libellé, une icône facultative et un chevron.
 - children reçoit un contenu libre sous la liste, le plus souvent des Button. Exemple : « Se déconnecter ».
 - Le nombre maximal de _MenuItem : Non documenté.
 
@@ -109,7 +109,7 @@ Exemple :
 |---|---|
 | DropdownMenu | `MenuBurger` |
 | Le déclencheur, posé à part | Le bouton intégré au composant, réglé par `buttonLabel`, `icon` et `variant` |
-| clickItems, avec des _MenuItem | `clickItems`, une liste d'objets que le code affiche avec le ClickItem en `variant="small"` |
+| items, avec des _MenuItem | `clickItems`, une liste d'objets que le code affiche avec le ClickItem en `variant="small"` |
 | children | `children` |
 | breakpoint | Sans équivalent, le code change d'affichage sous 1024 px (`MenuBurgerCommon.tsx:90`) |
 | Sans équivalent | En mobile, quand `MenuBurger` n'est pas seul dans son conteneur, il ajoute un trait, une marge de 24 px au-dessus du trait et un padding de 24 px en dessous (`MenuBurgerAll.css:2`) |
@@ -133,6 +133,7 @@ Ces noms désignent DropdownMenu. Le seul nom à employer est DropdownMenu.
 - **1.0.0 - 26/11/26.** Le panneau a un padding de 8 px à gauche et à droite, et children ajoute 8 px de chaque côté. Au hover, le fond gris d'un _MenuItem s'arrête à 8 px du bord du panneau, et son icône reste alignée sur les Button de children.
 - **1.0.0 - 26/11/26.** Le DropdownMenu ne contient pas les liens de navigation du Header, comme `MenuBurger` dans le code. En mobile, ces liens s'affichent au-dessus de lui, dans le menu de l'en-tête, séparés par un trait.
 - **1.0.0 - 30/11/26.** Le DropdownMenu est un panneau de liens et de boutons, qui se parcourt avec la touche Tab. Ce n'est pas un menu au sens ARIA, qui se parcourt avec les flèches du clavier : son déclencheur n'annonce donc pas de menu, seulement l'ouverture du panneau.
+- **1.0.0 - 01/12/26.** Le slot des _MenuItem s'appelle items, comme tout slot d'éléments répétés, et non clickItems, le nom du code. Le nom du code invitait à y poser des ClickItem.
 
 ## Points ouverts
 

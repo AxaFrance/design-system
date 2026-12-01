@@ -31,7 +31,7 @@ Le titre de l'étape est un titre de niveau 2, sous le titre de la page.
 
 ### showMessage=true
 
-Un _FormHelperText sous les barres, neutre et sans icône par défaut. Il donne une aide qui vaut pour toute l'étape, comme « Sauf mention du contraire, tous les champs sont obligatoires. » Il peut aussi confirmer l'étape précédente.
+Un FormHelperText sous les barres, neutre et sans icône par défaut. Il donne une aide qui vaut pour toute l'étape, comme « Sauf mention du contraire, tous les champs sont obligatoires. » Il peut aussi confirmer l'étape précédente.
 
 ### breakpoint=0
 
@@ -55,7 +55,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 ## Contenu
 
 - Un titre, obligatoire.
-- Un sous-titre et un _FormHelperText, facultatifs.
+- Un sous-titre et un FormHelperText, facultatifs.
 - Une ProgressBar par étape. stepsCount règle leur nombre, de 2 à 8, et un _StepperProgress les réunit ([_stepperprogress.json](_stepperprogress.json)).
 
 ## Rédaction
@@ -76,7 +76,7 @@ Un élément `<div>`. Le titre est une balise de titre HTML, `<h1>` ou `<h2>` se
 - Les barres forment une liste ordonnée `<ol>`, avec une barre `<progress>` dans chaque `<li>`. Toute la liste est masquée aux lecteurs d'écran avec `aria-hidden`, et ne s'atteint pas avec la touche Tab.
 - Le titre et le sous-titre annoncent la progression. Exemple : « Étape 2 sur 4 ».
 - Le texte contraste avec le fond à 4,5:1 au moins (WCAG).
-- Le message suit les règles de _FormHelperText : seul un message d'erreur apparu après une action de l'utilisateur porte `role="alert"`.
+- Le message suit les règles de FormHelperText : seul un message d'erreur apparu après une action de l'utilisateur porte `role="alert"`.
 - L'annonce d'un changement d'étape aux lecteurs d'écran : Non documenté.
 
 ## Code
@@ -119,7 +119,7 @@ Exemple :
 |---|---|
 | title | `currentTitle` |
 | subtitle, affiché par showSubtitle | `currentSubtitle` |
-| Le _FormHelperText, affiché par showMessage | `helper` pour une aide, ou `message` et `messageType` |
+| Le FormHelperText, affiché par showMessage | `helper` pour une aide, ou `message` et `messageType` |
 | Les barres, un _StepperProgress | `ProgressBarGroup`, affiché par Stepper |
 | Le nombre de barres, réglé dans le _StepperProgress | `nbSteps`, transmis à `stepsCount` de `ProgressBarGroup` |
 | La valeur de chaque barre | `currentStep` et `currentStepProgress` |
@@ -142,7 +142,7 @@ Ces noms désignent Stepper. Le seul nom à employer est Stepper.
 - **1.0.0 - 16/11/26.** Les barres sont un sous-composant, _StepperProgress, qui suit la règle des sous-composants : le composant construit, puis l'élément. Il s'appelait _Progress_Bar_Group, et sa propriété Step est devenue stepsCount. Dans le code, c'est ProgressBarGroup.
 - **1.0.0 - 16/11/26.** Dans Figma, les thèmes prospect et client partagent un seul _StepperProgress, celui du thème prospect, car leurs deux versions avaient le même rendu.
 - **1.0.0 - 17/11/26.** Le Stepper garde ses deux thèmes, prospect et client, car leurs espacements diffèrent, comme dans le code.
-- **1.0.0 - 17/11/26.** Le Stepper n'a qu'un texte sous les barres, un _FormHelperText neutre et sans icône par défaut, qui porte l'aide comme le message. L'ancien texte d'aide gris disparaît.
+- **1.0.0 - 17/11/26.** Le Stepper n'a qu'un texte sous les barres, un FormHelperText neutre et sans icône par défaut, qui porte l'aide comme le message. L'ancien texte d'aide gris disparaît.
 - **1.0.0 - 17/11/26.** Le Stepper n'a pas d'icône devant son titre. Le code retirera la sienne quand il suivra ce composant.
 - **1.0.0 - 25/11/26.** Le titre et le sous-titre passent en color/gray/900, car color/blue/700 est réservé aux éléments interactifs.
 - **1.0.0 - 01/12/26.** Toute la liste des barres est masquée aux lecteurs d'écran, et non chaque barre. Une liste nommée mais vide ferait entendre « liste » sans contenu, puis le titre une seconde fois.
@@ -153,7 +153,7 @@ Ces noms désignent Stepper. Le seul nom à employer est Stepper.
 - **Niveau de titre par défaut.** titleLevel vaut 1 par défaut dans Figma et 2 dans le code. En attendant : régler titleLevel sur chaque Stepper.
 - **Changement d'étape non annoncé.** Quand l'étape change, rien ne l'annonce aux lecteurs d'écran. La position n'est lue que dans le sous-titre, s'il est affiché. En attendant : signaler.
 - **Navigation entre les étapes.** Le composant qui permet de passer d'une étape à l'autre n'est pas désigné. En attendant : signaler.
-- **Aide et message dans le code.** Le code affiche l'aide (`helper`) et le message (`message`) dans deux éléments séparés, l'un sous l'autre, et le message y est un succès par défaut. Figma n'en garde qu'un, le _FormHelperText, neutre par défaut. En attendant : un seul des deux à la fois.
+- **Aide et message dans le code.** Le code affiche l'aide (`helper`) et le message (`message`) dans deux éléments séparés, l'un sous l'autre, et le message y est un succès par défaut. Figma n'en garde qu'un, le FormHelperText, neutre par défaut. En attendant : un seul des deux à la fois.
 - **Plugin Copilot.** Ses pages Stepper et ProgressBarGroup comptent les étapes à partir de 1, alors que le code compte à partir de 0. La page ProgressBarGroup et son Storybook le présentent aussi comme utilisable seul, sans Stepper. En attendant : la fiche fait foi.
 - **Ancienne documentation.** Une page de l'ancienne documentation du B2C décrit une navigation au clavier d'étape en étape, alors que le Stepper n'est pas interactif. En attendant : la fiche fait foi.
 - **Couleur du titre dans le code.** Le Heading du code met un titre de niveau 1 ou 2 en `--blue-1000` (`HeadingApollo.css:11` et `HeadingApollo.css:19`), alors que Figma le met en color/gray/900. En attendant : signaler.

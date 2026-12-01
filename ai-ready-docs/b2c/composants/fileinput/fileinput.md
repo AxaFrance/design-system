@@ -57,14 +57,14 @@ Sur un écran de moins de 1024 px de large. La zone n'affiche que le Button « I
 
 ## Contenu
 
-- Un libellé, un _FormLabel, obligatoire sauf dans le cas de showLabel=false.
+- Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
 - Une zone de dépôt, avec les textes « Glisser et déposer un fichier » et « ou », puis un Button « Importer fichier », sans action propre : toute la zone réagit au clic.
-- Une aide, facultative : un _FormHelperText neutre et sans icône, sous la zone.
-- Un message, obligatoire en tone=error : un second _FormHelperText d'erreur, sous l'aide.
+- Une aide, facultative : un FormHelperText neutre et sans icône, sous la zone.
+- Un message, obligatoire en tone=error : un second FormHelperText d'erreur, sous l'aide.
 
 ## Rédaction
 
-- **Libellé.** Il suit les règles de rédaction de _FormLabel, et nomme le document attendu. Exemple : « Justificatif de domicile ».
+- **Libellé.** Il suit les règles de rédaction de FormLabel, et nomme le document attendu. Exemple : « Justificatif de domicile ».
 - **Aide.** Les formats acceptés et la taille maximale. Exemple : « PDF, JPEG ou PNG, 10 Mo maximum. »
 - **Textes de la zone.** « Glisser et déposer un fichier », « ou » et « Importer fichier » ne changent pas.
 - **Message.** En tone=error, comment corriger, avec un verbe à l'impératif. Exemple : « Importez un fichier PDF, JPEG ou PNG. »
@@ -128,7 +128,7 @@ Exemple :
 | Figma | Code |
 |---|---|
 | FileInput | `InputFile` |
-| Le libellé, un _FormLabel réglable depuis le FileInput | `label`, `description`, `required`, `moreButtonLabel` et `sideButtonLabel` |
+| Le libellé, un FormLabel réglable depuis le FileInput | `label`, `description`, `required`, `moreButtonLabel` et `sideButtonLabel` |
 | showLabel=false | `label` absent, et `aria-labelledby` sur le champ |
 | L'aide, affichée par showHelper | `helper` |
 | Le message et tone | `message` et `messageType` |

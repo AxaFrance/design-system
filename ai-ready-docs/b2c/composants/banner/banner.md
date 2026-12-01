@@ -164,10 +164,10 @@ Ces noms désignent Banner. Le seul nom à employer est Banner.
 - **1.0.0 - 23/11/26.** Le ton rouge s'appelle tone=error, comme `variant="error"` dans le code. L'ancien nom Figma, warning, ne correspondait pas à sa couleur.
 - **1.0.0 - 23/11/26.** Le Button remplace l'ancien bouton de Figma, qui était archivé.
 - **1.0.0 - 23/11/26.** Les textes par défaut sont « Title » et « Description », comme pour tout composant.
-- **1.0.0 - 23/11/26.** Sur mobile, le Banner n'utilise plus d'Accordion. La description est coupée à trois lignes, et « Voir plus » ou « Voir moins » la déplie ou la replie. L'ancien composant de Figma, devenu Legacy/SecondaryAccordion, n'existait que pour le Footer et le Banner : un petit composant à usage unique, qu'un designer pouvait poser seul par erreur. Le code suivra.
+- **1.0.0 - 23/11/26.** Sur mobile, le Banner n'utilise plus d'Accordion. La description est coupée à trois lignes, et « Voir plus » ou « Voir moins » la déplie ou la replie. L'ancien composant de Figma, devenu _legacy/SecondaryAccordion, n'existait que pour le Footer et le Banner : un petit composant à usage unique, qu'un designer pouvait poser seul par erreur. Le code suivra.
 - **1.0.0 - 23/11/26.** Le fond prend le palier 700 de son ton, color/azure/700 ou color/red/700, avec les textes et l'icône en blanc, pour que le Banner ressorte davantage que le reste de l'interface. Le code suivra.
 - **1.0.0 - 24/11/26.** Le Button passe en inverse, pour rester lisible sur le fond 700.
-- **1.0.0 - 24/11/26.** « Voir plus » et « Voir moins » passent par un Link small, rendu en `<button>` dans le code, comme les actions du _FormLabel. Sans marge, le Link s'aligne sur la description.
+- **1.0.0 - 24/11/26.** « Voir plus » et « Voir moins » passent par un Link small, rendu en `<button>` dans le code, comme les actions du FormLabel. Sans marge, le Link s'aligne sur la description.
 - **1.0.0 - 24/11/26.** En mobile, le titre est dans un cadre heading, avec une marge droite de 24 px, pour ne pas passer sous la croix. En desktop, heading garde une marge de 0, et n'existe que pour que desktop et mobile aient les mêmes calques.
 - **1.0.0 - 24/11/26.** Le Button reste affiché en open=false, pour que l'action reste visible même quand la description est coupée.
 - **1.0.0 - 24/11/26.** Le Banner a une croix de fermeture facultative, affichée par défaut, comme le prévoit Material Design.
