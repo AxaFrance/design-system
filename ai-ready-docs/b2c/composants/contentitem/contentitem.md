@@ -172,11 +172,11 @@ Ces noms désignent ContentItem. Le seul nom à employer est ContentItem.
 - **1.0.0 - 26/11/26.** ContentItem n'a pas de propriété _theme, sous réserve de validation par les développeurs de Canopée. Figma garde le rendu du thème prospect.
 - **1.0.0 - 30/11/26.** En type=icon, l'icône passe en color/gray/900, dans un rond color/azure/050, comme toute icône posée dans un rond de fond. Elle atteint 16,6:1 sur ce fond.
 - **1.0.0 - 01/12/26.** En type=icon, le rond et son icône sont un sous-composant, _IconCircle, partagé par la Modal et ContentItem. Il ne se modifie qu'à un seul endroit. Le designer choisit l'icône dans le panneau du _IconCircle, exposé dans celui du composant.
+- **1.0.0 - 01/12/26.** En size=large, le title prend le style heading/h3 de la librairie Figma Fondations Canopée, en Source Sans Pro Semibold. Avant, il était en Publico Headline Bold, sans style de texte, car aucun style de Fondations n'a cette police à cette taille.
 
 ## Points ouverts
 
-- **Graisse du titre large dans le code.** En size=large, Figma met le titre en Publico Headline Bold. Le code le met en Publico Headline Light (`ContentItemMonoApollo.css:44`). En attendant : Figma fait foi, et signaler.
-- **Titre large en client.** Le thème client met ce titre en Publico bold (`ContentItemMonoLF.css:44`). En attendant : signaler.
+- **Police du titre large dans le code.** En size=large, Figma met le title en heading/h3, en Source Sans Pro Semibold. Le code le met en Publico Headline, en Light dans le thème prospect (`ContentItemMonoApollo.css:44`) et en Bold dans le thème client (`ContentItemMonoLF.css:44`). En attendant : Figma fait foi, et signaler.
 - **Propriété _theme à valider.** Les développeurs de Canopée n'ont pas encore validé l'absence de _theme. En attendant : signaler.
 - **Nom du Switch dans le code.** Le title n'a pas d'`id` (`ContentItemMonoCore.tsx:42`), et le Switch ne peut donc pas s'y relier. En attendant : `aria-label` sur le `Toggle`, avec le texte du title.
 - **Icône dans le code.** Le code affiche l'icône seule, sans rond, et en bleu (`IconCommon.css:24`). En attendant : signaler.

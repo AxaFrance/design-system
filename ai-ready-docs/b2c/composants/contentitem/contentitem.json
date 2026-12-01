@@ -2483,7 +2483,7 @@
         },
         "styles": {
           "title": {
-            "textStyle": null
+            "textStyle": "heading/h3"
           },
           "subtitle": {
             "textStyle": "subtitle/1/regular"
@@ -2623,38 +2623,6 @@
             }
           }
         }
-      },
-      {
-        "when": {
-          "size": "large",
-          "breakpoint": "1024"
-        },
-        "styles": {
-          "title": {
-            "typography": {
-              "fontFamily": "Publico Headline",
-              "fontStyle": "Bold",
-              "fontSize": 24,
-              "lineHeight": 30
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "size": "large",
-          "breakpoint": "0"
-        },
-        "styles": {
-          "title": {
-            "typography": {
-              "fontFamily": "Publico Headline",
-              "fontStyle": "Bold",
-              "fontSize": 20,
-              "lineHeight": 24
-            }
-          }
-        }
       }
     ]
   },
@@ -2726,6 +2694,10 @@
     }
   },
   "textStyles": {
+    "heading/h3": {
+      "library": null,
+      "key": "28f7ab3e8a0e3be7bf915419459ad5e98f02449b"
+    },
     "subtitle/1/regular": {
       "library": null,
       "key": "0737ef809688475d8b0a7a8d2bab9fcded3b9ed6"
@@ -2777,13 +2749,6 @@
     },
     {
       "level": "info",
-      "rule": "text-style",
-      "where": "styles.title",
-      "message": "Texte sans style de texte : le relier à un style, la typo détaillée est reprise faute de mieux. Accepté dans Figma.",
-      "occurrences": 6
-    },
-    {
-      "level": "info",
       "rule": "token-unpublished",
       "where": "structure.uses",
       "message": "Token absent de toutes les versions publiées de Canopée : icon/size/extra-small, dans un composant inclus."
@@ -2817,6 +2782,12 @@
       "rule": "token-value-unpublished",
       "where": "structure.uses",
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "textStyles.heading/h3",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : heading/h3."
     },
     {
       "level": "info",
