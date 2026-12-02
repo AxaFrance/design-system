@@ -88,7 +88,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 ## Comportement
 
 - Le ContentItem ne réagit pas au clic. Seuls ses Button et son Switch se cliquent.
-- Dans une maquette, le ContentItem se pose en Fill container, car il prend la largeur de son conteneur dans le code (`ContentItemMonoCommon.css:3`).
+- Dans une maquette, le ContentItem se pose en Fill container, car il prend la largeur de son conteneur dans le code.
 
 ## Accessibilité
 

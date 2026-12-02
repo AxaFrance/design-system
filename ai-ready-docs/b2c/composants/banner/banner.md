@@ -80,7 +80,7 @@ Dans cette variante, le Button est en _theme=client. La croix reste ronde, comme
 - Après un clic sur la croix, le Banner disparaît.
 - Le même Banner s'affiche sur chaque page du service tant que la situation dure.
 - Un clic sur le Button lance l'action qu'il annonce.
-- Dans une maquette, le Banner se pose en Fill container, car il prend la largeur de son conteneur dans le code (`MessageBarAll.css:2`).
+- Dans une maquette, le Banner se pose en Fill container, car il prend la largeur de son conteneur dans le code.
 
 ## Accessibilité
 

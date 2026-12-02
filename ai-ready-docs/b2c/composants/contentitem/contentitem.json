@@ -3271,10 +3271,6 @@
           "sizingH": "fixed",
           "width": {
             "raw": 283
-          },
-          "sizingV": "fixed",
-          "height": {
-            "raw": 20
           }
         }
       },
@@ -3496,10 +3492,6 @@
               "sizingH": "fixed",
               "width": {
                 "raw": 405
-              },
-              "sizingV": "fixed",
-              "height": {
-                "raw": 24
               }
             }
           }
@@ -3516,10 +3508,6 @@
               "sizingH": "fixed",
               "width": {
                 "raw": 405
-              },
-              "sizingV": "fixed",
-              "height": {
-                "raw": 24
               }
             }
           }
@@ -3536,10 +3524,6 @@
               "sizingH": "fixed",
               "width": {
                 "raw": 449
-              },
-              "sizingV": "fixed",
-              "height": {
-                "raw": 24
               }
             }
           }
@@ -3556,10 +3540,6 @@
               "sizingH": "fixed",
               "width": {
                 "raw": 327
-              },
-              "sizingV": "fixed",
-              "height": {
-                "raw": 20
               }
             }
           }
@@ -3576,10 +3556,6 @@
               "sizingH": "fixed",
               "width": {
                 "raw": 405
-              },
-              "sizingV": "fixed",
-              "height": {
-                "raw": 24
               }
             }
           }

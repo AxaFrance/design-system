@@ -68,7 +68,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - Les barres des étapes passées sont pleines, et les suivantes sont vides. La page fait avancer la barre de l'étape en cours à mesure que l'utilisateur la remplit.
 - Quand l'étape change, les barres se remplissent ou se vident l'une après l'autre, avec une animation.
 - Le Stepper ne réagit ni au clic ni au clavier.
-- Dans une maquette, le Stepper se pose en Fill container, car il prend la largeur de son conteneur dans le code (`StepperCommon.css:4`).
+- Dans une maquette, le Stepper se pose en Fill container, car il prend la largeur de son conteneur dans le code.
 
 ## Accessibilité
 
@@ -148,6 +148,7 @@ Ces noms désignent Stepper. Le seul nom à employer est Stepper.
 - **1.0.0 - 01/12/26.** Le sous-titre est en color/gray/900. Le titre est en color/gray/900 en titleLevel=1, et en color/blue/700 en titleLevel=2, comme tout titre en heading/h2, par exception à la règle des couleurs.
 - **1.0.0 - 01/12/26.** Toute la liste des barres est masquée aux lecteurs d'écran, et non chaque barre. Une liste nommée mais vide ferait entendre « liste » sans contenu, puis le titre une seconde fois.
 - **1.0.0 - 02/12/26.** Le sous-titre affiche « Étape 1 sur 8 » par défaut, un exemple de son format, comme « Page 1 sur 7 » dans la Pagination.
+- **1.0.0 - 02/12/26.** Le sous-titre garde le nom subtitle, proche de `currentSubtitle` dans le code. Il dit pourtant la position dans le parcours, comme « Étape 2 sur 4 », et ne complète pas le titre. Il se place donc au-dessus du titre, en label/2/regular, le style des textes courts d'interface.
 
 ## Points ouverts
 
@@ -159,6 +160,7 @@ Ces noms désignent Stepper. Le seul nom à employer est Stepper.
 - **Plugin Copilot.** Ses pages Stepper et ProgressBarGroup comptent les étapes à partir de 1, alors que le code compte à partir de 0. La page ProgressBarGroup et son Storybook le présentent aussi comme utilisable seul, sans Stepper. En attendant : la fiche fait foi.
 - **Ancienne documentation.** Une page de l'ancienne documentation du B2C décrit une navigation au clavier d'étape en étape, alors que le Stepper n'est pas interactif. En attendant : la fiche fait foi.
 - **Couleur du titre dans le code.** Le Heading du code met un titre de niveau 1 en `--blue-1000` (`HeadingApollo.css:11`), alors que Figma le met en color/gray/900. En titleLevel=2, Figma et le code le mettent tous les deux en bleu. En attendant : signaler.
+- **Place du sous-titre dans le code.** Le code affiche le sous-titre sous le titre, dans un `<p>` qui suit la balise de titre (`HeadingWithSubheadings.tsx:20`), alors que Figma le place au-dessus. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

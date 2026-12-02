@@ -95,7 +95,7 @@ Un élément `<small>`.
 - Le champ porte `aria-describedby`, qui reprend l'`id` du FormHelperText. Le lecteur d'écran lit ainsi le message avec le champ.
 - Un message tone=error qui apparaît après une interaction porte `role="alert"`, pour être annoncé tout de suite. Les autres messages, y compris un message tone=error affiché dès le chargement, n'ont pas de rôle ARIA : le lien par `aria-describedby` suffit.
 - L'icône est décorative et masquée au lecteur d'écran avec `aria-hidden="true"`. Le sens passe par le texte, jamais par la couleur ou l'icône seule.
-- Le message commence par un texte masqué à l'écran, lu par le lecteur d'écran, qui donne son ton : « Succès : », « Erreur : », « Attention : » ou « Information : ». Exemple : le lecteur d'écran lit « Erreur : Renseignez votre e-mail. »
+- Sauf en tone=neutral, le message commence par un texte masqué à l'écran, lu par le lecteur d'écran, qui donne son ton : « Succès : », « Erreur : » ou « Attention : ». Exemple : le lecteur d'écran lit « Erreur : Renseignez votre e-mail. » L'aide, en tone=neutral, se lit sans ce texte.
 - Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Sur fond blanc, le texte atteint 5,9:1 en tone=error, 5,2:1 en tone=warning, 5,3:1 en tone=success et 5,7:1 en tone=neutral.
 - Le FormHelperText ne reçoit pas le focus et n'entre pas dans l'ordre de tabulation.
 - Le message suit le champ dans le DOM, juste après lui.
@@ -158,6 +158,7 @@ Ces noms désignent FormHelperText. Le seul nom à employer est FormHelperText.
 - **1.0.0 - 19/11/26.** Sous un champ, l'aide et le message sont deux FormHelperText qui s'affichent l'un sous l'autre, comme `helper` et `message` dans le code.
 - **1.0.0 - 01/12/26.** FormHelperText devient un composant publié, et non plus un sous-composant nommé _FormHelperText, car il se pose aussi seul, sous un élément qui n'est pas un champ de Canopée. Son nom suit le FormHelperText de MUI, et le code l'exporte déjà à part, sous le nom ItemMessage.
 - **1.0.0 - 02/12/26.** tone=success confirme une action, jamais une saisie : un champ n'affiche pas de message de succès.
+- **1.0.0 - 02/12/26.** En tone=neutral, l'aide ne commence par aucun texte masqué : le lecteur d'écran la lit telle quelle, avec le champ. Un texte « Information : » ferait croire au ton information d'Alert, de Banner et de Tag.
 
 ## Points ouverts
 

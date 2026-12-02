@@ -59,7 +59,7 @@ Dans cette variante, les Button de children sont en _theme=client.
 - En mobile, le panneau reste affiché tant que le menu de l'en-tête est ouvert.
 - Un clic sur un _MenuItem mène vers sa page ou lance son action. Ce que devient le panneau ensuite : Non documenté.
 - La place du focus à l'ouverture et à la fermeture : Non documenté.
-- Dans une maquette, le DropdownMenu garde une largeur propre en desktop, 300 px, car le code fixe la largeur du panneau (`MenuBurgerAll.css:46`). En mobile, il se pose en Fill container, car le panneau prend la largeur du menu de l'en-tête (`MenuBurgerAll.css:17`).
+- Dans une maquette, le DropdownMenu garde une largeur propre en desktop, 300 px, car le code fixe la largeur du panneau. En mobile, il se pose en Fill container, car le panneau prend la largeur du menu de l'en-tête.
 
 ## Accessibilité
 
@@ -136,14 +136,16 @@ Ces noms désignent DropdownMenu. Le seul nom à employer est DropdownMenu.
 - **1.0.0 - 30/11/26.** Le DropdownMenu est un panneau de liens et de boutons, qui se parcourt avec la touche Tab. Ce n'est pas un menu au sens ARIA, qui se parcourt avec les flèches du clavier : son déclencheur n'annonce donc pas de menu, seulement l'ouverture du panneau.
 - **1.0.0 - 01/12/26.** Le slot des _MenuItem s'appelle items, comme tout slot d'éléments répétés, et non clickItems, le nom du code. Le nom du code invitait à y poser des ClickItem.
 - **1.0.0 - 02/12/26.** Le déclencheur porte `popovertarget`, comme dans le code, ainsi que `aria-expanded` et `aria-controls`. `aria-expanded` dit au lecteur d'écran si le panneau est ouvert, sans dépendre de sa prise en charge de `popovertarget`.
+- **1.0.0 - 02/12/26.** En desktop, le panneau prend le style d'ombre shadow de la librairie Figma Fondations Canopée, un flou de 8 px sans décalage, sans bordure, comme la liste du Select. Cette décision remplace celle du 26/11/26, qui gardait la bordure du code.
 
 ## Points ouverts
 
-- **Bordure dans le code.** Le code trace la bordure en `--blue-200` (`MenuBurgerAll.css:49`), alors que Figma la met en color/gray/200. En attendant : signaler.
+- **Bordure et ombre dans le code.** Le code trace une bordure en `--blue-200` (`MenuBurgerAll.css:49`), sans ombre, alors que Figma prend le style d'ombre shadow, sans bordure. En attendant : signaler.
 - **Annonce du menu.** Le déclencheur du code porte `aria-haspopup="true"` (`MenuBurgerCommon.tsx:131`), qui annonce un menu au sens ARIA. Le panneau n'a pourtant pas le rôle `menu`. En attendant : signaler.
 - **Fermeture et focus.** Ce que devient le panneau après un clic sur un _MenuItem, et la place du focus à l'ouverture et à la fermeture, ne sont pas définis. En attendant : signaler.
 - **Contenus non définis.** Le nombre maximal de _MenuItem et le libellé du déclencheur ne sont pas définis. En attendant : signaler.
 - **État du déclencheur dans le code.** Le code relie le déclencheur au panneau par `popovertarget` seul, sans `aria-expanded` ni `aria-controls` (`MenuBurgerCommon.tsx:129`). En attendant : signaler.
+- **Ombre dans le JSON.** Le plugin Figma qui génère le JSON ne lit pas encore les styles d'effet, et écrit donc l'ombre du panneau en valeur brute. En attendant : le style d'ombre shadow de Fondations Canopée s'applique.
 
 ## Pour l'IA qui lit cette fiche
 

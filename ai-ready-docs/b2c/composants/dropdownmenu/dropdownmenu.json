@@ -831,13 +831,19 @@
                 "token": "spacing/8"
               }
             },
-            "stroke": {
-              "token": "color/gray/200"
-            },
-            "strokeWeight": {
-              "token": "border/width/1"
-            },
-            "strokeAlign": "inside"
+            "effects": [
+              {
+                "type": "shadow",
+                "radius": 8,
+                "color": {
+                  "raw": "#33333340"
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ]
           },
           "secondary-button": {
             "layout": {
@@ -1057,11 +1063,6 @@
       "collection": "Primitive",
       "key": "1fcf11522d356a0d693232bf2ced5fbcc75d781a"
     },
-    "border/width/1": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "a3fa5d8b91d34001a5c85064ef0d8a63bb5dafd2"
-    },
     "border/width/2": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -1071,11 +1072,6 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
-    },
-    "color/gray/200": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "a221368bce559430e99d794dd8575360a84e91a2"
     },
     "color/white": {
       "library": "Fondations Canopée",
@@ -1131,6 +1127,13 @@
     }
   },
   "issues": [
+    {
+      "level": "warning",
+      "rule": "raw-value",
+      "where": "styles.root.effects[0].color",
+      "message": "Valeur brute (#33333340) : la relier à une variable.",
+      "occurrences": 2
+    },
     {
       "level": "info",
       "rule": "prop-outside-nomenclature",

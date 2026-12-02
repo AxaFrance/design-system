@@ -96,7 +96,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - En disabled=true, l'indicatif et le champ ne réagissent ni au clic ni au clavier. L'action « Modifier » du libellé reste cliquable.
 - Un clic sur « Modifier » ne débloque pas le champ de lui-même : la page le repasse en disabled=false. La place du focus après ce clic : Non documenté.
 - Le message d'erreur apparaît quand l'utilisateur quitte le champ ou envoie le formulaire. Il disparaît quand la saisie est corrigée.
-- Dans une maquette, le PhoneInput se pose en Fill container, car il prend la largeur de son conteneur dans le code (`InputPhoneCommon.css:4`).
+- Dans une maquette, le PhoneInput se pose en Fill container, car il prend la largeur de son conteneur dans le code.
 
 ## Accessibilité
 

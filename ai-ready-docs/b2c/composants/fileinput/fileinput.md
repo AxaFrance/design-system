@@ -157,6 +157,7 @@ Ces noms désignent FileInput. Le seul nom à employer est FileInput.
 - **1.0.0 - 24/11/26.** FileInput n'a pas de propriété _theme, car le champ est le même dans les deux thèmes. Son Button change de forme : dans le thème client, le designer règle son _theme dans le panneau de FileInput, où il est exposé.
 - **1.0.0 - 25/11/26.** Les textes de la zone de dépôt passent en color/blue/700, comme le Button. Cette décision remplace celle du 23/11/26.
 - **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
+- **1.0.0 - 02/12/26.** Dans Figma, le calque de la zone de dépôt s'appelle input, et non plus dropzone, comme la zone de saisie des autres champs. Ses deux textes gardent les noms dropzone-label et or-label, tirés des clés `dropzone` et `or` de `dropzoneLabels` dans le code.
 
 ## Points ouverts
 

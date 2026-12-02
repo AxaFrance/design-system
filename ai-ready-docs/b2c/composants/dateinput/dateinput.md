@@ -98,7 +98,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - Pendant le focus, le message reste affiché, même en tone=warning ou tone=error.
 - En disabled=true, le champ ne réagit ni au clic ni au clavier.
 - Le message d'erreur apparaît quand l'utilisateur quitte le champ ou envoie le formulaire. Il disparaît quand la saisie est corrigée.
-- Dans une maquette, le DateInput se pose en Fill container, car il prend la largeur de son conteneur dans le code (`InputDateCommon.css:16`).
+- Dans une maquette, le DateInput se pose en Fill container, car il prend la largeur de son conteneur dans le code.
 
 ## Accessibilité
 
