@@ -96,4 +96,4 @@ Une variante peut exister dans Figma sans exister dans le code. C'est le cas qua
 
 Les propriétés d'un composant sont triées dans le panneau Figma : d'abord les variantes, puis les booléens, les textes, les instances swap, les slots, et en dernier celles qui commencent par un tiret bas. Dans chaque groupe, elles suivent l'ordre des tableaux de cette page, puis viennent les propriétés propres au composant.
 
-Les valeurs d'une variante suivent aussi un ordre. Une échelle de tailles va de la plus petite à la plus grande, comme x-small, small, medium. Toute autre variante met sa valeur par défaut en premier. Exemple : open=true vient en premier dans le Banner, car c'est sa valeur par défaut dans Figma.
+Les valeurs d'une variante suivent aussi un ordre. Une échelle de tailles va de la plus petite à la plus grande, comme x-small, small, medium. Une échelle de nombres va aussi en ordre croissant, comme stepsCount. Toute autre variante met sa valeur par défaut en premier. Exemple : open=true vient en premier dans le Banner, car c'est sa valeur par défaut dans Figma.

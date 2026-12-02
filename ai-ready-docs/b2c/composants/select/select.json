@@ -2975,7 +2975,7 @@
           "clip": false,
           "sizingH": "fixed",
           "width": {
-            "raw": 324
+            "raw": 328
           },
           "sizingV": "hug"
         }
@@ -3351,7 +3351,7 @@
               },
               "sizingH": "fixed",
               "width": {
-                "raw": 324
+                "raw": 328
               }
             },
             "effects": [
@@ -3414,7 +3414,7 @@
               },
               "sizingH": "fixed",
               "width": {
-                "raw": 324
+                "raw": 328
               }
             }
           }
@@ -3445,7 +3445,7 @@
               },
               "sizingH": "fixed",
               "width": {
-                "raw": 324
+                "raw": 328
               }
             }
           }
@@ -3473,7 +3473,7 @@
               },
               "sizingH": "fixed",
               "width": {
-                "raw": 324
+                "raw": 328
               }
             }
           }

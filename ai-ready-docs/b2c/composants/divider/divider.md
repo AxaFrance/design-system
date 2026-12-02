@@ -15,7 +15,7 @@ Le Divider sépare deux groupes de contenu par un trait fin. Son sens se règle 
 
 ### À ne pas utiliser pour
 
-- Structurer les sections d'une page : prendre Heading.
+- Structurer les sections d'une page : prendre le template Heading.
 - Séparer chaque élément d'une vue : trop de Divider surchargent l'interface.
 
 ## Règles selon les propriétés

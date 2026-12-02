@@ -20,7 +20,7 @@ Le ContentItem présente une information et son détail, comme un contrat, une p
 - Une information qui se clique en entier pour ouvrir un autre contenu : prendre ClickItem.
 - Une paire de libellé et de valeur, comme « Montant » et « 45 € » : prendre ContentItemDuo.
 - Une entrée de menu : prendre _MenuItem, dans un DropdownMenu.
-- Un titre de page ou de section : prendre Heading.
+- Un titre de page ou de section : prendre le template Heading.
 
 ## Règles selon les propriétés
 

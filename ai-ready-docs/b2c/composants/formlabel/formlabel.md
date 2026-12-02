@@ -18,7 +18,7 @@ Le FormLabel est le libellé d'un champ de formulaire, qui dit à l'utilisateur 
 
 - Ajouter un libellé au-dessus d'un champ de Canopée : le champ a déjà son FormLabel.
 - L'aide ou le message sous un champ : prendre FormHelperText.
-- Un titre de page ou de section : prendre Heading.
+- Un titre de page ou de section : prendre le template Heading.
 
 ## Règles selon les propriétés
 

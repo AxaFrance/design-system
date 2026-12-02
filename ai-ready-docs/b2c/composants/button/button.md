@@ -46,11 +46,11 @@ L'action est lancée et le traitement est en cours, par exemple l'envoi d'un for
 
 ### colorScheme=inverse
 
-Sur un fond foncé ou coloré, par exemple dans une bannière. Les trois valeurs de hierarchy existent en colorScheme=inverse. Le choix entre primary, secondary et tertiary y suit les mêmes règles qu'en colorScheme=default.
+Sur un fond foncé ou coloré, par exemple dans un Banner ou un encart promotionnel. Les trois valeurs de hierarchy existent en colorScheme=inverse. Le choix entre primary, secondary et tertiary y suit les mêmes règles qu'en colorScheme=default.
 
 ### colorScheme=business
 
-Seulement pour le bouton de souscription d'une page de tarif, quand cette page est une étape d'un parcours. À la dernière étape du parcours, le bouton qui valide le tarif est en colorScheme=default. Le bouton d'une bannière sur fond foncé ou coloré est en colorScheme=inverse.
+Seulement pour le bouton de souscription d'une page de tarif, quand cette page est une étape d'un parcours. À la dernière étape du parcours, le bouton qui valide le tarif est en colorScheme=default. Le bouton d'un Banner ou d'un encart promotionnel sur fond foncé ou coloré est en colorScheme=inverse.
 
 ### size=large
 
@@ -96,7 +96,7 @@ Sur un écran de moins de 1024 px de large. size=large et size=medium prennent u
 - **Sens.** Le libellé décrit l'action déclenchée, sans formule générique.
 - **Longueur.** 35 caractères et 5 mots au plus, espaces compris.
 - **Casse.** Une majuscule au début, pas de ponctuation finale. Jamais tout en majuscules, ni une majuscule à chaque mot.
-- **Pronoms.** « mon », « ma » ou « mes » seulement si le bouton mène à l'Espace Client connecté. « notre » ou « nos » seulement dans une communication institutionnelle. Jamais « votre ». « nous » seulement pour un bouton de contact, comme « Nous contacter », ou pour mener vers une offre depuis une bannière marketing.
+- **Pronoms.** « mon », « ma » ou « mes » seulement si le bouton mène à l'Espace Client connecté. « notre » ou « nos » seulement dans une communication institutionnelle. Jamais « votre ». « nous » seulement pour un bouton de contact, comme « Nous contacter », ou pour mener vers une offre depuis un encart promotionnel.
 - **Parcours à étapes.** « Commencer » au début, « Finaliser » à la fin, « Précédent » et « Suivant » entre deux étapes, « Retour » pour quitter, plutôt que « Revenir » ou « Retourner ».
 - **Fenêtres modales.** Le bouton reprend les termes du titre ou du texte de la modale, avec la même formulation pour une même action. Si le titre pose une question, le bouton y répond. Si la réponse est oui ou non, il précise l'action par un verbe.
 
@@ -215,7 +215,7 @@ Ces noms désignent Button. Le seul nom à employer est Button.
 - **1.0.0 - 17/11/26.** En size=small, le Spinner d'un Button en chargement prend sa taille x-small, de 16 px, ajoutée pour l'occasion, au lieu d'un Spinner réduit localement.
 - **1.0.0 - 24/11/26.** hierarchy=secondary et hierarchy=tertiary ont aussi une variante colorScheme=inverse, pour une action moins prioritaire sur un fond foncé ou coloré. Ils suivent les états du colorScheme=default : seul le fond change, et le libellé, l'icône et la border du secondary restent en color/white. Au hover et au focus, le fond passe en color/blue/800, la nuance qui suit un fond color/blue/700, puis en color/blue/900 au press. Désactivés, ils prennent le rendu du colorScheme=default : un fond color/gray/050, sans border, et un libellé color/gray/400. Le secondary inverse, retiré le 16/10/26, revient donc.
 - **1.0.0 - 25/11/26.** Le Button reprend color/blue/700, la couleur de la marque, déjà utilisée par le code. En hierarchy=primary, son fond passe en color/blue/800 au hover et au focus, puis en color/blue/900 au press. Dans les autres cas, le texte, l'icône, le Spinner et la border passent en color/blue/700.
-- **1.0.0 - 02/12/26.** Comme celui du Header, le Button primary du Banner ne compte pas dans la limite d'un seul primary par page, car le Banner porte un message de service. Cette décision précise celle du 27/10/26.
+- **1.0.0 - 02/12/26.** Comme celui du Header, le Button primary du Banner ne compte pas dans la limite d'un seul primary par page, car le Banner porte un message de service. Pour le Banner, cette décision remplace celle du 27/10/26.
 - **1.0.0 - 02/12/26.** Une action qui complète un contenu se choisit de la même façon dans Link, Button et IconButton. Un Link sert dans un texte ou à côté d'un libellé. Un Button en hierarchy=tertiary sert pour l'action d'une ligne de liste. Un IconButton sert seulement quand la place manque pour un libellé.
 
 ## Points ouverts

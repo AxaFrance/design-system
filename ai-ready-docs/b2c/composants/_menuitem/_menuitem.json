@@ -184,6 +184,9 @@
         "state": "default",
         "breakpoint": "0"
       },
+      "modes": {
+        "Typography": "prospect-mobile"
+      },
       "root": {
         "background": {
           "token": "color/white"
@@ -272,6 +275,9 @@
           "breakpoint": "1024"
         },
         "styles": {
+          "modes": {
+            "Typography": "prospect-desktop"
+          },
           "root": {
             "layout": {
               "direction": "row",
@@ -444,7 +450,12 @@
       "key": "27c4726fe74c127e547cc245632abfefd16f67af"
     }
   },
-  "modeCollections": {},
+  "modeCollections": {
+    "Typography": {
+      "library": "Fondations Canopée",
+      "key": "be959715ddac77dedafba55e157014b702551c02"
+    }
+  },
   "issues": [
     {
       "level": "info",

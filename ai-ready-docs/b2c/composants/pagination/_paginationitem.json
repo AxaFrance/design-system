@@ -144,9 +144,6 @@
         "state": "default",
         "current": "false"
       },
-      "modes": {
-        "Typography": "prospect-desktop"
-      },
       "root": {
         "radius": {
           "token": "border/radius/full"
@@ -336,12 +333,7 @@
     }
   },
   "components": {},
-  "modeCollections": {
-    "Typography": {
-      "library": "Fondations Canopée",
-      "key": "be959715ddac77dedafba55e157014b702551c02"
-    }
-  },
+  "modeCollections": {},
   "issues": [
     {
       "level": "info",

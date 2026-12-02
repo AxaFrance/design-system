@@ -15,7 +15,8 @@ Le Banner affiche un message important qui concerne toute la page ou l'ensemble 
 ### À ne pas utiliser pour
 
 - Un message qui concerne une partie de l'écran : prendre Alert.
-- Les autres cas, comme l'erreur d'un champ ou une information qui demande une réponse, suivent la rubrique « À ne pas utiliser pour » de la fiche Alert.
+- L'erreur d'un seul champ de formulaire : prendre le FormHelperText d'erreur du champ.
+- Une information qui demande une réponse avant de continuer : prendre Dialog pour une question courte à deux réponses, Modal sinon.
 
 ## Règles selon les propriétés
 
