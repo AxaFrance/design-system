@@ -54,7 +54,7 @@ Le dernier _TableMobileCardRow d'une carte prend showDivider=false, car le bord 
 
 ## Contenu
 
-- La TableMobileCard reçoit dans son slot des _TableMobileCardRow ([_tablemobilecardrow.json](_tablemobilecardrow.json)), l'un sous l'autre.
+- La TableMobileCard reçoit dans son slot items des _TableMobileCardRow ([_tablemobilecardrow.json](_tablemobilecardrow.json)), l'un sous l'autre.
 - Un _TableMobileCardRow porte un libellé obligatoire et une valeur. Selon son type, la valeur est un texte ou un composant.
 - Le nombre maximal de _TableMobileCardRow : Non documenté.
 
@@ -144,6 +144,7 @@ Ces noms désignent TableMobileCard. Le seul nom à employer est TableMobileCard
 - **1.0.0 - 25/11/26.** Le _TableMobileCardRow n'a pas de propriété _theme, comme les parties du Table, sous réserve de validation par les développeurs de Canopée.
 - **1.0.0 - 01/12/26.** Les textes du _TableMobileCardRow passent de body/2 à body/1. La TableMobileCard ne sert qu'en mobile, où body/2 fait 14 px : body/1 y fait 16 px, la taille du code.
 - **1.0.0 - 01/12/26.** Le contour de la carte passe en color/gray/200, comme les autres traits de Canopée. Le color/blue/200 qu'il gardait était l'ancienne couleur des traits du code.
+- **1.0.0 - 02/12/26.** Le slot de la TableMobileCard s'appelle items, comme tout slot d'éléments répétés.
 
 ## Points ouverts
 

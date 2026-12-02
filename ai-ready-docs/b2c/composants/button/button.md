@@ -17,7 +17,8 @@ Le Button déclenche une action dans la page. Son importance se règle avec hier
 ### À ne pas utiliser pour
 
 - Naviguer vers une autre page : prendre Link. Seule exception, un appel à l'action qui doit avoir l'apparence d'un bouton, comme « Obtenir un tarif » : Button dans la maquette. Le code le rend avec un Link, voir les décisions.
-- Une action représentée par une icône seule : prendre IconButton.
+- Une action posée dans un texte ou à côté d'un libellé, comme « En savoir plus » : prendre Link.
+- Une action représentée par une icône seule, quand la place manque pour un libellé : prendre IconButton.
 - Activer ou désactiver une option : prendre Switch si l'effet est immédiat, sinon Checkbox.
 - Choisir une option parmi plusieurs : prendre Radio ou Checkbox, ou FormCard pour une option présentée en carte.
 
@@ -25,7 +26,7 @@ Le Button déclenche une action dans la page. Son importance se règle avec hier
 
 ### hierarchy=primary
 
-L'action la plus importante de la page, celle que l'utilisateur doit faire en priorité. Une page n'a qu'un seul Button primary, sans compter le Header. Le primary d'une bannière compte dans cette limite. Une fenêtre modale a droit à son propre primary. Il sert aussi à valider un tarif ou un rendez-vous avec un conseiller à la fin d'un parcours.
+L'action la plus importante de la page, celle que l'utilisateur doit faire en priorité. Une page n'a qu'un seul Button primary. Le Header, le Banner et chaque fenêtre modale ont droit à leur propre primary, car ils ne font pas partie du contenu de la page. Le Button d'un encart promotionnel posé dans le contenu compte dans cette limite. Il sert aussi à valider un tarif ou un rendez-vous avec un conseiller à la fin d'un parcours.
 
 ### hierarchy=secondary
 
@@ -37,7 +38,7 @@ Une action complémentaire ou facultative, la plus discrète, souvent à côté 
 
 ### disabled=true
 
-L'action existe mais n'est pas disponible pour l'instant, par exemple tant qu'un formulaire est incomplet. Le texte autour du bouton dit pourquoi. Un bouton désactivé ne sert jamais à masquer une action à laquelle l'utilisateur n'a pas droit.
+L'action existe mais n'est pas disponible pour l'instant, par exemple tant qu'un formulaire est incomplet. Un texte près du bouton dit pourquoi, sauf quand la raison se voit déjà à l'écran. Une action à laquelle l'utilisateur n'a pas droit n'apparaît pas : elle n'est jamais affichée désactivée.
 
 ### loading=true
 
@@ -73,7 +74,7 @@ Sur un écran de moins de 1024 px de large. size=large et size=medium prennent u
 - Début et fin d'un parcours : hierarchy=primary, label « Commencer », puis « Finaliser ».
 - Confirmation dans un Dialog : hierarchy=primary, label « Confirmer la résiliation » plutôt que « Oui », et hierarchy=secondary, label « Annuler ».
 - Étape facultative d'un parcours : hierarchy=primary, label « Continuer », et hierarchy=tertiary, label « Passer cette étape ».
-- Bannière sur fond bleu : hierarchy=primary, colorScheme=inverse, label « Obtenir un tarif ».
+- Encart promotionnel sur fond bleu : hierarchy=primary, colorScheme=inverse, label « Obtenir un tarif ».
 - Formulaire en cours d'enregistrement : hierarchy=primary, loading=true, label « Enregistrer ».
 
 ## Interdits
@@ -214,6 +215,8 @@ Ces noms désignent Button. Le seul nom à employer est Button.
 - **1.0.0 - 17/11/26.** En size=small, le Spinner d'un Button en chargement prend sa taille x-small, de 16 px, ajoutée pour l'occasion, au lieu d'un Spinner réduit localement.
 - **1.0.0 - 24/11/26.** hierarchy=secondary et hierarchy=tertiary ont aussi une variante colorScheme=inverse, pour une action moins prioritaire sur un fond foncé ou coloré. Ils suivent les états du colorScheme=default : seul le fond change, et le libellé, l'icône et la border du secondary restent en color/white. Au hover et au focus, le fond passe en color/blue/800, la nuance qui suit un fond color/blue/700, puis en color/blue/900 au press. Désactivés, ils prennent le rendu du colorScheme=default : un fond color/gray/050, sans border, et un libellé color/gray/400. Le secondary inverse, retiré le 16/10/26, revient donc.
 - **1.0.0 - 25/11/26.** Le Button reprend color/blue/700, la couleur de la marque, déjà utilisée par le code. En hierarchy=primary, son fond passe en color/blue/800 au hover et au focus, puis en color/blue/900 au press. Dans les autres cas, le texte, l'icône, le Spinner et la border passent en color/blue/700.
+- **1.0.0 - 02/12/26.** Comme celui du Header, le Button primary du Banner ne compte pas dans la limite d'un seul primary par page, car le Banner porte un message de service. Cette décision précise celle du 27/10/26.
+- **1.0.0 - 02/12/26.** Une action qui complète un contenu se choisit de la même façon dans Link, Button et IconButton. Un Link sert dans un texte ou à côté d'un libellé. Un Button en hierarchy=tertiary sert pour l'action d'une ligne de liste. Un IconButton sert seulement quand la place manque pour un libellé.
 
 ## Points ouverts
 

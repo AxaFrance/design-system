@@ -215,6 +215,8 @@ Ces noms désignent Select. Le seul nom à employer est Select.
 - **1.0.0 - 30/11/26.** Le _SelectListItem a un arrondi border/radius/8, comme le _MenuItem, pour que le fond du hover et le contour du focus ne forment pas un rectangle net.
 - **1.0.0 - 30/11/26.** En multiple=true, le champ affiche le nombre d'options choisies, et les Tags se placent sous le champ, comme dans le code. Cette décision remplace celle du 20/11/26, qui plaçait les Tags dans le champ.
 - **1.0.0 - 01/12/26.** Le Select n'a pas de propriété loading, par exception à la règle des propriétés : ses options sont connues d'avance dans les parcours actuels. La propriété s'ajoutera au premier besoin réel d'une liste qui charge.
+- **1.0.0 - 02/12/26.** L'aide est un FormHelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
+- **1.0.0 - 02/12/26.** Le slot de _SelectTagList s'appelle items, comme tout slot d'éléments répétés.
 
 ## Points ouverts
 

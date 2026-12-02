@@ -16,6 +16,7 @@ L'IconButton déclenche une action dans la page, représentée par une icône se
 
 - Une action que l'icône seule ne rend pas évidente, ou qu'elle pourrait faire mal comprendre : prendre Button, avec un libellé.
 - Une action critique, qui demande une confirmation explicite : prendre Button, avec un libellé.
+- L'action d'une ligne de liste, quand la place permet un libellé : prendre Button en hierarchy=tertiary.
 - Naviguer vers une autre page : Non documenté.
 
 ## Règles selon les propriétés
@@ -26,7 +27,7 @@ L'action la plus importante, celle que l'utilisateur doit faire en priorité.
 
 ### hierarchy=secondary
 
-Une action moins prioritaire, qui accompagne l'action principale. Exemple : modifier un élément d'une liste.
+Une action moins prioritaire, qui accompagne l'action principale. Exemple : modifier une ligne de liste sur mobile, quand la place manque pour un libellé.
 
 ### hierarchy=tertiary
 
@@ -34,7 +35,7 @@ Une action complémentaire ou facultative, la plus discrète. Exemple : fermer u
 
 ### disabled=true
 
-L'action existe mais n'est pas disponible pour l'instant. Le texte autour du bouton dit pourquoi. Un IconButton désactivé ne sert jamais à masquer une action à laquelle l'utilisateur n'a pas droit.
+L'action existe mais n'est pas disponible pour l'instant. Un texte près du bouton dit pourquoi, sauf quand la raison se voit déjà à l'écran. Une action à laquelle l'utilisateur n'a pas droit n'apparaît pas : elle n'est jamais affichée désactivée.
 
 ### loading=true
 
@@ -54,8 +55,8 @@ Une taille plus petite, de 24 px. Son usage : Non documenté.
 
 ## Exemples
 
-- Fermer une fenêtre modale : hierarchy=tertiary, icône close, nom accessible « Fermer ».
-- Modifier une ligne d'une liste : hierarchy=secondary, icône edit, nom accessible « Modifier l'adresse ».
+- Fermer une fenêtre modale : hierarchy=tertiary, icône close, nom accessible « Fermer la fenêtre ».
+- Modifier une ligne de liste sur mobile, faute de place pour un libellé : hierarchy=secondary, icône edit, nom accessible « Modifier l'adresse ».
 - Ouvrir un menu d'actions : hierarchy=tertiary, icône more_vert, nom accessible « Afficher plus d'actions ».
 - Lancer une vidéo sur fond bleu : hierarchy=primary, colorScheme=inverse, icône play_arrow, nom accessible « Lancer la vidéo ».
 - Fermer un Banner : hierarchy=tertiary, colorScheme=inverse, icône close, nom accessible « Fermer la bannière ».
@@ -169,6 +170,7 @@ Ces noms désignent IconButton. Le seul nom à employer est IconButton.
 - **1.0.0 - 25/11/26.** L'IconButton reprend color/blue/700, la couleur de la marque, déjà utilisée par le code. En hierarchy=primary, son fond passe en color/blue/800 au hover et au focus, puis en color/blue/900 au press. Dans les autres cas, l'icône et la border passent en color/blue/700. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 25/11/26.** L'IconButton a une variante loading, comme Button : un Spinner remplace l'icône, en size=small (24 px) pour l'IconButton size=small et en size=x-small (16 px) pour l'IconButton size=x-small. En loading=true, l'icône est rangée dans un cadre content masqué. Masquée seule, elle réapparaîtrait dès que le designer change d'icône. Le ClickItem l'utilise pendant son chargement.
 - **1.0.0 - 30/11/26.** Un IconButton qui a sa propre action ne se place pas dans un composant cliquable en entier. L'usage de size=x-small, qui servait à ce cas, n'est plus défini. La flèche du ClickItem, qui n'est qu'un décor, garde size=small.
+- **1.0.0 - 02/12/26.** Une action qui complète un contenu se choisit de la même façon dans Link, Button et IconButton. Un Link sert dans un texte ou à côté d'un libellé. Un Button en hierarchy=tertiary sert pour l'action d'une ligne de liste. Un IconButton sert seulement quand la place manque pour un libellé.
 
 ## Points ouverts
 

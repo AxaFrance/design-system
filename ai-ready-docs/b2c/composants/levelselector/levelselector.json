@@ -1980,7 +1980,7 @@
         "textColor": {
           "token": "color/gray/900"
         },
-        "textStyle": "title/1/regular",
+        "textStyle": "title/1/semibold",
         "textAlign": "center",
         "layout": {
           "sizingH": "fill"
@@ -2541,9 +2541,9 @@
       "library": null,
       "key": "e22b1ca804934f2575204e13de6a12e1097575e7"
     },
-    "title/1/regular": {
+    "title/1/semibold": {
       "library": null,
-      "key": "fb9217616faf1738c805f5b27cfdea98e7eca6be"
+      "key": "66c000bb46416a8e1c0fa469d5f40c196e8b80fb"
     }
   },
   "components": {
@@ -2586,8 +2586,8 @@
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "textStyles.title/1/regular",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/regular."
+      "where": "textStyles.title/1/semibold",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold."
     }
   ],
   "_tool": "canopee-export-components 0.8.1"

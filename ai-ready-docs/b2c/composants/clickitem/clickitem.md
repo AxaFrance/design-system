@@ -32,7 +32,7 @@ Le ClickItem a le focus clavier. L'IconButton garde son rendu du hover, et un co
 
 ### disabled=true
 
-Le ClickItem existe mais n'est pas disponible pour l'instant. Un texte à côté de la liste explique pourquoi. Les textes, l'icône et la flèche passent en gris, et le Tag passe au ton neutral, désactivé.
+Le ClickItem existe mais n'est pas disponible pour l'instant. Un texte à côté de la liste dit pourquoi, sauf quand la raison se voit déjà à l'écran. Les textes, l'icône et la flèche passent en gris, et le Tag passe au ton neutral, désactivé. Le rond du _IconCircle et la photo gardent leurs couleurs.
 
 ### loading=true
 
@@ -40,7 +40,7 @@ Le ClickItem a été choisi, et son contenu est en cours de chargement. Son Icon
 
 ### type=icon
 
-Le ClickItem affiche une icône à gauche. C'est la valeur par défaut.
+Le ClickItem affiche à gauche une icône dans un _IconCircle. C'est la valeur par défaut.
 
 ### type=picture
 
@@ -70,7 +70,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 - Un titre, obligatoire.
 - Un sous-titre, une description, une légende et un Tag, chacun facultatif. Chacun s'affiche ou se masque avec sa propriété : showSubtitle, showDescription, showCaption et showTag.
-- À gauche, une icône de la librairie Figma Fondations Canopée ou un Avatar, ou rien.
+- À gauche, un _IconCircle avec une icône de la librairie Figma Fondations Canopée, un Avatar, ou rien.
 - À droite, une flèche dans un rond, un IconButton.
 - Le nombre maximal de ClickItem dans une liste : Non documenté.
 
@@ -96,7 +96,7 @@ Un élément `<a href>` qui contient tout le ClickItem quand il mène vers une p
 - La flèche et l'icône sont décoratives et ne sont pas annoncées. La photo n'a pas de texte alternatif, car le nom accessible présente déjà la personne.
 - La touche Tab atteint le ClickItem. Entrée ouvre la page d'un lien, et Entrée ou Espace déclenche l'action d'un bouton.
 - Le focus clavier reste toujours visible.
-- Pendant le chargement, ce que le lecteur d'écran annonce et la place du focus : Non documenté.
+- Pendant le chargement, le lecteur d'écran annonce « Chargement en cours », ou le contenu attendu, comme « Chargement du contrat ». La place du focus : Non documenté.
 - Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Le titre en color/gray/900 atteint 19,3:1 sur fond blanc. La description et la légende, en color/gray/600, atteignent 5,7:1.
 
 ## Code
@@ -148,7 +148,8 @@ import accountBalance from "@material-symbols/svg-400/rounded/account_balance-fi
 | description | `textSecondary` |
 | caption | `textTertiary` |
 | Le Tag, affiché par showTag | `tagLabel` et `tagProps` |
-| icon, en type=icon | `icon`, l'adresse du fichier SVG |
+| _IconCircle | Sans équivalent, l'icône s'affiche sans rond |
+| L'icône du _IconCircle, en type=icon | `icon`, l'adresse du fichier SVG |
 | L'Avatar, en type=picture | `variant="agent"` et `basePictureProps`. Ce format n'affiche que title et subtitle |
 | disabled=true | `state="disabled"` |
 | loading=true | `state="loading"` |
@@ -176,11 +177,12 @@ Ces noms désignent ClickItem. Le seul nom à employer est ClickItem.
 - **1.0.0 - 26/11/26.** La flèche garde la taille small d'IconButton, soit 40 px, comme le rond du code. Elle n'a pas d'action propre et signale seulement que tout le ClickItem se clique.
 - **1.0.0 - 26/11/26.** Le ClickItem suit le pattern Fond des principes d'interaction, avec trois exceptions : son fond ne change pas au hover, il prend une outline au focus, et il n'a pas de press.
 - **1.0.0 - 01/12/26.** L'élément de gauche se choisit par une variante type, icon, picture ou none, comme dans ContentItem. Elle remplace les booléens showIcon et showAvatar, qui permettaient d'afficher les deux à la fois. Le calque de la photo s'appelle picture, comme dans ContentItem.
+- **1.0.0 - 02/12/26.** En type=icon, l'icône est posée dans un _IconCircle de taille medium, en color/gray/900 sur color/azure/050, comme dans ContentItem. Le rond et la photo font ainsi 48 px tous les deux. En disabled=true, seule l'icône passe en color/gray/400 : le rond garde son fond, comme la photo garde ses couleurs. Cette décision remplace la couleur d'icône choisie le 25/11/26.
 
 ## Points ouverts
 
 - **Thème client.** Dans le code, le thème client met un chevron dans le rond au lieu d'une flèche (`ClickItemSuffixLF.tsx`). En attendant : signaler.
-- **Couleurs du titre et de l'icône dans le code.** Le code met le titre en `--blue-1000` (`ClickItemApollo.css:5`) et l'icône en `--blue-1000` (`IconCommon.css:24`), alors que Figma les met en color/gray/900 et color/gray/800. En attendant : signaler.
+- **Couleurs du titre et de l'icône dans le code.** Le code met le titre en `--blue-1000` (`ClickItemApollo.css:5`) et l'icône en `--blue-1000` (`IconCommon.css:24`), alors que Figma met le titre en color/gray/900, et l'icône en color/gray/900 dans un _IconCircle. En attendant : signaler.
 - **Survol et focus dans le code.** Le code ne change le rond que si le pointeur passe sur le rond lui-même (`ClickIconApollo.css:7`). Au focus clavier, le rond ne change pas, et le ClickItem garde le contour par défaut du navigateur, car son CSS n'a pas de style de focus. En attendant : signaler.
 - **Nom de la prop dans le code.** `ariaLabelForActionIcon` nomme tout le bouton (`ClickItemCommon.tsx:40`), et non la flèche. En attendant : cette prop suit la règle du nom accessible.
 - **Contenu du bouton dans le code.** Le code place les textes dans des `<p>`, et ses zones, le Tag et le Spinner dans des `<div>` (`ClickItemCommon.tsx:58`, `ClickItemContentCommon.tsx:28`), à l'intérieur d'un `<button>`, ce que le HTML n'autorise pas. En attendant : signaler.

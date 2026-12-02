@@ -12,6 +12,7 @@ Le FormLabel est le libellé d'un champ de formulaire, qui dit à l'utilisateur 
 
 - Construire les champs de formulaire, qui le contiennent : TextInput, TextArea, Select, PhoneInput, DateInput et FileInput.
 - Nommer un champ qu'aucun champ de Canopée ne couvre, dans une composition propre à un produit.
+- Donner un titre à un groupe de Checkbox ou de Radio, au-dessus du groupe. Exemple : « Comment préférez-vous être contacté ? »
 
 ### À ne pas utiliser pour
 
@@ -78,7 +79,7 @@ Sur un écran de moins de 1024 px de large. Le libellé et la description utilis
 
 ## Accessibilité
 
-Un élément `<label>`. Son attribut `for` reprend l'`id` du champ, pour relier le libellé au champ.
+Un élément `<label>`. Son attribut `for` reprend l'`id` du champ, pour relier le libellé au champ. Au-dessus d'un groupe de Checkbox ou de Radio, le FormLabel devient la `<legend>` du `<fieldset>` qui entoure le groupe.
 
 - Le libellé reste visible en permanence, sauf quand le composant qui le contient le masque avec sa propriété showLabel.
 - L'astérisque est masqué aux lecteurs d'écran avec `aria-hidden`. Le champ porte lui-même l'attribut `required`, que le lecteur d'écran annonce.
@@ -148,9 +149,11 @@ Ces noms désignent FormLabel. Le seul nom à employer est FormLabel.
 - **1.0.0 - 17/11/26.** Les actions « Modifier » et « En savoir plus » prennent color/blue/600, la couleur réservée aux éléments interactifs, comme tout Link.
 - **1.0.0 - 25/11/26.** Les actions « Modifier » et « En savoir plus » reprennent color/blue/700, comme tout Link. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 01/12/26.** FormLabel devient un composant publié, et non plus un sous-composant nommé _FormLabel, car il se pose aussi seul, pour nommer un groupe de champs ou un champ propre à un produit. Son nom suit le FormLabel de MUI, et le code l'exporte déjà à part, sous le nom ItemLabel.
+- **1.0.0 - 02/12/26.** Le FormLabel sert aussi de titre à un groupe de Checkbox ou de Radio. En HTML, il devient alors la `<legend>` du `<fieldset>` du groupe.
 
 ## Points ouverts
 
+- **Titre d'un groupe dans le code.** Aucun composant du code ne rend le FormLabel en `<legend>`. En attendant : écrire le `<fieldset>` et sa `<legend>` à la main.
 - **Soulignement des actions dans le code.** Le code souligne « Modifier » et « En savoir plus » seulement au survol et au focus (`ButtonCommon.css:51`), alors que Link est souligné en permanence. En attendant : les maquettes suivent Figma, et le code s'utilise sans surcharge de style. L'écart se corrige dans le code de Canopée.
 - **Alignement de « Modifier ».** Le code aligne l'action en bas quand une description est présente, et la centre sinon (`ItemLabelCommon.css:51`). En attendant : les maquettes suivent Figma, et le code s'utilise sans surcharge de style.
 - **Description non annoncée dans le code.** Le code pose `aria-describedby` sur le `<label>` et non sur le champ (`ItemLabelCommon.tsx:140`). Un lecteur d'écran ne lit donc pas la description quand le champ reçoit le focus. En attendant : signaler.

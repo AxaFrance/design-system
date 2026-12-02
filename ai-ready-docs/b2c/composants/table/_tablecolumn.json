@@ -53,11 +53,11 @@
   ],
   "structure": {
     "slots": {
-      "children": {
+      "items": {
         "as": "slot",
         "controls": [
           {
-            "layer": "children",
+            "layer": "items",
             "attribute": "slotContentId"
           }
         ]
@@ -79,7 +79,7 @@
             }
           },
           {
-            "name": "children",
+            "name": "items",
             "type": "slot",
             "children": [
               {
@@ -202,7 +202,7 @@
           }
         }
       },
-      "children": {
+      "items": {
         "layout": {
           "direction": "column",
           "sizingH": "fill"

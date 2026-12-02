@@ -21,8 +21,8 @@
       "size": {
         "type": "enum",
         "enum": [
-          "large",
-          "small"
+          "small",
+          "large"
         ],
         "default": "large"
       },
@@ -84,6 +84,28 @@
   "variants": [
     {
       "values": {
+        "size": "small",
+        "breakpoint": "1024",
+        "orientation": "horizontal"
+      },
+      "position": [
+        48,
+        240
+      ]
+    },
+    {
+      "values": {
+        "size": "small",
+        "breakpoint": "0",
+        "orientation": "horizontal"
+      },
+      "position": [
+        699,
+        228
+      ]
+    },
+    {
+      "values": {
         "size": "large",
         "breakpoint": "1024",
         "orientation": "horizontal"
@@ -124,28 +146,6 @@
       "position": [
         699,
         136
-      ]
-    },
-    {
-      "values": {
-        "size": "small",
-        "breakpoint": "1024",
-        "orientation": "horizontal"
-      },
-      "position": [
-        48,
-        240
-      ]
-    },
-    {
-      "values": {
-        "size": "small",
-        "breakpoint": "0",
-        "orientation": "horizontal"
-      },
-      "position": [
-        699,
-        228
       ]
     }
   ],
@@ -526,20 +526,6 @@
       },
       {
         "when": {
-          "size": "large",
-          "breakpoint": "1024"
-        },
-        "styles": {
-          "label": {
-            "textStyle": "body/1/regular"
-          },
-          "value": {
-            "textStyle": "body/1/semibold"
-          }
-        }
-      },
-      {
-        "when": {
           "size": "small",
           "breakpoint": "1024"
         },
@@ -564,6 +550,20 @@
               "sizingH": "fill",
               "textAlignVertical": "center"
             }
+          }
+        }
+      },
+      {
+        "when": {
+          "size": "large",
+          "breakpoint": "1024"
+        },
+        "styles": {
+          "label": {
+            "textStyle": "body/1/regular"
+          },
+          "value": {
+            "textStyle": "body/1/semibold"
           }
         }
       },

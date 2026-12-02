@@ -29,7 +29,7 @@ L'option est activée, et son effet est déjà appliqué.
 
 ### disabled=true
 
-L'option ne peut pas être changée pour l'instant, par exemple parce qu'elle dépend d'un autre réglage. Un texte à côté du Switch dit pourquoi, quand la raison n'est pas évidente.
+L'option ne peut pas être changée pour l'instant, par exemple parce qu'elle dépend d'un autre réglage. Un texte à côté du Switch dit pourquoi, sauf quand la raison se voit déjà à l'écran.
 
 ### showLabel=false
 

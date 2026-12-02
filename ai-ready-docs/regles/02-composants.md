@@ -22,7 +22,7 @@ Un sous-composant sert à construire les autres, il n'est pas posé tel quel dan
 - Un élément qui se répète, dans un même composant ou dans plusieurs, devient un sous-composant, plutôt que d'être reconstruit à chaque fois. Il se modifie ainsi à un seul endroit. Exemple : _Tab, l'onglet répété dans Tabs.
 - Son nom reprend celui du composant qu'il construit, puis l'élément. Exemple : _PaginationItem pour un numéro de page de Pagination. Il reste ainsi rangé à côté de son parent.
 - Si le code l'exporte sous un autre nom, la même règle s'applique, et le code s'aligne peu à peu. Exemple : _PaginationItem dans Figma, ItemPagination dans le code.
-- Il est rangé dans la famille du composant qu'il construit. S'il en construit plusieurs, il va dans la famille de ce qu'il est. Exemple : _IconCircle construit la Modal et le ContentItem. Il montre une icône, et va donc dans Content.
+- Il est rangé dans la famille du composant qu'il construit. S'il en construit plusieurs, il va dans la famille de ce qu'il est. Exemple : _IconCircle construit la Modal, le ContentItem et le ClickItem. Il montre une icône, et va donc dans Content.
 - S'il ne sert qu'à un seul composant, il n'a pas de Markdown à lui : le Markdown de ce composant porte ses règles, et son JSON est rangé dans le même dossier. Exemple : _PaginationItem, dans la fiche de Pagination. S'il sert à plusieurs composants, il a sa propre fiche, comme _IconCircle.
 
 ## Les modifications locales

@@ -38,7 +38,7 @@ Non documenté.
 
 ### disabled=true
 
-L'option ne peut pas être cochée ou décochée pour l'instant. Un texte à côté de la Checkbox ou du groupe dit pourquoi, quand la raison n'est pas évidente.
+L'option ne peut pas être cochée ou décochée pour l'instant. Un texte à côté de la Checkbox ou du groupe dit pourquoi, sauf quand la raison se voit déjà à l'écran.
 
 ### showLabel=false
 
@@ -167,7 +167,7 @@ Ces noms désignent Checkbox. Le seul nom à employer est Checkbox.
 - **Coche en tone=error et tone=warning dans le code.** Le code masque la coche d'une Checkbox cochée en tone=error ou tone=warning (`CheckboxCommon.css:25`, `CheckboxCommon.css:45`). Elle y paraît donc non cochée. En attendant : passer la Checkbox en tone=neutral dès qu'elle est cochée.
 - **Usage de tone=warning.** Ni Figma ni le code ne disent quand une Checkbox prend tone=warning. En attendant : signaler.
 - **État mixte.** Une Checkbox qui coche tout un groupe, comme « Tout sélectionner », a un troisième état quand une partie seulement du groupe est cochée (ARIA Authoring Practices Guide). La nomenclature prévoit la valeur mixed pour checked, mais ni Figma ni le code ne l'ont. En attendant : signaler.
-- **Groupe de Checkbox.** Aucun composant ne regroupe des Checkbox avec un titre. Le Fieldset du code est une carte avec un titre, pas un groupe d'options. En attendant : écrire le `<fieldset>` et sa `<legend>` à la main.
+- **Titre du groupe dans le code.** Dans Figma, le titre d'un groupe est un FormLabel. Aucun composant du code ne rend ce FormLabel en `<legend>`. En attendant : écrire le `<fieldset>` et sa `<legend>` à la main.
 - **Nombre d'options imposé.** Quand un groupe demande un nombre minimal ou maximal d'options, la fiche ne dit pas comment signaler l'erreur, car une Checkbox cochée ne peut pas passer en tone=error. En attendant : signaler.
 - **Contraste au hover.** Au hover, le contour color/gray/500 atteint 2,57:1 sur le halo color/blue/100, sous les 3:1 du WCAG. En attendant : signaler.
 

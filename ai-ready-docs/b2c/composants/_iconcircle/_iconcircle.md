@@ -12,6 +12,7 @@ Le _IconCircle pose une icône dans un rond de couleur, en tête d'un composant.
 
 - Construire l'icône d'en-tête d'une Modal.
 - Construire l'icône d'un ContentItem de type icon.
+- Construire l'icône d'un ClickItem de type icon.
 
 ### À ne pas utiliser pour
 
@@ -23,7 +24,7 @@ Le _IconCircle pose une icône dans un rond de couleur, en tête d'un composant.
 
 ### size=medium
 
-La taille par défaut, avec un rond de 48 px. Exemple : le ContentItem, et la Modal en mobile.
+La taille par défaut, avec un rond de 48 px. Exemple : le ContentItem, le ClickItem, et la Modal en mobile.
 
 ### size=large
 
@@ -36,9 +37,9 @@ Un rond de 56 px, pour l'en-tête de la Modal en desktop.
 
 ## Interdits
 
-- Poser le _IconCircle seul dans une maquette : il ne sert qu'à construire la Modal et le ContentItem.
+- Poser le _IconCircle seul dans une maquette : il ne sert qu'à construire la Modal, le ContentItem et le ClickItem.
 - Une icône prise ailleurs que dans la librairie Figma Fondations Canopée.
-- Modifier localement la taille ou les couleurs du rond ou de l'icône, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
+- Modifier localement la taille ou les couleurs du rond ou de l'icône, dans Figma comme en CSS. Seule exception, dans un ClickItem désactivé, l'icône passe en color/gray/400 et le rond garde color/azure/050. Un autre besoin se traite avec l'équipe design system.
 
 ## Contenu
 
@@ -60,7 +61,7 @@ Un élément décoratif, masqué aux lecteurs d'écran avec `aria-hidden="true"`
 
 ## Code
 
-Le code de Canopée n'a pas de composant _IconCircle : la Modal et le ContentItem affichent l'icône seule, sans rond (`IconCommon.css:24`).
+Le code de Canopée n'a pas de composant _IconCircle : la Modal, le ContentItem et le ClickItem affichent l'icône seule, sans rond (`IconCommon.css:24`).
 
 Cette fiche sur GitHub : [_iconcircle.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/_iconcircle/_iconcircle.md).
 
@@ -69,7 +70,7 @@ Cette fiche sur GitHub : [_iconcircle.md](https://github.com/AxaFrance/design-sy
 | Figma | Code |
 |---|---|
 | _IconCircle | Sans équivalent, l'icône s'affiche sans rond |
-| icon | `iconProps` dans ContentItemMono, `headingProps.icon` dans Modal |
+| icon | `iconProps` dans ContentItemMono, `icon` dans ClickItem, `headingProps.icon` dans Modal |
 
 ## Noms à ne pas employer
 
@@ -82,6 +83,7 @@ Ces noms désignent _IconCircle. Le seul nom à employer est _IconCircle.
 - **1.0.0 - 01/12/26.** Le _IconCircle est un sous-composant partagé par la Modal et le ContentItem, pour que le rond ne se modifie qu'à un seul endroit. Avant, chacun construisait son rond à la main.
 - **1.0.0 - 01/12/26.** Le rond est en color/azure/050 et l'icône en color/gray/900, comme toute icône posée dans un rond de fond.
 - **1.0.0 - 01/12/26.** Deux tailles seulement, medium et large, celles dont la Modal et le ContentItem ont besoin.
+- **1.0.0 - 02/12/26.** Le ClickItem pose aussi un _IconCircle pour son icône, comme le ContentItem.
 
 ## Points ouverts
 

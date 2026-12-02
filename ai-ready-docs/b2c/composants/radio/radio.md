@@ -38,7 +38,7 @@ Non documenté.
 
 ### disabled=true
 
-L'option ne peut pas être choisie pour l'instant. Un texte à côté du groupe dit pourquoi, quand la raison n'est pas évidente.
+L'option ne peut pas être choisie pour l'instant. Un texte à côté du groupe dit pourquoi, sauf quand la raison se voit déjà à l'écran.
 
 ### showLabel=false
 
@@ -167,7 +167,7 @@ Ces noms désignent Radio. Le seul nom à employer est Radio.
 - **Couleurs dans le code.** Au repos, le contour est bleu en prospect (`RadioApollo.css:5`) et gris foncé en client (`RadioLF.css:5`). En checked=true, au hover et au focus, il passe à un bleu plus foncé qu'au repos (`RadioApollo.css:11`). En tone=error et tone=warning, le fond reste blanc (`RadioCommon.css:6`), et le rouge diffère selon le thème (`RadioApollo.css:21`, `RadioLF.css:21`). Les couleurs de Figma font foi. En attendant : signaler.
 - **Point en tone=error et tone=warning dans le code.** Le code masque le point d'un Radio sélectionné en tone=error ou tone=warning (`RadioCommon.css:40`, `RadioCommon.css:56`). Un Radio sélectionné y paraît donc non sélectionné. En attendant : passer le groupe en tone=neutral dès qu'une option est sélectionnée.
 - **Usage de tone=warning.** Ni Figma ni le code ne disent quand un groupe de Radio prend tone=warning. En attendant : signaler.
-- **Groupe de Radio.** Aucun composant ne regroupe des Radio avec un titre. Le Fieldset du code est une carte avec un titre, pas un groupe d'options. En attendant : écrire le `<fieldset>` et sa `<legend>` à la main, comme dans l'exemple.
+- **Titre du groupe dans le code.** Dans Figma, le titre d'un groupe est un FormLabel. Aucun composant du code ne rend ce FormLabel en `<legend>`. En attendant : écrire le `<fieldset>` et sa `<legend>` à la main, comme dans l'exemple.
 - **Contraste au hover.** Au hover, le contour color/gray/500 atteint 2,57:1 sur le halo color/blue/100, sous les 3:1 du WCAG. En attendant : signaler.
 - **Plugin Copilot.** Le plugin Copilot décrit le bouton radio seul, pas `RadioText`. En attendant : suivre l'exemple de cette fiche.
 - **Option payante.** L'interdiction de présélectionner une option payante reste à faire confirmer par le service juridique. En attendant : aucune option payante sélectionnée au départ.

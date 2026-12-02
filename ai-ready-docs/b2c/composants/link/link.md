@@ -17,6 +17,7 @@ Le Link est un texte cliquable qui mène vers une autre page, un autre endroit d
 ### À ne pas utiliser pour
 
 - Une action principale, comme envoyer un formulaire : prendre Button.
+- L'action d'une ligne de liste, comme « Modifier » à droite d'une adresse dans un ContentItem : prendre un Button tertiary.
 - Une navigation qui doit avoir l'apparence d'un bouton : prendre Button dans la maquette. Le code garde alors un Link, voir la rubrique Code.
 
 ## Règles selon les propriétés
@@ -164,6 +165,7 @@ Ces noms désignent Link. Le seul nom à employer est Link.
 - **1.0.0 - 24/11/26.** « Voir plus » et « Voir moins » d'un Banner passent aussi par un Link small, rendu en `<button>` dans le code, comme les actions de FormLabel.
 - **1.0.0 - 25/11/26.** Le texte, le soulignement et l'icône du Link reprennent color/blue/700, la couleur de la marque, déjà utilisée par le code. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 27/11/26.** Un Link peut déclencher une action secondaire, posée à côté du texte qu'elle complète, et non plus seulement dans FormLabel et Banner. Le « En savoir plus » de ContentItemDuo en est un exemple. Une action principale reste un Button.
+- **1.0.0 - 02/12/26.** Une action qui complète un contenu se choisit de la même façon dans Link, Button et IconButton. Un Link sert dans un texte ou à côté d'un libellé. Un Button tertiary sert pour l'action d'une ligne de liste. Un IconButton sert seulement quand la place manque pour un libellé.
 
 ## Points ouverts
 

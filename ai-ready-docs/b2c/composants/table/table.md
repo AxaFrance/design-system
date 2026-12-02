@@ -93,8 +93,8 @@ Le _TableHeaderCell n'affiche pas son libellé. Ce réglage sert seulement pour 
 
 ## Contenu
 
-- Le Table reçoit dans son slot des _TableColumn ([_tablecolumn.json](_tablecolumn.json)), placées côte à côte.
-- Une _TableColumn porte un _TableHeaderCell ([_tableheadercell.json](_tableheadercell.json)), masquable avec showHeader. Elle reçoit dans son slot un _TableCell ([_tablecell.json](_tablecell.json)) par ligne.
+- Le Table reçoit dans son slot items des _TableColumn ([_tablecolumn.json](_tablecolumn.json)), placées côte à côte.
+- Une _TableColumn porte un _TableHeaderCell ([_tableheadercell.json](_tableheadercell.json)), masquable avec showHeader. Elle reçoit dans son slot items un _TableCell ([_tablecell.json](_tablecell.json)) par ligne.
 - Un _TableHeaderCell porte un libellé, et en option une Checkbox et un bouton de tri.
 - Un _TableCell porte, selon son type, un texte avec un texte secondaire facultatif, un nombre ou un composant.
 - Le _TableHeaderCell prend la même size que les _TableCell de sa colonne, pour que la hauteur de l'en-tête suive celle des lignes.
@@ -215,6 +215,8 @@ Ces noms désignent Table. Le seul nom à employer est Table.
 - **1.0.0 - 01/12/26.** Dans un _TableCell, la donnée passe toujours par value, en type=text comme en type=number. La propriété label disparaît, car dans TableMobileCard label désigne le nom de la colonne, et non la donnée.
 - **1.0.0 - 01/12/26.** placement règle le calage vertical d'un _TableCell et le calage horizontal d'un _TableHeaderCell. La règle des propriétés donne à placement les deux axes.
 - **1.0.0 - 01/12/26.** Le _TableHeaderCell a une variante sort, none, ascending ou descending, comme le prévoit la règle des propriétés. L'icône du bouton de tri suit le sens : icon/unfold-more, icon/keyboard-arrow-up ou icon/keyboard-arrow-down.
+- **1.0.0 - 02/12/26.** Dans un _TableCell, la donnée s'affiche dans un seul calque de texte, value, aligné à gauche en type=text et à droite en type=number.
+- **1.0.0 - 02/12/26.** Le slot du Table et celui de _TableColumn s'appellent items, comme tout slot d'éléments répétés. Le code passe ses lignes par `children`.
 
 ## Points ouverts
 

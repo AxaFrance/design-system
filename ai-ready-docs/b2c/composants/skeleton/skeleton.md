@@ -52,7 +52,7 @@ Un bouton.
 
 ## Rédaction
 
-- La zone qui charge est lue « Chargement » par défaut par les lecteurs d'écran. Un texte qui nomme le contenu attendu, comme « Chargement du profil » : Non documenté.
+- La zone qui charge est lue « Chargement en cours », ou nomme le contenu attendu, comme « Chargement du profil ».
 
 ## Comportement
 
@@ -66,8 +66,8 @@ Un bouton.
 
 Chaque Skeleton est un élément `<div>`, sans rôle ni nom accessible.
 
-- Les Skeleton d'une même zone sont réunis dans un conteneur `role="status"`, qui porte `aria-busy="true"` pendant le chargement et un nom accessible, comme « Chargement ».
-- L'annonce du début et de la fin du chargement au lecteur d'écran : Non documenté.
+- Les Skeleton d'une même zone sont réunis dans un conteneur `role="status"`, qui porte `aria-busy="true"` pendant le chargement et un nom accessible, comme « Chargement du profil ».
+- L'annonce de la fin du chargement au lecteur d'écran : Non documenté.
 - Le seuil de contraste du Skeleton : Non documenté.
 
 ## Code
@@ -133,7 +133,7 @@ Ces noms désignent Skeleton. Le seul nom à employer est Skeleton.
 - **Contraste.** color/gray/100 sur fond blanc donne 1,26:1. Le Skeleton signale un chargement, et l'application du critère WCAG 1.4.11, qui demande 3:1, n'est pas tranchée. En attendant : signaler.
 - **Taille selon le contenu.** Ni Figma ni le code ne disent quelle valeur de size prendre pour une ligne de texte, un titre ou une image. En attendant : signaler.
 - **Délai et durée.** Le délai avant d'afficher un Skeleton et sa durée minimale ne sont pas définis. En attendant : signaler.
-- **Nom de la zone qui charge.** Les lecteurs d'écran lisent la zone « Chargement » par défaut. La fiche ne dit pas si ce nom peut citer le contenu attendu, comme « Chargement du profil ». En attendant : signaler.
+- **Nom de la zone qui charge dans le code.** Le code nomme la zone « Chargement » par défaut (`SkeletonGrid.tsx:58`), au lieu de « Chargement en cours ». En attendant : le développeur passe `aria-label="Chargement en cours"`, ou un nom qui cite le contenu attendu.
 
 ## Pour l'IA qui lit cette fiche
 

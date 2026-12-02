@@ -40,11 +40,11 @@
   ],
   "structure": {
     "slots": {
-      "children": {
+      "items": {
         "as": "slot",
         "controls": [
           {
-            "layer": "children",
+            "layer": "items",
             "attribute": "slotContentId"
           }
         ]
@@ -55,7 +55,7 @@
         "when": {},
         "tree": [
           {
-            "name": "children",
+            "name": "items",
             "type": "slot",
             "children": [
               {
@@ -113,7 +113,7 @@
         },
         "tree": [
           {
-            "name": "children",
+            "name": "items",
             "type": "slot",
             "children": [
               {
@@ -206,7 +206,7 @@
           "sizingV": "hug"
         }
       },
-      "children": {
+      "items": {
         "gap": {
           "token": "spacing/8"
         },

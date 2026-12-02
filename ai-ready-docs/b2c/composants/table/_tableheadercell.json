@@ -25,8 +25,8 @@
       "size": {
         "type": "enum",
         "enum": [
-          "medium",
           "small",
+          "medium",
           "large"
         ],
         "default": "medium"
@@ -121,78 +121,6 @@
     {
       "values": {
         "colorScheme": "blue",
-        "size": "medium",
-        "placement": "left",
-        "sort": "none"
-      },
-      "position": [
-        40,
-        40
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "blue",
-        "size": "medium",
-        "placement": "left",
-        "sort": "ascending"
-      },
-      "position": [
-        40,
-        440
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "blue",
-        "size": "medium",
-        "placement": "left",
-        "sort": "descending"
-      },
-      "position": [
-        40,
-        840
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "blue",
-        "size": "medium",
-        "placement": "right",
-        "sort": "none"
-      },
-      "position": [
-        320,
-        40
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "blue",
-        "size": "medium",
-        "placement": "right",
-        "sort": "ascending"
-      },
-      "position": [
-        320,
-        440
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "blue",
-        "size": "medium",
-        "placement": "right",
-        "sort": "descending"
-      },
-      "position": [
-        320,
-        840
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "blue",
         "size": "small",
         "placement": "left",
         "sort": "none"
@@ -260,6 +188,78 @@
       "position": [
         320,
         960
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "placement": "left",
+        "sort": "none"
+      },
+      "position": [
+        40,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "placement": "left",
+        "sort": "ascending"
+      },
+      "position": [
+        40,
+        440
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "placement": "left",
+        "sort": "descending"
+      },
+      "position": [
+        40,
+        840
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "placement": "right",
+        "sort": "none"
+      },
+      "position": [
+        320,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "placement": "right",
+        "sort": "ascending"
+      },
+      "position": [
+        320,
+        440
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "placement": "right",
+        "sort": "descending"
+      },
+      "position": [
+        320,
+        840
       ]
     },
     {
@@ -337,78 +337,6 @@
     {
       "values": {
         "colorScheme": "gray",
-        "size": "medium",
-        "placement": "left",
-        "sort": "none"
-      },
-      "position": [
-        600,
-        40
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "gray",
-        "size": "medium",
-        "placement": "left",
-        "sort": "ascending"
-      },
-      "position": [
-        600,
-        440
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "gray",
-        "size": "medium",
-        "placement": "left",
-        "sort": "descending"
-      },
-      "position": [
-        600,
-        840
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "gray",
-        "size": "medium",
-        "placement": "right",
-        "sort": "none"
-      },
-      "position": [
-        880,
-        40
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "gray",
-        "size": "medium",
-        "placement": "right",
-        "sort": "ascending"
-      },
-      "position": [
-        880,
-        440
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "gray",
-        "size": "medium",
-        "placement": "right",
-        "sort": "descending"
-      },
-      "position": [
-        880,
-        840
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "gray",
         "size": "small",
         "placement": "left",
         "sort": "none"
@@ -476,6 +404,78 @@
       "position": [
         880,
         960
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "gray",
+        "size": "medium",
+        "placement": "left",
+        "sort": "none"
+      },
+      "position": [
+        600,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "gray",
+        "size": "medium",
+        "placement": "left",
+        "sort": "ascending"
+      },
+      "position": [
+        600,
+        440
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "gray",
+        "size": "medium",
+        "placement": "left",
+        "sort": "descending"
+      },
+      "position": [
+        600,
+        840
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "gray",
+        "size": "medium",
+        "placement": "right",
+        "sort": "none"
+      },
+      "position": [
+        880,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "gray",
+        "size": "medium",
+        "placement": "right",
+        "sort": "ascending"
+      },
+      "position": [
+        880,
+        440
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "gray",
+        "size": "medium",
+        "placement": "right",
+        "sort": "descending"
+      },
+      "position": [
+        880,
+        840
       ]
     },
     {

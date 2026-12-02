@@ -32,9 +32,9 @@ Quand la personne présentée a une photo. C'est la valeur par défaut.
 
 Pour une coordonnée ou une information courte, avec une icône de la librairie Figma Fondations Canopée.
 
-### showIcon=false
+### type=none
 
-En type=icon, le rond et son icône sont masqués.
+Le ContentItem n'affiche rien à gauche, seulement ses textes.
 
 ### type=stick
 
@@ -76,7 +76,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 ## Contenu
 
 - Un title, obligatoire, sauf en type=icon où un seul des trois textes suffit.
-- À gauche, selon type, une photo, une icône facultative ou un trait.
+- À gauche, selon type, une photo, une icône dans un _IconCircle, un trait, ou rien.
 - À droite, aucune action, deux Button ou un Switch. Une seule action : Non documenté.
 
 ## Rédaction
@@ -146,7 +146,7 @@ Exemple :
 | subtitle | `subtitle`, ou `subtitle1` en `type="icon"` |
 | description | `subtitle2`, en `type="icon"` seulement |
 | La photo de l'Avatar, exposé dans le panneau | `picture`, l'adresse de l'image |
-| L'icône du _IconCircle, affiché par showIcon en type=icon | `iconProps` |
+| L'icône du _IconCircle, en type=icon | `iconProps` |
 | actions=buttons | `state="edit"` et `buttons` |
 | actions=switch | `state="toggle"` et `toggleProps`, les props du `Toggle`, le Switch du code |
 | Le texte alternatif de la photo | `basePictureProps.alt`, vide par défaut |
@@ -173,6 +173,7 @@ Ces noms désignent ContentItem. Le seul nom à employer est ContentItem.
 - **1.0.0 - 30/11/26.** En type=icon, l'icône passe en color/gray/900, dans un rond color/azure/050, comme toute icône posée dans un rond de fond. Elle atteint 16,6:1 sur ce fond.
 - **1.0.0 - 01/12/26.** En type=icon, le rond et son icône sont un sous-composant, _IconCircle, partagé par la Modal et ContentItem. Il ne se modifie qu'à un seul endroit. Le designer choisit l'icône dans le panneau du _IconCircle, exposé dans celui du composant.
 - **1.0.0 - 01/12/26.** En size=large, le title prend le style heading/h3 de la librairie Figma Fondations Canopée, en Source Sans Pro Semibold. Avant, il était en Publico Headline Bold, sans style de texte, car aucun style de Fondations n'a cette police à cette taille.
+- **1.0.0 - 02/12/26.** type=none retire l'élément de gauche, comme dans ClickItem. Il remplace le booléen showIcon, qui ne servait qu'en type=icon.
 
 ## Points ouverts
 

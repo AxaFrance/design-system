@@ -93,7 +93,7 @@ Un champ en tone=error ou tone=warning retrouve la couleur de son tone quand il 
 
 Les autres états durent jusqu'à l'action suivante : une case reste cochée, un champ reste rempli. Chacun a sa propriété : checked, selected, current, filled, open ou disabled. Un état d'interaction s'y ajoute. Exemple : TextInput en filled=true et state=focus a une valeur color/gray/900 et une border color/blue/400, 2 px.
 
-La propriété loading a son propre rendu, avec un spinner, et n'est pas traitée ici.
+La propriété loading a son propre rendu, avec un spinner, et n'est pas traitée ici. Seule son annonce aux lecteurs d'écran est traitée, sous le tableau des règles communes.
 
 ### Règles communes
 
@@ -102,9 +102,13 @@ La propriété loading a son propre rendu, avec un spinner, et n'est pas traité
 | checked, selected, current | L'état dure, et le hover s'y ajoute. L'élément prend la couleur d'accent color/blue/700, en fond, en border ou en border-bottom selon le pattern. | _PaginationItem en current=true : fond color/blue/700, texte color/white. | Voir le tableau de chaque pattern. |
 | filled | La valeur saisie s'affiche, ou la barre d'un _LevelSelectorStep est pleine. Seuls les champs et _LevelSelectorStep ont cet état. | DateInput qui contient « 12/09/2000 » : filled=true. | Aucune. |
 | open | Le contenu s'affiche : une liste, un calendrier, le contenu d'un Accordion. Le composant garde son rendu, et le hover ou le focus s'y ajoutent quand ils ont lieu. | Accordion en open=true : le contenu s'affiche sous l'en-tête, et le hover et le focus s'y ajoutent comme en open=false. | Aucune. |
-| disabled | Chaque élément présent passe en gris : fond color/gray/050, border et couleur d'accent color/gray/300, texte et icône color/gray/400. Un composant sans fond ou sans border n'en gagne pas. | Checkbox en checked=true et disabled=true : case color/gray/300, coche color/white. TextInput en disabled=true : placeholder ou valeur en color/gray/400. | Link dans un champ, comme « En savoir plus » : reste color/blue/700, car il reste cliquable quand le champ est désactivé. Button et IconButton : fond color/gray/050 sans border, quelle que soit leur hierarchy, même sans fond ni border en default. Switch : piste color/gray/300 en checked=false comme en checked=true, et poignée color/gray/100. Champs : le libellé et les textes d'aide gardent leur couleur, pour rester lisibles quand la valeur est bloquée. |
+| disabled | Chaque élément présent passe en gris : fond color/gray/050, border et couleur d'accent color/gray/300, texte et icône color/gray/400. Un composant sans fond ou sans border n'en gagne pas. | Checkbox en checked=true et disabled=true : case color/gray/300, coche color/white. TextInput en disabled=true : placeholder ou valeur en color/gray/400. | Link dans un champ, comme « En savoir plus » : reste color/blue/700, car il reste cliquable quand le champ est désactivé. Button et IconButton : fond color/gray/050 sans border, quelle que soit leur hierarchy, même sans fond ni border en default. Switch : piste color/gray/300 en checked=false comme en checked=true, et poignée color/gray/100. Champs : le libellé et les textes d'aide gardent leur couleur, pour rester lisibles quand la valeur est bloquée. _IconCircle dans un ClickItem en disabled=true : seule l'icône passe en color/gray/400, et le rond garde color/azure/050, comme la photo d'un Avatar garde ses couleurs. |
 
 disabled=true n'existe qu'avec state=default et tone=neutral : un composant désactivé n'a ni hover, ni focus, ni press, ni ton d'erreur ou d'avertissement. Un champ désactivé a le même rendu, rempli ou non.
+
+Un élément désactivé s'accompagne d'un texte qui dit pourquoi, sauf quand la raison se voit déjà à l'écran. Une action à laquelle l'utilisateur n'a pas droit n'apparaît pas : elle n'est jamais affichée désactivée.
+
+Pendant un chargement, le lecteur d'écran annonce « Chargement en cours ». Quand c'est possible, le texte nomme le contenu ou la tâche, comme « Chargement du profil » ou « Téléchargement en cours ».
 
 ### Fond
 

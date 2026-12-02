@@ -182,6 +182,7 @@ Ces noms désignent DateInput. Le seul nom à employer est DateInput.
 - **1.0.0 - 19/11/26.** Le DateInput a 42 variantes : toutes les combinaisons de state, filled et tone, deux variantes en disabled=true et une en open=true, pour chaque breakpoint.
 - **1.0.0 - 19/11/26.** Dans Figma, les thèmes prospect et client partagent un seul DateInput, celui du thème prospect, avec un arrondi de 8 px. Celui du thème client n'en différait que par son arrondi de 4 px.
 - **1.0.0 - 01/12/26.** Le booléen du calendrier s'appelle showPicker, et non showIcon. En showPicker=false, le champ perd son icône et son calendrier : le nom dit ce qu'il règle, comme `hidePicker` dans le code, et showIcon garde ailleurs le seul rôle d'afficher une icône.
+- **1.0.0 - 02/12/26.** L'aide est un FormHelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
 
 ## Points ouverts
 

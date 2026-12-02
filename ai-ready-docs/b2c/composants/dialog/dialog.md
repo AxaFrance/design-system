@@ -97,6 +97,7 @@ Ces noms désignent Dialog. Le seul nom à employer est Dialog.
 - **1.0.0 - 27/11/26.** Le voile reprend celui de la Modal : un calque overlay en color/gray/800, à 48 % d'opacité. L'opacité est portée par le calque, pour que les instances la gardent.
 - **1.0.0 - 01/12/26.** Le composant garde le nom Dialog, même si plusieurs design systems appellent AlertDialog une fenêtre de confirmation (Radix, React Aria) et Dialog la fenêtre générique (MUI). Dans Canopée, Dialog est la fenêtre de confirmation, avec un titre, une description et deux Button. Une fenêtre à contenu libre est une Modal, et un Dialog ne se confond pas avec elle.
 - **1.0.0 - 01/12/26.** Le titre est en color/blue/700, comme tout titre en heading/h2, par exception à la règle des couleurs.
+- **1.0.0 - 02/12/26.** La description passe en color/gray/600, comme les autres descriptions du B2C.
 
 ## Points ouverts
 

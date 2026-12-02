@@ -63,9 +63,10 @@ Une propriété texte a pour valeur par défaut son propre nom, avec une majuscu
 
 ### Une propriété, un réglage
 
-- Si le rendu change, c'est une variante. Si un élément apparaît ou disparaît, c'est un booléen.
+- Si le rendu change, c'est une variante. Si un élément apparaît ou disparaît, c'est un booléen. Seule exception, quand une variante type choisit l'élément affiché, sa valeur none le retire. Exemple : type=none dans ClickItem et ContentItem.
 - Un élément que le designer peut à la fois masquer et remplacer a deux propriétés, un booléen pour l'afficher et une propriété de contenu pour le remplir. Exemple : showIcon et icon.
 - showLabel=false n'est permis que quand un autre texte visible nomme déjà l'élément, comme le titre d'une FormCard ou l'en-tête d'une colonne de tableau. Dans le code, l'élément se relie à ce texte avec `aria-labelledby`.
+- Un composant qui contient un titre expose son niveau sous le nom titleLevel, seulement quand le niveau change le rendu dans Figma. Exemple : titleLevel de Stepper. Sinon, sa fiche fixe le niveau, comme pour la Modal, ou laisse le code le choisir selon la structure de la page, comme pour l'Alert.
 - Les niveaux d'importance passent par hierarchy, pas par des composants séparés. Exemple : un seul Button, pas un Button Primary et un Button Secondary.
 - Tout composant qui peut charger a la propriété loading, même quand son code obtient aujourd'hui ce cas autrement. Le code adopte ensuite la même propriété, pour que tous les composants se règlent de la même façon. Exemple : un champ dont le code affiche un Spinner à la place de son icon.
 - Pour un nombre, comme un pourcentage, la variante propose quelques valeurs et garde le nom du code. Exemple : value sur une ProgressBar, avec 0, 5, 10 et ainsi de suite jusqu'à 100.
@@ -77,7 +78,7 @@ Une propriété texte a pour valeur par défaut son propre nom, avec une majuscu
 - Quand un composant en contient un autre, les propriétés du composant contenu sont exposées dans le panneau de celui qui le contient. Elles gardent leur nom et ne sont pas recréées. Exemple : un champ contient un libellé, le texte du libellé se règle depuis le panneau du champ.
 - Depuis le panneau du parent, le designer règle les contenus d'une instance exposée (textes, icônes, booléens d'affichage) et les choix que sa fiche autorise. Il ne règle pas ce que le parent règle déjà, comme l'état, le ton, le breakpoint, la taille ou le thème de l'instance.
 - Une propriété qui ne règle qu'un élément porte le nom de cet élément en préfixe. Exemple : iconPlacement pour placer l'icon d'un titre.
-- Une liste d'éléments devient un slot, avec le nom du code, même quand Figma l'affiche aujourd'hui avec des booléens numérotés. Exemple : items pour les _Tab de Tabs, comme dans le code.
+- Une liste d'éléments devient un slot, avec le nom du code, même quand Figma l'affiche aujourd'hui avec des booléens numérotés. Exemple : items pour les _Tab de Tabs, comme dans le code. Quand le code passe la liste par `children`, le slot s'appelle quand même items. Exemple : items de Table.
 - Quand le code ne reçoit qu'un nombre et construit lui-même les éléments, ce nombre devient une variante, avec le nom du code. Exemple : stepsCount pour les barres de LevelSelector. Quand Figma ne sait pas calculer les éléments affichés, ils passent quand même par un slot. Exemple : items de Pagination, que le code calcule à partir de `numberPages` et `currentPage`.
 - Un texte reste une propriété texte, nommée selon son rôle, même quand le code le reçoit dans children. Exemple : description pour le texte d'un message.
 
@@ -94,3 +95,5 @@ Une variante peut exister dans Figma sans exister dans le code. C'est le cas qua
 ### L'ordre dans le panneau
 
 Les propriétés d'un composant sont triées dans le panneau Figma : d'abord les variantes, puis les booléens, les textes, les instances swap, les slots, et en dernier celles qui commencent par un tiret bas. Dans chaque groupe, elles suivent l'ordre des tableaux de cette page, puis viennent les propriétés propres au composant.
+
+Les valeurs d'une variante suivent aussi un ordre. Une échelle de tailles va de la plus petite à la plus grande, comme x-small, small, medium. Toute autre variante met sa valeur par défaut en premier. Exemple : open=true vient en premier dans le Banner, car c'est sa valeur par défaut dans Figma.

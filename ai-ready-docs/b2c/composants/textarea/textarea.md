@@ -168,6 +168,7 @@ Ces noms désignent TextArea. Le seul nom à employer est TextArea.
 - **1.0.0 - 18/11/26.** Le champ fait au moins deux lignes, soit 80 px de haut avec ses marges intérieures, sur desktop comme sur mobile.
 - **1.0.0 - 18/11/26.** Le TextArea a 40 variantes : toutes les combinaisons de state, filled et tone, et deux variantes en disabled=true, pour chaque breakpoint.
 - **1.0.0 - 18/11/26.** Dans Figma, les thèmes prospect et client avaient chacun leur TextArea, aux variantes identiques, avec un arrondi de 8 px. Un seul TextArea sert maintenant aux deux thèmes.
+- **1.0.0 - 02/12/26.** L'aide est un FormHelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
 
 ## Points ouverts
 

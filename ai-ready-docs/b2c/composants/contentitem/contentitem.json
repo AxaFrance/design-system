@@ -31,7 +31,8 @@
         "enum": [
           "picture",
           "icon",
-          "stick"
+          "stick",
+          "none"
         ],
         "default": "picture"
       },
@@ -43,16 +44,6 @@
           "switch"
         ],
         "default": "none"
-      },
-      "showIcon": {
-        "type": "boolean",
-        "default": true,
-        "controls": [
-          {
-            "layer": "icon",
-            "attribute": "visible"
-          }
-        ]
       },
       "showTitle": {
         "type": "boolean",
@@ -194,7 +185,7 @@
       },
       "position": [
         48,
-        518
+        616
       ]
     },
     {
@@ -206,7 +197,7 @@
       },
       "position": [
         439,
-        518
+        616
       ]
     },
     {
@@ -218,7 +209,7 @@
       },
       "position": [
         830,
-        518
+        616
       ]
     },
     {
@@ -266,7 +257,7 @@
       },
       "position": [
         48,
-        719
+        817
       ]
     },
     {
@@ -278,7 +269,7 @@
       },
       "position": [
         439,
-        719
+        817
       ]
     },
     {
@@ -290,7 +281,7 @@
       },
       "position": [
         830,
-        719
+        817
       ]
     },
     {
@@ -338,7 +329,7 @@
       },
       "position": [
         48,
-        821
+        919
       ]
     },
     {
@@ -350,7 +341,7 @@
       },
       "position": [
         439,
-        821
+        919
       ]
     },
     {
@@ -362,7 +353,79 @@
       },
       "position": [
         830,
-        821
+        919
+      ]
+    },
+    {
+      "values": {
+        "size": "medium",
+        "type": "none",
+        "breakpoint": "1024",
+        "actions": "none"
+      },
+      "position": [
+        48,
+        446
+      ]
+    },
+    {
+      "values": {
+        "size": "medium",
+        "type": "none",
+        "breakpoint": "1024",
+        "actions": "buttons"
+      },
+      "position": [
+        561,
+        446
+      ]
+    },
+    {
+      "values": {
+        "size": "medium",
+        "type": "none",
+        "breakpoint": "1024",
+        "actions": "switch"
+      },
+      "position": [
+        1074,
+        446
+      ]
+    },
+    {
+      "values": {
+        "size": "medium",
+        "type": "none",
+        "breakpoint": "0",
+        "actions": "none"
+      },
+      "position": [
+        48,
+        1019
+      ]
+    },
+    {
+      "values": {
+        "size": "medium",
+        "type": "none",
+        "breakpoint": "0",
+        "actions": "buttons"
+      },
+      "position": [
+        439,
+        1019
+      ]
+    },
+    {
+      "values": {
+        "size": "medium",
+        "type": "none",
+        "breakpoint": "0",
+        "actions": "switch"
+      },
+      "position": [
+        830,
+        1019
       ]
     },
     {
@@ -410,7 +473,7 @@
       },
       "position": [
         48,
-        618
+        716
       ]
     },
     {
@@ -422,7 +485,7 @@
       },
       "position": [
         439,
-        618
+        716
       ]
     },
     {
@@ -434,7 +497,7 @@
       },
       "position": [
         830,
-        618
+        716
       ]
     }
   ],
@@ -2213,6 +2276,548 @@
             }
           }
         ]
+      },
+      {
+        "when": {
+          "size": "medium",
+          "type": "none",
+          "breakpoint": "1024",
+          "actions": "none"
+        },
+        "tree": [
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "title",
+                "type": "text"
+              },
+              {
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "name": "actions",
+            "type": "frame",
+            "hidden": true,
+            "children": [
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "1024",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
+                }
+              },
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "1024",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "switch",
+            "type": "instance",
+            "hidden": true,
+            "component": "Switch",
+            "values": {
+              "state": "default",
+              "disabled": "false",
+              "checked": "false",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showLabel": false
+            }
+          }
+        ]
+      },
+      {
+        "when": {
+          "size": "medium",
+          "type": "none",
+          "breakpoint": "1024",
+          "actions": "buttons"
+        },
+        "tree": [
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "title",
+                "type": "text"
+              },
+              {
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "name": "actions",
+            "type": "frame",
+            "children": [
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "1024",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
+                }
+              },
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "1024",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "switch",
+            "type": "instance",
+            "hidden": true,
+            "component": "Switch",
+            "values": {
+              "state": "default",
+              "disabled": "false",
+              "checked": "false",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showLabel": false
+            }
+          }
+        ]
+      },
+      {
+        "when": {
+          "size": "medium",
+          "type": "none",
+          "breakpoint": "1024",
+          "actions": "switch"
+        },
+        "tree": [
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "title",
+                "type": "text"
+              },
+              {
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "name": "actions",
+            "type": "frame",
+            "hidden": true,
+            "children": [
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "1024",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
+                }
+              },
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "1024",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "switch",
+            "type": "instance",
+            "component": "Switch",
+            "values": {
+              "state": "default",
+              "disabled": "false",
+              "checked": "false",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "showLabel": false
+            }
+          }
+        ]
+      },
+      {
+        "when": {
+          "size": "medium",
+          "type": "none",
+          "breakpoint": "0",
+          "actions": "none"
+        },
+        "tree": [
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "title",
+                "type": "text"
+              },
+              {
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "name": "actions",
+            "type": "frame",
+            "hidden": true,
+            "children": [
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "0",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
+                }
+              },
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "0",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "switch",
+            "type": "instance",
+            "hidden": true,
+            "component": "Switch",
+            "values": {
+              "state": "default",
+              "disabled": "false",
+              "checked": "false",
+              "breakpoint": "0"
+            },
+            "properties": {
+              "showLabel": false
+            }
+          }
+        ]
+      },
+      {
+        "when": {
+          "size": "medium",
+          "type": "none",
+          "breakpoint": "0",
+          "actions": "buttons"
+        },
+        "tree": [
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "title",
+                "type": "text"
+              },
+              {
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "name": "actions",
+            "type": "frame",
+            "children": [
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "0",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
+                }
+              },
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "0",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "switch",
+            "type": "instance",
+            "hidden": true,
+            "component": "Switch",
+            "values": {
+              "state": "default",
+              "disabled": "false",
+              "checked": "false",
+              "breakpoint": "0"
+            },
+            "properties": {
+              "showLabel": false
+            }
+          }
+        ]
+      },
+      {
+        "when": {
+          "size": "medium",
+          "type": "none",
+          "breakpoint": "0",
+          "actions": "switch"
+        },
+        "tree": [
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "title",
+                "type": "text"
+              },
+              {
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "name": "actions",
+            "type": "frame",
+            "hidden": true,
+            "children": [
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "0",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Modifier"
+                  }
+                }
+              },
+              {
+                "name": "action",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "small",
+                  "breakpoint": "0",
+                  "_theme": "prospect"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Supprimer"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "switch",
+            "type": "instance",
+            "component": "Switch",
+            "values": {
+              "state": "default",
+              "disabled": "false",
+              "checked": "false",
+              "breakpoint": "0"
+            },
+            "properties": {
+              "showLabel": false
+            }
+          }
+        ]
       }
     ],
     "uses": [
@@ -2479,6 +3084,27 @@
       },
       {
         "when": {
+          "type": "none"
+        },
+        "styles": {
+          "picture": {
+            "layout": null
+          },
+          "title": {
+            "layout": {
+              "sizingH": "fill"
+            }
+          },
+          "subtitle": {
+            "textColor": {
+              "token": "color/gray/900"
+            },
+            "textStyle": "subtitle/1/regular"
+          }
+        }
+      },
+      {
+        "when": {
           "size": "large"
         },
         "styles": {
@@ -2619,6 +3245,26 @@
               "sizingV": "fixed",
               "height": {
                 "raw": 20
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "none",
+          "breakpoint": "1024"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 405
+              },
+              "sizingV": "fixed",
+              "height": {
+                "raw": 24
               }
             }
           }

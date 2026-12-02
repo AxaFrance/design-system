@@ -24,8 +24,8 @@
       "size": {
         "type": "enum",
         "enum": [
-          "medium",
           "small",
+          "medium",
           "large"
         ],
         "default": "medium"
@@ -73,78 +73,6 @@
     {
       "values": {
         "colorScheme": "white",
-        "size": "medium",
-        "type": "text",
-        "placement": "center"
-      },
-      "position": [
-        40,
-        40
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "medium",
-        "type": "text",
-        "placement": "top"
-      },
-      "position": [
-        320,
-        40
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "medium",
-        "type": "number",
-        "placement": "center"
-      },
-      "position": [
-        600,
-        40
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "medium",
-        "type": "number",
-        "placement": "top"
-      },
-      "position": [
-        880,
-        40
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "medium",
-        "type": "children",
-        "placement": "center"
-      },
-      "position": [
-        1160,
-        40
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
-        "size": "medium",
-        "type": "children",
-        "placement": "top"
-      },
-      "position": [
-        1440,
-        40
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "white",
         "size": "small",
         "type": "text",
         "placement": "center"
@@ -217,6 +145,78 @@
     {
       "values": {
         "colorScheme": "white",
+        "size": "medium",
+        "type": "text",
+        "placement": "center"
+      },
+      "position": [
+        40,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "white",
+        "size": "medium",
+        "type": "text",
+        "placement": "top"
+      },
+      "position": [
+        320,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "white",
+        "size": "medium",
+        "type": "number",
+        "placement": "center"
+      },
+      "position": [
+        600,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "white",
+        "size": "medium",
+        "type": "number",
+        "placement": "top"
+      },
+      "position": [
+        880,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "white",
+        "size": "medium",
+        "type": "children",
+        "placement": "center"
+      },
+      "position": [
+        1160,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "white",
+        "size": "medium",
+        "type": "children",
+        "placement": "top"
+      },
+      "position": [
+        1440,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "white",
         "size": "large",
         "type": "text",
         "placement": "center"
@@ -289,78 +289,6 @@
     {
       "values": {
         "colorScheme": "blue",
-        "size": "medium",
-        "type": "text",
-        "placement": "center"
-      },
-      "position": [
-        40,
-        160
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "blue",
-        "size": "medium",
-        "type": "text",
-        "placement": "top"
-      },
-      "position": [
-        320,
-        160
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "blue",
-        "size": "medium",
-        "type": "number",
-        "placement": "center"
-      },
-      "position": [
-        600,
-        160
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "blue",
-        "size": "medium",
-        "type": "number",
-        "placement": "top"
-      },
-      "position": [
-        880,
-        160
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "blue",
-        "size": "medium",
-        "type": "children",
-        "placement": "center"
-      },
-      "position": [
-        1160,
-        160
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "blue",
-        "size": "medium",
-        "type": "children",
-        "placement": "top"
-      },
-      "position": [
-        1440,
-        160
-      ]
-    },
-    {
-      "values": {
-        "colorScheme": "blue",
         "size": "small",
         "type": "text",
         "placement": "center"
@@ -428,6 +356,78 @@
       "position": [
         1440,
         400
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "type": "text",
+        "placement": "center"
+      },
+      "position": [
+        40,
+        160
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "type": "text",
+        "placement": "top"
+      },
+      "position": [
+        320,
+        160
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "type": "number",
+        "placement": "center"
+      },
+      "position": [
+        600,
+        160
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "type": "number",
+        "placement": "top"
+      },
+      "position": [
+        880,
+        160
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "type": "children",
+        "placement": "center"
+      },
+      "position": [
+        1160,
+        160
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "type": "children",
+        "placement": "top"
+      },
+      "position": [
+        1440,
+        160
       ]
     },
     {
@@ -524,10 +524,6 @@
         },
         "controls": [
           {
-            "layer": "label",
-            "attribute": "text"
-          },
-          {
             "layer": "value",
             "attribute": "text"
           }
@@ -551,51 +547,6 @@
             "name": "content",
             "type": "frame",
             "children": [
-              {
-                "name": "label",
-                "type": "text"
-              },
-              {
-                "name": "value",
-                "type": "text",
-                "hidden": true
-              },
-              {
-                "name": "description",
-                "type": "text",
-                "hidden": true
-              },
-              {
-                "name": "children",
-                "type": "slot",
-                "hidden": true
-              }
-            ]
-          },
-          {
-            "name": "divider",
-            "type": "instance",
-            "component": "Divider",
-            "values": {
-              "orientation": "horizontal"
-            }
-          }
-        ]
-      },
-      {
-        "when": {
-          "type": "number"
-        },
-        "tree": [
-          {
-            "name": "content",
-            "type": "frame",
-            "children": [
-              {
-                "name": "label",
-                "type": "text",
-                "hidden": true
-              },
               {
                 "name": "value",
                 "type": "text"
@@ -631,11 +582,6 @@
             "name": "content",
             "type": "frame",
             "children": [
-              {
-                "name": "label",
-                "type": "text",
-                "hidden": true
-              },
               {
                 "name": "value",
                 "type": "text",
@@ -734,26 +680,13 @@
           "sizingV": "fill"
         }
       },
-      "label": {
+      "value": {
         "textColor": {
           "token": "color/gray/900"
         },
         "textStyle": "body/2/semibold",
         "layout": {
           "sizingH": "fill"
-        }
-      },
-      "value": {
-        "textColor": {
-          "token": "color/gray/900"
-        },
-        "textStyle": "body/2/semibold",
-        "textAlign": "right",
-        "layout": {
-          "sizingH": "fixed",
-          "width": {
-            "raw": 208
-          }
         }
       },
       "description": {
@@ -801,19 +734,8 @@
           "type": "number"
         },
         "styles": {
-          "label": {
-            "layout": {
-              "sizingH": "fixed",
-              "width": {
-                "raw": 208
-              }
-            },
-            "textAlign": "right"
-          },
           "value": {
-            "layout": {
-              "sizingH": "fill"
-            }
+            "textAlign": "right"
           },
           "description": {
             "textAlign": "right"
@@ -825,13 +747,14 @@
           "type": "children"
         },
         "styles": {
-          "label": {
+          "value": {
             "layout": {
               "sizingH": "fixed",
               "width": {
                 "raw": 208
               }
-            }
+            },
+            "textAlign": "right"
           },
           "children": {
             "layout": {

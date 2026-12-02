@@ -190,6 +190,7 @@ Ces noms désignent PhoneInput. Le seul nom à employer est PhoneInput.
 - **1.0.0 - 19/11/26.** En disabled=true, l'indicatif et le champ passent en gris. Le libellé et l'aide restent lisibles, car un champ désactivé montre aussi un numéro bloqué.
 - **1.0.0 - 19/11/26.** Le PhoneInput a 40 variantes : toutes les combinaisons de state, filled et tone, et deux variantes en disabled=true, pour chaque breakpoint.
 - **1.0.0 - 19/11/26.** Dans Figma, les thèmes prospect et client partagent un seul PhoneInput, celui du thème prospect, avec un arrondi de 8 px. Celui du thème client n'en différait que par son arrondi de 4 px.
+- **1.0.0 - 02/12/26.** L'aide est un FormHelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
 
 ## Points ouverts
 

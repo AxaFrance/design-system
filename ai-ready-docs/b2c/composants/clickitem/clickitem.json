@@ -95,6 +95,13 @@
     },
     "exposed": [
       {
+        "from": "_IconCircle",
+        "props": [
+          "icon",
+          "size"
+        ]
+      },
+      {
         "from": "Avatar",
         "props": [
           "type"
@@ -552,18 +559,6 @@
             "attribute": "text"
           }
         ]
-      },
-      "icon": {
-        "accepts": "Instance",
-        "default": {
-          "swap": "icon/account-balance"
-        },
-        "controls": [
-          {
-            "layer": "icon",
-            "attribute": "component"
-          }
-        ]
       }
     },
     "trees": [
@@ -577,7 +572,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -671,7 +669,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -766,7 +767,10 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -860,7 +864,10 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -954,7 +961,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -1049,7 +1059,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -1143,7 +1156,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -1232,7 +1248,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -1322,7 +1341,10 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -1411,7 +1433,10 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -1500,7 +1525,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -1590,7 +1618,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -1679,7 +1710,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -1773,7 +1807,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -1868,7 +1905,10 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -1962,7 +2002,10 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -2056,7 +2099,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -2151,7 +2197,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -2245,7 +2294,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -2339,7 +2391,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -2434,7 +2489,10 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -2528,7 +2586,10 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -2622,7 +2683,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -2717,7 +2781,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -2811,7 +2878,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -2909,7 +2979,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -3008,7 +3081,10 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -3106,7 +3182,10 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -3204,7 +3283,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -3303,7 +3385,10 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/account-balance"
+                "component": "_IconCircle",
+                "values": {
+                  "size": "medium"
+                }
               },
               {
                 "name": "picture",
@@ -3390,7 +3475,7 @@
       "Avatar",
       "IconButton",
       "Tag",
-      "icon/account-balance"
+      "_IconCircle"
     ]
   },
   "styles": {
@@ -3444,20 +3529,30 @@
         }
       },
       "icon": {
-        "layout": {
-          "sizingH": "fixed",
-          "width": {
-            "token": "icon/size/small"
-          },
-          "sizingV": "fixed",
-          "height": {
-            "token": "icon/size/small"
-          }
-        }
-      },
-      "icon/vector": {
         "background": {
-          "token": "color/gray/800"
+          "token": "color/azure/050"
+        },
+        "radius": {
+          "token": "border/radius/full"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/12"
+          },
+          "right": {
+            "token": "spacing/12"
+          },
+          "bottom": {
+            "token": "spacing/12"
+          },
+          "left": {
+            "token": "spacing/12"
+          }
+        },
+        "layout": {
+          "direction": "row",
+          "mainAlign": "center",
+          "crossAlign": "center"
         }
       },
       "picture": {
@@ -3677,11 +3772,6 @@
           "disabled": "true"
         },
         "styles": {
-          "icon/vector": {
-            "background": {
-              "token": "color/gray/400"
-            }
-          },
           "title": {
             "textColor": {
               "token": "color/gray/400"
@@ -3824,20 +3914,10 @@
       "collection": "Primitive",
       "key": "d12a13846395d779ce6239438a435137917d7841"
     },
-    "color/gray/800": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "fe28dbe1aed177067927c271ad02e997ffda2c24"
-    },
     "color/gray/900": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "d79e9ad46847476669d7028a19c83d08c1bdfa1c"
-    },
-    "icon/size/small": {
-      "library": "Fondations Canopée",
-      "collection": "Size",
-      "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
     },
     "size/40": {
       "library": "Fondations Canopée",
@@ -3901,9 +3981,9 @@
       "library": "B2C",
       "key": "01d45958c08d2ff9337d8942a096d2665832f4e2"
     },
-    "icon/account-balance": {
-      "library": null,
-      "key": "b3851c784ccef4c351dfa539b744499293b1b010"
+    "_IconCircle": {
+      "library": "B2C",
+      "key": "66f2f2b091244d7763a8ffed628a6005853fd719"
     },
     "icon/arrow-forward": {
       "library": null,
@@ -3920,8 +4000,8 @@
     {
       "level": "info",
       "rule": "token-unpublished",
-      "where": "tokens.icon/size/small",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small."
+      "where": "structure.uses",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small, dans un composant inclus."
     },
     {
       "level": "info",
