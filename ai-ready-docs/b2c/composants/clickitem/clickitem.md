@@ -167,7 +167,6 @@ Ces noms désignent ClickItem. Le seul nom à employer est ClickItem.
 
 - **1.0.0 - 25/11/26.** Le ClickItem ne garde que le grand format. Le petit format, une entrée de menu avec un chevron et un titre souligné au survol, est devenu _MenuItem, qui sert au DropdownMenu, car son rendu et son comportement sont trop différents.
 - **1.0.0 - 25/11/26.** L'ancien type agent disparaît. Une photo s'affiche en type=picture, à la place de l'icône, dans le même ClickItem.
-- **1.0.0 - 01/12/26.** L'élément de gauche se choisit par une variante type, icon, picture ou none, comme dans ContentItem. Elle remplace les booléens showIcon et showAvatar, qui permettaient d'afficher les deux à la fois. Le calque de la photo s'appelle picture, comme dans ContentItem.
 - **1.0.0 - 25/11/26.** La flèche est un IconButton secondary, avec l'icône icon/arrow-forward. Il remplace l'ancien ClickIcon de Figma, archivé. Dans le code, ce rond n'est qu'un décor, car tout le ClickItem est le bouton.
 - **1.0.0 - 25/11/26.** D'habitude, quand un composant est cliquable en entier, lui seul prend le hover et le focus, et le composant qu'il contient ne change pas. Le ClickItem fait exception : son IconButton passe en state=hover au survol, et le garde au focus. Le ClickItem n'a pas d'état press.
 - **1.0.0 - 25/11/26.** En chargement, l'IconButton passe en loading=true, au lieu d'un Spinner posé à part, pour garder le même rond dans tous les états.
@@ -176,6 +175,7 @@ Ces noms désignent ClickItem. Le seul nom à employer est ClickItem.
 - **1.0.0 - 25/11/26.** Le ClickItem n'a pas de propriété _theme, sous réserve de validation par les développeurs de Canopée. Figma garde le rendu du thème prospect.
 - **1.0.0 - 26/11/26.** La flèche garde la taille small d'IconButton, soit 40 px, comme le rond du code. Elle n'a pas d'action propre et signale seulement que tout le ClickItem se clique.
 - **1.0.0 - 26/11/26.** Le ClickItem suit le pattern Fond des principes d'interaction, avec trois exceptions : son fond ne change pas au hover, il prend une outline au focus, et il n'a pas de press.
+- **1.0.0 - 01/12/26.** L'élément de gauche se choisit par une variante type, icon, picture ou none, comme dans ContentItem. Elle remplace les booléens showIcon et showAvatar, qui permettaient d'afficher les deux à la fois. Le calque de la photo s'appelle picture, comme dans ContentItem.
 
 ## Points ouverts
 
@@ -189,7 +189,6 @@ Ces noms désignent ClickItem. Le seul nom à employer est ClickItem.
 - **Focus pendant le chargement.** Le code désactive le bouton en `state="loading"` (`ClickItemCommon.tsx:42`), et le focus clavier risque de quitter le ClickItem. En attendant : signaler.
 - **Chargement dans le code.** Le code remplace le rond par un Spinner seul, de 32 px (`ClickItemSuffixCommon.tsx:26`), alors que Figma garde le rond de l'IconButton, avec un Spinner à l'intérieur. En attendant : signaler.
 - **Format moyen.** Le code a un `variant="medium"` que Figma n'a pas. Sa règle CSS, prévue pour masquer la description, la légende et la flèche, ne s'applique jamais (`ClickItemCommon.css:88`) : tout reste affiché. En attendant : signaler.
-- **Navigation.** Un ClickItem qui mène vers une autre page est rendu en `<button>`, et non en lien. En attendant : signaler.
 - **Contenus non définis.** Le nombre maximal de ClickItem dans une liste, la longueur maximale des textes et le comportement d'un ClickItem sans action ne sont pas définis. En attendant : signaler.
 - **Propriété _theme à valider.** Le ClickItem n'a pas de propriété _theme, et Figma montre le rendu du thème prospect. Ce choix reste à valider avec les développeurs de Canopée. En attendant : signaler.
 - **Navigation.** Un ClickItem qui mène vers une autre page est rendu en `<button>`, et non en lien (`ClickItemWrapper.tsx:14`). En attendant : signaler.

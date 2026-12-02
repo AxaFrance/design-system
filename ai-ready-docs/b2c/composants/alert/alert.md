@@ -199,10 +199,10 @@ Ces noms désignent Alert. Le seul nom à employer est Alert.
 - **1.0.0 - 23/11/26.** L'Alert n'a qu'un lien, comme le code n'accepte qu'une action, et comme Carbon le fait pour ses notifications. Le deuxième lien de l'ancienne Alert de Figma est retiré.
 - **1.0.0 - 23/11/26.** showPagination remplace l'ancienne Alert à plusieurs messages de Figma, qui est supprimée. La pagination reste en compteur, comme le code l'impose même en desktop.
 - **1.0.0 - 23/11/26.** En mobile, l'ancienne Alert à plusieurs messages de Figma plaçait le lien au-dessus de la pagination. L'Alert suit le code, avec la pagination d'abord et le lien à sa droite, ou en dessous quand la place manque.
-- **1.0.0 - 01/12/26.** showFooter affiche ou masque tout le pied de l'Alert, avec le lien et la pagination. Il remplace showActions, dont le nom laissait croire qu'il ne masquait que le lien. Le pied reste un seul calque, car Figma ne replie pas un cadre dont tout le contenu est masqué.
 - **1.0.0 - 23/11/26.** Toutes les variantes ont les mêmes calques. La pagination est masquée tant que showPagination=false.
 - **1.0.0 - 23/11/26.** L'Alert a une propriété breakpoint, avec une variante par largeur d'écran : breakpoint=1024 pour desktop et breakpoint=0 pour mobile. La valeur par défaut est breakpoint=1024.
 - **1.0.0 - 23/11/26.** Par défaut, le lien n'a pas d'icône, et son texte est « Label », comme celui de tout composant. L'icône icon/open-in-new reste à afficher pour un lien qui ouvre un nouvel onglet.
+- **1.0.0 - 01/12/26.** showFooter affiche ou masque tout le pied de l'Alert, avec le lien et la pagination. Il remplace showActions, dont le nom laissait croire qu'il ne masquait que le lien. Le pied reste un seul calque, car Figma ne replie pas un cadre dont tout le contenu est masqué.
 
 ## Points ouverts
 

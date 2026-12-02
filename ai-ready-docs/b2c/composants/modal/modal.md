@@ -45,7 +45,7 @@ Dans cette variante, les Button sont en _theme=client. La croix reste ronde, com
 
 - Détail d'une garantie : title « Assistance 0 km », subtitle « Incluse dans votre formule », une icône de Fondations, un texte dans children, showSecondaryButton=false, Button primary « Fermer ».
 - Modification d'une adresse : title « Modifier votre adresse », showSubtitle=false, showIcon=false, un TextInput dans children, Button secondary « Annuler » et Button primary « Enregistrer ».
-- Conditions à lire : title « Conditions générales », showSubtitle=false, showIcon=false, scrollable=true, le texte des conditions dans children, showSecondaryButton=false, Button primary « Accepter les conditions ».
+- Conditions à lire : title « Conditions générales », showSubtitle=false, showIcon=false, scrollable=true, le texte des conditions dans children, showSecondaryButton=false, Button primary « Fermer ». L'utilisateur accepte ensuite les conditions en cochant une Checkbox posée dans la page.
 
 ## Interdits
 
@@ -82,7 +82,7 @@ Un élément `<dialog>` natif, ouvert avec `showModal()`, qui porte `aria-modal`
 
 - À l'ouverture, le focus va sur le premier élément qu'il peut atteindre, la croix.
 - Tant que la Modal est ouverte, le focus et la touche Tab restent dans la fenêtre, et le reste de l'écran n'est ni atteignable ni lu.
-- La croix a un nom accessible, « Fermer la boite de dialogue » par défaut.
+- La croix a pour nom accessible « Fermer la fenêtre ».
 - À la fermeture, le focus revient sur l'élément qui l'avait avant l'ouverture, en général le Button qui a ouvert la Modal.
 - Le Button qui ouvre la Modal porte `aria-haspopup="dialog"`.
 - L'icône est décorative et n'est pas annoncée.
@@ -118,6 +118,7 @@ const modalRef = useRef<HTMLDialogElement>(null);
 <Modal
   ref={modalRef}
   title="Modifier votre adresse"
+  closeButtonAriaLabel="Fermer la fenêtre"
   onClose={() => modalRef.current?.close()}
   secondaryButtonProps={{
     children: "Annuler",
@@ -182,6 +183,7 @@ Ces noms désignent Modal. Le seul nom à employer est Modal.
 - **Une Modal sans Button primary.** Aucune règle ne dit si une Modal peut s'afficher sans Button primary. En attendant : signaler.
 - **Thème client dans le code.** Le code du thème client a un arrondi de 8 px (`ModalLF.css:10`) et des marges plus serrées (`ModalLF.css:11`), alors que Figma garde ceux du thème prospect. En attendant : signaler.
 - **Trait en desktop.** Le code ne pose le trait au-dessus des Button que sur mobile (`ModalApollo.css:34`), alors que Figma l'affiche aussi en desktop. En attendant : signaler.
+- **Nom de la croix dans le code.** Le code nomme la croix « Fermer la boite de dialogue » par défaut (`ModalCoreHeaderCommon.tsx:21`), alors que la fiche retient « Fermer la fenêtre ». En attendant : le développeur passe `closeButtonAriaLabel="Fermer la fenêtre"`.
 - **Croix dans le code.** Le code dessine la croix avec un ClickIcon à fond bleu clair (`ModalCoreHeaderCommon.tsx:30`), alors que Figma prend un IconButton tertiary, sans fond. En attendant : signaler.
 - **Corps de la fenêtre dans le code.** Le code place le contenu dans un élément `<main>` (`ModalCoreBody.tsx:15`). Une page qui a déjà son `<main>` en a alors deux. En attendant : signaler.
 - **Focus après la fermeture.** Si l'élément qui avait le focus avant l'ouverture a disparu, la place du focus n'est pas définie. En attendant : signaler.

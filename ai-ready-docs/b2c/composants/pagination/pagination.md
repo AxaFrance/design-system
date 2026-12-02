@@ -95,7 +95,7 @@ Un élément `<nav>` qui porte un nom accessible et contient une liste `<ol>`. Q
 - Le nom accessible d'un numéro dit sa page, comme le fait MUI. Exemple : « Page 3 ».
 - Le nom accessible des flèches est « Page précédente » et « Page suivante ».
 - Une flèche désactivée ne reçoit pas le focus.
-- La touche Tab parcourt les flèches et les numéros, dans l'ordre. Entrée active un numéro. Entrée ou Espace active une flèche.
+- La touche Tab parcourt les flèches et les numéros, dans l'ordre. Entrée active un numéro ou une flèche. Quand ce sont des boutons, Espace les active aussi.
 - Le focus clavier reste toujours visible.
 - La page en cours se voit au fond plein du numéro, pas seulement à sa couleur.
 - Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Il demande 3:1 pour ce qui montre un état.

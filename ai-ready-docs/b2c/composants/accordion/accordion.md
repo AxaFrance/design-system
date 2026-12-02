@@ -178,16 +178,16 @@ Ces noms désignent Accordion. Le seul nom à employer est Accordion.
 - **1.0.0 - 25/11/26.** L'Accordion est reconstruit de zéro, d'après la maquette de référence posée sur la page Structure du fichier Figma : une icône, un titre et un IconButton. Les anciens composants de Figma sont rangés dans la page Legacy.
 - **1.0.0 - 25/11/26.** Le titre est en color/blue/700, comme le titre bleu de `variant="info"` dans le code (`AccordionContextualApollo.css:9`, `AccordionContextualLF.css:12`).
 - **1.0.0 - 25/11/26.** La bordure passe par la variante bordered, et non par un booléen. Une bordure change le rendu du composant, elle n'ajoute pas un élément. bordered=true est la valeur par défaut, comme dans la maquette de référence. Le code suivra.
-- **1.0.0 - 26/11/26.** L'Accordion a une propriété state et suit le pattern Fond, comme FormCard. Son fond passe en color/gray/100 au hover et au focus. Le focus prend tout l'Accordion, parce que c'est l'en-tête entier qui reçoit le focus dans le code (`AccordionCoreCommon.tsx:64`, `AccordionCoreCommon.tsx:66`).
-- **1.0.0 - 26/11/26.** L'IconButton de l'en-tête ne change dans aucun état, comme le Radio d'une FormCard. Quand le parent est cliquable en entier, c'est lui qui réagit.
-- **1.0.0 - 26/11/26.** L'Accordion n'a pas de press, comme toute surface d'après les principes d'interaction. Le code ne dessine pas de press non plus.
-- **1.0.0 - 26/11/26.** En colorScheme=inverse, le fond passe en color/blue/800 au hover et au focus, comme Button et IconButton en inverse. Un fond color/gray/100 rendrait le titre blanc illisible.
 - **1.0.0 - 25/11/26.** En colorScheme=inverse, le focus garde color/blue/400, comme Button, IconButton et Link.
 - **1.0.0 - 25/11/26.** Dans Figma, la flèche est un IconButton tertiary small, comme dans la maquette de référence. Dans le code, elle reste une icône décorative du `<summary>`, avec l'aspect de l'IconButton. Le code suivra le rendu, pas l'élément, pour ne pas placer un bouton dans l'en-tête.
 - **1.0.0 - 25/11/26.** L'en-tête a des marges latérales de 24 px en desktop et de 16 px en mobile, et le contenu ouvert garde les mêmes marges. Le code suivra.
 - **1.0.0 - 25/11/26.** Dans Figma, les thèmes prospect et client partagent un seul Accordion, qui n'a pas de propriété _theme. L'IconButton est exposé dans le panneau de l'Accordion : le designer y règle son _theme.
 - **1.0.0 - 25/11/26.** Le contenu passe par le slot children, comme dans le code. La bordure est portée par le composant lui-même, sans calque container.
 - **1.0.0 - 25/11/26.** Le texte par défaut est « Title », comme pour tout composant.
+- **1.0.0 - 26/11/26.** L'Accordion a une propriété state et suit le pattern Fond, comme FormCard. Son fond passe en color/gray/100 au hover et au focus. Le focus prend tout l'Accordion, parce que c'est l'en-tête entier qui reçoit le focus dans le code (`AccordionCoreCommon.tsx:64`, `AccordionCoreCommon.tsx:66`).
+- **1.0.0 - 26/11/26.** L'IconButton de l'en-tête ne change dans aucun état, comme le Radio d'une FormCard. Quand le parent est cliquable en entier, c'est lui qui réagit.
+- **1.0.0 - 26/11/26.** L'Accordion n'a pas de press, comme toute surface d'après les principes d'interaction. Le code ne dessine pas de press non plus.
+- **1.0.0 - 26/11/26.** En colorScheme=inverse, le fond passe en color/blue/800 au hover et au focus, comme Button et IconButton en inverse. Un fond color/gray/100 rendrait le titre blanc illisible.
 - **1.0.0 - 26/11/26.** L'Accordion n'a pas de propriété tone. La valeur warning de l'ancien composant de Figma servait surtout au Banner, qui n'en utilise plus depuis le 23/11.
 - **1.0.0 - 26/11/26.** L'en-tête ouvert n'a pas de trait de séparation avec le contenu, comme dans le code (`AccordionContextualCommon.css:40`, `AccordionContextualCommon.css:41`).
 - **1.0.0 - 26/11/26.** L'en-tête entier est un contrôle : son titre, son icône et son IconButton gardent color/blue/700. La règle des couleurs le prévoit pour un composant cliquable en entier qui n'est qu'un contrôle, comme un _MenuItem.
