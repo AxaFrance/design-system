@@ -40,7 +40,7 @@ Une action sur la valeur du champ, le plus souvent « Modifier », pour changer 
 
 ### showMoreButton=true
 
-« En savoir plus » affiche une explication sans quitter le formulaire : dans la page, dans une fenêtre modale ou dans une infobulle.
+« En savoir plus » affiche une explication sans quitter le formulaire : dans la page ou dans une fenêtre modale.
 
 ### breakpoint=0
 

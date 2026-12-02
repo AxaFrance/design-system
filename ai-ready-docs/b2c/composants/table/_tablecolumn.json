@@ -91,11 +91,6 @@
                   "size": "medium",
                   "colorScheme": "default",
                   "placement": "center"
-                },
-                "properties": {
-                  "value": {
-                    "text": "Label"
-                  }
                 }
               },
               {
@@ -107,11 +102,6 @@
                   "size": "medium",
                   "colorScheme": "default",
                   "placement": "center"
-                },
-                "properties": {
-                  "value": {
-                    "text": "Label"
-                  }
                 }
               },
               {
@@ -123,11 +113,6 @@
                   "size": "medium",
                   "colorScheme": "default",
                   "placement": "center"
-                },
-                "properties": {
-                  "value": {
-                    "text": "Label"
-                  }
                 }
               },
               {
@@ -139,11 +124,6 @@
                   "size": "medium",
                   "colorScheme": "default",
                   "placement": "center"
-                },
-                "properties": {
-                  "value": {
-                    "text": "Label"
-                  }
                 }
               }
             ]

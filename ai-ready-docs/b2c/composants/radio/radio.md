@@ -50,7 +50,7 @@ Sur un écran de moins de 1024 px de large. Le libellé utilise la version mobil
 
 ## Exemples
 
-- Fréquence de paiement : deux Radio, label « Mensuel » en checked=true et label « Annuel » en checked=false.
+- Fréquence de paiement : deux Radio, labels « Mensuel » et « Annuel », en checked=false tous les deux, car ce choix engage l'utilisateur.
 - Choix obligatoire laissé vide, après l'envoi du formulaire : tous les Radio du groupe en tone=error, avec le FormHelperText tone=error « Choisissez une fréquence de paiement. » sous le groupe.
 - Option indisponible pour ce contrat : disabled=true, label « Trimestriel », avec un texte qui dit pourquoi.
 - Carte d'option : FormCard, dont le Radio est en showLabel=false, car le titre de la carte nomme déjà l'option.
@@ -123,7 +123,7 @@ Exemple :
 ```tsx
 <fieldset>
   <legend>Fréquence de paiement</legend>
-  <RadioText name="frequency" value="monthly" label="Mensuel" defaultChecked />
+  <RadioText name="frequency" value="monthly" label="Mensuel" />
   <RadioText name="frequency" value="yearly" label="Annuel" />
 </fieldset>
 ```

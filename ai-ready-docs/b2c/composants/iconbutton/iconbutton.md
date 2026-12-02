@@ -184,6 +184,7 @@ Ces noms désignent IconButton. Le seul nom à employer est IconButton.
 - **Règles reprises de Button.** Plusieurs règles viennent de la fiche Button, sans source propre à IconButton : hierarchy, disabled=true et colorScheme, le Comportement, la Rédaction, `aria-expanded` et `aria-controls`, et le contraste de l'anneau de focus. En attendant : elles s'appliquent.
 - **Forme dans le thème client.** Dans le code, ClickIcon reste rond dans les deux thèmes (`ClickIconCommon.css:7`), alors que l'IconButton de Figma a un arrondi de 8 px dans le thème client, comme Button (`ButtonLF.css:7`). En attendant : signaler.
 - **Chargement dans le code.** ClickIcon n'a pas de chargement. En attendant : signaler.
+- **Usage de size=x-small.** La fiche ne dit pas quand prendre la taille de 24 px. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

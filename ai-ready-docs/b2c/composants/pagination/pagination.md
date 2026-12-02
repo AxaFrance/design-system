@@ -63,8 +63,8 @@ L'utilisateur appuie sur un numéro de page. La page en cours n'a pas d'état pr
 ## Contenu
 
 - items contient les _PaginationItem ([_paginationitem.json](_paginationitem.json)). Chacun porte un numéro de page, ou des « ... » qui remplacent les numéros masqués. Les « ... » s'écrivent dans la propriété texte page du _PaginationItem.
-- items affiche 8 _PaginationItem au plus. Jusqu'à 7 pages, chaque page a son numéro.
-- Au-delà de 7 pages, items montre toujours la première et la dernière page. Des « ... » remplacent les pages masquées.
+- items affiche 8 _PaginationItem au plus. Jusqu'à 8 pages, chaque page a son numéro.
+- Au-delà de 8 pages, items montre toujours la première et la dernière page. Des « ... » remplacent les pages masquées.
   - Quand la page en cours est une des 5 premières, items montre les pages 1 à 6, des « ... », puis la dernière page.
   - Sinon, quand la page en cours est une des 5 dernières, items montre la première page, des « ... », puis les 6 dernières pages.
   - Ailleurs, items montre la première page, des « ... », la page en cours entre ses deux voisines, des « ... », puis la dernière page.

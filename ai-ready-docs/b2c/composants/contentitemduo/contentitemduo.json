@@ -481,6 +481,13 @@
               "textAlignVertical": "center"
             },
             "textAlign": "right"
+          },
+          "message": {
+            "layout": {
+              "direction": "row",
+              "mainAlign": "end",
+              "crossAlign": "center"
+            }
           }
         }
       },
@@ -527,21 +534,6 @@
       {
         "when": {
           "size": "small",
-          "breakpoint": "1024"
-        },
-        "styles": {
-          "message": {
-            "layout": {
-              "direction": "row",
-              "mainAlign": "end",
-              "crossAlign": "center"
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "size": "small",
           "breakpoint": "0"
         },
         "styles": {
@@ -577,13 +569,6 @@
             "layout": {
               "sizingH": "fill",
               "textAlignVertical": "center"
-            }
-          },
-          "message": {
-            "layout": {
-              "direction": "row",
-              "mainAlign": "end",
-              "crossAlign": "center"
             }
           }
         }

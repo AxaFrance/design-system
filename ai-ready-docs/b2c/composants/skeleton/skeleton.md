@@ -46,7 +46,7 @@ Un bouton.
 
 ### size=large
 
-80 px. Un bloc de quelques lignes, comme une ligne de liste avec sa description. En type=circle, 64 px : un grand Avatar.
+80 px. Un bloc de quelques lignes, comme une ligne de liste avec sa description. En type=circle, 64 px : Non documenté.
 
 ### size=x-large
 
@@ -158,6 +158,7 @@ Ces noms désignent Skeleton. Le seul nom à employer est Skeleton.
 - **Contraste.** color/gray/100 sur fond blanc donne 1,26:1. Le Skeleton signale un chargement, et l'application du critère WCAG 1.4.11, qui demande 3:1, n'est pas tranchée. En attendant : signaler.
 - **Délai et durée.** Le délai avant d'afficher un Skeleton et sa durée minimale ne sont pas définis. En attendant : signaler.
 - **Nom de la zone qui charge dans le code.** Le code nomme la zone « Chargement » par défaut (`SkeletonGrid.tsx:58`), au lieu de « Chargement en cours ». En attendant : le développeur passe `aria-label="Chargement en cours"`, ou un nom qui cite le contenu attendu.
+- **Rond de 64 px.** Aucun composant de Canopée n'a de rond de 64 px, et l'Avatar n'a qu'une taille. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

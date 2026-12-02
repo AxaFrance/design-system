@@ -1158,60 +1158,7 @@
         "styles": {
           "modes": {
             "Typography": "prospect-desktop"
-          }
-        }
-      },
-      {
-        "when": {
-          "tone": "information",
-          "breakpoint": "1024"
-        },
-        "styles": {
-          "action": {
-            "layout": {
-              "direction": "row",
-              "crossAlign": "center",
-              "sizingV": "fill"
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "tone": "warning",
-          "breakpoint": "1024"
-        },
-        "styles": {
-          "action": {
-            "layout": {
-              "direction": "row",
-              "crossAlign": "center",
-              "sizingV": "fill"
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "tone": "error",
-          "breakpoint": "1024"
-        },
-        "styles": {
-          "action": {
-            "layout": {
-              "direction": "row",
-              "crossAlign": "center",
-              "sizingV": "fill"
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "tone": "neutral",
-          "breakpoint": "1024"
-        },
-        "styles": {
+          },
           "action": {
             "layout": {
               "direction": "row",

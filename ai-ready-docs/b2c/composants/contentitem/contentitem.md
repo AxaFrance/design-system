@@ -67,7 +67,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Interdits
 
-- size=large avec type=icon ou type=stick.
+- size=large avec type=icon, type=stick ou type=none.
 - showDescription=true avec type=picture ou type=stick.
 - En actions=buttons, autre chose que deux Button tertiary.
 - En actions=switch, autre chose qu'un Switch.
@@ -75,7 +75,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Contenu
 
-- Un title, obligatoire, sauf en type=icon où un seul des trois textes suffit.
+- Un title, obligatoire, sauf en type=icon et en type=none, où un seul des trois textes suffit.
 - À gauche, selon type, une photo, une icône dans un _IconCircle, un trait, ou rien.
 - À droite, aucune action, deux Button ou un Switch. Une seule action : Non documenté.
 
@@ -140,7 +140,7 @@ Exemple :
 |---|---|
 | ContentItem en actions=none | `ContentItemMono` |
 | ContentItem en actions=buttons ou actions=switch | `ContentItemDuoAction`, qui contient un `ContentItemMono` dans `contentItemProps` |
-| type | `type`, mêmes valeurs |
+| type | `type`, mêmes valeurs. type=none correspond à `type="icon"` sans `iconProps` |
 | size | `size`, pour `type="picture"` |
 | title | `title` |
 | subtitle | `subtitle`, ou `subtitle1` en `type="icon"` |
@@ -187,6 +187,8 @@ Ces noms désignent ContentItem. Le seul nom à employer est ContentItem.
 - **Deux composants dans le code.** Le code n'a pas de composant unique ContentItem. En attendant : le tableau des écarts s'applique.
 - **Contenus non définis.** La longueur maximale des textes et l'espace entre deux ContentItem ne sont pas définis. En attendant : signaler.
 - **Titre large dans le code.** Le code rend le title en `<span>` dans toutes les tailles (`ContentItemMonoCore.tsx:42`), alors qu'en size=large il est un titre de section. En attendant : signaler.
+- **Une seule action.** La fiche ne dit pas si un ContentItem peut porter un seul Button. En attendant : signaler.
+- **ContentItem en liste.** La fiche ne dit pas si plusieurs ContentItem l'un sous l'autre forment une liste `<ul>`. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 
