@@ -44,33 +44,33 @@
             "type": "slot",
             "children": [
               {
-                "name": "row",
+                "name": "item",
                 "type": "instance",
                 "component": "_TableMobileCardRow",
                 "values": {
                   "type": "text",
                   "orientation": "horizontal",
-                  "colorScheme": "white"
+                  "colorScheme": "default"
                 }
               },
               {
-                "name": "row",
+                "name": "item",
                 "type": "instance",
                 "component": "_TableMobileCardRow",
                 "values": {
                   "type": "text",
                   "orientation": "horizontal",
-                  "colorScheme": "white"
+                  "colorScheme": "default"
                 }
               },
               {
-                "name": "row",
+                "name": "item",
                 "type": "instance",
                 "component": "_TableMobileCardRow",
                 "values": {
                   "type": "text",
                   "orientation": "horizontal",
-                  "colorScheme": "white"
+                  "colorScheme": "default"
                 },
                 "properties": {
                   "showDivider": false
@@ -131,7 +131,7 @@
           "sizingH": "fill"
         }
       },
-      "row-1": {
+      "item-1": {
         "background": {
           "token": "color/white"
         },
@@ -140,7 +140,7 @@
           "sizingH": "fill"
         }
       },
-      "row-2": {
+      "item-2": {
         "background": {
           "token": "color/white"
         },
@@ -149,7 +149,7 @@
           "sizingH": "fill"
         }
       },
-      "row-3": {
+      "item-3": {
         "background": {
           "token": "color/white"
         },

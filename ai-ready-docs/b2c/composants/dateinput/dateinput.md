@@ -71,6 +71,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - open=true avec showPicker=false, ou avec un autre état que state=focus.
 - Remplacer le libellé par le placeholder.
 - Modifier localement la taille, l'espacement ou les couleurs du DateInput, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
+- Un message de succès sous le champ : une saisie correcte n'a pas besoin de confirmation.
 
 ## Contenu
 
@@ -184,6 +185,7 @@ Ces noms désignent DateInput. Le seul nom à employer est DateInput.
 - **1.0.0 - 19/11/26.** Dans Figma, les thèmes prospect et client partagent un seul DateInput, celui du thème prospect, avec un arrondi de 8 px. Celui du thème client n'en différait que par son arrondi de 4 px.
 - **1.0.0 - 01/12/26.** Le booléen du calendrier s'appelle showPicker, et non showIcon. En showPicker=false, le champ perd son icône et son calendrier : le nom dit ce qu'il règle, comme `hidePicker` dans le code, et showIcon garde ailleurs le seul rôle d'afficher une icône.
 - **1.0.0 - 02/12/26.** L'aide est un FormHelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
+- **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
 
 ## Points ouverts
 
@@ -193,7 +195,7 @@ Ces noms désignent DateInput. Le seul nom à employer est DateInput.
 - **Action « Modifier » dans le code.** Le code n'accepte pas `sideButtonLabel` (`InputDateCommon.tsx:33`), alors que le FormLabel de Figma peut afficher cette action. En attendant : ne pas l'afficher.
 - **Dates en objet Date.** Le code convertit la date selon l'heure UTC (`InputDate.helper.ts:2`), et une date à minuit, heure de Paris, s'affiche la veille. En attendant : passer `value`, `min` et `max` en texte.
 - **Valeur en showPicker=false.** Avec `hidePicker`, le code ignore `min` et `max` (`InputDateCommon.tsx:102`). Il n'ajoute les barres obliques que si la page renvoie dans `value` ce que `onChange` lui donne (`InputDateTextAtom.tsx:23`). En attendant : passer la valeur au format JJ/MM/AAAA, et vérifier les limites dans la page.
-- **Message de succès.** Le code accepte `messageType="success"`, que Figma n'a pas. En attendant : signaler.
+- **Message de succès dans le code.** Le code accepte `messageType="success"`, que la fiche exclut. En attendant : ne pas l'utiliser.
 - **Lien des messages dans le code.** Le code relie le message d'erreur avec `aria-errormessage`, au lieu de `aria-describedby`. Le code ne met dans `aria-describedby` que l'aide et un message de succès (`InputDateCommon.tsx:68`). Le message d'avertissement n'est donc pas relu quand le champ reprend le focus. En attendant : signaler.
 - **Interligne dans le code.** Sur desktop, le code utilise un interligne de 1,25 (`InputDateCommon.css:74`), plus serré que celui du style label/1/regular. En attendant : signaler.
 - **Ouverture du calendrier au clavier.** La touche qui ouvre le calendrier dépend du navigateur, et la fiche ne la donne pas. En attendant : signaler.

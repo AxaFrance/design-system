@@ -27,7 +27,7 @@ L'action la plus importante, celle que l'utilisateur doit faire en priorité.
 
 ### hierarchy=secondary
 
-Une action moins prioritaire, qui accompagne l'action principale. Exemple : modifier une ligne de liste sur mobile, quand la place manque pour un libellé.
+Une action moins prioritaire, qui accompagne l'action principale. La flèche d'un ClickItem prend aussi ce niveau, mais elle n'a pas d'action propre : elle signale que tout le ClickItem se clique.
 
 ### hierarchy=tertiary
 
@@ -56,7 +56,7 @@ Une taille plus petite, de 24 px. Son usage : Non documenté.
 ## Exemples
 
 - Fermer une fenêtre modale : hierarchy=tertiary, icône icon/cross, nom accessible « Fermer la fenêtre ».
-- Modifier une ligne de liste sur mobile, faute de place pour un libellé : hierarchy=secondary, icône icon/edit, nom accessible « Modifier l'adresse ».
+- Modifier une ligne de liste, faute de place pour un libellé : hierarchy=tertiary, icône icon/edit, nom accessible « Modifier l'adresse ».
 - Ouvrir un menu d'actions : hierarchy=tertiary, icône icon/more-vert, nom accessible « Afficher plus d'actions ».
 - Lancer une vidéo sur fond bleu : hierarchy=primary, colorScheme=inverse, icône icon/play-arrow, nom accessible « Lancer la vidéo ».
 - Fermer un Banner : hierarchy=tertiary, colorScheme=inverse, icône icon/cross, nom accessible « Fermer la bannière ».
@@ -93,7 +93,7 @@ Un élément `<button>` natif, de rôle ARIA button.
 
 - `type="button"` par défaut.
 - Le nom accessible passe par `aria-label`. `aria-labelledby` le remplace quand un texte de la page, même masqué, nomme déjà l'action. `title` peut compléter le nom, jamais le remplacer.
-- `aria-haspopup="dialog"` quand il ouvre une fenêtre modale. Quand il ouvre un panneau, comme le DropdownMenu, `aria-expanded` dit s'il est ouvert, et `aria-controls` le relie au panneau. `aria-haspopup="menu"` ne sert qu'à un menu qui se parcourt avec les flèches du clavier.
+- `aria-haspopup="dialog"` quand il ouvre une fenêtre modale. Quand il ouvre un panneau par-dessus la page, comme le DropdownMenu en desktop, il porte `popovertarget`, qui ouvre le panneau, `aria-controls`, qui pointe vers son `id`, et `aria-expanded`, qui dit s'il est ouvert. `aria-haspopup="menu"` ne sert qu'à un menu qui se parcourt avec les flèches du clavier.
 - `aria-expanded` et `aria-controls` quand il ouvre ou ferme une zone de la page.
 - Le lecteur d'écran annonce le rôle et le nom du bouton quand il reçoit le focus.
 - L'indicateur de focus reste toujours visible.
@@ -171,6 +171,7 @@ Ces noms désignent IconButton. Le seul nom à employer est IconButton.
 - **1.0.0 - 25/11/26.** L'IconButton a une variante loading, comme Button : un Spinner remplace l'icône, en size=small (24 px) pour l'IconButton size=small et en size=x-small (16 px) pour l'IconButton size=x-small. En loading=true, l'icône est rangée dans un cadre content masqué. Masquée seule, elle réapparaîtrait dès que le designer change d'icône. Le ClickItem l'utilise pendant son chargement.
 - **1.0.0 - 30/11/26.** Un IconButton qui a sa propre action ne se place pas dans un composant cliquable en entier. L'usage de size=x-small, qui servait à ce cas, n'est plus défini. La flèche du ClickItem, qui n'est qu'un décor, garde size=small.
 - **1.0.0 - 02/12/26.** Une action qui complète un contenu se choisit de la même façon dans Link, Button et IconButton. Un Link sert dans un texte ou à côté d'un libellé. Un Button en hierarchy=tertiary sert pour l'action d'une ligne de liste. Un IconButton sert seulement quand la place manque pour un libellé.
+- **1.0.0 - 02/12/26.** Un IconButton qui porte l'action d'une ligne de liste passe de hierarchy=secondary à hierarchy=tertiary, comme le Button tertiary qui la porte quand la place permet un libellé.
 
 ## Points ouverts
 

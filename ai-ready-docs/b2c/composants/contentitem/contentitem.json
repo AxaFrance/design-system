@@ -84,6 +84,13 @@
         ]
       },
       {
+        "from": "_IconCircle",
+        "props": [
+          "icon",
+          "size"
+        ]
+      },
+      {
         "from": "Button",
         "props": [
           "rightIcon",
@@ -128,13 +135,6 @@
           "disabled",
           "checked",
           "breakpoint"
-        ]
-      },
-      {
-        "from": "_IconCircle",
-        "props": [
-          "icon",
-          "size"
         ]
       }
     ]
@@ -553,6 +553,15 @@
             }
           },
           {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "content",
             "type": "frame",
             "children": [
@@ -651,6 +660,15 @@
             }
           },
           {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "content",
             "type": "frame",
             "children": [
@@ -749,6 +767,15 @@
             }
           },
           {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "content",
             "type": "frame",
             "children": [
@@ -846,6 +873,15 @@
             }
           },
           {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "content",
             "type": "frame",
             "children": [
@@ -943,6 +979,15 @@
             }
           },
           {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "content",
             "type": "frame",
             "children": [
@@ -1040,6 +1085,15 @@
             }
           },
           {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "content",
             "type": "frame",
             "children": [
@@ -1129,6 +1183,15 @@
           "actions": "none"
         },
         "tree": [
+          {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
           {
             "name": "icon",
             "type": "instance",
@@ -1229,6 +1292,15 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
             "name": "icon",
             "type": "instance",
             "component": "_IconCircle",
@@ -1327,6 +1399,15 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
             "name": "icon",
             "type": "instance",
             "component": "_IconCircle",
@@ -1425,6 +1506,15 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
             "name": "icon",
             "type": "instance",
             "component": "_IconCircle",
@@ -1524,6 +1614,15 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
             "name": "icon",
             "type": "instance",
             "component": "_IconCircle",
@@ -1622,6 +1721,15 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
             "name": "icon",
             "type": "instance",
             "component": "_IconCircle",
@@ -1720,6 +1828,24 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "stick",
             "type": "rectangle"
           },
@@ -1815,6 +1941,24 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "stick",
             "type": "rectangle"
           },
@@ -1908,6 +2052,24 @@
           "actions": "switch"
         },
         "tree": [
+          {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
           {
             "name": "stick",
             "type": "rectangle"
@@ -2003,6 +2165,24 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "stick",
             "type": "rectangle"
           },
@@ -2098,6 +2278,24 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "stick",
             "type": "rectangle"
           },
@@ -2192,6 +2390,24 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "stick",
             "type": "rectangle"
           },
@@ -2286,6 +2502,24 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "content",
             "type": "frame",
             "children": [
@@ -2377,6 +2611,24 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "content",
             "type": "frame",
             "children": [
@@ -2466,6 +2718,24 @@
           "actions": "switch"
         },
         "tree": [
+          {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
           {
             "name": "content",
             "type": "frame",
@@ -2557,6 +2827,24 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "content",
             "type": "frame",
             "children": [
@@ -2648,6 +2936,24 @@
         },
         "tree": [
           {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
+          {
             "name": "content",
             "type": "frame",
             "children": [
@@ -2737,6 +3043,24 @@
           "actions": "switch"
         },
         "tree": [
+          {
+            "name": "picture",
+            "type": "instance",
+            "hidden": true,
+            "component": "Avatar",
+            "values": {
+              "type": "picture"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "instance",
+            "hidden": true,
+            "component": "_IconCircle",
+            "values": {
+              "size": "medium"
+            }
+          },
           {
             "name": "content",
             "type": "frame",
@@ -2882,6 +3206,33 @@
           }
         }
       },
+      "icon": {
+        "background": {
+          "token": "color/azure/050"
+        },
+        "radius": {
+          "token": "border/radius/full"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/12"
+          },
+          "right": {
+            "token": "spacing/12"
+          },
+          "bottom": {
+            "token": "spacing/12"
+          },
+          "left": {
+            "token": "spacing/12"
+          }
+        },
+        "layout": {
+          "direction": "row",
+          "mainAlign": "center",
+          "crossAlign": "center"
+        }
+      },
       "content": {
         "gap": {
           "token": "spacing/2"
@@ -3011,9 +3362,6 @@
           "type": "icon"
         },
         "styles": {
-          "picture": {
-            "layout": null
-          },
           "title": {
             "layout": {
               "sizingH": "fill"
@@ -3024,33 +3372,6 @@
               "token": "color/gray/900"
             },
             "textStyle": "subtitle/1/regular"
-          },
-          "icon": {
-            "background": {
-              "token": "color/azure/050"
-            },
-            "radius": {
-              "token": "border/radius/full"
-            },
-            "padding": {
-              "top": {
-                "token": "spacing/12"
-              },
-              "right": {
-                "token": "spacing/12"
-              },
-              "bottom": {
-                "token": "spacing/12"
-              },
-              "left": {
-                "token": "spacing/12"
-              }
-            },
-            "layout": {
-              "direction": "row",
-              "mainAlign": "center",
-              "crossAlign": "center"
-            }
           }
         }
       },
@@ -3059,9 +3380,6 @@
           "type": "stick"
         },
         "styles": {
-          "picture": {
-            "layout": null
-          },
           "title": {
             "textStyle": "title/2/semibold"
           },
@@ -3087,9 +3405,6 @@
           "type": "none"
         },
         "styles": {
-          "picture": {
-            "layout": null
-          },
           "title": {
             "layout": {
               "sizingH": "fill"

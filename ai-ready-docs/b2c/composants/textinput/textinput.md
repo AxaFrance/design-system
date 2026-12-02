@@ -76,6 +76,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - loading=true sans filled=true, avec disabled=true, ou avec state=hover, state=focus, tone=warning ou tone=error.
 - Remplacer le libellé par le placeholder.
 - Modifier localement la taille, l'espacement ou les couleurs du TextInput, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
+- Un message de succès sous le champ : une saisie correcte n'a pas besoin de confirmation.
 
 ## Contenu
 
@@ -186,13 +187,14 @@ Ces noms désignent TextInput. Le seul nom à employer est TextInput.
 - **1.0.0 - 18/11/26.** loading=true affiche un Spinner small à droite de la valeur, à la place de l'icône.
 - **1.0.0 - 18/11/26.** Le TextInput a 42 variantes : toutes les combinaisons de state, filled et tone, deux variantes en disabled=true et une en loading=true, pour chaque breakpoint.
 - **1.0.0 - 18/11/26.** Dans Figma, les thèmes prospect et client partagent un seul TextInput, celui du thème prospect, avec un arrondi de 8 px. Avant cette version, la librairie Figma n'avait déjà qu'un TextInput pour les deux thèmes.
+- **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
 
 ## Points ouverts
 
 - **Couleurs et épaisseurs dans le code.** Le code met une bordure bleu foncé au hover et au focus (`InputTextAtomApollo.css:13`), et en filled=true (`InputTextAtomApollo.css:46`). En erreur et en avertissement, sa bordure fait 2 px au repos et 3 px au hover (`InputTextAtomCommon.css:83`), et garde la couleur du ton au focus. En attendant : signaler.
 - **Thème client dans le code.** Le code du thème client garde un arrondi de 4 px (`InputTextAtomLF.css:6`). En attendant : signaler.
 - **Chargement dans le code.** Le code n'a pas d'état de chargement. Sa story Loading vide le champ et le désactive, alors que loading=true garde la valeur saisie. En attendant : passer un Spinner dans `unit`, en gardant la valeur saisie.
-- **Message de succès.** Le code accepte `messageType="success"`, que Figma n'a pas. En attendant : signaler.
+- **Message de succès dans le code.** Le code accepte `messageType="success"`, que la fiche exclut. En attendant : ne pas l'utiliser.
 - **Lien des messages dans le code.** Le code relie le message d'erreur avec `aria-errormessage`, au lieu de `aria-describedby`. Le code ne met pas le message d'avertissement dans `aria-describedby` (`InputTextCommon.tsx:64`). Il le relie par `aria-errormessage`, mais ce lien reste sans effet sans `aria-invalid="true"` (`InputTextAtomCommon.tsx:46`). Le lecteur d'écran annonce le message quand il apparaît, mais ne le relit pas quand le champ reprend le focus. En attendant : signaler.
 - **Focus après « Modifier ».** La place du focus après un clic sur « Modifier » n'est pas définie. En attendant : signaler.
 - **Texte saisi et interligne dans le code.** Le code affiche le texte saisi en semi-gras (`InputTextAtomCommon.css:24`), alors que Figma l'affiche en regular. Son interligne de 1,25 (`InputTextAtomCommon.css:25`) est plus serré que celui du style label/1/regular. En attendant : signaler.

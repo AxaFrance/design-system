@@ -17,6 +17,10 @@ Un style se choisit selon le rôle du texte, jamais parce que sa taille tombe ju
 
 Ce rôle et cet exemple sont aussi la description de chaque style dans Figma.
 
+Une description prend la famille du rôle qu'elle joue. Elle est en body quand elle porte le message, comme dans Alert, Banner ou Dialog. Elle est en subtitle quand elle complète un titre, comme dans ClickItem ou ContentItem, et en caption quand elle annote un champ, comme dans FormLabel.
+
+Un calque nommé caption n'annote pas forcément un champ. Dans ClickItem, il porte une légende discrète, comme « 45 € par mois », et prend un style subtitle.
+
 Un même composant garde la même famille en B2C et en B2B. Le niveau peut changer pour garder la taille d'origine du B2C ou du B2B. Exemple : l'en-tête de colonne d'un tableau prend title/1 en B2C et title/2 en B2B.
 
 Tous les styles sont en Source Sans Pro, sauf heading/h1 et heading/h2, en Publico Headline dans le B2C. Le heading/h2 du thème Prospect est en Publico Headline Light, au lieu de Publico Headline Bold.

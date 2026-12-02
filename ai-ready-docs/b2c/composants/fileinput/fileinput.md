@@ -54,6 +54,7 @@ Sur un écran de moins de 1024 px de large. La zone n'affiche que le Button « I
 - disabled=true avec un autre état que state=default, ou avec tone=error.
 - Remplacer le libellé par les textes de la zone de dépôt.
 - Modifier localement la taille, l'espacement ou les couleurs du FileInput, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
+- Un message de succès sous le champ : une saisie correcte n'a pas besoin de confirmation.
 
 ## Contenu
 
@@ -155,6 +156,7 @@ Ces noms désignent FileInput. Le seul nom à employer est FileInput.
 - **1.0.0 - 23/11/26.** FileInput a 14 variantes : toutes les combinaisons de state et tone, et une variante en disabled=true, pour chaque breakpoint.
 - **1.0.0 - 24/11/26.** FileInput n'a pas de propriété _theme, car le champ est le même dans les deux thèmes. Son Button change de forme : dans le thème client, le designer règle son _theme dans le panneau de FileInput, où il est exposé.
 - **1.0.0 - 25/11/26.** Les textes de la zone de dépôt passent en color/blue/700, comme le Button. Cette décision remplace celle du 23/11/26.
+- **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
 
 ## Points ouverts
 
@@ -162,7 +164,7 @@ Ces noms désignent FileInput. Le seul nom à employer est FileInput.
 - **Focus dans le code.** Le code entoure le Button d'une outline au focus (`InputFileCommon.css:61`), alors que Figma met le focus sur la bordure de la zone. En attendant : signaler.
 - **Désactivé dans le code.** Le code accepte `disabled`, mais n'a aucun rendu désactivé pour la zone de dépôt. En attendant : signaler.
 - **Lien des messages dans le code.** Le code relie le message d'erreur avec `aria-errormessage` (`InputFileCommon.tsx:170`), au lieu de `aria-describedby`. En attendant : signaler.
-- **Messages de succès et d'avertissement.** Le code accepte `messageType="success"` et `messageType="warning"`, que FileInput n'a pas dans Figma. En attendant : signaler.
+- **Messages de succès et d'avertissement dans le code.** Le code accepte `messageType="success"` et `messageType="warning"`, que FileInput n'a pas dans Figma. Un champ n'affiche pas de message de succès. En attendant : ne pas utiliser `success`. Pour un avertissement, signaler le besoin à l'équipe design system.
 - **Formats dans le plugin Copilot.** Sa page FileUpload met les formats acceptés dans `description`, alors que cette fiche les met dans l'aide. En attendant : l'aide.
 - **Textes de la zone.** Le code permet de changer les textes de la zone avec `dropzoneLabels`, mais aucun usage ne le demande. En attendant : garder les textes par défaut.
 - **FileInput sans FileUpload.** Utilisé seul, le FileInput ne montre pas le fichier choisi. Les cas où l'employer seul ne sont pas définis. En attendant : signaler.

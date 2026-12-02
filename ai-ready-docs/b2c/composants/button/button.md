@@ -115,7 +115,7 @@ Un élément `<button>` natif, de rôle ARIA button.
 
 - `type="button"` par défaut. `type="submit"` quand il envoie un formulaire.
 - `aria-expanded` et `aria-controls` quand il ouvre ou ferme une zone de la page.
-- `aria-haspopup="dialog"` quand il ouvre une fenêtre modale. Quand il ouvre un panneau, comme le DropdownMenu, `aria-expanded` dit s'il est ouvert, et `aria-controls` le relie au panneau. `aria-haspopup="menu"` ne sert qu'à un menu qui se parcourt avec les flèches du clavier.
+- `aria-haspopup="dialog"` quand il ouvre une fenêtre modale. Quand il ouvre un panneau par-dessus la page, comme le DropdownMenu en desktop, il porte `popovertarget`, qui ouvre le panneau, `aria-controls`, qui pointe vers son `id`, et `aria-expanded`, qui dit s'il est ouvert. `aria-haspopup="menu"` ne sert qu'à un menu qui se parcourt avec les flèches du clavier.
 - `aria-busy="true"` et `aria-disabled="true"` pendant un chargement, à la place de l'attribut `disabled`, pour que le bouton garde le focus.
 - Le libellé visible nomme l'action. Un nom accessible avec aria-label ne sert que si aucun libellé pertinent n'est possible.
 - Le lecteur d'écran annonce le nom du bouton quand il reçoit le focus.

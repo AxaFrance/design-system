@@ -16,10 +16,10 @@
       "colorScheme": {
         "type": "enum",
         "enum": [
-          "white",
+          "default",
           "blue"
         ],
-        "default": "white"
+        "default": "default"
       },
       "size": {
         "type": "enum",
@@ -72,7 +72,7 @@
   "variants": [
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "small",
         "type": "text",
         "placement": "center"
@@ -84,7 +84,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "small",
         "type": "text",
         "placement": "top"
@@ -96,7 +96,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "small",
         "type": "number",
         "placement": "center"
@@ -108,7 +108,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "small",
         "type": "number",
         "placement": "top"
@@ -120,7 +120,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "small",
         "type": "children",
         "placement": "center"
@@ -132,7 +132,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "small",
         "type": "children",
         "placement": "top"
@@ -144,7 +144,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "medium",
         "type": "text",
         "placement": "center"
@@ -156,7 +156,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "medium",
         "type": "text",
         "placement": "top"
@@ -168,7 +168,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "medium",
         "type": "number",
         "placement": "center"
@@ -180,7 +180,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "medium",
         "type": "number",
         "placement": "top"
@@ -192,7 +192,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "medium",
         "type": "children",
         "placement": "center"
@@ -204,7 +204,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "medium",
         "type": "children",
         "placement": "top"
@@ -216,7 +216,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "large",
         "type": "text",
         "placement": "center"
@@ -228,7 +228,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "large",
         "type": "text",
         "placement": "top"
@@ -240,7 +240,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "large",
         "type": "number",
         "placement": "center"
@@ -252,7 +252,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "large",
         "type": "number",
         "placement": "top"
@@ -264,7 +264,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "large",
         "type": "children",
         "placement": "center"
@@ -276,7 +276,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "large",
         "type": "children",
         "placement": "top"
@@ -616,7 +616,7 @@
   "styles": {
     "default": {
       "when": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "size": "medium",
         "type": "text",
         "placement": "center"

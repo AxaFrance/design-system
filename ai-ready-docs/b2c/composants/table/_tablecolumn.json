@@ -72,7 +72,7 @@
             "type": "instance",
             "component": "_TableHeaderCell",
             "values": {
-              "colorScheme": "blue",
+              "colorScheme": "default",
               "size": "medium",
               "placement": "left",
               "sort": "none"
@@ -83,13 +83,13 @@
             "type": "slot",
             "children": [
               {
-                "name": "cell",
+                "name": "item",
                 "type": "instance",
                 "component": "_TableCell",
                 "values": {
                   "type": "text",
                   "size": "medium",
-                  "colorScheme": "white",
+                  "colorScheme": "default",
                   "placement": "center"
                 },
                 "properties": {
@@ -99,13 +99,13 @@
                 }
               },
               {
-                "name": "cell",
+                "name": "item",
                 "type": "instance",
                 "component": "_TableCell",
                 "values": {
                   "type": "text",
                   "size": "medium",
-                  "colorScheme": "white",
+                  "colorScheme": "default",
                   "placement": "center"
                 },
                 "properties": {
@@ -115,13 +115,13 @@
                 }
               },
               {
-                "name": "cell",
+                "name": "item",
                 "type": "instance",
                 "component": "_TableCell",
                 "values": {
                   "type": "text",
                   "size": "medium",
-                  "colorScheme": "white",
+                  "colorScheme": "default",
                   "placement": "center"
                 },
                 "properties": {
@@ -131,13 +131,13 @@
                 }
               },
               {
-                "name": "cell",
+                "name": "item",
                 "type": "instance",
                 "component": "_TableCell",
                 "values": {
                   "type": "text",
                   "size": "medium",
-                  "colorScheme": "white",
+                  "colorScheme": "default",
                   "placement": "center"
                 },
                 "properties": {
@@ -208,7 +208,7 @@
           "sizingH": "fill"
         }
       },
-      "cell-1": {
+      "item-1": {
         "background": {
           "token": "color/white"
         },
@@ -221,7 +221,7 @@
           }
         }
       },
-      "cell-2": {
+      "item-2": {
         "background": {
           "token": "color/white"
         },
@@ -234,7 +234,7 @@
           }
         }
       },
-      "cell-3": {
+      "item-3": {
         "background": {
           "token": "color/white"
         },
@@ -247,7 +247,7 @@
           }
         }
       },
-      "cell-4": {
+      "item-4": {
         "background": {
           "token": "color/white"
         },

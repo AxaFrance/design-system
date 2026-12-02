@@ -69,6 +69,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - Un drapeau et un code qui ne désignent pas le même pays.
 - Remplacer le libellé par le placeholder.
 - Modifier localement la taille, l'espacement ou les couleurs du PhoneInput, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
+- Un message de succès sous le champ : une saisie correcte n'a pas besoin de confirmation.
 
 ## Contenu
 
@@ -192,6 +193,7 @@ Ces noms désignent PhoneInput. Le seul nom à employer est PhoneInput.
 - **1.0.0 - 19/11/26.** Le PhoneInput a 40 variantes : toutes les combinaisons de state, filled et tone, et deux variantes en disabled=true, pour chaque breakpoint.
 - **1.0.0 - 19/11/26.** Dans Figma, les thèmes prospect et client partagent un seul PhoneInput, celui du thème prospect, avec un arrondi de 8 px. Celui du thème client n'en différait que par son arrondi de 4 px.
 - **1.0.0 - 02/12/26.** L'aide est un FormHelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
+- **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
 
 ## Points ouverts
 
@@ -202,7 +204,7 @@ Ces noms désignent PhoneInput. Le seul nom à employer est PhoneInput.
 - **Format des numéros étrangers.** Le format par défaut garde dix chiffres groupés par deux, quel que soit le pays choisi (`maskFrenchPhoneNumber.tsx:3`). En attendant : passer un `mask` adapté au pays.
 - **États de l'indicatif.** Aucune variante ne montre l'indicatif au hover, au focus ou avec la liste ouverte. En attendant : signaler.
 - **Page du plugin Copilot.** Elle décrit `defaultCountry="FR"` et des options `{ label, value }`, alors que le code attend `"+33"` (`CountryCodeSelect.tsx:20`) et des options `{ code, flag }` (`InputPhone.types.ts:1`). En attendant : suivre cette fiche.
-- **Message de succès.** Le code accepte `messageType="success"`, que Figma n'a pas. En attendant : signaler.
+- **Message de succès dans le code.** Le code accepte `messageType="success"`, que la fiche exclut. En attendant : ne pas l'utiliser.
 - **Lien des messages dans le code.** Le code relie le message d'erreur avec `aria-errormessage`, au lieu de `aria-describedby`. Le code ne met dans `aria-describedby` que l'aide et un message de succès (`InputPhoneCommon.tsx:84`). Le message d'avertissement n'est donc pas relu quand le champ reprend le focus. En attendant : signaler.
 - **Focus après « Modifier ».** La place du focus après un clic sur « Modifier » n'est pas définie. En attendant : signaler.
 - **Texte saisi et interligne dans le code.** Le champ du numéro reprend celui d'`InputText` : le code affiche le texte saisi en semi-gras (`InputTextAtomCommon.css:24`), alors que Figma l'affiche en regular. Son interligne de 1,25 (`InputTextAtomCommon.css:25`) est plus serré que celui du style label/1/regular. En attendant : signaler.

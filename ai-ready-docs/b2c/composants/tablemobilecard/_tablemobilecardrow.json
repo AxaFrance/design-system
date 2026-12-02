@@ -16,10 +16,10 @@
       "colorScheme": {
         "type": "enum",
         "enum": [
-          "white",
+          "default",
           "blue"
         ],
-        "default": "white"
+        "default": "default"
       },
       "type": {
         "type": "enum",
@@ -52,7 +52,7 @@
   "variants": [
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "type": "text",
         "orientation": "horizontal"
       },
@@ -63,7 +63,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "type": "text",
         "orientation": "vertical"
       },
@@ -74,7 +74,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "type": "children",
         "orientation": "horizontal"
       },
@@ -85,7 +85,7 @@
     },
     {
       "values": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "type": "children",
         "orientation": "vertical"
       },
@@ -250,7 +250,7 @@
   "styles": {
     "default": {
       "when": {
-        "colorScheme": "white",
+        "colorScheme": "default",
         "type": "text",
         "orientation": "horizontal"
       },

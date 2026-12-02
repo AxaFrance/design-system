@@ -11,7 +11,7 @@ Le FormHelperText est un message court qui aide à remplir un champ ou répond �
 ### À utiliser pour
 
 - Dire ce qui ne va pas dans une saisie, sous le champ concerné. Exemple : « Renseignez votre e-mail. » sous TextInput.
-- Confirmer qu'une saisie ou une action a abouti, sous l'élément concerné. Exemple : « Modifications enregistrées ».
+- Confirmer qu'une action a abouti, sous l'élément concerné. Exemple : « Modifications enregistrées ».
 - Attirer l'attention sur une information importante qui ne bloque pas. Exemple : « Cette adresse e-mail semble erronée. Si c'est bien la vôtre, vous pouvez continuer. »
 - Aider à remplir un champ, avant toute saisie. Exemple : « Format attendu : JJ/MM/AAAA ».
 - Donner le résultat d'une action sous un élément qui n'est pas un champ : une étape de Stepper, une cellule de tableau, une valeur de ContentItemDuo.
@@ -29,7 +29,7 @@ Le FormHelperText est un message court qui aide à remplir un champ ou répond �
 
 ### tone=success
 
-Une saisie ou une action réussie. Exemple : « Modifications enregistrées ».
+Une action réussie. Exemple : « Modifications enregistrées ».
 
 ### tone=error
 
@@ -63,6 +63,7 @@ Sur un écran de moins de 1024 px de large. Le texte utilise la version mobile d
 
 - Choisir tone pour sa couleur plutôt que pour son sens. À éviter : tone=success pour mettre un texte en vert.
 - showIcon=false avec tone=success, tone=error ou tone=warning.
+- tone=success sous un champ : une saisie correcte n'a pas besoin de confirmation.
 - Modifier localement la taille, l'icône ou les couleurs, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 
 ## Contenu
@@ -156,6 +157,7 @@ Ces noms désignent FormHelperText. Le seul nom à employer est FormHelperText.
 - **1.0.0 - 18/11/26.** Le texte et l'icône prennent le palier 600 dans tous les tons, comme la bordure d'un champ en tone=error ou tone=warning. Le palier 700 de l'ancienne version n'est plus utilisé.
 - **1.0.0 - 19/11/26.** Sous un champ, l'aide et le message sont deux FormHelperText qui s'affichent l'un sous l'autre, comme `helper` et `message` dans le code.
 - **1.0.0 - 01/12/26.** FormHelperText devient un composant publié, et non plus un sous-composant nommé _FormHelperText, car il se pose aussi seul, sous un élément qui n'est pas un champ de Canopée. Son nom suit le FormHelperText de MUI, et le code l'exporte déjà à part, sous le nom ItemMessage.
+- **1.0.0 - 02/12/26.** tone=success confirme une action, jamais une saisie : un champ n'affiche pas de message de succès.
 
 ## Points ouverts
 

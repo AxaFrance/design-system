@@ -32,9 +32,33 @@ Un avatar ou une icône.
 
 Un bouton.
 
+### size=x-small
+
+24 px. Une ligne de texte. Un paragraphe se construit avec un Skeleton par ligne.
+
+### size=small
+
+40 px. Une ligne de titre. En type=circle, 24 px : une icône.
+
+### size=medium
+
+56 px, la valeur par défaut. Un champ de formulaire. En type=circle, 48 px : un Avatar ou un _IconCircle.
+
+### size=large
+
+80 px. Un bloc de quelques lignes, comme une ligne de liste avec sa description. En type=circle, 64 px : un grand Avatar.
+
+### size=x-large
+
+150 px. Une carte.
+
+### size=xx-large
+
+400 px. Une image ou un grand bloc de contenu.
+
 ## Exemples
 
-- Paragraphe en chargement : type=rectangle, size=medium.
+- Paragraphe de trois lignes en chargement : trois Skeleton en type=rectangle, size=x-small.
 - Avatar d'un conseiller en chargement : type=circle, size=medium.
 - Bouton d'une zone qui charge, avant son affichage : type=action, size=medium.
 
@@ -47,7 +71,7 @@ Un bouton.
 ## Contenu
 
 - Une forme animée, sans texte ni icône, portée par un _SkeletonAnimation ([_skeletonanimation.json](_skeletonanimation.json)).
-- Sa largeur suit son conteneur, sauf en type=circle, où elle égale la hauteur. Sa hauteur vient de size. La valeur de size selon le contenu remplacé, comme une ligne de texte, un titre ou une image : Non documenté.
+- Sa largeur suit son conteneur, sauf en type=circle, où elle égale la hauteur. Sa hauteur vient de size. La taille se choisit selon la hauteur du contenu remplacé.
 - Plusieurs Skeleton se combinent pour reproduire la mise en page du contenu attendu.
 
 ## Rédaction
@@ -124,6 +148,7 @@ Ces noms désignent Skeleton. Le seul nom à employer est Skeleton.
 - **1.0.0 - 23/11/26.** Le sous-composant _SkeletonAnimation porte la forme et son reflet. Sa propriété de position ne sert qu'aux prototypes : la boucle fait passer le reflet du départ à l'arrivée en Smart Animate, à vitesse constante pendant une seconde, puis le ramène au départ sans transition.
 - **1.0.0 - 23/11/26.** Le reflet de _SkeletonAnimation est un dégradé aux extrémités transparentes. Dans Figma, ses couleurs restent en valeurs brutes, car un token de couleur ne garde pas cette transparence. Le JSON ne reprend pas ce dégradé : il le signale seulement.
 - **1.0.0 - 23/11/26.** Les hauteurs de 150 et 400 px n'ont pas de token. Le code les écrit aussi en pixels.
+- **1.0.0 - 02/12/26.** La taille se choisit selon la hauteur du contenu remplacé : une ligne de texte en x-small, une ligne de titre en small, un champ en medium, un bloc de quelques lignes en large, une carte en x-large, une image ou un grand bloc en xx-large. Un bouton passe par type=action.
 
 ## Points ouverts
 
@@ -131,7 +156,6 @@ Ces noms désignent Skeleton. Le seul nom à employer est Skeleton.
 - **Zones de chargement dans le code.** Le Skeleton seul n'a ni rôle ni `aria-busy` (`Skeleton.tsx:91`). SkeletonGrid réunit ses Skeleton dans une zone `role="status"` (`SkeletonGrid.tsx:73`). SkeletonList en crée une par ligne (`SkeletonListCommon.tsx:49`), et ExitLayoutSkeleton aucune (`ExitLayoutSkeleton.tsx:34`). En attendant : utiliser SkeletonGrid, et signaler pour les deux autres.
 - **Fin du chargement.** Quand le contenu arrive, SkeletonGrid retire sa zone `role="status"` (`SkeletonGrid.tsx:92`), sans repasser `aria-busy` à false ni annoncer la fin. Peu de lecteurs d'écran tiennent compte de `aria-busy`. En attendant : signaler.
 - **Contraste.** color/gray/100 sur fond blanc donne 1,26:1. Le Skeleton signale un chargement, et l'application du critère WCAG 1.4.11, qui demande 3:1, n'est pas tranchée. En attendant : signaler.
-- **Taille selon le contenu.** Ni Figma ni le code ne disent quelle valeur de size prendre pour une ligne de texte, un titre ou une image. En attendant : signaler.
 - **Délai et durée.** Le délai avant d'afficher un Skeleton et sa durée minimale ne sont pas définis. En attendant : signaler.
 - **Nom de la zone qui charge dans le code.** Le code nomme la zone « Chargement » par défaut (`SkeletonGrid.tsx:58`), au lieu de « Chargement en cours ». En attendant : le développeur passe `aria-label="Chargement en cours"`, ou un nom qui cite le contenu attendu.
 

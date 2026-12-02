@@ -180,7 +180,7 @@
       "subtitle": {
         "as": "children",
         "default": {
-          "text": "Subtitle"
+          "text": "Étape 1 sur 8"
         },
         "controls": [
           {

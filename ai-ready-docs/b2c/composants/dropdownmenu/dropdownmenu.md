@@ -65,7 +65,7 @@ Dans cette variante, les Button de children sont en _theme=client.
 
 En desktop, le panneau est un élément `<section>`, qui s'ouvre par-dessus la page avec l'API Popover du navigateur. Son nom accessible est le libellé du déclencheur, relié par `aria-labelledby`. Les _MenuItem forment une liste `<ul>`. En mobile, la `<section>` s'affiche dans la page.
 
-- Le déclencheur est un `<button>`, relié au panneau par l'attribut `popovertarget`.
+- Le déclencheur est un `<button>`, relié au panneau par l'attribut `popovertarget`. Il porte aussi `aria-expanded`, qui dit si le panneau est ouvert, et `aria-controls`, qui le relie au panneau.
 - Les _MenuItem, puis le contenu de children, s'atteignent avec la touche Tab, dans l'ordre de lecture.
 - Les flèches du clavier ne parcourent pas les _MenuItem.
 
@@ -135,6 +135,7 @@ Ces noms désignent DropdownMenu. Le seul nom à employer est DropdownMenu.
 - **1.0.0 - 26/11/26.** Le DropdownMenu ne contient pas les liens de navigation du Header, comme `MenuBurger` dans le code. En mobile, ces liens s'affichent au-dessus de lui, dans le menu de l'en-tête, séparés par un trait.
 - **1.0.0 - 30/11/26.** Le DropdownMenu est un panneau de liens et de boutons, qui se parcourt avec la touche Tab. Ce n'est pas un menu au sens ARIA, qui se parcourt avec les flèches du clavier : son déclencheur n'annonce donc pas de menu, seulement l'ouverture du panneau.
 - **1.0.0 - 01/12/26.** Le slot des _MenuItem s'appelle items, comme tout slot d'éléments répétés, et non clickItems, le nom du code. Le nom du code invitait à y poser des ClickItem.
+- **1.0.0 - 02/12/26.** Le déclencheur porte `popovertarget`, comme dans le code, ainsi que `aria-expanded` et `aria-controls`. `aria-expanded` dit au lecteur d'écran si le panneau est ouvert, sans dépendre de sa prise en charge de `popovertarget`.
 
 ## Points ouverts
 
@@ -142,6 +143,7 @@ Ces noms désignent DropdownMenu. Le seul nom à employer est DropdownMenu.
 - **Annonce du menu.** Le déclencheur du code porte `aria-haspopup="true"` (`MenuBurgerCommon.tsx:131`), qui annonce un menu au sens ARIA. Le panneau n'a pourtant pas le rôle `menu`. En attendant : signaler.
 - **Fermeture et focus.** Ce que devient le panneau après un clic sur un _MenuItem, et la place du focus à l'ouverture et à la fermeture, ne sont pas définis. En attendant : signaler.
 - **Contenus non définis.** Le nombre maximal de _MenuItem et le libellé du déclencheur ne sont pas définis. En attendant : signaler.
+- **État du déclencheur dans le code.** Le code relie le déclencheur au panneau par `popovertarget` seul, sans `aria-expanded` ni `aria-controls` (`MenuBurgerCommon.tsx:129`). En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

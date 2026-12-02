@@ -145,6 +145,8 @@ Ces noms désignent TableMobileCard. Le seul nom à employer est TableMobileCard
 - **1.0.0 - 01/12/26.** Les textes du _TableMobileCardRow passent de body/2 à body/1. La TableMobileCard ne sert qu'en mobile, où body/2 fait 14 px : body/1 y fait 16 px, la taille du code.
 - **1.0.0 - 01/12/26.** Le contour de la carte passe en color/gray/200, comme les autres traits de Canopée. Le color/blue/200 qu'il gardait était l'ancienne couleur des traits du code.
 - **1.0.0 - 02/12/26.** Le slot de la TableMobileCard s'appelle items, comme tout slot d'éléments répétés.
+- **1.0.0 - 02/12/26.** Dans _TableMobileCardRow, la valeur de base de colorScheme s'appelle default, et non plus white, et blue colore la ligne.
+- **1.0.0 - 02/12/26.** Les lignes posées dans le slot items s'appellent item, et non plus row, comme tout élément répété.
 
 ## Points ouverts
 

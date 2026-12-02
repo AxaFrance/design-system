@@ -17,10 +17,10 @@
       "colorScheme": {
         "type": "enum",
         "enum": [
-          "blue",
+          "default",
           "gray"
         ],
-        "default": "blue"
+        "default": "default"
       },
       "size": {
         "type": "enum",
@@ -120,7 +120,7 @@
   "variants": [
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "small",
         "placement": "left",
         "sort": "none"
@@ -132,7 +132,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "small",
         "placement": "left",
         "sort": "ascending"
@@ -144,7 +144,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "small",
         "placement": "left",
         "sort": "descending"
@@ -156,7 +156,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "small",
         "placement": "right",
         "sort": "none"
@@ -168,7 +168,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "small",
         "placement": "right",
         "sort": "ascending"
@@ -180,7 +180,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "small",
         "placement": "right",
         "sort": "descending"
@@ -192,7 +192,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "medium",
         "placement": "left",
         "sort": "none"
@@ -204,7 +204,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "medium",
         "placement": "left",
         "sort": "ascending"
@@ -216,7 +216,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "medium",
         "placement": "left",
         "sort": "descending"
@@ -228,7 +228,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "medium",
         "placement": "right",
         "sort": "none"
@@ -240,7 +240,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "medium",
         "placement": "right",
         "sort": "ascending"
@@ -252,7 +252,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "medium",
         "placement": "right",
         "sort": "descending"
@@ -264,7 +264,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "large",
         "placement": "left",
         "sort": "none"
@@ -276,7 +276,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "large",
         "placement": "left",
         "sort": "ascending"
@@ -288,7 +288,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "large",
         "placement": "left",
         "sort": "descending"
@@ -300,7 +300,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "large",
         "placement": "right",
         "sort": "none"
@@ -312,7 +312,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "large",
         "placement": "right",
         "sort": "ascending"
@@ -324,7 +324,7 @@
     },
     {
       "values": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "large",
         "placement": "right",
         "sort": "descending"
@@ -758,7 +758,7 @@
   "styles": {
     "default": {
       "when": {
-        "colorScheme": "blue",
+        "colorScheme": "default",
         "size": "medium",
         "placement": "left",
         "sort": "none"

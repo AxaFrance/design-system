@@ -20,7 +20,7 @@ Le ContentItem présente une information et son détail, comme un contrat, une p
 - Une information qui se clique en entier pour ouvrir un autre contenu : prendre ClickItem.
 - Une paire de libellé et de valeur, comme « Montant » et « 45 € » : prendre ContentItemDuo.
 - Une entrée de menu : prendre _MenuItem, dans un DropdownMenu.
-- Un titre de page ou de section : prendre le template Heading.
+- Un titre de page ou de section seul, sans personne présentée : prendre le template Heading.
 
 ## Règles selon les propriétés
 
@@ -92,7 +92,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Accessibilité
 
-Un élément `<div>`, dont les textes sont des `<span>`.
+Un élément `<div>`, dont les textes sont des `<span>`. En size=large, le title est un titre HTML, de `<h2>` à `<h4>` selon la structure de la page, car il joue le rôle d'un titre de section.
 
 - Le ContentItem ne reçoit pas le focus. La touche Tab atteint seulement ses Button et son Switch.
 - La photo est décorative par défaut, car le nom est écrit à côté. Elle ne prend un texte alternatif que si elle dit plus que le texte.
@@ -174,6 +174,9 @@ Ces noms désignent ContentItem. Le seul nom à employer est ContentItem.
 - **1.0.0 - 01/12/26.** En type=icon, le rond et son icône sont un sous-composant, _IconCircle, partagé par la Modal et ContentItem. Il ne se modifie qu'à un seul endroit. Le designer choisit l'icône dans le panneau du _IconCircle, exposé dans celui du composant.
 - **1.0.0 - 01/12/26.** En size=large, le title prend le style heading/h3 de la librairie Figma Fondations Canopée, en Source Sans Pro Semibold. Avant, il était en Publico Headline Bold, sans style de texte, car aucun style de Fondations n'a cette police à cette taille.
 - **1.0.0 - 02/12/26.** type=none retire l'élément de gauche, comme dans ClickItem. Il remplace le booléen showIcon, qui ne servait qu'en type=icon.
+- **1.0.0 - 02/12/26.** En size=large, le ContentItem présente la personne principale d'une page, et son title sert de titre de section. Ce title devient donc un titre HTML, de `<h2>` à `<h4>` selon la structure de la page.
+- **1.0.0 - 02/12/26.** La photo et le _IconCircle existent dans toutes les variantes, masqués selon type, comme dans ClickItem. Une instance garde ainsi l'icône ou la photo choisies quand le designer change de type. Le trait, purement visuel, n'existe qu'en type=stick.
+- **1.0.0 - 02/12/26.** En actions=buttons, les deux Button tertiary restent sur tous les écrans, sans IconButton, car les variantes mobiles ont la place pour leurs libellés.
 
 ## Points ouverts
 
@@ -183,6 +186,7 @@ Ces noms désignent ContentItem. Le seul nom à employer est ContentItem.
 - **Icône dans le code.** Le code affiche l'icône seule, sans rond, et en bleu (`IconCommon.css:24`). En attendant : signaler.
 - **Deux composants dans le code.** Le code n'a pas de composant unique ContentItem. En attendant : le tableau des écarts s'applique.
 - **Contenus non définis.** La longueur maximale des textes et l'espace entre deux ContentItem ne sont pas définis. En attendant : signaler.
+- **Titre large dans le code.** Le code rend le title en `<span>` dans toutes les tailles (`ContentItemMonoCore.tsx:42`), alors qu'en size=large il est un titre de section. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

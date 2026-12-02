@@ -64,6 +64,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - disabled=true avec un autre état que state=default, ou avec tone=warning ou tone=error.
 - Remplacer le libellé par le placeholder.
 - Modifier localement la taille, l'espacement ou les couleurs du TextArea, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
+- Un message de succès sous le champ : une saisie correcte n'a pas besoin de confirmation.
 
 ## Contenu
 
@@ -170,6 +171,7 @@ Ces noms désignent TextArea. Le seul nom à employer est TextArea.
 - **1.0.0 - 18/11/26.** Le TextArea a 40 variantes : toutes les combinaisons de state, filled et tone, et deux variantes en disabled=true, pour chaque breakpoint.
 - **1.0.0 - 18/11/26.** Dans Figma, les thèmes prospect et client avaient chacun leur TextArea, aux variantes identiques, avec un arrondi de 8 px. Un seul TextArea sert maintenant aux deux thèmes.
 - **1.0.0 - 02/12/26.** L'aide est un FormHelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
+- **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
 
 ## Points ouverts
 
@@ -177,7 +179,7 @@ Ces noms désignent TextArea. Le seul nom à employer est TextArea.
 - **Texte saisi dans le code.** Le code affiche le texte saisi en semi-gras (`TextAreaCommon.css:11`), alors que Figma l'affiche en regular. En attendant : signaler.
 - **Interligne et hauteur dans le code.** Le code utilise un interligne de 125 % (`TextAreaCommon.css:12`), soit 20 px sur mobile et 22,5 px sur desktop, au lieu des 24 px du style label/1/regular. Sur mobile, le champ fait 72 px de haut dans le code, au lieu de 80 (`TextAreaCommon.css:6`). En attendant : signaler.
 - **Thème client dans le code.** Le code du thème client garde un arrondi de 4 px (`TextAreaLF.css:5`). En attendant : signaler.
-- **Message de succès.** Le code accepte `messageType="success"`, que Figma n'a pas. En attendant : signaler.
+- **Message de succès dans le code.** Le code accepte `messageType="success"`, que la fiche exclut. En attendant : ne pas l'utiliser.
 - **Lien des messages dans le code.** Le code relie le message d'erreur avec `aria-errormessage`, au lieu de `aria-describedby`. Le code ne relie pas le message d'avertissement au champ. `aria-describedby` ne pointe que vers l'aide (`TextAreaCommon.tsx:91`), et `aria-errormessage` ne sert qu'en erreur (`TextAreaCommon.tsx:90`). Le lecteur d'écran annonce l'avertissement quand il apparaît, mais ne le relit pas quand le champ reprend le focus. En attendant : signaler.
 - **Focus après « Modifier ».** La place du focus après un clic sur « Modifier » n'est pas définie. En attendant : signaler.
 - **Valeur bloquée en disabled.** Pour montrer un texte bloqué, le champ passe en disabled=true. La valeur est alors peu lisible, sort de la tabulation et ne part pas avec le formulaire. Une propriété readOnly, comme chez MUI ou Carbon, est envisagée plus tard. En attendant : disabled=true.

@@ -185,6 +185,7 @@ Ces noms désignent Banner. Le seul nom à employer est Banner.
 - **1.0.0 - 25/11/26.** « Voir plus » et « Voir moins » existent aussi en desktop, avec des variantes open=false en breakpoint=1024 : le Banner a le même comportement sur tous les écrans. open garde open=true par défaut, pour montrer le message entier.
 - **1.0.0 - 27/11/26.** Le Banner a une propriété _theme, car son Button change de forme et de typographie d'un thème à l'autre. Dans le code, le Banner lui-même ne change pas d'un thème à l'autre : seuls les composants qu'il contient changent, comme le Button (`MessageBarLF.tsx:3`). La croix reste ronde dans les deux thèmes, comme dans le code (`ClickIconCommon.css:7`). Le designer règle le Button, le Link et la croix dans le panneau du Banner, où ils sont exposés.
 - **1.0.0 - 02/12/26.** Comme celui du Header, le Button primary du Banner ne compte pas dans la limite d'un seul primary par page, car le Banner porte un message de service, et non le contenu de la page.
+- **1.0.0 - 02/12/26.** « Voir plus » est un Link avec icon/keyboard-arrow-down à droite, et « Voir moins » avec icon/keyboard-arrow-up, comme le prévoit la fiche Link pour un texte qui se déplie.
 
 ## Points ouverts
 

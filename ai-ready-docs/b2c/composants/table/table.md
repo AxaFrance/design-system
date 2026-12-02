@@ -53,7 +53,7 @@ Le contenu du _TableCell se cale en haut de la cellule au lieu d'être centré, 
 
 ### showCheckbox=true
 
-Le _TableHeaderCell porte une Checkbox. Son usage, comme sélectionner les lignes du tableau : Non documenté.
+Le _TableHeaderCell porte une Checkbox, qui sélectionne toutes les lignes du tableau.
 
 ### showSortButton=true
 
@@ -73,7 +73,7 @@ Le _TableCell ou le _TableHeaderCell perd le trait posé sous la cellule. Ce tra
 
 ### showLabel=false
 
-Le _TableHeaderCell n'affiche pas son libellé. Ce réglage sert seulement pour une colonne de Checkbox, où l'en-tête porte la Checkbox (showCheckbox=true) sans texte.
+Le _TableHeaderCell n'affiche pas son libellé. Ce réglage sert seulement pour une colonne de Checkbox, où l'en-tête porte la Checkbox (showCheckbox=true) sans texte. Cette Checkbox sélectionne toutes les lignes, et son nom vient d'un `aria-label`, « Tout sélectionner ».
 
 ## Exemples
 
@@ -122,7 +122,7 @@ Un élément `<table>` natif, avec `<thead>`, `<tbody>`, `<tr>`, `<th>` et `<td>
 - Le tableau a un nom accessible, avec `aria-label` ou un élément `<caption>`. Exemple : `aria-label="Historique des contrats"`.
 - Le lecteur d'écran annonce chaque cellule avec l'en-tête de sa colonne.
 - Le bouton de tri a un nom accessible, qui nomme la colonne. L'en-tête d'une colonne triée porte `aria-sort`, avec `ascending` ou `descending`.
-- La Checkbox de l'en-tête a un nom accessible.
+- La Checkbox de l'en-tête a pour nom « Tout sélectionner », passé par `aria-label`.
 - Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Le texte d'une cellule atteint 19,3:1 sur fond blanc et 15,6:1 sur fond bleu. Le texte secondaire atteint 5,7:1 sur fond blanc et 4,6:1 sur fond bleu. Le libellé d'un en-tête atteint 15,6:1 sur fond bleu et 17,2:1 sur fond gris.
 
 Référence : [ARIA Authoring Practices Guide, Table Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/table/).
@@ -217,6 +217,9 @@ Ces noms désignent Table. Le seul nom à employer est Table.
 - **1.0.0 - 01/12/26.** Le _TableHeaderCell a une variante sort, none, ascending ou descending, comme le prévoit la règle des propriétés. L'icône du bouton de tri suit le sens : icon/unfold-more, icon/keyboard-arrow-up ou icon/keyboard-arrow-down.
 - **1.0.0 - 02/12/26.** Dans un _TableCell, la donnée s'affiche dans un seul calque de texte, value, aligné à gauche en type=text et à droite en type=number.
 - **1.0.0 - 02/12/26.** Le slot du Table et celui de _TableColumn s'appellent items, comme tout slot d'éléments répétés. Le code passe ses lignes par `children`.
+- **1.0.0 - 02/12/26.** La Checkbox d'un en-tête de tableau sélectionne toutes les lignes. Elle n'a pas de libellé visible, et son nom vient d'un `aria-label`, « Tout sélectionner ». C'est une exception : d'habitude, un élément sans libellé visible prend le nom d'un autre texte visible, avec `aria-labelledby`.
+- **1.0.0 - 02/12/26.** Dans _TableCell, la valeur de base de colorScheme s'appelle default, et non plus white, et blue colore la cellule. Dans _TableHeaderCell, l'en-tête bleu s'appelle default, et non plus blue, et gray donne l'en-tête gris.
+- **1.0.0 - 02/12/26.** Les colonnes du Table et les cellules d'une _TableColumn s'appellent item, et non plus column et cell, comme tout élément répété.
 
 ## Points ouverts
 
@@ -224,7 +227,7 @@ Ces noms désignent Table. Le seul nom à employer est Table.
 - **Libellé de l'en-tête.** Le code met le libellé en bleu sur l'en-tête bleu (`TableCommon.css:129`), alors que Figma le met en color/gray/900. En attendant : signaler.
 - **Trait entre les lignes.** Le code trace les lignes en `--blue-200` (`TableCommon.css:103`), alors que Figma prend le Divider, en color/gray/200. En attendant : signaler.
 - **Tri.** Le bouton de tri du code n'a pas de nom accessible (`Th.tsx:36`), et son icône ne montre pas l'ordre du tri. Le composant ne pose pas `aria-sort`, mais `Table.Th` le transmet à son `<th>` (`Th.tsx:31`). L'ordre du tri n'est pas défini. En attendant : passer `aria-sort` à l'en-tête de la colonne triée, et signaler le reste.
-- **Checkbox de l'en-tête.** Son usage n'est pas défini. Le code la pose sans nom accessible, et la page ne peut ni la cocher ni la mettre en état intermédiaire (`Th.tsx:33`). La page d'exemple de Storybook s'en sert pour surligner une colonne, pas pour sélectionner des lignes. En attendant : signaler.
+- **Checkbox de l'en-tête dans le code.** Le code la pose sans nom accessible, et la page ne peut ni la cocher ni la mettre en état intermédiaire (`Th.tsx:33`). L'état en partie coché, quand certaines lignes seulement sont cochées, n'existe pas non plus dans Figma. En attendant : signaler.
 - **Usages non définis.** Une mise en page en colonnes sans données à comparer, l'en-tête gris plutôt que bleu, et une colonne sans en-tête n'ont pas de règle. En attendant : signaler.
 - **Largeur des colonnes.** Aucune règle ne dit comment fixer la largeur des _TableColumn dans un Table. En attendant : signaler.
 - **Contenus non définis.** Le nombre maximal de colonnes et de lignes, le format des nombres, des montants et des dates, et le contenu d'une cellule sans donnée ne sont pas définis. En attendant : signaler.

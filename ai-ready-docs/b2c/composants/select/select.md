@@ -75,6 +75,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - open=true avec un autre état que state=focus.
 - Remplacer le libellé par le placeholder.
 - Modifier localement la taille, l'espacement ou les couleurs du Select, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
+- Un message de succès sous le champ : une saisie correcte n'a pas besoin de confirmation.
 
 ## Contenu
 
@@ -218,6 +219,8 @@ Ces noms désignent Select. Le seul nom à employer est Select.
 - **1.0.0 - 01/12/26.** Le Select n'a pas de propriété loading, par exception à la règle des propriétés : ses options sont connues d'avance dans les parcours actuels. La propriété s'ajoutera au premier besoin réel d'une liste qui charge.
 - **1.0.0 - 02/12/26.** L'aide est un FormHelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
 - **1.0.0 - 02/12/26.** Le slot de _SelectTagList s'appelle items, comme tout slot d'éléments répétés.
+- **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
+- **1.0.0 - 02/12/26.** Les Tags du _SelectTagList s'appellent item, et non plus tag, comme tout élément répété.
 
 ## Points ouverts
 
@@ -235,7 +238,7 @@ Ces noms désignent Select. Le seul nom à employer est Select.
 - **Lien des messages dans le code.** `Dropdown` ne relie ni l'aide ni le message au champ, et ne pose pas `aria-invalid` (`DropdownCommon.tsx:84`). `DropdownMultiSelect` non plus (`DropdownMultiSelectCommon.tsx:199`). En attendant : signaler.
 - **Champ obligatoire dans le code.** `required` n'atteint pas le `<select>` : `DropdownCommon.tsx:79` le passe au libellé, et `DropdownCommon.tsx:84` ne le transmet pas au champ. Le navigateur ne bloque donc pas l'envoi d'un formulaire sans choix. En attendant : signaler.
 - **Placeholder dans le plugin Copilot.** Sa page Dropdown décrit le placeholder comme une option désactivée, alors que le code le laisse choisissable (`DropdownCommon.tsx:85`). En attendant : signaler.
-- **Message de succès.** Le code accepte `messageType="success"`, que Figma n'a pas. En attendant : signaler.
+- **Message de succès dans le code.** Le code accepte `messageType="success"`, que la fiche exclut. En attendant : ne pas l'utiliser.
 - **Choix multiple pas encore publié.** `DropdownMultiSelect` est sur la branche main du code depuis le 19/11/26, mais dans aucune version publiée de Canopée. En attendant : vérifier la version de Canopée du projet avant de l'utiliser.
 - **Longueur des options.** La longueur maximale d'une option n'est pas définie. En multiple=true, une option choisie devient un Tag, que sa fiche limite à deux mots et 21 caractères. En attendant : signaler.
 - **Nombre d'options.** Le nombre d'options à partir duquel prendre Select plutôt que Radio ou Checkbox n'est pas défini. En attendant : signaler.

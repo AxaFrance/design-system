@@ -59,7 +59,7 @@
             "type": "slot",
             "children": [
               {
-                "name": "tag",
+                "name": "item",
                 "type": "instance",
                 "component": "Tag",
                 "values": {
@@ -74,7 +74,7 @@
                 }
               },
               {
-                "name": "tag",
+                "name": "item",
                 "type": "instance",
                 "component": "Tag",
                 "values": {
@@ -89,7 +89,7 @@
                 }
               },
               {
-                "name": "tag",
+                "name": "item",
                 "type": "instance",
                 "component": "Tag",
                 "values": {
@@ -117,7 +117,7 @@
             "type": "slot",
             "children": [
               {
-                "name": "tag",
+                "name": "item",
                 "type": "instance",
                 "component": "Tag",
                 "values": {
@@ -132,7 +132,7 @@
                 }
               },
               {
-                "name": "tag",
+                "name": "item",
                 "type": "instance",
                 "component": "Tag",
                 "values": {
@@ -147,7 +147,7 @@
                 }
               },
               {
-                "name": "tag",
+                "name": "item",
                 "type": "instance",
                 "component": "Tag",
                 "values": {
@@ -216,7 +216,7 @@
           "sizingH": "fill"
         }
       },
-      "tag-1": {
+      "item-1": {
         "background": {
           "token": "color/gray/050"
         },
@@ -243,7 +243,7 @@
           "crossAlign": "center"
         }
       },
-      "tag-2": {
+      "item-2": {
         "background": {
           "token": "color/gray/050"
         },
@@ -270,7 +270,7 @@
           "crossAlign": "center"
         }
       },
-      "tag-3": {
+      "item-3": {
         "background": {
           "token": "color/gray/050"
         },
@@ -304,7 +304,7 @@
           "breakpoint": "1024"
         },
         "styles": {
-          "tag-1": {
+          "item-1": {
             "padding": {
               "top": {
                 "raw": 0
@@ -320,7 +320,7 @@
               }
             }
           },
-          "tag-2": {
+          "item-2": {
             "padding": {
               "top": {
                 "raw": 0
@@ -336,7 +336,7 @@
               }
             }
           },
-          "tag-3": {
+          "item-3": {
             "padding": {
               "top": {
                 "raw": 0

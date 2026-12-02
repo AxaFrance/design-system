@@ -54,7 +54,7 @@ Un cadre prend le nom de son rôle quand il en a un, comme header ou actions. Un
 ### Le même nom partout
 
 - Un même élément porte le même nom dans toutes les variantes. Exemple : label dans toutes les variantes du bouton, et non label dans l'une et text dans l'autre.
-- Un élément qui porte un texte réglé par le designer existe dans toutes les variantes, masqué là où il ne s'affiche pas. Une instance garde ainsi ses textes quand le designer change de variante. Exemples : le compteur et les numéros de Pagination selon le breakpoint, le message d'un champ selon tone, les Tags de Select selon filled.
+- Un élément qui porte un texte, une icône ou une photo réglés par le designer existe dans toutes les variantes, masqué là où il ne s'affiche pas. Une instance garde ainsi son contenu quand le designer change de variante. Exemples : le compteur et les numéros de Pagination selon le breakpoint, le message d'un champ selon tone, les Tags de Select selon filled, la photo et le _IconCircle de ContentItem selon type.
 - Un élément purement visuel, ou qui ne s'affiche qu'à l'ouverture, n'existe que dans les variantes concernées. Exemples : focus-ring au focus, le halo de Radio au hover, les barres de LevelSelector selon stepsCount, la liste de Select en open=true.
 - Deux calques qui jouent des rôles différents ne portent jamais le même nom. Exemple : title et subtitle, et non text deux fois. Des calques qui jouent le même rôle gardent le même nom, comme les éléments répétés d'une list.
 - Une propriété de contenu remplit le calque qui porte son nom en kebab-case. Exemple : la propriété leftIcon remplit le calque left-icon. Deux exceptions : placeholder remplit le calque value, et un slot porte exactement le nom de sa propriété.
