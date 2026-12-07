@@ -5,9 +5,10 @@ import { type ConsumerFieldProps, Field } from "../core";
 
 import { Textarea } from "./Textarea";
 
-type Props = ConsumerFieldProps & ComponentProps<typeof Textarea>;
+export type TextareaInputProps = ConsumerFieldProps &
+  ComponentProps<typeof Textarea>;
 
-const TextareaInput = ({ label, children, ...props }: Props) => (
+const TextareaInput = ({ label, children, ...props }: TextareaInputProps) => (
   <Field
     label={label}
     labelPosition="top"

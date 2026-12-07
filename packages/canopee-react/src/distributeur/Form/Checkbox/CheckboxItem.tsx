@@ -5,11 +5,26 @@ import { getOptionClassName } from "../core";
 import "@axa-fr/canopee-css/distributeur/Form/Checkbox/Checkbox.css";
 import { Svg } from "../../Svg";
 
-type Props = Omit<ComponentPropsWithRef<"input">, "type"> & {
+export type CheckboxItemProps = Omit<ComponentPropsWithRef<"input">, "type"> & {
+  /**
+   * Not used by the component: it is forwarded to the underlying input element. Use className instead.
+   */
   optionClassName?: string;
+  /**
+   * Content of the label. Takes precedence over label.
+   */
   children?: ReactNode;
+  /**
+   * Label of the checkbox, used when children is not provided.
+   */
   label?: ReactNode;
+  /**
+   * Whether the checkbox is checked.
+   */
   isChecked?: boolean;
+  /**
+   * Visual variant of the checkbox, used to indicate an error or a warning.
+   */
   variant?: "error" | "warning";
 };
 
@@ -23,7 +38,7 @@ const CheckboxItem = ({
   className,
   variant,
   ...otherProps
-}: Props) => {
+}: CheckboxItemProps) => {
   const newLabel = children || label;
   const generatedId = useId();
   const newId = id ?? generatedId; // id is required on this component

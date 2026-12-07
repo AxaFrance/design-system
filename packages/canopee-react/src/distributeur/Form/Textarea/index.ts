@@ -1,2 +1,2 @@
-export { TextareaInput } from "./TextareaInput";
-export { Textarea } from "./Textarea";
+export { TextareaInput, type TextareaInputProps } from "./TextareaInput";
+export { Textarea, type TextareaProps } from "./Textarea";

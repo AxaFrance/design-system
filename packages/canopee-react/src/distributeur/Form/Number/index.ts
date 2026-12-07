@@ -1,2 +1,2 @@
-export { NumberInput } from "./NumberInput";
-export { Number } from "./Number";
+export { NumberInput, type NumberInputProps } from "./NumberInput";
+export { Number, type NumberProps } from "./Number";

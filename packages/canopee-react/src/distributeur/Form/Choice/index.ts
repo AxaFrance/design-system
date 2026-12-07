@@ -1,2 +1,2 @@
-export { Choice } from "./Choice";
-export { ChoiceInput } from "./ChoiceInput";
+export { Choice, type ChoiceProps } from "./Choice";
+export { ChoiceInput, type ChoiceInputProps } from "./ChoiceInput";
