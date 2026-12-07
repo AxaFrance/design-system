@@ -2,7 +2,8 @@ import { type ComponentPropsWithRef } from "react";
 import { type ConsumerFieldProps, Field, useOptionsWithId } from "../core";
 import { Radio, RadioModes } from "./Radio";
 
-type RadioInputProps = ConsumerFieldProps & ComponentPropsWithRef<typeof Radio>;
+export type RadioInputProps = ConsumerFieldProps &
+  ComponentPropsWithRef<typeof Radio>;
 
 const RadioInput = ({
   label,

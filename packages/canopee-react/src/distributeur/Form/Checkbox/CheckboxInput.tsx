@@ -4,7 +4,7 @@ import { type ConsumerFieldProps, Field, useOptionsWithId } from "../core";
 import { Checkbox } from "./Checkbox";
 import { CheckboxModes } from "./CheckboxModes";
 
-type Props = Omit<
+export type CheckboxInputProps = Omit<
   ComponentPropsWithRef<typeof Checkbox> & ConsumerFieldProps,
   "placeholder"
 >;
@@ -15,7 +15,7 @@ const CheckboxInput = ({
   options,
   children,
   ...otherProps
-}: Props) => {
+}: CheckboxInputProps) => {
   const newOptions = useOptionsWithId(options);
   return (
     <Field

@@ -3,9 +3,18 @@ import { type ComponentPropsWithRef } from "react";
 import { formatDateInputValue } from "../../utilities/helpers/date";
 import { getClassName } from "../../utilities/helpers/getClassName";
 
-type Props = Omit<ComponentPropsWithRef<"input">, "value"> & {
+export type DateProps = Omit<ComponentPropsWithRef<"input">, "value"> & {
+  /**
+   * Initial value of the date input (uncontrolled), formatted to the expected input format.
+   */
   defaultValue?: Date | string;
+  /**
+   * Value of the date input (controlled), formatted to the expected input format.
+   */
   value?: Date | string;
+  /**
+   * Whether the input has an infobulle, which adds a modifier class to the input.
+   */
   hasInfobulle?: boolean;
 };
 
@@ -15,7 +24,7 @@ const Date = ({
   value,
   hasInfobulle,
   ...otherProps
-}: Props) => {
+}: DateProps) => {
   const componentClassName = getClassName({
     baseClassName: "af-form__input-date",
     modifiers: [hasInfobulle && "hasinfobulle"],

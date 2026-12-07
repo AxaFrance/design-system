@@ -2,9 +2,21 @@ import "@axa-fr/canopee-css/distributeur/Form/Radio/Radio.css";
 import { type ComponentPropsWithRef, type ReactNode, useId } from "react";
 import { getOptionClassName } from "../core";
 
-type Props = Omit<ComponentPropsWithRef<"input">, "checked" | "type"> & {
+export type RadioItemProps = Omit<
+  ComponentPropsWithRef<"input">,
+  "checked" | "type"
+> & {
+  /**
+   * Not used by the component: it is forwarded to the underlying input element. Use `className` instead.
+   */
   optionClassName?: string;
+  /**
+   * Label of the radio button.
+   */
   label?: ReactNode;
+  /**
+   * Whether the radio button is checked.
+   */
   isChecked?: boolean;
 };
 
@@ -16,7 +28,7 @@ const RadioItem = ({
   className = "",
   disabled = false,
   ...otherProps
-}: Props) => {
+}: RadioItemProps) => {
   const optionClassName = getOptionClassName(
     className,
     "af-form__radio",
