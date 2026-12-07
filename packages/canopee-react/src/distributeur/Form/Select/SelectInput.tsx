@@ -7,8 +7,11 @@ import {
 import { type ConsumerFieldProps, Field } from "../core";
 import { Select } from "./Select";
 
-type Props = ConsumerFieldProps &
+export type SelectInputProps = ConsumerFieldProps &
   ComponentProps<typeof Select> & {
+    /**
+     * List of options of the select, each one rendered as an `option` element with its `label` as content.
+     */
     options: OptionHTMLAttributes<HTMLOptionElement>[];
   };
 
@@ -17,7 +20,7 @@ const SelectInput = ({
   options,
   children,
   ...props
-}: PropsWithChildren<Props>) => (
+}: PropsWithChildren<SelectInputProps>) => (
   <Field
     label={label}
     fieldClassNameSuffix="select"

@@ -4,10 +4,17 @@ import { getClassName } from "../../utilities";
 
 const baseClassName = "af-form__nested-question";
 
+export type NestedQuestionProps = {
+  /**
+   * Additional class name(s) to apply to the component.
+   */
+  className?: string;
+} & PropsWithChildren;
+
 export const NestedQuestion = ({
   children,
   className,
-}: { className?: string } & PropsWithChildren) => {
+}: NestedQuestionProps) => {
   const componentClassName = getClassName({
     baseClassName,
     className,

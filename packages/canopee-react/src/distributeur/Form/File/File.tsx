@@ -10,9 +10,20 @@ import { getClassName } from "../../utilities/helpers/getClassName";
 import type { FileActions } from "./constants";
 
 type Dropzone = DropzoneInputProps & DropzoneOptions;
-type Props = Omit<Dropzone, "onDrop" | "onChange"> & {
+export type FileProps = Omit<Dropzone, "onDrop" | "onChange"> & {
+  /**
+   * Label of the browse button.
+   * @default "Parcourir"
+   */
   label?: string;
+  /**
+   * Name of the glyphicon displayed in the browse button.
+   * @default "open"
+   */
   icon?: string;
+  /**
+   * Callback fired when files are dropped or selected, with the accepted files and the rejected ones.
+   */
   onChange: (data: onChangeProps) => void;
 };
 
@@ -45,7 +56,7 @@ const File = ({
   label = "Parcourir",
   icon = "open",
   ...otherProps
-}: Props) => {
+}: FileProps) => {
   const valueId = useId();
   const errorsId = useId();
 
