@@ -10,8 +10,15 @@ type PagingComponentProps = ComponentPropsWithoutRef<typeof Pager> &
 type OnChangeItems = ComponentPropsWithoutRef<typeof Items>["onChange"];
 
 type OnChangePager = (e: { numberItems: number; page: number }) => void;
-export type Props = Omit<PagingComponentProps, "onChange"> & {
+export type PagingProps = Omit<PagingComponentProps, "onChange"> & {
+  /**
+   * Callback called with the number of items per page and the current page,
+   * when one of them changes.
+   */
   onChange?: OnChangePager;
+  /**
+   * Aria label of the per-page select.
+   */
   selectPageSizeLabel?: string;
 };
 
@@ -30,7 +37,7 @@ const Paging = ({
   previousLabel,
   items,
   onChange,
-}: Props) => {
+}: PagingProps) => {
   const componentClassName = getClassName({
     baseClassName: "af-paging",
     className,
