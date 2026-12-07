@@ -1,11 +1,17 @@
 export { DateInput } from "./DateInput";
 export type { DateInputProps } from "./DateInput";
 export { Input } from "./Input";
+export type { InputProps } from "./Input";
 export { InputContainer } from "./InputContainer";
+export type { InputContainerProps } from "./InputContainer";
 export { InputUnit } from "./InputUnit";
+export type { InputUnitProps } from "./InputUnit";
 export { ItemMessage } from "./ItemMessage";
+export type { ItemMessageProps } from "./ItemMessage";
 export { Label } from "./Label";
+export type { LabelProps } from "./Label";
 export { Select } from "./Select";
+export type { SelectProps } from "./Select";
 export { SelectInput } from "./SelectInput";
 export type { SelectInputProps } from "./SelectInput";
 export { TextareaInput } from "./TextareaInput";

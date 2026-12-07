@@ -2,10 +2,9 @@ import "@axa-fr/canopee-css/distributeur/Form/Experimental/Input.css";
 import { type ComponentPropsWithRef } from "react";
 import { getClassName } from "../../utilities/helpers/getClassName";
 
-const Input = ({
-  className,
-  ...otherProps
-}: ComponentPropsWithRef<"input">) => {
+export type InputProps = ComponentPropsWithRef<"input">;
+
+const Input = ({ className, ...otherProps }: InputProps) => {
   const componentClassName = getClassName({
     baseClassName: "af-input__input",
     className,

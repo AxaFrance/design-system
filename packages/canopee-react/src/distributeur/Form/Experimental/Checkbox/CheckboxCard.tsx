@@ -4,8 +4,18 @@ import { CheckboxItem } from "./CheckboxItem";
 import type { CheckboxTextProps } from "./CheckboxText";
 
 export type CheckboxCardProps = CheckboxTextProps & {
+  /**
+   * The icon displayed in the card. Either a SVG source (string) or a React element.
+   */
   icon?: ReactNode;
+  /**
+   * An optional element (e.g. a button or a link) displayed below the card.
+   */
   action?: ReactNode;
+  /**
+   * The layout of the card content.
+   * @default "horizontal"
+   */
   orientation?: "horizontal" | "vertical";
 };
 
