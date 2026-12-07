@@ -1,9 +1,19 @@
 import type { AllHTMLAttributes, RefObject } from "react";
 
 const defaultClassName = "af-nav__link";
-type Props = AllHTMLAttributes<HTMLAnchorElement> & {
+export type NavBarItemLinkProps = AllHTMLAttributes<HTMLAnchorElement> & {
+  /**
+   * Keyboard handler of the link.
+   */
   handleKeys: () => void;
+  /**
+   * Whether the related submenu is open, exposed with `aria-expanded`.
+   * @default false
+   */
   isMenuOpen?: boolean;
+  /**
+   * Ref set on the `<a>` element.
+   */
   refCallBackFocus: RefObject<HTMLAnchorElement>;
 };
 
@@ -16,7 +26,7 @@ const NavBarItemLink = ({
   refCallBackFocus,
   isMenuOpen = false,
   ...otherProps
-}: Props) => (
+}: NavBarItemLinkProps) => (
   <a
     className={className}
     ref={refCallBackFocus}

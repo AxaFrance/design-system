@@ -11,22 +11,55 @@ import {
 
 const defaultClassName = "af-title-bar";
 
-type Props = {
+export type HeaderTitleProps = {
+  /**
+   * Content displayed after the title, in the left section.
+   */
   children?: ReactNode;
+  /**
+   * Additional class name(s) to apply to the component.
+   */
   className?: string;
+  /**
+   * Whether the title bar sticks to the top of the page when scrolling.
+   * @default true
+   */
   isSticky?: boolean;
+  /**
+   * Content displayed before the title, in the left section.
+   */
   contentLeft?: ReactNode;
+  /**
+   * Content displayed in the right section of the title bar.
+   */
   contentRight?: ReactNode;
+  /**
+   * Subtitle displayed next to the title, inside the `<h1>`.
+   */
   subtitle?: string;
+  /**
+   * Main title of the page, rendered in a `<h1>`.
+   */
   title: string;
+  /**
+   * Callback called when the menu toggle (burger button) is clicked.
+   * The toggle is only displayed when this prop is set.
+   */
   toggleMenu?: () => void;
   /**
    * Whether the menu opened by the toggle is open, exposed by aria-expanded.
    * When set, the toggle also points to the NavBar ("mainmenu") with aria-controls.
    */
   isMenuOpen?: boolean;
-  /** Accessible name of the menu toggle */
+  /**
+   * Accessible name of the menu toggle
+   * @default "Menu principal"
+   */
   toggleMenuLabel?: string;
+  /**
+   * Items of the anchor navigation bar displayed under the title bar.
+   * The anchor navigation bar is not displayed if empty.
+   */
   anchorNavBarItems?: AnchorNavBarItem[];
   /**
    * Visually hidden text, in parentheses, after the name of the anchorNavBarItems
@@ -48,7 +81,7 @@ const HeaderTitle = ({
   toggleMenuLabel = "Menu principal",
   anchorNavBarItems,
   newWindowLabel,
-}: Props) => {
+}: HeaderTitleProps) => {
   const componentClassName = getClassName({
     baseClassName: defaultClassName,
     modifiers: [isSticky && "sticky"],
