@@ -5,8 +5,18 @@ import { SectionRestitutionTitle } from "./SectionRestitutionTitle";
 const DEFAULT_CLASSNAME = "af-restitution__content-row";
 
 export type SectionRestitutionRowProps = {
+  /**
+   * Title of the row, displayed with `SectionRestitutionTitle`.
+   */
   title?: React.ReactNode;
+  /**
+   * Class name(s) of the container wrapping the children.
+   * @default "row af-restitution__content-left"
+   */
   classNameContainer?: string;
+  /**
+   * Additional class name(s) to apply to the component.
+   */
   className?: string;
 };
 

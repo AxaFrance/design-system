@@ -11,12 +11,15 @@ import "@axa-fr/canopee-css/distributeur/Steps/VerticalStep.css";
 import { Button } from "../Button/Button";
 
 type StateLabelsProp = {
+  /** State label of a validated step. */
   validatedState: string;
+  /** State label of a step being edited. */
   editState: string;
+  /** State label of a locked step. */
   lockedState: string;
 };
 
-type Props = {
+export type VerticalStepProps = {
   /** The title of the step. */
   title: string;
   /** The id of the step, used for accessibility. It should be unique within the document. */
@@ -29,17 +32,32 @@ type Props = {
   form: ReactNode;
   /** The content to display when the step is in "validated" mode. */
   restitution: ReactNode;
-  /** The label of the edit button. */
+  /**
+   * The label of the edit button.
+   * @default "Modifier"
+   */
   editButtonLabel?: string;
-  /** The aria-label of the edit button. */
+  /**
+   * The aria-label of the edit button.
+   * @default `Modifier l'étape ${title}`
+   */
   editButtonAriaLabel?: string;
-  /** Whether to show the restitution content when the step is validated. */
+  /**
+   * Whether to show the restitution content when the step is validated.
+   * @default true
+   */
   showRestitution?: boolean;
   /** Additional content to display on the right side of the title. */
   contentRight?: string;
-  /** The aria-label for the additional content on the right side of the title. */
+  /**
+   * The aria-label for the additional content on the right side of the title.
+   * @default `Contenu supplémentaire étape verticale ${title}`
+   */
   contentRightAriaLabel?: string;
-  /** Add the section in read only mode by hiding edit button */
+  /**
+   * Add the section in read only mode by hiding edit button
+   * @default false
+   */
   readonly?: boolean;
   /** Labels for different states for accessibility purposes
    * @default
@@ -92,7 +110,7 @@ export const VerticalStep = ({
   readonly = false,
   contentRight,
   stateLabels = defaultStateLabels,
-}: Props) => {
+}: VerticalStepProps) => {
   const isStepInEdition = stepMode === "edited";
   const isStepValidated = stepMode === "validated";
   const isStepLocked = stepMode === "locked";
