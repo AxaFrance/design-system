@@ -4,9 +4,16 @@ import { getClassName } from "../utilities/helpers/getClassName";
 import "@axa-fr/canopee-css/distributeur/Loader/SquareLoader.css";
 
 export type SquareLoaderProps = {
+  /** Additional class name(s) to apply to the component. */
   className?: string;
+  /**
+   * Loading mode. Displays the loader with a default message, `none` hides it.
+   * @default "none"
+   */
   mode?: LoaderMode;
+  /** Custom message displayed in the loader. Overrides the default message of the mode. */
   text?: string;
+  /** Content covered by the loader. */
   children?: ReactNode;
   /** @deprecated Use `className` instead. */
   classModifier?: string;

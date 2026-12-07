@@ -4,16 +4,22 @@ import { getClassName } from "../utilities/helpers/getClassName";
 import "@axa-fr/canopee-css/distributeur/Card/BaseCard.css";
 
 type BaseCardOwnProps = {
+  /** Orientation of the card content. */
   orientation?: "horizontal" | "vertical";
 };
 
 type BaseCardButtonProps = BaseCardOwnProps &
   ButtonHTMLAttributes<HTMLButtonElement> & {
+    /**
+     * Renders the card as a `<button>` element.
+     * @default "button"
+     */
     component?: "button";
   };
 
 type BaseCardLabelProps = BaseCardOwnProps &
   LabelHTMLAttributes<HTMLLabelElement> & {
+    /** Renders the card as a `<label>` element, e.g. to wrap a form input. */
     component: "label";
   };
 
