@@ -42,9 +42,7 @@
           "disabled",
           "loading",
           "hierarchy",
-          "colorScheme",
-          "size",
-          "_theme"
+          "colorScheme"
         ]
       },
       {
@@ -55,9 +53,7 @@
           "disabled",
           "loading",
           "hierarchy",
-          "colorScheme",
-          "size",
-          "_theme"
+          "colorScheme"
         ]
       }
     ]
@@ -119,9 +115,7 @@
               "disabled": "true",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default",
-              "size": "small",
-              "_theme": "prospect"
+              "colorScheme": "default"
             },
             "properties": {
               "icon": {
@@ -242,9 +236,7 @@
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default",
-              "size": "small",
-              "_theme": "prospect"
+              "colorScheme": "default"
             },
             "properties": {
               "icon": {
@@ -268,9 +260,7 @@
               "disabled": "true",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default",
-              "size": "small",
-              "_theme": "prospect"
+              "colorScheme": "default"
             },
             "properties": {
               "icon": {
@@ -391,9 +381,7 @@
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default",
-              "size": "small",
-              "_theme": "prospect"
+              "colorScheme": "default"
             },
             "properties": {
               "icon": {
@@ -641,13 +629,9 @@
         }
       },
       "next-button": {
-        "stroke": {
-          "token": "color/blue/700"
+        "background": {
+          "token": "color/blue/050"
         },
-        "strokeWeight": {
-          "token": "border/width/2"
-        },
-        "strokeAlign": "inside",
         "radius": {
           "token": "border/radius/full"
         },
@@ -704,10 +688,10 @@
       "collection": "Primitive",
       "key": "a3fa5d8b91d34001a5c85064ef0d8a63bb5dafd2"
     },
-    "border/width/2": {
+    "color/blue/050": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
-      "key": "d6066603f0a6830a87efc9e782c85822c718d4ec"
+      "key": "3fb21c8df55ccf7a7df6229f6fb763554f92899b"
     },
     "color/blue/700": {
       "library": "Fondations Canopée",

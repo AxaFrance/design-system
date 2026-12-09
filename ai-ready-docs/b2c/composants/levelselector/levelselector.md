@@ -160,6 +160,7 @@ Ces noms désignent LevelSelector. Le seul nom à employer est LevelSelector.
 - **1.0.0 - 25/11/26.** Une barre pleine et la bordure d'une barre vide passent en color/blue/700, comme tous les éléments interactifs. Au focus, le liseré color/white reste nécessaire : sans lui, la bordure color/blue/400 ne contrasterait qu'à 2,19:1 avec le fond. Cette décision remplace la couleur choisie le 20/11/26 et le 23/11/26.
 - **1.0.0 - 01/12/26.** Dans _LevelSelectorStep, la barre pleine se règle par filled, et non par checked. Plusieurs barres sont pleines en même temps, alors qu'un seul bouton radio est coché dans le code : checked aurait dit autre chose que ce que la barre montre.
 - **1.0.0 - 02/12/26.** Le titre passe en title/1/semibold, comme le titre de tous les autres composants qui utilisent title/1.
+- **1.0.0 - 09/12/26.** L'IconButton n'a plus de propriété _theme. Les boutons moins et plus sont donc ronds dans les deux thèmes, comme ClickIcon dans le code (`ClickIconCommon.css:7`), et le designer n'a plus de thème à régler dans le panneau du LevelSelector. Pour leur forme, cette décision remplace celle du 24/11/26.
 
 ## Points ouverts
 
@@ -173,7 +174,6 @@ Ces noms désignent LevelSelector. Le seul nom à employer est LevelSelector.
 - **Un seul niveau.** L'usage de stepsCount=1, plutôt qu'un Switch ou une Checkbox, n'est pas défini. En attendant : signaler.
 - **Exemple de la page Storybook.** Son exemple d'usage passe `steps` et un texte enfant, que le code n'accepte pas (`LevelSelector.mdx:19`). En attendant : utiliser `stepsCount`.
 - **État désactivé.** Le LevelSelector n'a d'état désactivé ni dans Figma ni dans le code. En attendant : signaler.
-- **Forme des boutons dans le code.** Le code dessine les boutons moins et plus avec ClickIcon, rond dans les deux thèmes (`ClickIconCommon.css:7`). En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

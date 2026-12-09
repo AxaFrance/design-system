@@ -101,9 +101,7 @@
           "disabled",
           "loading",
           "hierarchy",
-          "colorScheme",
-          "size",
-          "_theme"
+          "colorScheme"
         ]
       },
       {
@@ -341,9 +339,7 @@
                       "disabled": "false",
                       "loading": "false",
                       "hierarchy": "tertiary",
-                      "colorScheme": "default",
-                      "size": "small",
-                      "_theme": "prospect"
+                      "colorScheme": "default"
                     },
                     "properties": {
                       "icon": {
@@ -475,9 +471,7 @@
                       "disabled": "false",
                       "loading": "false",
                       "hierarchy": "tertiary",
-                      "colorScheme": "default",
-                      "size": "small",
-                      "_theme": "prospect"
+                      "colorScheme": "default"
                     },
                     "properties": {
                       "icon": {
@@ -609,9 +603,7 @@
                       "disabled": "false",
                       "loading": "false",
                       "hierarchy": "tertiary",
-                      "colorScheme": "default",
-                      "size": "small",
-                      "_theme": "prospect"
+                      "colorScheme": "default"
                     },
                     "properties": {
                       "icon": {
@@ -743,9 +735,7 @@
                       "disabled": "false",
                       "loading": "false",
                       "hierarchy": "tertiary",
-                      "colorScheme": "default",
-                      "size": "small",
-                      "_theme": "prospect"
+                      "colorScheme": "default"
                     },
                     "properties": {
                       "icon": {
@@ -877,9 +867,7 @@
                       "disabled": "false",
                       "loading": "false",
                       "hierarchy": "tertiary",
-                      "colorScheme": "default",
-                      "size": "small",
-                      "_theme": "prospect"
+                      "colorScheme": "default"
                     },
                     "properties": {
                       "icon": {
@@ -1027,9 +1015,7 @@
                       "disabled": "false",
                       "loading": "false",
                       "hierarchy": "tertiary",
-                      "colorScheme": "default",
-                      "size": "small",
-                      "_theme": "prospect"
+                      "colorScheme": "default"
                     },
                     "properties": {
                       "icon": {
@@ -1177,9 +1163,7 @@
                       "disabled": "false",
                       "loading": "false",
                       "hierarchy": "tertiary",
-                      "colorScheme": "default",
-                      "size": "small",
-                      "_theme": "prospect"
+                      "colorScheme": "default"
                     },
                     "properties": {
                       "icon": {
@@ -1327,9 +1311,7 @@
                       "disabled": "false",
                       "loading": "false",
                       "hierarchy": "tertiary",
-                      "colorScheme": "default",
-                      "size": "small",
-                      "_theme": "prospect"
+                      "colorScheme": "default"
                     },
                     "properties": {
                       "icon": {
@@ -1733,13 +1715,9 @@
         }
       },
       "secondary-button": {
-        "stroke": {
-          "token": "color/blue/700"
+        "background": {
+          "token": "color/blue/050"
         },
-        "strokeWeight": {
-          "token": "border/width/2"
-        },
-        "strokeAlign": "inside",
         "radius": {
           "token": "border/radius/full"
         },
@@ -2077,6 +2055,20 @@
               }
             }
           },
+          "tertiary-button": {
+            "layout": {
+              "direction": "row",
+              "mainAlign": "center",
+              "crossAlign": "center",
+              "minHeight": {
+                "token": "size/48"
+              },
+              "sizingH": "fixed",
+              "width": {
+                "raw": 102.33
+              }
+            }
+          },
           "scrollbar": {
             "layout": {
               "absolute": true,
@@ -2239,18 +2231,6 @@
               "left": {
                 "token": "spacing/16"
               }
-            },
-            "layout": {
-              "direction": "row",
-              "mainAlign": "center",
-              "crossAlign": "center",
-              "minHeight": {
-                "token": "size/48"
-              },
-              "sizingH": "fixed",
-              "width": {
-                "raw": 70
-              }
             }
           },
           "secondary-button": {
@@ -2286,29 +2266,6 @@
             }
           }
         }
-      },
-      {
-        "when": {
-          "scrollable": "true",
-          "breakpoint": "0",
-          "_theme": "prospect"
-        },
-        "styles": {
-          "tertiary-button": {
-            "layout": {
-              "direction": "row",
-              "mainAlign": "center",
-              "crossAlign": "center",
-              "minHeight": {
-                "token": "size/48"
-              },
-              "sizingH": "fixed",
-              "width": {
-                "raw": 102.33
-              }
-            }
-          }
-        }
       }
     ]
   },
@@ -2333,15 +2290,15 @@
       "collection": "Primitive",
       "key": "a3fa5d8b91d34001a5c85064ef0d8a63bb5dafd2"
     },
-    "border/width/2": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "d6066603f0a6830a87efc9e782c85822c718d4ec"
-    },
     "color/azure/050": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "ec904b02238e2af5ea94a55745ccb3e6821e5ace"
+    },
+    "color/blue/050": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "3fb21c8df55ccf7a7df6229f6fb763554f92899b"
     },
     "color/blue/700": {
       "library": "Fondations Canopée",

@@ -55,22 +55,6 @@
           "inverse"
         ],
         "default": "default"
-      },
-      "size": {
-        "type": "enum",
-        "enum": [
-          "x-small",
-          "small"
-        ],
-        "default": "small"
-      },
-      "_theme": {
-        "type": "enum",
-        "enum": [
-          "prospect",
-          "client"
-        ],
-        "default": "prospect"
       }
     }
   },
@@ -81,39 +65,7 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        136,
-        72
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        136,
-        1048
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         64,
@@ -126,54 +78,7 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        64,
-        1040
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        136,
-        528
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        136,
-        1504
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         64,
@@ -185,55 +90,8 @@
         "state": "default",
         "disabled": "false",
         "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        64,
-        1496
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
         "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        336,
-        72
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        336,
-        1048
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         264,
@@ -246,54 +104,7 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        264,
-        1040
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        336,
-        528
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        336,
-        1504
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         264,
@@ -305,55 +116,8 @@
         "state": "default",
         "disabled": "false",
         "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        264,
-        1496
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
         "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        536,
-        72
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        536,
-        1048
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         464,
@@ -366,54 +130,7 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        464,
-        1040
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        536,
-        528
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        536,
-        1504
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         464,
@@ -424,56 +141,9 @@
       "values": {
         "state": "default",
         "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        464,
-        1496
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
         "loading": "true",
         "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        136,
-        392
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        136,
-        1368
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         64,
@@ -486,54 +156,7 @@
         "disabled": "false",
         "loading": "true",
         "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        64,
-        1360
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        136,
-        848
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        136,
-        1824
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         64,
@@ -545,55 +168,8 @@
         "state": "default",
         "disabled": "false",
         "loading": "true",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        64,
-        1816
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
         "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        336,
-        392
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        336,
-        1368
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         264,
@@ -606,54 +182,7 @@
         "disabled": "false",
         "loading": "true",
         "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        264,
-        1360
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        336,
-        848
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        336,
-        1824
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         264,
@@ -665,55 +194,8 @@
         "state": "default",
         "disabled": "false",
         "loading": "true",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        264,
-        1816
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
         "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        536,
-        392
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        536,
-        1368
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         464,
@@ -726,54 +208,7 @@
         "disabled": "false",
         "loading": "true",
         "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        464,
-        1360
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        536,
-        848
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        536,
-        1824
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         464,
@@ -783,57 +218,10 @@
     {
       "values": {
         "state": "default",
-        "disabled": "false",
-        "loading": "true",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        464,
-        1816
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
         "disabled": "true",
         "loading": "false",
         "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        136,
-        328
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        136,
-        1304
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         64,
@@ -846,54 +234,7 @@
         "disabled": "true",
         "loading": "false",
         "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        64,
-        1296
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        136,
-        784
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        136,
-        1760
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         64,
@@ -905,55 +246,8 @@
         "state": "default",
         "disabled": "true",
         "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        64,
-        1752
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
         "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        336,
-        328
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        336,
-        1304
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         264,
@@ -966,54 +260,7 @@
         "disabled": "true",
         "loading": "false",
         "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        264,
-        1296
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        336,
-        784
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        336,
-        1760
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         264,
@@ -1025,55 +272,8 @@
         "state": "default",
         "disabled": "true",
         "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        264,
-        1752
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
         "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        536,
-        328
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        536,
-        1304
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         464,
@@ -1086,54 +286,7 @@
         "disabled": "true",
         "loading": "false",
         "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        464,
-        1296
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        536,
-        784
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        536,
-        1760
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         464,
@@ -1142,58 +295,11 @@
     },
     {
       "values": {
-        "state": "default",
-        "disabled": "true",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        464,
-        1752
-      ]
-    },
-    {
-      "values": {
         "state": "hover",
         "disabled": "false",
         "loading": "false",
         "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        136,
-        136
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        136,
-        1112
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         64,
@@ -1206,54 +312,7 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        64,
-        1104
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        136,
-        592
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        136,
-        1568
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         64,
@@ -1265,55 +324,8 @@
         "state": "hover",
         "disabled": "false",
         "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        64,
-        1560
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
         "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        336,
-        136
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        336,
-        1112
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         264,
@@ -1326,54 +338,7 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        264,
-        1104
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        336,
-        592
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        336,
-        1568
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         264,
@@ -1385,55 +350,8 @@
         "state": "hover",
         "disabled": "false",
         "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        264,
-        1560
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
         "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        536,
-        136
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        536,
-        1112
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         464,
@@ -1446,54 +364,7 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        464,
-        1104
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        536,
-        592
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        536,
-        1568
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         464,
@@ -1502,58 +373,11 @@
     },
     {
       "values": {
-        "state": "hover",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        464,
-        1560
-      ]
-    },
-    {
-      "values": {
         "state": "focus",
         "disabled": "false",
         "loading": "false",
         "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        136,
-        200
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        136,
-        1176
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         64,
@@ -1566,54 +390,7 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        64,
-        1168
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        136,
-        656
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        136,
-        1632
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         64,
@@ -1625,55 +402,8 @@
         "state": "focus",
         "disabled": "false",
         "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        64,
-        1624
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
         "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        336,
-        200
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        336,
-        1176
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         264,
@@ -1686,54 +416,7 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        264,
-        1168
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        336,
-        656
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        336,
-        1632
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         264,
@@ -1745,55 +428,8 @@
         "state": "focus",
         "disabled": "false",
         "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        264,
-        1624
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
         "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        536,
-        200
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        536,
-        1176
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         464,
@@ -1806,54 +442,7 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        464,
-        1168
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        536,
-        656
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        536,
-        1632
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         464,
@@ -1862,58 +451,11 @@
     },
     {
       "values": {
-        "state": "focus",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        464,
-        1624
-      ]
-    },
-    {
-      "values": {
         "state": "press",
         "disabled": "false",
         "loading": "false",
         "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        136,
-        264
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        136,
-        1240
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         64,
@@ -1926,54 +468,7 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        64,
-        1232
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        136,
-        720
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        136,
-        1696
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         64,
@@ -1985,55 +480,8 @@
         "state": "press",
         "disabled": "false",
         "loading": "false",
-        "hierarchy": "primary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        64,
-        1688
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
         "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        336,
-        264
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        336,
-        1240
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         264,
@@ -2046,54 +494,7 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "secondary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        264,
-        1232
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        336,
-        720
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        336,
-        1696
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         264,
@@ -2105,55 +506,8 @@
         "state": "press",
         "disabled": "false",
         "loading": "false",
-        "hierarchy": "secondary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        264,
-        1688
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
         "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        536,
-        264
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        536,
-        1240
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "position": [
         464,
@@ -2166,73 +520,11 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "tertiary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        464,
-        1232
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "prospect"
-      },
-      "position": [
-        536,
-        720
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "x-small",
-        "_theme": "client"
-      },
-      "position": [
-        536,
-        1696
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "inverse"
       },
       "position": [
         464,
         712
-      ]
-    },
-    {
-      "values": {
-        "state": "press",
-        "disabled": "false",
-        "loading": "false",
-        "hierarchy": "tertiary",
-        "colorScheme": "inverse",
-        "size": "small",
-        "_theme": "client"
-      },
-      "position": [
-        464,
-        1688
       ]
     }
   ],
@@ -2269,40 +561,7 @@
         "when": {
           "state": "default",
           "disabled": "false",
-          "loading": "true",
-          "size": "x-small"
-        },
-        "tree": [
-          {
-            "name": "content",
-            "type": "frame",
-            "hidden": true,
-            "children": [
-              {
-                "name": "icon",
-                "type": "instance",
-                "component": "icon/account-balance"
-              }
-            ]
-          },
-          {
-            "name": "spinner",
-            "type": "instance",
-            "component": "Spinner",
-            "values": {
-              "colorScheme": "inverse",
-              "size": "x-small",
-              "_animation": "1"
-            }
-          }
-        ]
-      },
-      {
-        "when": {
-          "state": "default",
-          "disabled": "false",
-          "loading": "true",
-          "size": "small"
+          "loading": "true"
         },
         "tree": [
           {
@@ -2337,137 +596,21 @@
             "disabled": "false",
             "loading": "true",
             "hierarchy": "primary",
-            "colorScheme": "inverse",
-            "size": "x-small",
-            "_theme": "prospect"
-          },
-          {
-            "state": "default",
-            "disabled": "false",
-            "loading": "true",
-            "hierarchy": "primary",
-            "colorScheme": "inverse",
-            "size": "x-small",
-            "_theme": "client"
+            "colorScheme": "inverse"
           },
           {
             "state": "default",
             "disabled": "false",
             "loading": "true",
             "hierarchy": "secondary",
-            "colorScheme": "default",
-            "size": "x-small",
-            "_theme": "prospect"
-          },
-          {
-            "state": "default",
-            "disabled": "false",
-            "loading": "true",
-            "hierarchy": "secondary",
-            "colorScheme": "default",
-            "size": "x-small",
-            "_theme": "client"
+            "colorScheme": "default"
           },
           {
             "state": "default",
             "disabled": "false",
             "loading": "true",
             "hierarchy": "tertiary",
-            "colorScheme": "default",
-            "size": "x-small",
-            "_theme": "prospect"
-          },
-          {
-            "state": "default",
-            "disabled": "false",
-            "loading": "true",
-            "hierarchy": "tertiary",
-            "colorScheme": "default",
-            "size": "x-small",
-            "_theme": "client"
-          }
-        ],
-        "tree": [
-          {
-            "name": "content",
-            "type": "frame",
-            "hidden": true,
-            "children": [
-              {
-                "name": "icon",
-                "type": "instance",
-                "component": "icon/account-balance"
-              }
-            ]
-          },
-          {
-            "name": "spinner",
-            "type": "instance",
-            "component": "Spinner",
-            "values": {
-              "colorScheme": "default",
-              "size": "x-small",
-              "_animation": "1"
-            }
-          }
-        ]
-      },
-      {
-        "when": {},
-        "configs": [
-          {
-            "state": "default",
-            "disabled": "false",
-            "loading": "true",
-            "hierarchy": "primary",
-            "colorScheme": "inverse",
-            "size": "small",
-            "_theme": "prospect"
-          },
-          {
-            "state": "default",
-            "disabled": "false",
-            "loading": "true",
-            "hierarchy": "primary",
-            "colorScheme": "inverse",
-            "size": "small",
-            "_theme": "client"
-          },
-          {
-            "state": "default",
-            "disabled": "false",
-            "loading": "true",
-            "hierarchy": "secondary",
-            "colorScheme": "default",
-            "size": "small",
-            "_theme": "prospect"
-          },
-          {
-            "state": "default",
-            "disabled": "false",
-            "loading": "true",
-            "hierarchy": "secondary",
-            "colorScheme": "default",
-            "size": "small",
-            "_theme": "client"
-          },
-          {
-            "state": "default",
-            "disabled": "false",
-            "loading": "true",
-            "hierarchy": "tertiary",
-            "colorScheme": "default",
-            "size": "small",
-            "_theme": "prospect"
-          },
-          {
-            "state": "default",
-            "disabled": "false",
-            "loading": "true",
-            "hierarchy": "tertiary",
-            "colorScheme": "default",
-            "size": "small",
-            "_theme": "client"
+            "colorScheme": "default"
           }
         ],
         "tree": [
@@ -2526,9 +669,7 @@
         "disabled": "false",
         "loading": "false",
         "hierarchy": "primary",
-        "colorScheme": "default",
-        "size": "small",
-        "_theme": "prospect"
+        "colorScheme": "default"
       },
       "root": {
         "background": {
@@ -2590,61 +731,24 @@
     "overrides": [
       {
         "when": {
-          "size": "x-small"
-        },
-        "styles": {
-          "root": {
-            "padding": {
-              "top": {
-                "token": "spacing/4"
-              },
-              "right": {
-                "token": "spacing/4"
-              },
-              "bottom": {
-                "token": "spacing/4"
-              },
-              "left": {
-                "token": "spacing/4"
-              }
-            },
-            "layout": {
-              "direction": "row",
-              "mainAlign": "center",
-              "crossAlign": "center",
-              "clip": false,
-              "sizingH": "fixed",
-              "width": {
-                "token": "size/24"
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "size/24"
-              }
-            }
-          },
-          "icon": {
-            "layout": {
-              "sizingH": "fixed",
-              "width": {
-                "token": "icon/size/extra-small"
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "icon/size/extra-small"
-              }
-            }
-          }
-        }
-      },
-      {
-        "when": {
           "loading": "true"
         },
         "styles": {
           "content": {
             "layout": {
               "direction": "row"
+            }
+          },
+          "spinner": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "token": "size/24"
+              },
+              "sizingV": "fixed",
+              "height": {
+                "token": "size/24"
+              }
             }
           }
         }
@@ -2661,7 +765,27 @@
             "strokeWeight": {
               "token": "border/width/2"
             },
-            "strokeAlign": "inside"
+            "strokeAlign": "inside",
+            "radius": {
+              "token": "border/radius/full"
+            },
+            "layout": {
+              "absolute": true,
+              "x": -4,
+              "y": -4,
+              "constraints": {
+                "horizontal": "stretch",
+                "vertical": "stretch"
+              },
+              "sizingH": "fixed",
+              "width": {
+                "raw": 48
+              },
+              "sizingV": "fixed",
+              "height": {
+                "raw": 48
+              }
+            }
           }
         }
       },
@@ -2684,29 +808,6 @@
       },
       {
         "when": {
-          "_theme": "client"
-        },
-        "styles": {
-          "root": {
-            "radius": {
-              "token": "border/radius/8"
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "loading": "true",
-          "hierarchy": "secondary"
-        },
-        "styles": {
-          "root": {
-            "background": null
-          }
-        }
-      },
-      {
-        "when": {
           "loading": "true",
           "hierarchy": "tertiary"
         },
@@ -2718,140 +819,6 @@
       },
       {
         "when": {
-          "disabled": "false",
-          "hierarchy": "secondary"
-        },
-        "styles": {
-          "root": {
-            "strokeWeight": {
-              "token": "border/width/2"
-            },
-            "strokeAlign": "inside"
-          }
-        }
-      },
-      {
-        "when": {
-          "loading": "true",
-          "size": "x-small"
-        },
-        "styles": {
-          "spinner": {
-            "layout": {
-              "sizingH": "fixed",
-              "width": {
-                "token": "size/16"
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "size/16"
-              }
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "loading": "true",
-          "size": "small"
-        },
-        "styles": {
-          "spinner": {
-            "layout": {
-              "sizingH": "fixed",
-              "width": {
-                "token": "size/24"
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "size/24"
-              }
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "state": "focus",
-          "size": "x-small"
-        },
-        "styles": {
-          "focus-ring": {
-            "layout": {
-              "absolute": true,
-              "x": -4,
-              "y": -4,
-              "constraints": {
-                "horizontal": "stretch",
-                "vertical": "stretch"
-              },
-              "sizingH": "fixed",
-              "width": {
-                "raw": 32
-              },
-              "sizingV": "fixed",
-              "height": {
-                "raw": 32
-              }
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "state": "focus",
-          "size": "small"
-        },
-        "styles": {
-          "focus-ring": {
-            "layout": {
-              "absolute": true,
-              "x": -4,
-              "y": -4,
-              "constraints": {
-                "horizontal": "stretch",
-                "vertical": "stretch"
-              },
-              "sizingH": "fixed",
-              "width": {
-                "raw": 48
-              },
-              "sizingV": "fixed",
-              "height": {
-                "raw": 48
-              }
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "state": "focus",
-          "_theme": "prospect"
-        },
-        "styles": {
-          "focus-ring": {
-            "radius": {
-              "token": "border/radius/full"
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "state": "focus",
-          "_theme": "client"
-        },
-        "styles": {
-          "focus-ring": {
-            "radius": {
-              "token": "border/radius/12"
-            }
-          }
-        }
-      },
-      {
-        "when": {
           "loading": "true",
           "hierarchy": "primary",
           "colorScheme": "inverse"
@@ -2866,6 +833,34 @@
       },
       {
         "when": {
+          "loading": "true",
+          "hierarchy": "secondary",
+          "colorScheme": "default"
+        },
+        "styles": {
+          "root": {
+            "background": {
+              "token": "color/blue/050"
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "loading": "true",
+          "hierarchy": "secondary",
+          "colorScheme": "inverse"
+        },
+        "styles": {
+          "root": {
+            "background": {
+              "token": "color/blue/800"
+            }
+          }
+        }
+      },
+      {
+        "when": {
           "state": "hover",
           "hierarchy": "primary",
           "colorScheme": "default"
@@ -2999,7 +994,7 @@
         "styles": {
           "root": {
             "background": {
-              "token": "color/blue/800"
+              "token": "color/blue/900"
             }
           }
         }
@@ -3013,7 +1008,7 @@
         "styles": {
           "root": {
             "background": {
-              "token": "color/blue/800"
+              "token": "color/blue/900"
             }
           }
         }
@@ -3137,28 +1132,9 @@
           "colorScheme": "default"
         },
         "styles": {
-          "root": {
-            "stroke": {
-              "token": "color/blue/700"
-            }
-          },
           "icon/vector": {
             "background": {
               "token": "color/blue/700"
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "disabled": "false",
-          "hierarchy": "secondary",
-          "colorScheme": "inverse"
-        },
-        "styles": {
-          "root": {
-            "stroke": {
-              "token": "color/white"
             }
           }
         }
@@ -3174,18 +1150,6 @@
             "background": {
               "token": "color/blue/700"
             }
-          }
-        }
-      },
-      {
-        "when": {
-          "state": "default",
-          "disabled": "false",
-          "hierarchy": "secondary"
-        },
-        "styles": {
-          "root": {
-            "background": null
           }
         }
       },
@@ -3212,6 +1176,36 @@
           "root": {
             "background": {
               "token": "color/white"
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "state": "default",
+          "disabled": "false",
+          "hierarchy": "secondary",
+          "colorScheme": "default"
+        },
+        "styles": {
+          "root": {
+            "background": {
+              "token": "color/blue/050"
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "state": "default",
+          "disabled": "false",
+          "hierarchy": "secondary",
+          "colorScheme": "inverse"
+        },
+        "styles": {
+          "root": {
+            "background": {
+              "token": "color/blue/800"
             }
           }
         }
@@ -3219,16 +1213,6 @@
     ]
   },
   "tokens": {
-    "border/radius/12": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "c12ba7e2904da1132a526c8f70344f67c75460d6"
-    },
-    "border/radius/8": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "a1de4b2e8994f5a0b6465f03861f2c845d0c7fe4"
-    },
     "border/radius/full": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -3238,6 +1222,11 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "d6066603f0a6830a87efc9e782c85822c718d4ec"
+    },
+    "color/blue/050": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "3fb21c8df55ccf7a7df6229f6fb763554f92899b"
     },
     "color/blue/100": {
       "library": "Fondations Canopée",
@@ -3284,20 +1273,10 @@
       "collection": "Primitive",
       "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
     },
-    "icon/size/extra-small": {
-      "library": "Fondations Canopée",
-      "collection": "Size",
-      "key": "e519598c6039fae5541d56b0787ac7c1c0ca7673"
-    },
     "icon/size/small": {
       "library": "Fondations Canopée",
       "collection": "Size",
       "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
-    },
-    "size/16": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "b50a280ae51f957a217154710fae04336ca74fbb"
     },
     "size/24": {
       "library": "Fondations Canopée",
@@ -3308,11 +1287,6 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "aecbeec91b0b99619019ff470811099ddb5a6ac9"
-    },
-    "spacing/4": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "ece7a179702a367a2194768137236fd4d4231725"
     },
     "spacing/8": {
       "library": "Fondations Canopée",
@@ -3333,18 +1307,6 @@
   },
   "modeCollections": {},
   "issues": [
-    {
-      "level": "info",
-      "rule": "prop-outside-nomenclature",
-      "where": "api.props._theme",
-      "message": "Propriété hors nomenclature (tiret bas) : un outil qui relie Figma au code l'ignore."
-    },
-    {
-      "level": "info",
-      "rule": "token-unpublished",
-      "where": "tokens.icon/size/extra-small",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/extra-small."
-    },
     {
       "level": "info",
       "rule": "token-unpublished",

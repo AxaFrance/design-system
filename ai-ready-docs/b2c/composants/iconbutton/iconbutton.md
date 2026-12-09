@@ -45,14 +45,6 @@ L'action est lancée et le traitement est en cours. Le bouton garde sa couleur, 
 
 Sur un fond foncé ou coloré. Les trois valeurs de hierarchy existent en colorScheme=inverse. Le choix entre primary, secondary et tertiary y suit les mêmes règles qu'en colorScheme=default.
 
-### size=small
-
-La taille par défaut, dans tous les cas. Exemple : la croix qui ferme une fenêtre modale.
-
-### size=x-small
-
-Une taille plus petite, de 24 px. Son usage : Non documenté.
-
 ## Exemples
 
 - Fermer une fenêtre modale : hierarchy=tertiary, icône icon/cross, nom accessible « Fermer la fenêtre ».
@@ -144,10 +136,8 @@ import closeIcon from "@material-symbols/svg-400/outlined/close.svg";
 | hierarchy=secondary | `variant="default"` |
 | hierarchy=tertiary | `variant="ghost"` |
 | disabled=true | `iconVariant="disabled"` |
-| size=small | `size="S"` |
-| size=x-small | `size="XS"` |
 
-`variant` vaut `default` par défaut, et `size` vaut `S`. Trois valeurs de Figma n'ont pas d'équivalent dans le code : hierarchy=primary, colorScheme=inverse et loading=true. state n'en a pas non plus, et le code rend les états par `:hover`, `:focus-visible` et `:active`. _theme correspond au chemin d'import, `/prospect` ou `/client`. Sans équivalent dans Figma : les valeurs `L` et `M` de `size`, `iconVariant` pour les autres couleurs de l'icône, et les autres attributs HTML du `<button>`.
+`variant` vaut `default` par défaut. Trois valeurs de Figma n'ont pas d'équivalent dans le code : hierarchy=primary, colorScheme=inverse et loading=true. state n'en a pas non plus, et le code rend les états par `:hover`, `:focus-visible` et `:active`. Le thème correspond au chemin d'import, `/prospect` ou `/client`. Dans Figma, l'IconButton est le même dans les deux thèmes. Sans équivalent dans Figma : `size`, `iconVariant` pour les autres couleurs de l'icône, et les autres attributs HTML du `<button>`. La valeur par défaut de `size`, `S`, correspond aux 40 px de l'IconButton.
 
 ## Noms à ne pas employer
 
@@ -161,30 +151,32 @@ Ces noms désignent IconButton. Le seul nom à employer est IconButton.
 - **1.0.0 - 27/10/26.** Le nom IconButton suit le standard du marché. ClickIcon, le nom actuel du code, décrit le geste et non le composant.
 - **1.0.0 - 27/10/26.** IconButton reprend les propriétés, les couleurs et l'anneau de focus de Button, pour que les deux composants restent cohérents.
 - **1.0.0 - 30/10/26.** Comme pour Button, le secondary redevient un bouton à contour. Au survol et à l'appui, il prend le fond du tertiary dans le même état.
-- **1.0.0 - 30/10/26.** IconButton reprend les deux tailles de l'ancien ClickIcon : size=small (40 px), la valeur par défaut, et size=x-small (24 px). La taille de 56 px disparaît.
+- **1.0.0 - 30/10/26.** IconButton reprend les deux tailles de l'ancien ClickIcon : small (40 px), la valeur par défaut, et x-small (24 px). La taille de 56 px disparaît.
 - **1.0.0 - 02/11/26.** IconButton n'a pas de colorScheme business, contrairement à Button. Une souscription demande un libellé, donc un Button.
 - **1.0.0 - 04/11/26.** Comme pour Button, le secondary et le tertiary n'ont pas de fond au repos. Le bouton désactivé garde son fond gris.
 - **1.0.0 - 17/11/26.** L'IconButton prend la couleur réservée aux éléments interactifs, color/blue/600, au lieu du color/blue/700 de la marque. En hierarchy=primary, son fond passe en color/blue/700 au hover et au focus, puis en color/blue/800 au press. Dans les autres cas, l'icône et la border passent en color/blue/600.
 - **1.0.0 - 19/11/26.** Comme pour Button, le thème passe par une variante `_theme`, prospect ou client, parce que la forme change : l'IconButton est rond en prospect, avec un arrondi de 8 px en client.
 - **1.0.0 - 24/11/26.** Comme pour Button, hierarchy=secondary et hierarchy=tertiary ont aussi une variante colorScheme=inverse. Ils suivent les états du colorScheme=default : seul le fond change, et l'icône et la border du secondary restent en color/white. Au hover et au focus, le fond passe en color/blue/800, puis en color/blue/900 au press. Désactivés, ils prennent le rendu du colorScheme=default : un fond color/gray/050, sans border, et une icône color/gray/400.
 - **1.0.0 - 25/11/26.** L'IconButton reprend color/blue/700, la couleur de la marque, déjà utilisée par le code. En hierarchy=primary, son fond passe en color/blue/800 au hover et au focus, puis en color/blue/900 au press. Dans les autres cas, l'icône et la border passent en color/blue/700. Cette décision remplace celle du 17/11/26.
-- **1.0.0 - 25/11/26.** L'IconButton a une variante loading, comme Button : un Spinner remplace l'icône, en size=small (24 px) pour l'IconButton size=small et en size=x-small (16 px) pour l'IconButton size=x-small. En loading=true, l'icône est rangée dans un cadre content masqué. Masquée seule, elle réapparaîtrait dès que le designer change d'icône. Le ClickItem l'utilise pendant son chargement.
-- **1.0.0 - 30/11/26.** Un IconButton qui a sa propre action ne se place pas dans un composant cliquable en entier. L'usage de size=x-small, qui servait à ce cas, n'est plus défini. La flèche du ClickItem, qui n'est qu'un décor, garde size=small.
+- **1.0.0 - 25/11/26.** L'IconButton a une variante loading, comme Button : un Spinner remplace l'icône. Il mesure 24 px dans l'IconButton de 40 px, et 16 px dans celui de 24 px. En loading=true, l'icône est rangée dans un cadre content masqué. Masquée seule, elle réapparaîtrait dès que le designer change d'icône. Le ClickItem l'utilise pendant son chargement.
+- **1.0.0 - 30/11/26.** Un IconButton qui a sa propre action ne se place pas dans un composant cliquable en entier. L'usage de la taille x-small, qui servait à ce cas, n'est plus défini. La flèche du ClickItem, qui n'est qu'un décor, garde la taille small.
 - **1.0.0 - 02/12/26.** Une action qui complète un contenu se choisit de la même façon dans Link, Button et IconButton. Un Link sert dans un texte ou à côté d'un libellé. Un Button en hierarchy=tertiary sert pour l'action d'une ligne de liste. Un IconButton sert seulement quand la place manque pour un libellé.
 - **1.0.0 - 02/12/26.** Un IconButton qui porte l'action d'une ligne de liste passe de hierarchy=secondary à hierarchy=tertiary, comme le Button tertiary qui la porte quand la place permet un libellé.
+- **1.0.0 - 09/12/26.** Comme pour Button, le secondary redevient un bouton plein clair, sans border. Il suit le modèle de Base Web, le design system d'Uber. Son fond passe de color/blue/050 au repos à color/blue/100 au hover et au focus, puis à color/blue/200 au press. Cette décision remplace celle du 30/10/26, qui en faisait un bouton à contour, et celle du 04/11/26 pour le secondary.
+- **1.0.0 - 09/12/26.** En colorScheme=inverse, le secondary n'a pas de border. Son fond passe de color/blue/800 au repos à color/blue/900 au hover et au focus. Au press, il garde ce color/blue/900, car c'est la nuance la plus foncée de la palette. Pour le fond et la border du secondary, cette décision remplace celle du 24/11/26.
+- **1.0.0 - 09/12/26.** L'IconButton n'a plus de propriété _theme. Il est rond dans les deux thèmes, comme ClickIcon dans le code (`ClickIconCommon.css:7`). Cette décision remplace celle du 19/11/26.
+- **1.0.0 - 09/12/26.** La taille x-small disparaît, faute d'usage défini. L'IconButton n'a plus de propriété size et mesure 40 px. Pour les tailles, cette décision remplace celle du 30/10/26.
 
 ## Points ouverts
 
-- **Code.** ClickIcon s'approche d'IconButton, mais il n'a ni primary ni colorScheme, et il n'impose pas de nom accessible. Au repos, `variant="default"` a un fond bleu clair, alors que hierarchy=secondary n'a pas de fond. En attendant : le code utilise ClickIcon selon le tableau des écarts, toujours avec un nom accessible, et hierarchy=primary et colorScheme=inverse ne s'utilisent pas dans le code.
-- **Tailles.** IconButton a deux tailles, size=small et size=x-small. Dans le code, `size` accepte aussi L et M. En attendant : `size` ne prend que `S` ou `XS`, `iconVariant` ne prend que `disabled`, et un besoin d'une autre taille se signale.
-- **Autres fonds foncés.** Le hover et le press du secondary et du tertiary en colorScheme=inverse sont prévus pour un fond color/blue/700. Sur un autre fond foncé ou coloré, comme celui du Banner, leur fond bleu pourrait former une tache. En attendant : signaler.
+- **Code.** ClickIcon s'approche d'IconButton, mais il n'a ni primary ni colorScheme, et il n'impose pas de nom accessible. En attendant : le code utilise ClickIcon selon le tableau des écarts, toujours avec un nom accessible, et hierarchy=primary et colorScheme=inverse ne s'utilisent pas dans le code.
+- **Tailles.** IconButton a une seule taille, de 40 px, soit `size="S"` dans le code. Le code accepte aussi `L`, `M` et `XS`. En attendant : `size` reste à `S`, `iconVariant` ne prend que `disabled`, et un besoin d'une autre taille se signale.
+- **Autres fonds foncés.** Les nuances color/blue/800 et color/blue/900 du secondary et du tertiary en colorScheme=inverse sont prévues pour un fond color/blue/700. Sur un autre fond foncé ou coloré, comme celui du Banner, elles pourraient former une tache. En attendant : signaler.
 - **Focus en inverse.** En colorScheme=inverse, l'anneau de focus color/blue/400 atteint 2,19:1 sur un fond color/blue/700, sous les 3:1 demandés par les principes d'interaction. En attendant : signaler.
 - **Navigation.** Zeroheight permet à Click Icon d'être un lien `<a>` quand l'action mène à une autre page. Le code ne le permet pas, et la fiche Button renvoie vers Link pour naviguer. En attendant : signaler.
 - **Plusieurs primary.** La fiche Button n'autorise qu'un seul Button primary dans le contenu d'une page, sans compter le Header, le Banner et les fenêtres modales. Rien ne dit si un IconButton primary compte dans cette limite. En attendant : signaler.
 - **Règles reprises de Button.** Plusieurs règles viennent de la fiche Button, sans source propre à IconButton : hierarchy, disabled=true et colorScheme, le Comportement, la Rédaction, `aria-expanded` et `aria-controls`, et le contraste de l'anneau de focus. En attendant : elles s'appliquent.
-- **Forme dans le thème client.** Dans le code, ClickIcon reste rond dans les deux thèmes (`ClickIconCommon.css:7`), alors que l'IconButton de Figma a un arrondi de 8 px dans le thème client, comme Button (`ButtonLF.css:7`). En attendant : signaler.
 - **Chargement dans le code.** ClickIcon n'a pas de chargement. En attendant : signaler.
-- **Usage de size=x-small.** La fiche ne dit pas quand prendre la taille de 24 px. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

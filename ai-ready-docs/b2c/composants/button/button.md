@@ -34,7 +34,7 @@ Une action moins prioritaire, qui accompagne le primary. Exemple : « Annuler »
 
 ### hierarchy=tertiary
 
-Une action complémentaire ou facultative, la plus discrète, souvent à côté d'un primary ou d'un secondary. Exemple : « Passer cette étape ».
+Une action complémentaire ou facultative, la plus discrète, souvent à côté d'un primary ou d'un secondary. Exemple : « Passer cette étape ». Le tertiary a toujours une icône, à gauche ou à droite du libellé.
 
 ### disabled=true
 
@@ -80,6 +80,7 @@ Sur un écran de moins de 1024 px de large. size=large et size=medium prennent u
 ## Interdits
 
 - colorScheme=business avec une autre hierarchy que primary.
+- hierarchy=tertiary sans icône.
 - loading=true avec disabled=true, state=hover ou state=press.
 - Modifier localement la taille ou les couleurs du bouton, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 - Ajouter un calque dans le bouton au lieu d'activer un emplacement d'icône.
@@ -217,12 +218,15 @@ Ces noms désignent Button. Le seul nom à employer est Button.
 - **1.0.0 - 25/11/26.** Le Button reprend color/blue/700, la couleur de la marque, déjà utilisée par le code. En hierarchy=primary, son fond passe en color/blue/800 au hover et au focus, puis en color/blue/900 au press. Dans les autres cas, le texte, l'icône, le Spinner et la border passent en color/blue/700.
 - **1.0.0 - 02/12/26.** Comme celui du Header, le Button primary du Banner ne compte pas dans la limite d'un seul primary par page, car le Banner porte un message de service. Pour le Banner, cette décision remplace celle du 27/10/26.
 - **1.0.0 - 02/12/26.** Une action qui complète un contenu se choisit de la même façon dans Link, Button et IconButton. Un Link sert dans un texte ou à côté d'un libellé. Un Button en hierarchy=tertiary sert pour l'action d'une ligne de liste. Un IconButton sert seulement quand la place manque pour un libellé.
+- **1.0.0 - 09/12/26.** Le secondary redevient un bouton plein clair, sans border. Il suit le modèle de Base Web, le design system d'Uber. Son fond passe de color/blue/050 au repos à color/blue/100 au hover et au focus, puis à color/blue/200 au press. Cette décision remplace celle du 30/10/26, qui en faisait un bouton à contour, et celle du 04/11/26 pour le secondary.
+- **1.0.0 - 09/12/26.** En colorScheme=inverse, le secondary n'a pas de border. Son fond passe de color/blue/800 au repos à color/blue/900 au hover et au focus. Au press, il garde ce color/blue/900, car c'est la nuance la plus foncée de la palette. Pour le fond et la border du secondary, cette décision remplace celle du 24/11/26.
+- **1.0.0 - 09/12/26.** Un Button en hierarchy=tertiary a toujours une icône, à gauche ou à droite du libellé.
 
 ## Points ouverts
 
 - **Rendu du code.** Tant que le code n'a pas suivi, le rendu diffère de Figma : `secondary` a un fond blanc au repos et n'a pas les mêmes couleurs au hover et au press, `tertiary` est un bouton plein clair, le press éclaircit au lieu de foncer, et `ghost` existe encore. En attendant : le code utilise les noms du tableau des écarts, et n'utilise plus `ghost`.
-- **Inverse dans le code.** Dans les deux thèmes, `secondary-inverse` prend un fond gris clair et un libellé bleu au hover et au press (`ButtonApollo.css:125`, `ButtonLF.css:122`). Figma garde le libellé en color/white et fonce le fond en color/blue/800, puis en color/blue/900. Le code n'a pas de tertiary inverse. En attendant : signaler.
-- **Autres fonds foncés.** Le hover et le press du secondary et du tertiary en colorScheme=inverse sont prévus pour un fond color/blue/700. Sur un autre fond foncé ou coloré, comme celui du Banner, leur fond bleu pourrait former une tache. En attendant : signaler.
+- **Inverse dans le code.** Dans les deux thèmes, `secondary-inverse` prend un fond gris clair et un libellé bleu au hover et au press (`ButtonApollo.css:125`, `ButtonLF.css:122`). Figma garde le libellé en color/white et fonce le fond, jusqu'à color/blue/900. Le code n'a pas de tertiary inverse. En attendant : signaler.
+- **Autres fonds foncés.** Les nuances color/blue/800 et color/blue/900 du secondary et du tertiary en colorScheme=inverse sont prévues pour un fond color/blue/700. Sur un autre fond foncé ou coloré, comme celui du Banner, elles pourraient former une tache. En attendant : signaler.
 - **Chargement dans le code.** Le code désactive le bouton pendant un chargement (`disabled={disabled || loading}`). Le bouton et son Spinner deviennent gris, et le bouton perd le focus. Il n'a pas non plus `aria-busy`. Le code affiche aussi ce Spinner sur un bouton seulement désactivé. En attendant : `loading` s'utilise sans surcharge de style, l'écart se corrige dans le code.
 - **Anneau de focus.** Il est en color/blue/400 et à 2 px du bouton dans Figma, en `--blue-650` et à 3 px dans le code. En attendant : rien ne change à l'usage, l'écart se corrige dans le code.
 - **Focus en inverse.** En colorScheme=inverse, l'anneau de focus color/blue/400 atteint 2,19:1 sur un fond color/blue/700, sous les 3:1 demandés par les principes d'interaction. En attendant : signaler.

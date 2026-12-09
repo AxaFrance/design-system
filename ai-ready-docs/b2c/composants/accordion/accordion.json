@@ -71,9 +71,7 @@
           "disabled",
           "loading",
           "hierarchy",
-          "colorScheme",
-          "size",
-          "_theme"
+          "colorScheme"
         ]
       }
     ]
@@ -772,9 +770,7 @@
                   "disabled": "false",
                   "loading": "false",
                   "hierarchy": "tertiary",
-                  "colorScheme": "default",
-                  "size": "small",
-                  "_theme": "prospect"
+                  "colorScheme": "default"
                 },
                 "properties": {
                   "icon": {
@@ -825,9 +821,7 @@
                   "disabled": "false",
                   "loading": "false",
                   "hierarchy": "tertiary",
-                  "colorScheme": "inverse",
-                  "size": "small",
-                  "_theme": "prospect"
+                  "colorScheme": "inverse"
                 },
                 "properties": {
                   "icon": {
@@ -878,9 +872,7 @@
                   "disabled": "false",
                   "loading": "false",
                   "hierarchy": "tertiary",
-                  "colorScheme": "default",
-                  "size": "small",
-                  "_theme": "prospect"
+                  "colorScheme": "default"
                 },
                 "properties": {
                   "icon": {
@@ -930,9 +922,7 @@
                   "disabled": "false",
                   "loading": "false",
                   "hierarchy": "tertiary",
-                  "colorScheme": "inverse",
-                  "size": "small",
-                  "_theme": "prospect"
+                  "colorScheme": "inverse"
                 },
                 "properties": {
                   "icon": {

@@ -160,7 +160,7 @@ L'Accordion est un `<details>` (`AccordionCoreCommon.tsx:57`), dont l'en-tête e
 | bordered | Sans équivalent, voir les points ouverts |
 | state | Sans équivalent, voir les points ouverts |
 | IconButton de l'en-tête | Une icône dans le `<summary>`, sans fond de bouton (`AccordionContextualCommon.tsx:49`) |
-| disabled, loading, hierarchy et size de l'IconButton | Sans équivalent |
+| disabled, loading et hierarchy de l'IconButton | Sans équivalent |
 | Sans équivalent | `onClick`, `summaryProps`, `className` |
 | breakpoint | Sans équivalent, le code change la taille du titre en client à partir de 1024 px (`AccordionContextualLF.css:6`) |
 
@@ -191,6 +191,7 @@ Ces noms désignent Accordion. Le seul nom à employer est Accordion.
 - **1.0.0 - 26/11/26.** L'Accordion n'a pas de propriété tone. La valeur warning de l'ancien composant de Figma servait surtout au Banner, qui n'en utilise plus depuis le 23/11.
 - **1.0.0 - 26/11/26.** L'en-tête ouvert n'a pas de trait de séparation avec le contenu, comme dans le code (`AccordionContextualCommon.css:40`, `AccordionContextualCommon.css:41`).
 - **1.0.0 - 26/11/26.** L'en-tête entier est un contrôle : son titre, son icône et son IconButton gardent color/blue/700. La règle des couleurs le prévoit pour un composant cliquable en entier qui n'est qu'un contrôle, comme un _MenuItem.
+- **1.0.0 - 09/12/26.** L'IconButton n'a plus de propriété _theme, et le designer n'a plus de thème à régler dans le panneau de l'Accordion. Pour le _theme de l'IconButton, cette décision remplace celle du 25/11/26.
 
 ## Points ouverts
 
