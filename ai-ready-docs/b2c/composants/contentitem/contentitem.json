@@ -3484,7 +3484,93 @@
       {
         "when": {
           "type": "picture",
-          "breakpoint": "1024"
+          "breakpoint": "1024",
+          "actions": "none"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 405
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "picture",
+          "breakpoint": "1024",
+          "actions": "buttons"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 205
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "picture",
+          "breakpoint": "1024",
+          "actions": "switch"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 353
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "picture",
+          "breakpoint": "0",
+          "actions": "buttons"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 99
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "picture",
+          "breakpoint": "0",
+          "actions": "switch"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 231
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "icon",
+          "breakpoint": "1024",
+          "actions": "none"
         },
         "styles": {
           "description": {
@@ -3500,14 +3586,66 @@
       {
         "when": {
           "type": "icon",
-          "breakpoint": "1024"
+          "breakpoint": "1024",
+          "actions": "buttons"
         },
         "styles": {
           "description": {
             "layout": {
               "sizingH": "fixed",
               "width": {
-                "raw": 405
+                "raw": 205
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "icon",
+          "breakpoint": "1024",
+          "actions": "switch"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 353
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "icon",
+          "breakpoint": "0",
+          "actions": "buttons"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 99
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "icon",
+          "breakpoint": "0",
+          "actions": "switch"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 231
               }
             }
           }
@@ -3516,7 +3654,8 @@
       {
         "when": {
           "type": "stick",
-          "breakpoint": "1024"
+          "breakpoint": "1024",
+          "actions": "none"
         },
         "styles": {
           "description": {
@@ -3532,7 +3671,42 @@
       {
         "when": {
           "type": "stick",
-          "breakpoint": "0"
+          "breakpoint": "1024",
+          "actions": "buttons"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 249
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "stick",
+          "breakpoint": "1024",
+          "actions": "switch"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 397
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "stick",
+          "breakpoint": "0",
+          "actions": "none"
         },
         "styles": {
           "description": {
@@ -3547,15 +3721,135 @@
       },
       {
         "when": {
-          "type": "none",
-          "breakpoint": "1024"
+          "type": "stick",
+          "breakpoint": "0",
+          "actions": "buttons"
         },
         "styles": {
           "description": {
             "layout": {
               "sizingH": "fixed",
               "width": {
-                "raw": 405
+                "raw": 143
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "stick",
+          "breakpoint": "0",
+          "actions": "switch"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 275
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "none",
+          "breakpoint": "1024",
+          "actions": "none"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 465
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "none",
+          "breakpoint": "1024",
+          "actions": "buttons"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 265
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "none",
+          "breakpoint": "1024",
+          "actions": "switch"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 413
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "none",
+          "breakpoint": "0",
+          "actions": "none"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 343
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "none",
+          "breakpoint": "0",
+          "actions": "buttons"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 159
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "none",
+          "breakpoint": "0",
+          "actions": "switch"
+        },
+        "styles": {
+          "description": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "raw": 291
               }
             }
           }
