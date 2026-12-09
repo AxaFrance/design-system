@@ -144,7 +144,7 @@ Ces noms désignent Tag. Le seul nom à employer est Tag.
 ## Décisions
 
 - **1.0.0 - 13/11/26.** Dans Figma, les thèmes prospect et client partagent un seul Tag, au fond teinté du thème prospect. Le fond blanc du thème client disparaît.
-- **1.0.0 - 13/11/26.** Le Tag n'a pas de bordure, pour ne pas ressembler au Button secondary, qui a un contour, alors que le Tag ne réagit pas au clic. Sans bordure, il alourdit aussi moins les pages qui en contiennent plusieurs. Le fond teinté le détache de la page dans la plupart des tons.
+- **1.0.0 - 13/11/26.** Le Tag n'a pas de bordure, pour alourdir moins les pages qui en contiennent plusieurs. Le fond teinté le détache de la page dans la plupart des tons.
 - **1.0.0 - 13/11/26.** tone=information est la valeur par défaut, comme dans le code.
 - **1.0.0 - 16/11/26.** Le Tag a une propriété breakpoint, avec une variante par largeur d'écran : breakpoint=1024 pour desktop et breakpoint=0 pour mobile. La valeur par défaut est breakpoint=1024.
 - **1.0.0 - 20/11/26.** Le Tag a une propriété disabled, pour suivre le composant désactivé qui le contient, comme un Select à choix multiple. En disabled=true, le texte passe en color/gray/400 sur le fond color/gray/050, comme la valeur d'un champ désactivé. Tous les tons auraient alors le même rendu gris : seul tone=neutral a donc une variante disabled=true. Carbon et Material UI prévoient aussi un état désactivé pour ce composant.
