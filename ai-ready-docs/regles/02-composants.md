@@ -7,8 +7,8 @@ Le nom d'un composant est celui que le designer cherche dans les assets Figma et
 Les noms s'écrivent en PascalCase, c'est-à-dire avec une capitale au début de chaque mot et sans séparateur. Exemple : TextInput. Les autres règles d'écriture valent pour toute la nomenclature : en anglais, sans accent, sans préfixe ni emoji.
 
 - Figma prend le nom standard du marché, celui de [MUI](https://mui.com/material-ui/all-components/) ou de [component.gallery](https://component.gallery/components/). Quand le code exporte déjà le composant sous ce nom, les deux restent identiques. Exemple : Link.
-- Quand le nom du code n'est pas standard, Figma prend quand même le nom standard. Le code s'aligne peu à peu, à chaque évolution du composant, et la fiche du composant donne le nom du code en attendant. Exemple : IconButton dans Figma, ClickIcon dans le code.
-- Le mot qui dit ce qu'est le composant vient en dernier, et les précisions avant, comme en anglais. Exemple : TextInput est un champ, IconButton un bouton, _PaginationItem un élément de Pagination. Exemple d'écart : ItemFile.
+- Quand le nom du code n'est pas standard, Figma prend quand même le nom standard. Le code s'aligne peu à peu, à chaque évolution du composant, et la fiche du composant donne le nom du code en attendant. Exemple : Dialog dans Figma, Modal dans le code.
+- Le mot qui dit ce qu'est le composant vient en dernier, et les précisions avant, comme en anglais. Exemple : TextInput est un champ, DropdownMenu un menu, _PaginationItem un élément de Pagination. Exemple d'écart : ItemFile.
 - Un même composant porte le même nom en B2C et en B2B.
 - Le nom ne dit que ce qu'est le composant, sans statut, version ni emoji. Exemple d'écart : Button v2.
 - Un sigle s'écrit comme un mot. Exemple : AiAnswer, et non AIAnswer.
@@ -22,8 +22,8 @@ Un sous-composant sert à construire les autres, il n'est pas posé tel quel dan
 - Un élément qui se répète, dans un même composant ou dans plusieurs, devient un sous-composant, plutôt que d'être reconstruit à chaque fois. Il se modifie ainsi à un seul endroit. Exemple : _Tab, l'onglet répété dans Tabs.
 - Son nom reprend celui du composant qu'il construit, puis l'élément. Exemple : _PaginationItem pour un numéro de page de Pagination. Il reste ainsi rangé à côté de son parent.
 - Si le code l'exporte sous un autre nom, la même règle s'applique, et le code s'aligne peu à peu. Exemple : _PaginationItem dans Figma, ItemPagination dans le code.
-- Il est rangé dans la famille du composant qu'il construit. S'il en construit plusieurs, il va dans la famille de ce qu'il est. Exemple : _IconCircle construit la Modal, le ContentItem et le ClickItem. Il montre une icône, et va donc dans Content.
-- S'il ne sert qu'à un seul composant, il n'a pas de Markdown à lui : le Markdown de ce composant porte ses règles, et son JSON est rangé dans le même dossier. Exemple : _PaginationItem, dans la fiche de Pagination. S'il sert à plusieurs composants, il a sa propre fiche, comme _IconCircle.
+- Il est rangé dans la famille du composant qu'il construit. S'il en construit plusieurs, il va dans la famille de ce qu'il est. Exemple : _LeadingIcon construit le Dialog, le ContentItem et le ClickItem. Il montre une icône, et va donc dans Content.
+- S'il ne sert qu'à un seul composant, il n'a pas de Markdown à lui : le Markdown de ce composant porte ses règles, et son JSON est rangé dans le même dossier. Exemple : _PaginationItem, dans la fiche de Pagination. S'il sert à plusieurs composants, il a sa propre fiche, comme _LeadingIcon.
 
 ## Les modifications locales
 

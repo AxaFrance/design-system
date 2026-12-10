@@ -1,10 +1,10 @@
-# FormHelperText 1.0.0
+# HelperText 1.0.0
 
 Utilise des design tokens qui ne sont pas encore dans une version publiée de Canopée.
 
 ## Description
 
-Le FormHelperText est un message court qui aide à remplir un champ ou répond à une saisie. Son sens se règle avec tone : error par défaut, success, warning ou neutral.
+Le HelperText est un message court, sous un élément, qui aide à s'en servir ou répond à une action. Son sens se règle avec tone : error par défaut, success, warning ou neutral.
 
 ## Quand l'utiliser
 
@@ -13,7 +13,7 @@ Le FormHelperText est un message court qui aide à remplir un champ ou répond �
 - Dire ce qui ne va pas dans une saisie, sous le champ concerné. Exemple : « Renseignez votre e-mail. » sous TextInput.
 - Confirmer qu'une action a abouti, sous l'élément concerné. Exemple : « Modifications enregistrées ».
 - Attirer l'attention sur une information importante qui ne bloque pas. Exemple : « Cette adresse e-mail semble erronée. Si c'est bien la vôtre, vous pouvez continuer. »
-- Aider à remplir un champ, avant toute saisie. Exemple : « Format attendu : JJ/MM/AAAA ».
+- Aider à remplir un champ ou à se servir d'un élément, avant toute action. Exemple : « Format attendu : JJ/MM/AAAA ».
 - Donner le résultat d'une action sous un élément qui n'est pas un champ : une étape de Stepper, une cellule de tableau, une valeur de ContentItemDuo.
 
 ### À ne pas utiliser pour
@@ -41,11 +41,11 @@ Une information importante qui ne bloque pas. Exemple : « Cette adresse e-mail 
 
 ### tone=neutral
 
-Une aide pour remplir le champ : le format attendu, une contrainte, l'usage de la donnée. Exemple : « Format attendu : JJ/MM/AAAA ».
+Une aide pour remplir un champ ou se servir d'un élément : le format attendu, une contrainte, l'usage de la donnée. Exemple : « Format attendu : JJ/MM/AAAA ».
 
 ### showIcon=false
 
-Une aide à la saisie, avec tone=neutral, s'affiche sans icône.
+Une aide, avec tone=neutral, s'affiche sans icône.
 
 ### breakpoint=0
 
@@ -69,7 +69,7 @@ Sur un écran de moins de 1024 px de large. Le texte utilise la version mobile d
 ## Contenu
 
 - Un texte, obligatoire, qui se remplit par la propriété message.
-- Dans un champ comme TextInput, l'aide et le message sont deux FormHelperText, et chacun se remplit par sa propriété message.
+- Sous un champ comme TextInput, l'aide et le message d'erreur ou d'avertissement sont deux HelperText. Chacun reçoit son texte dans sa propriété message.
 - Une icône, qui dépend de tone et ne se remplace pas. Seul tone=neutral permet de la masquer.
 
 ## Rédaction
@@ -83,38 +83,37 @@ Sur un écran de moins de 1024 px de large. Le texte utilise la version mobile d
 
 ## Comportement
 
-- Le FormHelperText ne réagit ni au clic ni au clavier.
+- Le HelperText ne réagit ni au clic ni au clavier.
 - Sous un champ, l'aide en tone=neutral et le message en tone=error ou tone=warning s'affichent l'un sous l'autre. Une consigne reste ainsi lisible quand une erreur apparaît.
-- tone=error s'affiche après une interaction avec le champ : quand l'utilisateur le quitte ou envoie le formulaire. Il disparaît quand la saisie est corrigée.
-- Le composant qui contient le FormHelperText, comme un champ, règle sa largeur. Le texte passe à la ligne quand il dépasse cette largeur.
+- tone=error s'affiche après une interaction : quand l'utilisateur quitte le champ, envoie le formulaire ou lance l'action. Il disparaît quand le problème est corrigé.
+- Le composant qui contient le HelperText, comme un champ, règle sa largeur. Le texte passe à la ligne quand il dépasse cette largeur.
 
 ## Accessibilité
 
 Un élément `<small>`.
 
-- Le champ porte `aria-describedby`, qui reprend l'`id` du FormHelperText. Le lecteur d'écran lit ainsi le message avec le champ.
+- L'élément concerné, comme un champ, porte `aria-describedby`, qui reprend l'`id` du HelperText. Le lecteur d'écran lit ainsi le message avec l'élément.
 - Un message tone=error qui apparaît après une interaction porte `role="alert"`, pour être annoncé tout de suite. Les autres messages, y compris un message tone=error affiché dès le chargement, n'ont pas de rôle ARIA : le lien par `aria-describedby` suffit.
 - L'icône est décorative et masquée au lecteur d'écran avec `aria-hidden="true"`. Le sens passe par le texte, jamais par la couleur ou l'icône seule.
 - Sauf en tone=neutral, le message commence par un texte masqué à l'écran, lu par le lecteur d'écran, qui donne son ton : « Succès : », « Erreur : » ou « Attention : ». Exemple : le lecteur d'écran lit « Erreur : Renseignez votre e-mail. » L'aide, en tone=neutral, se lit sans ce texte.
 - Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Sur fond blanc, le texte atteint 5,9:1 en tone=error, 5,2:1 en tone=warning, 5,3:1 en tone=success et 5,7:1 en tone=neutral.
-- Le FormHelperText ne reçoit pas le focus et n'entre pas dans l'ordre de tabulation.
-- Le message suit le champ dans le DOM, juste après lui.
+- Le HelperText ne reçoit pas le focus et n'entre pas dans l'ordre de tabulation.
+- Le message suit l'élément concerné dans le DOM, juste après lui.
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-itemmessage--itemmessage) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-form-itemmessage--itemmessage).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-itemmessage--itemmessage).
 
 Code source : [dossier ItemMessage sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Form/ItemMessage).
 
 Détail de l'implémentation : [page ItemMessage du plugin Copilot](https://github.com/AxaFrance/design-system/blob/main/plugins/canopee-prospect-client/skills/canopee-prospect-client/references/04-form-misc.md#itemmessage).
 
-Cette fiche sur GitHub : [formhelpertext.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/formhelpertext/formhelpertext.md).
+Cette fiche sur GitHub : [helpertext.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/helpertext/helpertext.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { ItemMessage } from "@axa-fr/canopee-react/prospect";
-import { ItemMessage } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -129,36 +128,37 @@ Exemple :
 
 | Figma | Code |
 |---|---|
-| FormHelperText | `ItemMessage` |
+| HelperText | `ItemMessage` |
 | tone | `messageType` |
 | message | `message` |
 | tone=neutral | Prop `helper` du champ, affichée sans icône et hors ItemMessage |
 | showIcon | Sans équivalent, l'icône est toujours affichée |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. Sans équivalent dans Figma : `id`. Sans `message`, le composant n'affiche rien. Dans le code, d'autres composants affichent un ItemMessage avec `message` et `messageType` : InputText, TextArea, InputDate, InputPhone, Dropdown, DropdownMultiSelect (`DropdownMultiSelectCommon.tsx:199`), CheckboxText, CardCheckbox, CardRadioGroup, InputFile, ContentItemDuo et Stepper. Dans Stepper, `messageType` vaut `success` par défaut. ItemFile affiche un message d'erreur avec sa prop `errorMessage`.
+Sans équivalent dans Figma : `id`. Sans `message`, le composant n'affiche rien. Dans le code, d'autres composants affichent un ItemMessage avec `message` et `messageType` : InputText, TextArea, InputDate, InputPhone, Dropdown, DropdownMultiSelect (`DropdownMultiSelectCommon.tsx:199`), CheckboxText, CardCheckbox, CardRadioGroup, InputFile, ContentItemDuo et Stepper. Dans Stepper, `messageType` vaut `success` par défaut. ItemFile affiche un message d'erreur avec sa prop `errorMessage`.
 
 breakpoint n'a pas d'équivalent dans le code. Une media query agrandit le texte à partir de 1024 px.
 
 ## Noms à ne pas employer
 
-Helper text, texte d'aide, message d'erreur, message de validation, hint.
+FormHelperText, texte d'aide, message d'erreur, message de validation, hint.
 
-Ces noms désignent FormHelperText. Le seul nom à employer est FormHelperText.
+Ces noms désignent HelperText. Le seul nom à employer est HelperText.
 
 ## Décisions
 
-- **1.0.0 - 16/11/26.** Dans Figma, les thèmes prospect et client partagent un seul FormHelperText. Ils ne différaient que par la largeur d'exemple du composant.
-- **1.0.0 - 16/11/26.** Le FormHelperText a une propriété breakpoint, avec une variante par largeur d'écran : breakpoint=1024 pour desktop et breakpoint=0 pour mobile. La valeur par défaut est breakpoint=1024.
+- **1.0.0 - 16/11/26.** Dans Figma, les thèmes prospect et client partagent un seul HelperText. Ils ne différaient que par la largeur d'exemple du composant.
+- **1.0.0 - 16/11/26.** Le HelperText a une propriété breakpoint, avec une variante par largeur d'écran : breakpoint=1024 pour desktop et breakpoint=0 pour mobile. La valeur par défaut est breakpoint=1024.
 - **1.0.0 - 16/11/26.** tone=neutral est ajouté pour l'aide à la saisie, comme le helper text de Material Design et de Carbon.
 - **1.0.0 - 16/11/26.** showIcon masque l'icône, seulement avec tone=neutral. Une aide se lit sans icône, comme dans Material Design et Carbon. Dans les autres tons, l'icône double le sens du texte, pour qu'il ne repose pas sur la couleur seule. L'ancienne documentation du B2C interdisait de masquer l'icône, quel que soit le ton.
 - **1.0.0 - 16/11/26.** Les icônes viennent de Fondations Canopée, à la taille icon/size/extra-small.
 - **1.0.0 - 17/11/26.** tone=error est la valeur par défaut, comme dans le code.
-- **1.0.0 - 17/11/26.** Dans Figma, le FormHelperText s'adapte à la longueur de son texte. Le composant qui le contient, comme un champ, règle sa largeur et le retour à la ligne.
+- **1.0.0 - 17/11/26.** Dans Figma, le HelperText s'adapte à la longueur de son texte. Le composant qui le contient, comme un champ, règle sa largeur et le retour à la ligne.
 - **1.0.0 - 18/11/26.** Le texte et l'icône prennent le palier 600 dans tous les tons, comme la bordure d'un champ en tone=error ou tone=warning. Le palier 700 de l'ancienne version n'est plus utilisé.
-- **1.0.0 - 19/11/26.** Sous un champ, l'aide et le message sont deux FormHelperText qui s'affichent l'un sous l'autre, comme `helper` et `message` dans le code.
+- **1.0.0 - 19/11/26.** Sous un champ, l'aide et le message sont deux HelperText qui s'affichent l'un sous l'autre, comme `helper` et `message` dans le code.
 - **1.0.0 - 01/12/26.** FormHelperText devient un composant publié, et non plus un sous-composant nommé _FormHelperText, car il se pose aussi seul, sous un élément qui n'est pas un champ de Canopée. Son nom suit le FormHelperText de MUI, et le code l'exporte déjà à part, sous le nom ItemMessage.
 - **1.0.0 - 02/12/26.** tone=success confirme une action, jamais une saisie : un champ n'affiche pas de message de succès.
 - **1.0.0 - 02/12/26.** En tone=neutral, l'aide ne commence par aucun texte masqué : le lecteur d'écran la lit telle quelle, avec le champ. Un texte « Information : » ferait croire au ton information d'Alert, de Banner et de Tag.
+- **1.0.0 - 10/12/26.** Le composant s'appelle HelperText, et non plus FormHelperText, car il se pose aussi sous un élément qui n'est pas un champ, comme une étape de Stepper ou une valeur de ContentItemDuo. Il garde le terme helper text de MUI, sans le préfixe Form. Pour le nom, cette décision remplace celle du 01/12/26.
 
 ## Points ouverts
 

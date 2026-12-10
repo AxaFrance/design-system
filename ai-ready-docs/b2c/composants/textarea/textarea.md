@@ -70,8 +70,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 - Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
 - Un placeholder, facultatif, que la valeur saisie remplace.
-- Une aide, facultative : un FormHelperText neutre et sans icône, sous le champ.
-- Un message, obligatoire en tone=warning ou tone=error : un second FormHelperText, du même ton que le champ, sous l'aide.
+- Une aide, facultative : un HelperText neutre et sans icône, sous le champ.
+- Un message, obligatoire en tone=warning ou tone=error : un second HelperText, du même ton que le champ, sous l'aide.
 - Une poignée de redimensionnement, en bas à droite du champ, affichée par le navigateur.
 
 ## Rédaction
@@ -108,7 +108,7 @@ Un élément `<textarea>`, relié à son libellé par un `<label>` dont l'attrib
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-input-textarea--textarea) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-form-input-textarea--textarea).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-input-textarea--textarea).
 
 Code source : [dossier TextArea sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Form/TextArea).
 
@@ -116,11 +116,10 @@ Détail de l'implémentation : [page TextArea du plugin Copilot](https://github.
 
 Cette fiche sur GitHub : [textarea.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/textarea/textarea.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { TextArea } from "@axa-fr/canopee-react/prospect";
-import { TextArea } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -151,7 +150,7 @@ Exemple :
 | disabled | `disabled` |
 | state et filled | Sans équivalent, le code utilise `:hover`, `:focus` et la valeur saisie |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. breakpoint n'a pas d'équivalent dans le code. La poignée de redimensionnement n'a pas de code : le navigateur l'affiche lui-même. Le composant accepte tous les attributs d'un `<textarea>`, comme `name`, `rows` ou `maxLength`. Sans équivalent dans Figma : `onMoreButtonClick`, `onSideButtonClick` et `containerProps`.
+breakpoint n'a pas d'équivalent dans le code. La poignée de redimensionnement n'a pas de code : le navigateur l'affiche lui-même. Le composant accepte tous les attributs d'un `<textarea>`, comme `name`, `rows` ou `maxLength`. Sans équivalent dans Figma : `onMoreButtonClick`, `onSideButtonClick` et `containerProps`.
 
 ## Noms à ne pas employer
 
@@ -164,13 +163,13 @@ Ces noms désignent TextArea. Le seul nom à employer est TextArea.
 - **1.0.0 - 18/11/26.** Le TextArea reprend les choix du TextInput, sans l'icône ni le chargement : mêmes états, mêmes couleurs, même libellé, même aide et même message. Dans le code, TextArea a les mêmes props qu'`InputText`, sauf `unit`.
 - **1.0.0 - 18/11/26.** Les états suivent les principes d'interaction du pattern Contour. Au hover, la bordure passe à 2 px sans changer de couleur, et au focus en color/blue/400, 2 px. Une valeur saisie passe en color/gray/900 sans toucher à la bordure. L'ancienne version et le code mettent du bleu foncé au hover, au focus et en filled=true.
 - **1.0.0 - 18/11/26.** En tone=warning et tone=error, la bordure prend la couleur du ton, en 1 px au repos et en 2 px au hover, comme en tone=neutral. Le message porte le sens, en plus de la couleur.
-- **1.0.0 - 18/11/26.** L'aide et le message sont deux FormHelperText inclus dans le TextArea et réglables depuis lui, comme `helper` et `message` dans le code. Une consigne et une erreur peuvent ainsi s'afficher ensemble.
+- **1.0.0 - 18/11/26.** L'aide et le message sont deux HelperText inclus dans le TextArea et réglables depuis lui, comme `helper` et `message` dans le code. Une consigne et une erreur peuvent ainsi s'afficher ensemble.
 - **1.0.0 - 18/11/26.** En disabled=true, seul le champ passe en gris. Le libellé et l'aide restent lisibles, car un champ désactivé montre aussi un texte bloqué.
 - **1.0.0 - 18/11/26.** La poignée de redimensionnement reste grise dans tous les états, car le navigateur l'affiche lui-même. Dans Figma, c'est le composant native/ResizeHandle, placé en position absolue dans le coin du champ.
 - **1.0.0 - 18/11/26.** Le champ fait au moins deux lignes, soit 80 px de haut avec ses marges intérieures, sur desktop comme sur mobile.
 - **1.0.0 - 18/11/26.** Le TextArea a 40 variantes : toutes les combinaisons de state, filled et tone, et deux variantes en disabled=true, pour chaque breakpoint.
 - **1.0.0 - 18/11/26.** Dans Figma, les thèmes prospect et client avaient chacun leur TextArea, aux variantes identiques, avec un arrondi de 8 px. Un seul TextArea sert maintenant aux deux thèmes.
-- **1.0.0 - 02/12/26.** L'aide est un FormHelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
+- **1.0.0 - 02/12/26.** L'aide est un HelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
 - **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
 
 ## Points ouverts
@@ -178,7 +177,6 @@ Ces noms désignent TextArea. Le seul nom à employer est TextArea.
 - **Couleurs et épaisseurs dans le code.** Le code met une bordure bleu foncé au hover, au focus et en filled=true (`TextAreaApollo.css:11`). En erreur et en avertissement, sa bordure fait 2 px au repos (`TextAreaCommon.css:19`) et 3 px au hover comme au focus (`TextAreaApollo.css:25`, `TextAreaCommon.css:47`), et garde la couleur du ton au focus. En attendant : signaler.
 - **Texte saisi dans le code.** Le code affiche le texte saisi en semi-gras (`TextAreaCommon.css:11`), alors que Figma l'affiche en regular. En attendant : signaler.
 - **Interligne et hauteur dans le code.** Le code utilise un interligne de 125 % (`TextAreaCommon.css:12`), soit 20 px sur mobile et 22,5 px sur desktop, au lieu des 24 px du style label/1/regular. Sur mobile, le champ fait 72 px de haut dans le code, au lieu de 80 (`TextAreaCommon.css:6`). En attendant : signaler.
-- **Thème client dans le code.** Le code du thème client garde un arrondi de 4 px (`TextAreaLF.css:5`). En attendant : signaler.
 - **Message de succès dans le code.** Le code accepte `messageType="success"`, que la fiche exclut. En attendant : ne pas l'utiliser.
 - **Lien des messages dans le code.** Le code relie le message d'erreur avec `aria-errormessage`, au lieu de `aria-describedby`. Le code ne relie pas le message d'avertissement au champ. `aria-describedby` ne pointe que vers l'aide (`TextAreaCommon.tsx:91`), et `aria-errormessage` ne sert qu'en erreur (`TextAreaCommon.tsx:90`). Le lecteur d'écran annonce l'avertissement quand il apparaît, mais ne le relit pas quand le champ reprend le focus. En attendant : signaler.
 - **Focus après « Modifier ».** La place du focus après un clic sur « Modifier » n'est pas définie. En attendant : signaler.

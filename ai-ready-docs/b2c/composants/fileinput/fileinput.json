@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "FileInput",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "composed",
     "extends": "FormLabel",
     "figmaKey": "26e7f1ce23698609d5895348a83783b2d6cfa33e",
@@ -82,6 +83,7 @@
         "props": [
           "rightIcon",
           "leftIcon",
+          "icon",
           "label",
           "showLeftIcon",
           "showRightIcon",
@@ -91,12 +93,12 @@
           "hierarchy",
           "colorScheme",
           "size",
-          "breakpoint",
-          "_theme"
+          "iconOnly",
+          "breakpoint"
         ]
       },
       {
-        "from": "FormHelperText",
+        "from": "HelperText",
         "props": [
           "showIcon",
           "message",
@@ -105,7 +107,7 @@
         ]
       },
       {
-        "from": "FormHelperText",
+        "from": "HelperText",
         "props": [
           "showIcon",
           "message",
@@ -329,8 +331,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -347,7 +349,7 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -360,7 +362,7 @@
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -413,8 +415,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -431,7 +433,7 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -444,7 +446,7 @@
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -497,8 +499,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -515,7 +517,7 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -527,7 +529,7 @@
           {
             "name": "message",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "error",
               "breakpoint": "1024"
@@ -581,8 +583,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -599,7 +601,7 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -611,7 +613,7 @@
           {
             "name": "message",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "error",
               "breakpoint": "0"
@@ -664,8 +666,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -682,7 +684,7 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -695,7 +697,7 @@
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -749,8 +751,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -767,7 +769,7 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -780,7 +782,7 @@
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -836,8 +838,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -854,7 +856,7 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -867,7 +869,7 @@
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -924,8 +926,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -942,7 +944,7 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -955,7 +957,7 @@
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -1011,8 +1013,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -1029,7 +1031,7 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -1041,7 +1043,7 @@
           {
             "name": "message",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "error",
               "breakpoint": "1024"
@@ -1098,8 +1100,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -1116,7 +1118,7 @@
           {
             "name": "helper",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -1128,7 +1130,7 @@
           {
             "name": "message",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "error",
               "breakpoint": "0"
@@ -1139,8 +1141,8 @@
     ],
     "uses": [
       "Button",
-      "FormHelperText",
-      "FormLabel"
+      "FormLabel",
+      "HelperText"
     ]
   },
   "styles": {
@@ -1593,13 +1595,13 @@
       "library": "B2C",
       "key": "cbe527a60bc95af0ec43a05d55103c699fa75f2d"
     },
-    "FormHelperText": {
-      "library": "B2C",
-      "key": "ff44f9fe2270f928a96a8ca2b509b56c7d45cc74"
-    },
     "FormLabel": {
       "library": "B2C",
       "key": "ce6bf2d97aff5d9deefb5aa4d0763b09325bca29"
+    },
+    "HelperText": {
+      "library": "B2C",
+      "key": "ff44f9fe2270f928a96a8ca2b509b56c7d45cc74"
     },
     "icon/add-circle-fill": {
       "library": null,
@@ -1630,6 +1632,12 @@
       "rule": "token-unpublished",
       "where": "structure.uses",
       "message": "Token absent de toutes les versions publiées de Canopée : icon/size/extra-small, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-unpublished",
+      "where": "structure.uses",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium, dans un composant inclus."
     },
     {
       "level": "info",
@@ -1683,13 +1691,13 @@
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/3/semibold, dans un composant inclus."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/3/semibold/line-height, dans un composant inclus."
     },
     {
       "level": "info",
@@ -1698,5 +1706,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : body/1/regular."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

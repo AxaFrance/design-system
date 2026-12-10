@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
-    "name": "FormHelperText",
+    "name": "HelperText",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "ff44f9fe2270f928a96a8ca2b509b56c7d45cc74",
     "library": "B2C",
@@ -12,7 +13,7 @@
       1024
     ],
     "documentationLinks": [
-      "https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/formhelpertext/formhelpertext.md"
+      "https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/helpertext/helpertext.md"
     ]
   },
   "api": {
@@ -418,5 +419,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : color/green/600."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

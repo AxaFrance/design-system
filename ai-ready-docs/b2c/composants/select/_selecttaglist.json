@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "_SelectTagList",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "12b0bee7732978da873e36a605d7716fe4519fba",
     "library": "B2C",
@@ -400,5 +401,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

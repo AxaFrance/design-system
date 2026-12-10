@@ -21,15 +21,15 @@ Une description prend la famille du rôle qu'elle joue. Elle est en body quand e
 
 Un calque nommé caption n'annote pas forcément un champ. Dans ClickItem, il porte une légende discrète, comme « 45 € par mois », et prend un style subtitle.
 
-Un même composant garde la même famille en B2C et en B2B. Le niveau peut changer pour garder la taille d'origine du B2C ou du B2B. Exemple : l'en-tête de colonne d'un tableau prend title/1 en B2C et title/2 en B2B.
+Un même composant garde la même famille en B2C et en B2B. Le niveau peut changer pour garder la taille d'origine du B2C ou du B2B.
 
-Tous les styles sont en Source Sans Pro, sauf heading/h1 et heading/h2, en Publico Headline dans le B2C. Le heading/h2 du thème Prospect est en Publico Headline Light, au lieu de Publico Headline Bold.
+Tous les styles sont en Source Sans Pro, sauf heading/h1 et heading/h2, en Publico Headline dans le B2C. Le heading/h2 est en Publico Headline Light.
 
-## Un style s'adapte au B2C ou au B2B, au thème et à l'écran
+## Un style s'adapte au B2C ou au B2B, et à l'écran
 
-Le designer garde le même style et choisit le mode de la collection Typography sur son cadre : prospect ou client, desktop ou mobile en B2C, distributeur en B2B. Le texte prend les bonnes valeurs tout seul. Un composant qui a une propriété breakpoint fixe lui-même le mode de chaque variante, desktop ou mobile. Un composant sans breakpoint suit le mode de la maquette où il est posé.
+Le designer garde le même style et choisit le mode de la collection Typography sur son cadre : prospect-desktop ou prospect-mobile en B2C, distributeur en B2B. Le texte prend la taille et l'interligne de ce mode. Un composant qui a une propriété breakpoint fixe lui-même le mode de chaque variante, desktop ou mobile. Un composant sans breakpoint suit le mode de la maquette où il est posé. Seule exception, le Link reste réglé sur le mode desktop, pour garder la même taille sur tous les écrans.
 
-En B2C, la taille ne dépend que de l'écran, prospect et client ont les mêmes valeurs. Le desktop commence à 1024 px, comme dans le code. Le B2B n'a qu'un mode.
+En B2C, la taille dépend de l'écran. Le desktop commence à 1024 px, comme dans le code. Le B2B n'a qu'un mode.
 
 | Style | B2C desktop | B2C mobile | B2B |
 |---|---|---|---|
@@ -37,13 +37,13 @@ En B2C, la taille ne dépend que de l'écran, prospect et client ont les mêmes 
 | heading/h2 | 32 / 40 | 24 / 30 | 20 / 24 |
 | heading/h3 | 24 / 30 | 20 / 24 | 18 / 24 |
 | heading/h4 | 20 / 24 | 18 / 24 | 16 / 22 |
-| title/1 | 18 / 24 | 16 / 24 | 20 / 24 |
-| title/2 | 16 / 24 | 14 / 20 | 16 / 22 |
+| title/1 | 20 / 24 | 18 / 24 | 20 / 24 |
+| title/2 | 18 / 24 | 16 / 24 | 16 / 22 |
 | subtitle/1 | 18 / 24 | 16 / 24 | 18 / 24 |
 | subtitle/2 | 16 / 24 | 14 / 20 | 16 / 22 |
 | subtitle/3 | 14 / 20 | 14 / 20 | 14 / 18 |
-| body/1 | 18 / 24 | 16 / 24 | 18 / 24 |
-| body/2 | 16 / 24 | 14 / 20 | 16 / 22 |
+| body/1 | 18 / 24 | 18 / 24 | 18 / 24 |
+| body/2 | 16 / 24 | 16 / 24 | 16 / 22 |
 | body/3 | 14 / 20 | 14 / 20 | 15 / 20 |
 | label/1 | 18 / 24 | 16 / 24 | 16 / 20 |
 | label/2 | 16 / 24 | 14 / 20 | 14 / 16 |
@@ -66,7 +66,7 @@ Les règles d'écriture sont celles de la nomenclature de Canopée : en minuscul
 
 Les variables de la collection Typography portent le nom du style, suivi de la propriété. Chaque style en a quatre : font-family, font-weight, font-size et line-height. Exemple : body/2/regular/font-size.
 
-Chaque variable pointe vers une primitive dans chacun des cinq modes.
+Chaque variable pointe vers une primitive dans chacun des trois modes.
 
 Dans le code, les barres obliques deviennent des tirets, comme pour les primitives. Exemple : --heading-h1-font-size.
 

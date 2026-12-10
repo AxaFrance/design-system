@@ -76,8 +76,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
 - Un indicatif à gauche, facultatif. Il montre le drapeau du pays (propriété flag), le code du pays (propriété code) et une flèche qui ouvre la liste des pays.
 - Un champ pour le numéro, avec un placeholder facultatif que la valeur saisie remplace.
-- Une aide, facultative : un FormHelperText neutre et sans icône, sous le champ.
-- Un message, obligatoire en tone=warning ou tone=error : un second FormHelperText, du même ton que le champ, sous l'aide.
+- Une aide, facultative : un HelperText neutre et sans icône, sous le champ.
+- Un message, obligatoire en tone=warning ou tone=error : un second HelperText, du même ton que le champ, sous l'aide.
 
 ## Rédaction
 
@@ -114,7 +114,7 @@ Un élément `<input type="tel">`, relié à son libellé par un `<label>` dont 
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/story/components-form-input-inputphone--input-phone-with-select-story) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/story/components-form-input-inputphone--input-phone-with-select-story).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/story/components-form-input-inputphone--input-phone-with-select-story).
 
 Code source : [dossier InputPhone sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Form/InputPhone).
 
@@ -122,11 +122,10 @@ Détail de l'implémentation : [page InputPhone du plugin Copilot](https://githu
 
 Cette fiche sur GitHub : [phoneinput.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/phoneinput/phoneinput.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { InputPhone } from "@axa-fr/canopee-react/prospect";
-import { InputPhone } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -174,7 +173,7 @@ const [phone, setPhone] = useState("");
 | disabled | `disabled` |
 | state et filled | Sans équivalent, le code utilise `:hover`, `:focus` et la valeur saisie |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. breakpoint n'a pas d'équivalent dans le code. Sans `countryCodeOptions`, l'indicatif reste vide. Le format du numéro vient de `mask`, qui garde par défaut dix chiffres groupés par deux (`maskFrenchPhoneNumber.tsx:3`). Ce format ne s'affiche que si la page renvoie dans `value` ce que `onChangeInput` lui donne (`InputPhoneCommon.tsx:107`). Le composant accepte les attributs d'un `<input>`, comme `name` ou `autoComplete`, sauf `type`, toujours `tel`, et `onChange`, remplacé par `onChangeInput`. Sans équivalent dans Figma : `onChangeSelect`, `onMoreButtonClick`, `onSideButtonClick` et `containerProps`.
+breakpoint n'a pas d'équivalent dans le code. Sans `countryCodeOptions`, l'indicatif reste vide. Le format du numéro vient de `mask`, qui garde par défaut dix chiffres groupés par deux (`maskFrenchPhoneNumber.tsx:3`). Ce format ne s'affiche que si la page renvoie dans `value` ce que `onChangeInput` lui donne (`InputPhoneCommon.tsx:107`). Le composant accepte les attributs d'un `<input>`, comme `name` ou `autoComplete`, sauf `type`, toujours `tel`, et `onChange`, remplacé par `onChangeInput`. Sans équivalent dans Figma : `onChangeSelect`, `onMoreButtonClick`, `onSideButtonClick` et `containerProps`.
 
 ## Noms à ne pas employer
 
@@ -187,19 +186,18 @@ Ces noms désignent PhoneInput. Le seul nom à employer est PhoneInput.
 - **1.0.0 - 19/11/26.** Le PhoneInput reprend les choix du TextInput pour le champ du numéro, sans l'icône ni le chargement : mêmes états, mêmes couleurs, même libellé, même aide et même message. La propriété editable disparaît : un numéro bloqué est un champ en disabled=true, et l'action « Modifier » vient du FormLabel inclus.
 - **1.0.0 - 19/11/26.** Les états suivent les principes d'interaction du pattern Contour, sur le champ du numéro. Au hover, la bordure passe à 2 px sans changer de couleur, et au focus en color/blue/400, 2 px. Une valeur saisie passe en color/gray/900 sans toucher à la bordure. L'ancienne version et le code mettent du bleu foncé au hover, au focus et en filled=true.
 - **1.0.0 - 19/11/26.** L'indicatif reste toujours rempli, avec son code et sa flèche en color/gray/900.
-- **1.0.0 - 19/11/26.** Le drapeau et la flèche viennent de Fondations Canopée, à la taille icon/size/small. Les propriétés flag et code règlent le pays, comme `defaultCountry` dans le code.
-- **1.0.0 - 19/11/26.** L'aide et le message sont deux FormHelperText inclus dans le PhoneInput et réglables depuis lui, comme `helper` et `message` dans le code.
+- **1.0.0 - 19/11/26.** Le drapeau et la flèche viennent de Fondations Canopée, à la taille icon/size/medium. Les propriétés flag et code règlent le pays, comme `defaultCountry` dans le code.
+- **1.0.0 - 19/11/26.** L'aide et le message sont deux HelperText inclus dans le PhoneInput et réglables depuis lui, comme `helper` et `message` dans le code.
 - **1.0.0 - 19/11/26.** En disabled=true, l'indicatif et le champ passent en gris. Le libellé et l'aide restent lisibles, car un champ désactivé montre aussi un numéro bloqué.
 - **1.0.0 - 19/11/26.** Le PhoneInput a 40 variantes : toutes les combinaisons de state, filled et tone, et deux variantes en disabled=true, pour chaque breakpoint.
 - **1.0.0 - 19/11/26.** Dans Figma, les thèmes prospect et client partagent un seul PhoneInput, celui du thème prospect, avec un arrondi de 8 px. Celui du thème client n'en différait que par son arrondi de 4 px.
-- **1.0.0 - 02/12/26.** L'aide est un FormHelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
+- **1.0.0 - 02/12/26.** L'aide est un HelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
 - **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
 
 ## Points ouverts
 
 - **Couleurs et épaisseurs du champ dans le code.** Le champ du numéro reprend celui d'`InputText`. Le code y met une bordure bleu foncé au hover et au focus (`InputTextAtomApollo.css:13`), et en filled=true (`InputTextAtomApollo.css:46`). En erreur et en avertissement, sa bordure fait 2 px au repos et 3 px au hover (`InputTextAtomCommon.css:83`), et garde la couleur du ton au focus. En attendant : signaler.
 - **Couleurs de l'indicatif dans le code.** Le CSS de Canopée prévoit une bordure bleue pour l'indicatif (`InputPhoneApollo.css:10`), une flèche bleu foncé (`InputPhoneApollo.css:12`) et un code en gris moyen (`InputPhoneApollo.css:9`). Au hover et au focus, il prévoit une bordure bleu foncé (`InputPhoneApollo.css:22`). En attendant : signaler.
-- **Thème client dans le code.** Le code du thème client garde un arrondi de 4 px, sur l'indicatif (`InputPhoneLF.css:11`) comme sur le champ (`InputTextAtomLF.css:6`). En attendant : signaler.
 - **Nom accessible de l'indicatif.** Le code nomme la liste des pays en anglais, « Select country code » (`CountryCodeSelect.tsx:65`). En attendant : signaler.
 - **Format des numéros étrangers.** Le format par défaut garde dix chiffres groupés par deux, quel que soit le pays choisi (`maskFrenchPhoneNumber.tsx:3`). En attendant : passer un `mask` adapté au pays.
 - **États de l'indicatif.** Aucune variante ne montre l'indicatif au hover, au focus ou avec la liste ouverte. En attendant : signaler.

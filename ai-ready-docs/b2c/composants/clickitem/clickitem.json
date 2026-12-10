@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "ClickItem",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "composed",
     "extends": "Tag",
     "figmaKey": "21ff3878c0a274dfca35e115f4bd85cd32b8cf6c",
@@ -87,7 +88,7 @@
         "default": true,
         "controls": [
           {
-            "layer": "tag",
+            "layer": "content",
             "attribute": "visible"
           }
         ]
@@ -95,10 +96,12 @@
     },
     "exposed": [
       {
-        "from": "_IconCircle",
+        "from": "_LeadingIcon",
         "props": [
           "icon",
-          "size"
+          "type",
+          "size",
+          "colorScheme"
         ]
       },
       {
@@ -572,9 +575,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -597,22 +602,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -635,13 +634,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -667,9 +669,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -692,22 +696,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -730,13 +728,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -763,9 +764,11 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -787,22 +790,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -825,13 +822,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -858,9 +858,11 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -882,22 +884,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -920,13 +916,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -953,9 +952,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -978,22 +979,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -1016,13 +1011,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -1049,9 +1047,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -1074,22 +1074,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -1112,13 +1106,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -1144,9 +1141,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -1169,22 +1168,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -1207,13 +1200,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "true",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             }
           }
         ]
@@ -1234,9 +1230,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -1259,22 +1257,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -1297,13 +1289,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "true",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             }
           }
         ]
@@ -1325,9 +1320,11 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -1349,22 +1346,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -1387,13 +1378,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "true",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             }
           }
         ]
@@ -1415,9 +1409,11 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -1439,22 +1435,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -1477,13 +1467,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "true",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             }
           }
         ]
@@ -1505,9 +1498,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -1530,22 +1525,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -1568,13 +1557,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "true",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             }
           }
         ]
@@ -1596,9 +1588,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -1621,22 +1615,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -1659,13 +1647,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "true",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             }
           }
         ]
@@ -1686,9 +1677,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -1711,22 +1704,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -1749,13 +1736,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "true",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -1781,9 +1771,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -1806,22 +1798,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -1844,13 +1830,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "true",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -1877,9 +1866,11 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -1901,22 +1892,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -1939,13 +1924,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "true",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -1972,9 +1960,11 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -1996,22 +1986,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -2034,13 +2018,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "true",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -2067,9 +2054,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -2092,22 +2081,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -2130,13 +2113,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "true",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -2163,9 +2149,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -2188,22 +2176,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -2226,13 +2208,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "true",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -2258,9 +2243,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -2283,22 +2270,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -2321,13 +2302,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "hover",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -2353,9 +2337,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -2378,22 +2364,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -2416,13 +2396,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "hover",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -2449,9 +2432,11 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -2473,22 +2458,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -2511,13 +2490,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "hover",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -2544,9 +2526,11 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -2568,22 +2552,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -2606,13 +2584,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "hover",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -2639,9 +2620,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -2664,22 +2647,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -2702,13 +2679,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "hover",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -2735,9 +2715,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -2760,22 +2742,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -2798,13 +2774,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "hover",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -2830,9 +2809,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -2855,22 +2836,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -2893,13 +2868,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "hover",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -2929,9 +2907,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -2954,22 +2934,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -2992,13 +2966,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "hover",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -3029,9 +3006,11 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -3053,22 +3032,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -3091,13 +3064,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "hover",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -3128,9 +3104,11 @@
                 "name": "icon",
                 "type": "instance",
                 "hidden": true,
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -3152,22 +3130,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -3190,13 +3162,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "hover",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -3227,9 +3202,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -3252,22 +3229,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -3290,13 +3261,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "hover",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -3327,9 +3301,11 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "_IconCircle",
+                "component": "_LeadingIcon",
                 "values": {
-                  "size": "medium"
+                  "type": "circle",
+                  "size": "medium",
+                  "colorScheme": "default"
                 }
               },
               {
@@ -3352,22 +3328,16 @@
                 "type": "text"
               },
               {
-                "name": "details",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "subtitle",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  },
-                  {
-                    "name": "caption",
-                    "type": "text"
-                  }
-                ]
+                "name": "subtitle",
+                "type": "text"
+              },
+              {
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "name": "caption",
+                "type": "text"
               },
               {
                 "name": "content",
@@ -3390,13 +3360,16 @@
           {
             "name": "indicator",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "hover",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -3413,9 +3386,9 @@
     ],
     "uses": [
       "Avatar",
-      "IconButton",
+      "Button",
       "Tag",
-      "_IconCircle"
+      "_LeadingIcon"
     ]
   },
   "styles": {
@@ -3470,7 +3443,7 @@
       },
       "icon": {
         "background": {
-          "token": "color/azure/050"
+          "token": "color/gray/050"
         },
         "radius": {
           "token": "border/radius/full"
@@ -3518,19 +3491,10 @@
       },
       "title": {
         "textColor": {
-          "token": "color/gray/900"
+          "token": "color/blue/700"
         },
         "textStyle": "title/1/semibold",
         "layout": {
-          "sizingH": "fill"
-        }
-      },
-      "details": {
-        "gap": {
-          "token": "spacing/2"
-        },
-        "layout": {
-          "direction": "column",
           "sizingH": "fill"
         }
       },
@@ -3699,7 +3663,10 @@
             "strokeWeight": {
               "token": "border/width/2"
             },
-            "strokeAlign": "inside"
+            "strokeAlign": "inside",
+            "radius": {
+              "token": "border/radius/4"
+            }
           }
         }
       },
@@ -3832,6 +3799,11 @@
       "collection": "Primitive",
       "key": "7cf31063821d1c4cfafc6be64eb8dc1485d91077"
     },
+    "color/blue/700": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
+    },
     "color/gray/050": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -3906,15 +3878,15 @@
       "library": "B2C",
       "key": "7a44fe984b9253385813a2d1a0e138495e5ab5af"
     },
-    "IconButton": {
+    "Button": {
       "library": "B2C",
-      "key": "921b5fa9be9ebca368ea2a027222ebc806a6dad6"
+      "key": "cbe527a60bc95af0ec43a05d55103c699fa75f2d"
     },
     "Tag": {
       "library": "B2C",
       "key": "01d45958c08d2ff9337d8942a096d2665832f4e2"
     },
-    "_IconCircle": {
+    "_LeadingIcon": {
       "library": "B2C",
       "key": "66f2f2b091244d7763a8ffed628a6005853fd719"
     },
@@ -3934,7 +3906,19 @@
       "level": "info",
       "rule": "token-unpublished",
       "where": "structure.uses",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small, dans un composant inclus."
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold/line-height, dans un composant inclus."
     },
     {
       "level": "info",
@@ -3973,5 +3957,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

@@ -68,7 +68,7 @@ Un élément `<progress>`, de rôle ARIA progressbar, avec les attributs `value`
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-progressbar--docs) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-progressbar--docs).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-progressbar--docs).
 
 Code source : [dossier ProgressBar sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/ProgressBar).
 
@@ -76,11 +76,10 @@ Détail de l'implémentation : [page ProgressBar du plugin Copilot](https://gith
 
 Cette fiche sur GitHub : [progressbar.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/progressbar/progressbar.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { ProgressBar } from "@axa-fr/canopee-react/prospect";
-import { ProgressBar } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -106,7 +105,7 @@ Exemple :
 
 Dans le code, `value` prend n'importe quel nombre, et `max` fixe la valeur d'une barre pleine. Sans `max`, `max` vaut 1 : `value={50}` affiche alors une barre pleine.
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. Sans équivalent dans Figma : `className`, `id` et les autres attributs de `<progress>`.
+Sans équivalent dans Figma : `className`, `id` et les autres attributs de `<progress>`.
 
 ## Noms à ne pas employer
 

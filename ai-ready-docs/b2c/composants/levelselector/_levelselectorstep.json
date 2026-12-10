@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "_LevelSelectorStep",
     "version": "1.0.0",
     "tokensVersion": "2.0.0",
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "220f525bb5e18062b678ec4875155ea0f57e6e32",
     "library": "B2C",
@@ -446,5 +447,5 @@
     }
   },
   "issues": [],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

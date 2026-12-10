@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Stepper",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "composed",
     "extends": "_StepperProgress",
     "figmaKey": "c4daa3b8267f4bbf5ce1e8871fd5564988c3d73d",
@@ -45,14 +46,6 @@
             "attribute": "visible"
           }
         ]
-      },
-      "_theme": {
-        "type": "enum",
-        "enum": [
-          "prospect",
-          "client"
-        ],
-        "default": "prospect"
       }
     },
     "exposed": [
@@ -63,7 +56,7 @@
         ]
       },
       {
-        "from": "FormHelperText",
+        "from": "HelperText",
         "props": [
           "showIcon",
           "message",
@@ -77,8 +70,7 @@
     {
       "values": {
         "breakpoint": "1024",
-        "titleLevel": "1",
-        "_theme": "prospect"
+        "titleLevel": "1"
       },
       "position": [
         40,
@@ -88,19 +80,7 @@
     {
       "values": {
         "breakpoint": "1024",
-        "titleLevel": "1",
-        "_theme": "client"
-      },
-      "position": [
-        520,
-        40
-      ]
-    },
-    {
-      "values": {
-        "breakpoint": "1024",
-        "titleLevel": "2",
-        "_theme": "prospect"
+        "titleLevel": "2"
       },
       "position": [
         40,
@@ -109,20 +89,8 @@
     },
     {
       "values": {
-        "breakpoint": "1024",
-        "titleLevel": "2",
-        "_theme": "client"
-      },
-      "position": [
-        520,
-        402
-      ]
-    },
-    {
-      "values": {
         "breakpoint": "0",
-        "titleLevel": "1",
-        "_theme": "prospect"
+        "titleLevel": "1"
       },
       "position": [
         40,
@@ -132,33 +100,10 @@
     {
       "values": {
         "breakpoint": "0",
-        "titleLevel": "1",
-        "_theme": "client"
-      },
-      "position": [
-        520,
-        216
-      ]
-    },
-    {
-      "values": {
-        "breakpoint": "0",
-        "titleLevel": "2",
-        "_theme": "prospect"
+        "titleLevel": "2"
       },
       "position": [
         40,
-        568
-      ]
-    },
-    {
-      "values": {
-        "breakpoint": "0",
-        "titleLevel": "2",
-        "_theme": "client"
-      },
-      "position": [
-        520,
         568
       ]
     }
@@ -219,7 +164,7 @@
           {
             "name": "message",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "0"
@@ -263,7 +208,7 @@
           {
             "name": "message",
             "type": "instance",
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "neutral",
               "breakpoint": "1024"
@@ -279,7 +224,7 @@
       }
     ],
     "uses": [
-      "FormHelperText",
+      "HelperText",
       "_StepperProgress"
     ]
   },
@@ -287,8 +232,7 @@
     "default": {
       "when": {
         "breakpoint": "0",
-        "titleLevel": "1",
-        "_theme": "prospect"
+        "titleLevel": "1"
       },
       "modes": {
         "Typography": "prospect-mobile"
@@ -378,34 +322,13 @@
           "breakpoint": "1024"
         },
         "styles": {
+          "modes": {
+            "Typography": "prospect-desktop"
+          },
           "root": {
             "gap": {
               "token": "spacing/16"
             }
-          }
-        }
-      },
-      {
-        "when": {
-          "titleLevel": "2"
-        },
-        "styles": {
-          "title": {
-            "textColor": {
-              "token": "color/blue/700"
-            },
-            "textStyle": "heading/h2"
-          }
-        }
-      },
-      {
-        "when": {
-          "breakpoint": "1024",
-          "_theme": "prospect"
-        },
-        "styles": {
-          "modes": {
-            "Typography": "prospect-desktop"
           },
           "header": {
             "gap": {
@@ -422,28 +345,14 @@
       },
       {
         "when": {
-          "breakpoint": "1024",
-          "_theme": "client"
+          "titleLevel": "2"
         },
         "styles": {
-          "modes": {
-            "Typography": "client-desktop"
-          }
-        }
-      },
-      {
-        "when": {
-          "breakpoint": "0",
-          "_theme": "client"
-        },
-        "styles": {
-          "modes": {
-            "Typography": "client-mobile"
-          },
-          "root": {
-            "gap": {
-              "token": "spacing/12"
-            }
+          "title": {
+            "textColor": {
+              "token": "color/blue/700"
+            },
+            "textStyle": "heading/h2"
           }
         }
       }
@@ -464,11 +373,6 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "d79e9ad46847476669d7028a19c83d08c1bdfa1c"
-    },
-    "spacing/12": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "6cfd5a3c3e9c964463b4b26cce753ba1aec30649"
     },
     "spacing/16": {
       "library": "Fondations Canopée",
@@ -501,7 +405,7 @@
     }
   },
   "components": {
-    "FormHelperText": {
+    "HelperText": {
       "library": "B2C",
       "key": "ff44f9fe2270f928a96a8ca2b509b56c7d45cc74"
     },
@@ -517,12 +421,6 @@
     }
   },
   "issues": [
-    {
-      "level": "info",
-      "rule": "prop-outside-nomenclature",
-      "where": "api.props._theme",
-      "message": "Propriété hors nomenclature (tiret bas) : un outil qui relie Figma au code l'ignore."
-    },
     {
       "level": "info",
       "rule": "token-unpublished",
@@ -578,5 +476,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/regular."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

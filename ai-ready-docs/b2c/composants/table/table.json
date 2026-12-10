@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Table",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "030348dd2b6d000b1327bf941f45fa20ee8395ec",
     "library": "B2C",
@@ -162,13 +163,19 @@
       "level": "info",
       "rule": "token-unpublished",
       "where": "structure.uses",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small, dans un composant inclus."
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium, dans un composant inclus."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
       "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/semibold/font-size, dans un composant inclus."
     },
     {
       "level": "info",
@@ -192,6 +199,18 @@
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
       "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/2/regular, dans un composant inclus."
     },
     {
@@ -204,14 +223,20 @@
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : title/2/semibold, dans un composant inclus."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold/line-height, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : title/2/semibold/font-size, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : title/2/semibold/line-height, dans un composant inclus."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

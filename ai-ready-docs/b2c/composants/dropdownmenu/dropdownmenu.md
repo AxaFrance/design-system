@@ -28,10 +28,6 @@ Le panneau s'ouvre par-dessus la page, depuis un déclencheur, le plus souvent u
 
 Le panneau s'affiche directement dans le menu ouvert de l'en-tête, sans déclencheur. Il suit les liens de navigation du Header, qui ne font pas partie du DropdownMenu.
 
-### _theme=client
-
-Dans cette variante, les Button de children sont en _theme=client.
-
 ## Exemples
 
 - Accès au compte en desktop : breakpoint=1024, des _MenuItem dans items, comme « Mon profil », et un Button tertiary « Se déconnecter » dans children.
@@ -71,7 +67,7 @@ En desktop, le panneau est un élément `<section>`, qui s'ouvre par-dessus la p
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-menuburger-%F0%9F%9A%A7--menuburger) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-menuburger-%F0%9F%9A%A7--menuburger).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-menuburger-%F0%9F%9A%A7--menuburger).
 
 Code source : [dossier MenuBurger sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/MenuBurger).
 
@@ -79,11 +75,10 @@ Détail de l'implémentation : [page MenuBurger du plugin Copilot](https://githu
 
 Cette fiche sur GitHub : [dropdownmenu.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/dropdownmenu/dropdownmenu.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { MenuBurger, Button } from "@axa-fr/canopee-react/prospect";
-import { MenuBurger, Button } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -115,7 +110,7 @@ Exemple :
 | breakpoint | Sans équivalent, le code change d'affichage sous 1024 px (`MenuBurgerCommon.tsx:90`) |
 | Sans équivalent | En mobile, quand `MenuBurger` n'est pas seul dans son conteneur, il ajoute un trait, une marge de 24 px au-dessus du trait et un padding de 24 px en dessous (`MenuBurgerAll.css:2`) |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`.
+
 
 ## Noms à ne pas employer
 
@@ -137,6 +132,7 @@ Ces noms désignent DropdownMenu. Le seul nom à employer est DropdownMenu.
 - **1.0.0 - 01/12/26.** Le slot des _MenuItem s'appelle items, comme tout slot d'éléments répétés, et non clickItems, le nom du code. Le nom du code invitait à y poser des ClickItem.
 - **1.0.0 - 02/12/26.** Le déclencheur porte `popovertarget`, comme dans le code, ainsi que `aria-expanded` et `aria-controls`. `aria-expanded` dit au lecteur d'écran si le panneau est ouvert, sans dépendre de sa prise en charge de `popovertarget`.
 - **1.0.0 - 02/12/26.** En desktop, le panneau prend le style d'ombre shadow de la librairie Figma Fondations Canopée, un flou de 8 px sans décalage, sans bordure, comme la liste du Select. Cette décision remplace celle du 26/11/26, qui gardait la bordure du code.
+- **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Cette décision remplace celle du 26/11/26 sur le _theme.
 
 ## Points ouverts
 

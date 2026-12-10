@@ -78,8 +78,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
 - Un placeholder « JJ/MM/AAAA », qui donne le format attendu. En showPicker=true, le navigateur affiche lui-même ce format dans le champ vide.
 - Une icône de calendrier, à droite, qui ouvre le calendrier du navigateur.
-- Une aide, facultative : un FormHelperText neutre et sans icône, sous le champ.
-- Un message, obligatoire en tone=warning ou tone=error : un second FormHelperText, du même ton que le champ, sous l'aide.
+- Une aide, facultative : un HelperText neutre et sans icône, sous le champ.
+- Un message, obligatoire en tone=warning ou tone=error : un second HelperText, du même ton que le champ, sous l'aide.
 
 ## Rédaction
 
@@ -116,7 +116,7 @@ Un élément `<input type="date">`, relié à son libellé par un `<label>` dont
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-input-inputdate--inputdate) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-form-input-inputdate--inputdate).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-input-inputdate--inputdate).
 
 Code source : [dossier InputDate sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Form/InputDate).
 
@@ -124,11 +124,10 @@ Détail de l'implémentation : [page InputDate du plugin Copilot](https://github
 
 Cette fiche sur GitHub : [dateinput.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/dateinput/dateinput.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { InputDate } from "@axa-fr/canopee-react/prospect";
-import { InputDate } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -164,7 +163,7 @@ const today = new Date().toLocaleDateString("sv-SE");
 | open | Sans équivalent, le navigateur ouvre le calendrier |
 | state et filled | Sans équivalent, le code utilise `:hover`, `:focus` et la valeur saisie |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. breakpoint n'a pas d'équivalent dans le code. `min` et `max` bornent les dates du calendrier. Le composant accepte les attributs d'un `<input>`, comme `name` ou `autoComplete`, sauf `type`. Avec le calendrier, le code force `type="date"` (`InputDateAtom.tsx:23`). Avec `hidePicker`, un `type` passé par la page l'emporte. Sans équivalent dans Figma : `onMoreButtonClick` et `containerProps`.
+breakpoint n'a pas d'équivalent dans le code. `min` et `max` bornent les dates du calendrier. Le composant accepte les attributs d'un `<input>`, comme `name` ou `autoComplete`, sauf `type`. Avec le calendrier, le code force `type="date"` (`InputDateAtom.tsx:23`). Avec `hidePicker`, un `type` passé par la page l'emporte. Sans équivalent dans Figma : `onMoreButtonClick` et `containerProps`.
 
 ## Noms à ne pas employer
 
@@ -177,21 +176,20 @@ Ces noms désignent DateInput. Le seul nom à employer est DateInput.
 - **1.0.0 - 19/11/26.** Le DateInput reprend les choix du TextInput pour les états, les couleurs, le libellé, l'aide et le message. Il en diffère sur deux points : son icône est toujours un calendrier, et il n'a pas d'état de chargement.
 - **1.0.0 - 19/11/26.** Les états suivent les principes d'interaction du pattern Contour. Au hover, la bordure passe à 2 px sans changer de couleur, et au focus en color/blue/400, 2 px. Une valeur saisie passe en color/gray/900 sans toucher à la bordure. L'ancienne version et le code mettent du bleu foncé au hover, au focus et en filled=true.
 - **1.0.0 - 19/11/26.** showPicker=true est la valeur par défaut, comme dans le code, où le calendrier s'affiche sans `hidePicker`.
-- **1.0.0 - 19/11/26.** L'icône est l'asset icon/event de la librairie Figma Fondations Canopée, à la taille icon/size/small.
+- **1.0.0 - 19/11/26.** L'icône est l'asset icon/event de la librairie Figma Fondations Canopée, à la taille icon/size/medium.
 - **1.0.0 - 19/11/26.** Une seule variante par breakpoint montre le calendrier ouvert, au moment où l'utilisateur l'ouvre : sur un champ au focus, vide et neutre. Le calendrier s'ouvre aussi sur un champ rempli, en avertissement ou en erreur, sans variante dédiée dans Figma.
-- **1.0.0 - 19/11/26.** L'aide et le message sont deux FormHelperText inclus dans le DateInput et réglables depuis lui, comme `helper` et `message` dans le code.
+- **1.0.0 - 19/11/26.** L'aide et le message sont deux HelperText inclus dans le DateInput et réglables depuis lui, comme `helper` et `message` dans le code.
 - **1.0.0 - 19/11/26.** En disabled=true, seul le champ passe en gris. Le libellé et l'aide restent lisibles, comme dans tous les champs de saisie.
 - **1.0.0 - 19/11/26.** Le DateInput a 42 variantes : toutes les combinaisons de state, filled et tone, deux variantes en disabled=true et une en open=true, pour chaque breakpoint.
 - **1.0.0 - 19/11/26.** Dans Figma, les thèmes prospect et client partagent un seul DateInput, celui du thème prospect, avec un arrondi de 8 px. Celui du thème client n'en différait que par son arrondi de 4 px.
 - **1.0.0 - 01/12/26.** Le booléen du calendrier s'appelle showPicker, et non showIcon. En showPicker=false, le champ perd son icône et son calendrier : le nom dit ce qu'il règle, comme `hidePicker` dans le code, et showIcon garde ailleurs le seul rôle d'afficher une icône.
-- **1.0.0 - 02/12/26.** L'aide est un FormHelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
+- **1.0.0 - 02/12/26.** L'aide est un HelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
 - **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
 
 ## Points ouverts
 
-- **Couleurs et épaisseurs dans le code.** Dans le thème prospect, le code met une bordure bleue au repos (`InputDateApollo.css:9`). Dans les deux thèmes, la bordure passe en bleu foncé au hover et au focus (`InputDateApollo.css:17`, `InputDateLF.css:17`), et le texte en bleu foncé en filled=true (`InputDateApollo.css:21`, `InputDateLF.css:21`). En erreur et en avertissement, la bordure fait 2 px au repos (`InputDateCommon.css:51`) et 3 px au hover et au focus (`InputDateApollo.css:30`, `InputDateCommon.css:68`). Elle garde la couleur du ton au focus. L'icône de calendrier est bleu foncé (`InputDateCommon.css:11`). En attendant : signaler.
+- **Couleurs et épaisseurs dans le code.** Le code met une bordure bleue au repos (`InputDateApollo.css:9`). La bordure passe en bleu foncé au hover et au focus (`InputDateApollo.css:17`), et le texte en bleu foncé en filled=true (`InputDateApollo.css:21`). En erreur et en avertissement, la bordure fait 2 px au repos (`InputDateCommon.css:51`) et 3 px au hover et au focus (`InputDateApollo.css:30`, `InputDateCommon.css:68`). Elle garde la couleur du ton au focus. L'icône de calendrier est bleu foncé (`InputDateCommon.css:11`). En attendant : signaler.
 - **Texte saisi dans le code.** Le code affiche la date saisie en semi-gras (`InputDateCommon.css:20`), alors que Figma l'affiche en regular. En attendant : signaler.
-- **Thème client dans le code.** Le code du thème client garde un arrondi de 4 px (`InputDateLF.css:10`). En attendant : signaler.
 - **Action « Modifier » dans le code.** Le code n'accepte pas `sideButtonLabel` (`InputDateCommon.tsx:33`), alors que le FormLabel de Figma peut afficher cette action. En attendant : ne pas l'afficher.
 - **Dates en objet Date.** Le code convertit la date selon l'heure UTC (`InputDate.helper.ts:2`), et une date à minuit, heure de Paris, s'affiche la veille. En attendant : passer `value`, `min` et `max` en texte.
 - **Valeur en showPicker=false.** Avec `hidePicker`, le code ignore `min` et `max` (`InputDateCommon.tsx:102`). Il n'ajoute les barres obliques que si la page renvoie dans `value` ce que `onChange` lui donne (`InputDateTextAtom.tsx:23`). En attendant : passer la valeur au format JJ/MM/AAAA, et vérifier les limites dans la page.

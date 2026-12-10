@@ -4,109 +4,220 @@ Utilise des design tokens qui ne sont pas encore dans une version publiée de Ca
 
 ## Description
 
-Le Dialog pose une question courte à l'utilisateur, dans une fenêtre qui s'ouvre par-dessus l'écran. Le titre pose la question, la description en donne la conséquence, et deux Button portent les réponses.
+Le Dialog affiche un contenu ou une question dans une fenêtre qui s'ouvre par-dessus l'écran. En type=default, un en-tête porte le titre et la croix, un slot reçoit le contenu, et jusqu'à trois Button portent les actions. En type=confirmation, le titre pose une question, la description en donne la conséquence, et deux Button portent les réponses.
 
 ## Quand l'utiliser
 
 ### À utiliser pour
 
-- Faire confirmer une action difficile ou impossible à annuler, avant de la lancer. Exemple : supprimer un document, ou quitter un parcours sans enregistrer.
+- Un contenu qui demande l'attention de l'utilisateur avant qu'il reprenne sa tâche, sans quitter la page : type=default. Exemple : le détail d'une garantie, ou un court formulaire pour modifier une adresse.
+- Faire confirmer une action difficile ou impossible à annuler, avant de la lancer : type=confirmation. Exemple : supprimer un document, ou quitter un parcours sans enregistrer.
 
 ### À ne pas utiliser pour
 
-- Un contenu libre, des champs ou un texte long : prendre Modal.
 - Un message qui ne bloque pas l'utilisateur : prendre Alert.
-- Une action facile à annuler : pas de Dialog, l'action se fait directement.
+- Un contenu qui reste dans la page, que l'utilisateur affiche ou masque : prendre Accordion.
+- Un parcours en plusieurs étapes : prendre une page, avec Stepper.
+- Une action facile à annuler : pas de type=confirmation, l'action se fait directement.
 
 ## Règles selon les propriétés
 
+### scrollable=true
+
+Le contenu dépasse la hauteur de la fenêtre. Le slot défile, une barre de défilement s'affiche, et un trait sépare le contenu des Button. Le header et les Button restent visibles. Cette valeur n'existe qu'en type=default.
+
+### type=default
+
+La fenêtre à contenu libre, et la valeur par défaut. L'en-tête porte le titre, la croix, et au besoin un sous-titre et une icône. Le slot children reçoit le contenu, et jusqu'à trois Button portent les actions.
+
+### type=confirmation
+
+Une question courte, avec deux réponses. La fenêtre n'a ni croix, ni icône, ni sous-titre, ni slot : un titre, une description et deux Button. Ses marges sont plus serrées qu'en type=default, et elle reste centrée en mobile.
+
 ### breakpoint=0
 
-Sur un écran de moins de 1024 px de large. Les deux Button restent sur une ligne et se partagent la largeur de la fenêtre.
+Sur un écran de moins de 1024 px de large. En type=default, la fenêtre prend toute la largeur de l'écran et se pose en bas. En type=confirmation, elle reste centrée, à 24 px des bords de l'écran. Dans les deux types, les Button restent sur une ligne et se partagent la largeur, comme dans le code.
 
-### _theme=client
+### showTertiaryButton=true
 
-Dans cette variante, les deux Button sont en _theme=client.
+Une troisième action, moins importante que les deux autres, placée à leur gauche. Cette propriété n'existe qu'en type=default.
+
+### showPrimaryButton=false
+
+Le Button primary est masqué. Un Dialog sans Button primary : Non documenté. En type=confirmation, les deux Button sont toujours affichés.
 
 ## Exemples
 
-- Suppression d'un document : title « Supprimer ce document ? », description « Le document sera supprimé de votre espace, sans retour possible. », Button secondary « Annuler » et Button primary « Supprimer le document ».
-- Sortie d'un parcours : title « Quitter la souscription ? », description « Les informations saisies ne seront pas enregistrées. », Button secondary « Rester » et Button primary « Quitter la souscription ».
+- Détail d'une garantie : type=default, title « Assistance 0 km », subtitle « Incluse dans votre formule », une icône de Fondations, un texte dans children, showSecondaryButton=false, Button primary « Fermer ».
+- Modification d'une adresse : type=default, title « Modifier votre adresse », showSubtitle=false, showIcon=false, un TextInput dans children, Button secondary « Annuler » et Button primary « Enregistrer ».
+- Conditions à lire : type=default, title « Conditions générales », showSubtitle=false, showIcon=false, scrollable=true, le texte des conditions dans children, showSecondaryButton=false, Button primary « Fermer ». L'utilisateur accepte ensuite les conditions en cochant une Checkbox posée dans la page.
+- Suppression d'un document : type=confirmation, title « Supprimer ce document ? », description « Le document sera supprimé de votre espace, sans retour possible. », Button secondary « Annuler » et Button primary « Supprimer le document ».
+- Sortie d'un parcours : type=confirmation, title « Quitter la souscription ? », description « Les informations saisies ne seront pas enregistrées. », Button secondary « Rester » et Button primary « Quitter la souscription ».
 
 ## Interdits
 
-- Un Dialog ouvert par-dessus un autre Dialog.
+- Un Dialog ouvert par-dessus un autre Dialog du même type.
+- Des Button posés dans children pour remplacer ceux du bas.
 - Changer la hierarchy, le colorScheme ou la size des Button du Dialog.
 - Modifier localement la taille, l'espacement ou les couleurs du Dialog, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 
 ## Contenu
 
-- Un titre, obligatoire.
-- Une description, obligatoire, d'une ou deux phrases.
-- Deux Button, obligatoires : à gauche le Button secondary, qui renonce, et à droite le Button primary, qui confirme.
+- type=default : un titre, obligatoire, et un sous-titre facultatif.
+- type=default : une icône facultative, un asset de la librairie Figma Fondations Canopée, posée dans un rond, le sous-composant _LeadingIcon.
+- type=default : une croix, toujours présente, un Button à icône seule.
+- type=default : un slot children, pour n'importe quel contenu, comme un texte, des champs ou une liste.
+- type=default : trois Button au plus, du moins important au plus important de gauche à droite, tertiary, secondary, puis primary.
+- type=confirmation : un titre et une description d'une ou deux phrases, obligatoires.
+- type=confirmation : deux Button, obligatoires. À gauche, le Button secondary renonce. À droite, le Button primary confirme.
 
 ## Rédaction
 
-- Le titre pose la question en quelques mots, et finit par un point d'interrogation. Exemple : « Supprimer ce document ? ».
-- La description dit ce qui se passe si l'utilisateur confirme, surtout ce qui ne pourra pas être annulé.
-- Les libellés des Button suivent la rubrique Rédaction de la fiche Button, qui a une règle pour les fenêtres modales. Le Button primary répond au titre par un verbe : « Supprimer le document » pour « Supprimer ce document ? », jamais « Oui » ni « OK ».
+- Le titre dit le sujet ou l'action en quelques mots, sans point final. Exemple : « Modifier votre adresse ».
+- En type=confirmation, le titre pose la question en quelques mots, et finit par un point d'interrogation. Exemple : « Supprimer ce document ? ».
+- En type=confirmation, la description dit ce qui se passe si l'utilisateur confirme, surtout ce qui ne pourra pas être annulé.
+- Les libellés des Button suivent la rubrique Rédaction de la fiche Button, qui a une règle pour les fenêtres modales. En type=confirmation, le Button primary répond au titre par un verbe : « Supprimer le document » pour « Supprimer ce document ? », jamais « Oui » ni « OK ».
 
 ## Comportement
 
-- Le Dialog s'ouvre quand l'utilisateur demande une action, comme un clic sur un Button, et avant que l'action soit faite.
+- Le Dialog s'ouvre après une action de l'utilisateur, comme un clic sur un Button. En type=confirmation, il s'ouvre avant que l'action soit faite.
 - Il assombrit l'écran et bloque le reste de l'interface jusqu'à sa fermeture.
-- Le Button secondary et la touche Échap ferment le Dialog sans faire l'action.
-- Le Button primary fait l'action, puis ferme le Dialog.
-- Un clic hors de la fenêtre ne ferme pas le Dialog, pour éviter une réponse par erreur.
-- Ce que fait le Dialog quand l'action du Button primary charge ou échoue : Non documenté.
+- En type=default, la croix, la touche Échap et un clic hors de la fenêtre le ferment. Un Button primary ou secondary le ferme une fois son action faite.
+- En type=confirmation, le Button secondary et la touche Échap le ferment sans faire l'action. Le Button primary fait l'action, puis le ferme. Un clic hors de la fenêtre ne le ferme pas, pour éviter une réponse par erreur.
+- L'effet du Button tertiary, et ce que fait le Dialog quand l'action du Button primary charge ou échoue : Non documenté.
+- Un clic hors de la fenêtre pendant une saisie dans un formulaire : Non documenté.
 
 ## Accessibilité
 
-Un élément `<dialog>` natif, ouvert avec `showModal()`, qui porte `role="alertdialog"` et `aria-modal="true"`. Le titre sert de nom accessible, avec `aria-labelledby`. La description est reliée avec `aria-describedby`. Le titre est un titre de niveau 2.
+Un élément `<dialog>` natif, ouvert avec `showModal()`, qui porte `aria-modal` et prend le titre pour nom accessible. Le titre est un titre de niveau 2. En type=confirmation, le `<dialog>` porte aussi `role="alertdialog"`, et la description lui est reliée avec `aria-describedby`.
 
-- À l'ouverture, le focus va sur le Button secondary, la réponse qui ne lance pas l'action.
+- À l'ouverture, en type=default, le focus va sur le premier élément qu'il peut atteindre, la croix.
+- À l'ouverture, en type=confirmation, le focus va sur le Button secondary, la réponse qui ne lance pas l'action.
 - Tant que le Dialog est ouvert, le focus et la touche Tab restent dans la fenêtre, et le reste de l'écran n'est ni atteignable ni lu.
-- À la fermeture, le focus revient sur l'élément qui a ouvert le Dialog, en général un Button.
+- La croix a pour nom accessible « Fermer la fenêtre ».
+- À la fermeture, le focus revient sur l'élément qui l'avait avant l'ouverture, en général le Button qui a ouvert le Dialog.
 - Si l'action a fait disparaître cet élément, comme le Button d'un document supprimé : Non documenté.
 - Le Button qui ouvre le Dialog porte `aria-haspopup="dialog"`.
+- L'icône est décorative et n'est pas annoncée.
 
 ## Code
 
-Le code de Canopée n'a pas encore de Dialog : pas de page Storybook, pas de dossier sur GitHub, pas de page dans le plugin Copilot.
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-modal--docs).
+
+Code source : [dossier Modal sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Modal).
+
+Détail de l'implémentation : [page Modal du plugin Copilot](https://github.com/AxaFrance/design-system/blob/main/plugins/canopee-prospect-client/skills/canopee-prospect-client/references/07-modal.md#modal-haut-niveau).
 
 Cette fiche sur GitHub : [dialog.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/dialog/dialog.md).
 
-Écarts entre Figma et le code : aucun tableau, car le composant n'existe que dans Figma.
+Import :
+
+```tsx
+import { Modal, Button } from "@axa-fr/canopee-react/prospect";
+```
+
+L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
+
+Exemple en type=default :
+
+```tsx
+const modalRef = useRef<HTMLDialogElement>(null);
+
+<Button aria-haspopup="dialog" onClick={() => modalRef.current?.showModal()}>
+  Modifier l'adresse
+</Button>
+
+<Modal
+  ref={modalRef}
+  title="Modifier votre adresse"
+  closeButtonAriaLabel="Fermer la fenêtre"
+  onClose={() => modalRef.current?.close()}
+  secondaryButtonProps={{
+    children: "Annuler",
+    onClick: () => modalRef.current?.close(),
+  }}
+  primaryButtonProps={{
+    children: "Enregistrer",
+    onClick: () => {
+      enregistrerAdresse();
+      modalRef.current?.close();
+    },
+  }}
+>
+  <FormulaireAdresse />
+</Modal>
+```
+
+Écarts entre Figma et le code :
+
+| Figma | Code |
+|---|---|
+| Dialog | `Modal` |
+| type=default | `Modal` |
+| type=confirmation | Sans équivalent |
+| title | `title`, qui sert aussi de nom accessible |
+| subtitle, affiché par showSubtitle | `headingProps.firstSubtitle` |
+| L'icône du _LeadingIcon, affiché par showIcon | `headingProps.icon`, avec `headingProps.iconProps` |
+| children | `children` |
+| description | Sans équivalent |
+| Les Button primary, secondary et tertiary | `primaryButtonProps`, `secondaryButtonProps` et `tertiaryButtonProps` |
+| La croix, un Button à icône seule | `ClickIcon`, nommé par `closeButtonAriaLabel` |
+| scrollable | Sans équivalent, le code détecte que le contenu défile |
+| breakpoint | Sans équivalent, une media query change l'affichage à partir de 1024 px |
+
+Le Dialog s'ouvre avec `showModal()` et se ferme avec `close()`, sur la référence de l'élément `<dialog>`, jamais avec `open` ni en le retirant de la page. La croix et un clic hors de la fenêtre appellent `onClose` sans fermer le Dialog : `onClose` doit donc appeler `close()`. `onClose` est aussi appelé à chaque fermeture, par Échap ou par `close()`. `headingProps.level` change le niveau du titre, 2 par défaut. Sans équivalent dans Figma : `ModalCore`, `ModalCoreHeader`, `ModalCoreBody` et `ModalCoreFooter`, qui composent une fenêtre sur mesure, et `headingProps.tag`.
 
 ## Noms à ne pas employer
 
-AlertDialog, ConfirmDialog, popin de confirmation, modale de confirmation, boîte de confirmation.
+Modal, modale, popin, pop-up, boîte de dialogue, AlertDialog, ConfirmDialog, popin de confirmation, modale de confirmation, boîte de confirmation.
 
 Ces noms désignent Dialog. Le seul nom à employer est Dialog.
 
 ## Décisions
 
-- **1.0.0 - 24/11/26.** Une question courte avec deux réponses passe par un composant à part, Dialog, et non par la Modal. Le Dialog n'a pas de slot : un titre, une description et deux Button. Radix sépare aussi la confirmation de la fenêtre à contenu libre, avec un AlertDialog à part.
-- **1.0.0 - 24/11/26.** Le Dialog reprend le header de la Modal, avec le même style de titre, pour que les deux fenêtres restent cohérentes. Il n'a ni sous-titre ni croix : l'utilisateur répond avec un des deux Button, ou ferme avec Échap.
-- **1.0.0 - 24/11/26.** Le Dialog n'a pas d'icône, contrairement à la Modal, comme l'AlertDialog de Radix. Une icône ajouterait un choix sans règle pour le designer.
-- **1.0.0 - 24/11/26.** Le Dialog a des marges plus serrées que la Modal, car sa fenêtre est plus petite et son texte plus court : 24 px autour du contenu et avant les Button, et 8 px entre le titre et la description, en desktop comme en mobile.
-- **1.0.0 - 24/11/26.** Les Button du Dialog gardent la grande taille, comme ceux de la Modal, car la fiche Button réserve la taille moyenne au Header.
-- **1.0.0 - 24/11/26.** En mobile, le Dialog reste centré, alors que la Modal se pose en bas de l'écran. Une question courte n'a pas besoin de toute la largeur.
-- **1.0.0 - 24/11/26.** Dans Figma, la fenêtre a une largeur d'exemple de 480 px en desktop. Dans une maquette, sa hauteur suit le titre et la description.
-- **1.0.0 - 27/11/26.** Le Dialog a une propriété _theme, car ses Button changent de forme et de typographie d'un thème à l'autre. Le designer règle les Button dans le panneau du Dialog, où ils sont exposés.
-- **1.0.0 - 27/11/26.** Le voile reprend celui de la Modal : un calque overlay en color/gray/800, à 48 % d'opacité. L'opacité est portée par le calque, pour que les instances la gardent.
-- **1.0.0 - 01/12/26.** Le composant garde le nom Dialog, même si plusieurs design systems appellent AlertDialog une fenêtre de confirmation (Radix, React Aria) et Dialog la fenêtre générique (MUI). Dans Canopée, Dialog est la fenêtre de confirmation, avec un titre, une description et deux Button. Une fenêtre à contenu libre est une Modal, et un Dialog ne se confond pas avec elle.
-- **1.0.0 - 01/12/26.** Le titre est en color/blue/700, comme tout titre en heading/h2, par exception à la règle des couleurs.
+- **1.0.0 - 24/11/26.** Le titre, le sous-titre et l'icône appartiennent au Dialog. Ils ne viennent plus du template Heading, car un composant ne contient pas de template. Dans le code, l'en-tête affiche un Heading de niveau 2.
+- **1.0.0 - 24/11/26.** En type=default, le contenu passe par un slot children, à la place de l'ancien composant Slot, supprimé. La description fixe de l'ancienne Modal est retirée : le texte va dans le slot.
+- **1.0.0 - 24/11/26.** La croix est un Button tertiary à icône seule, avec l'icône icon/cross, et les actions sont des Button. Ils remplacent les anciens ClickIcon, ButtonPrimary et ButtonSecondary de Figma, archivés.
+- **1.0.0 - 24/11/26.** En type=default, les trois Button suivent le code : tertiary, secondary et primary, chacun affiché par son booléen, en size large, la taille que la fiche Button prévoit pour un Dialog. Le sous-titre et l'icône sont affichés par défaut, et le Button tertiary masqué.
+- **1.0.0 - 24/11/26.** L'icône est un asset de Fondations Canopée, posé dans un rond. L'ancien composant Icon de Figma, qui l'entourait, n'existe plus.
+- **1.0.0 - 24/11/26.** scrollable remplace l'ancienne propriété _scrollable, qui ne servait qu'au prototype. En scrollable=true, le corps de la fenêtre a une hauteur fixe qui défile dans un prototype, avec une barre native/Scrollbar et un trait au-dessus des Button. Les marges autour des Button se resserrent comme dans le code.
+- **1.0.0 - 24/11/26.** Dans Figma, la fenêtre a une largeur d'exemple de 720 px en type=default et de 480 px en type=confirmation, en desktop. Dans une maquette, sa hauteur suit son contenu.
+- **1.0.0 - 24/11/26.** En mobile, les Button restent sur une ligne et se partagent la largeur, comme dans le code, alors qu'ailleurs ils s'empilent en colonne.
+- **1.0.0 - 24/11/26.** En type=confirmation, la fenêtre reprend l'en-tête du type=default, avec le même style de titre. Elle n'a ni sous-titre ni croix : l'utilisateur répond avec un des deux Button, ou ferme avec Échap.
+- **1.0.0 - 24/11/26.** En type=confirmation, la fenêtre n'a pas d'icône, comme l'AlertDialog de Radix. Une icône ajouterait un choix sans règle pour le designer.
+- **1.0.0 - 24/11/26.** En type=confirmation, les marges sont plus serrées, car la fenêtre est plus petite et son texte plus court : 24 px autour du contenu et avant les Button, et 8 px entre le titre et la description, en desktop comme en mobile.
+- **1.0.0 - 24/11/26.** En mobile, la fenêtre reste centrée en type=confirmation, alors qu'elle se pose en bas de l'écran en type=default. Une question courte n'a pas besoin de toute la largeur.
+- **1.0.0 - 27/11/26.** Le Dialog a une propriété _theme, car ses Button changent de forme et de typographie d'un thème à l'autre. La croix reste ronde dans les deux thèmes, comme dans le code (`ClickIconCommon.css:7`). Le designer règle les Button dans le panneau du Dialog, où ils sont exposés. La croix y est exposée aussi, mais sa forme ronde ne change pas d'un thème à l'autre.
+- **1.0.0 - 27/11/26.** Le voile est un calque overlay en color/gray/800, à 48 % d'opacité, comme le voile du thème client dans le code (`ModalLF.css:9`). L'opacité est portée par le calque, pour que les instances la gardent.
+- **1.0.0 - 27/11/26.** Le slot children a un auto layout vertical et suit la hauteur de son contenu, avec 100 px au minimum pour qu'un slot vide reste visible.
+- **1.0.0 - 27/11/26.** Le titre et la croix sont centrés verticalement dans l'en-tête, pour que le titre seul, sans icône ni subtitle, reste aligné sur la croix.
+- **1.0.0 - 01/12/26.** Le rond de l'icône et son icône sont un sous-composant, _LeadingIcon, partagé par le Dialog et ContentItem. Il ne se modifie qu'à un seul endroit. Le designer choisit l'icône dans le panneau du _LeadingIcon, exposé dans celui du composant.
+- **1.0.0 - 01/12/26.** Le titre prend le style heading/h2, car le code donne à la fenêtre un titre de niveau 2 (`ModalCoreHeaderCommon.tsx:37`), qui devient un `<h2>` (`HeadingCommon.tsx:73`).
+- **1.0.0 - 01/12/26.** Le titre est en color/blue/700, comme tout titre en heading/h2, par exception à la règle des couleurs. Le code le met aussi en bleu (`HeadingApollo.css:19`).
 - **1.0.0 - 02/12/26.** La description passe en color/gray/600, comme les autres descriptions du B2C.
+- **1.0.0 - 10/12/26.** L'icône est en color/gray/900, sur un rond color/gray/050, comme tout rond de décor. Elle y atteint 17,2:1.
+- **1.0.0 - 10/12/26.** Modal et Dialog deviennent un seul composant, Dialog, avec une propriété type : default pour un contenu libre, confirmation pour une question courte. Le code n'a qu'un composant, et Fluent, Carbon, MUI ou Atlassian font de même. Cette décision remplace celles qui faisaient de la fenêtre de confirmation un composant à part, sous un autre nom que la fenêtre à contenu libre.
+- **1.0.0 - 10/12/26.** Le composant s'appelle Dialog, comme l'élément HTML `<dialog>` sur lequel le code le construit, et comme dans MUI et Fluent. Le code l'appelle encore `Modal`.
+- **1.0.0 - 10/12/26.** Chaque élément existe dans les deux types, masqué là où il ne s'affiche pas, comme le veut la règle des calques. Une instance garde ainsi son titre, sa description et son sous-titre quand le designer change de type.
+- **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Pour le _theme, cette décision remplace celle du 27/11/26.
 
 ## Points ouverts
 
-- **Code.** Le code de Canopée n'a pas de Dialog, et la fiche Modal renvoie les confirmations vers lui. La Modal ne le remplace pas, car sa croix et un clic hors de la fenêtre la ferment. En attendant : signaler.
-- **Largeur en desktop.** Figma montre une largeur d'exemple de 480 px, et la largeur cible du code n'est pas tranchée. En attendant : signaler.
-- **Focus après l'action.** Quand l'action fait disparaître l'élément qui a ouvert le Dialog, la place du focus n'est pas définie. Le guide ARIA demande un élément qui permet de poursuivre le parcours. En attendant : signaler.
-- **Action destructive.** Button n'a pas de variante pour une action destructive, comme une suppression. Le Button primary du Dialog reste donc bleu. En attendant : Button primary.
-- **Dialog sur une Modal.** Rien ne dit si un Dialog peut s'ouvrir par-dessus une Modal, par exemple pour confirmer l'abandon d'une saisie. En attendant : signaler.
-- **Action en cours ou en échec.** Ce que fait le Dialog quand l'action du Button primary charge ou échoue n'est pas défini. En attendant : signaler.
+- **Confirmation dans le code.** Le code n'a pas de type=confirmation : son composant `Modal` se ferme par la croix et par un clic hors de la fenêtre, et n'a ni description ni `role="alertdialog"`. En attendant : signaler.
+- **Un Dialog sans Button primary.** Aucune règle ne dit si un Dialog en type=default peut s'afficher sans Button primary. En attendant : signaler.
+- **Trait en desktop.** Le code ne pose le trait au-dessus des Button que sur mobile (`ModalApollo.css:34`), alors que Figma l'affiche aussi en desktop. En attendant : signaler.
+- **Nom de la croix dans le code.** Le code nomme la croix « Fermer la boite de dialogue » par défaut (`ModalCoreHeaderCommon.tsx:21`), alors que la fiche retient « Fermer la fenêtre ». En attendant : le développeur passe `closeButtonAriaLabel="Fermer la fenêtre"`.
+- **Croix dans le code.** Le code dessine la croix avec un ClickIcon à fond bleu clair (`ModalCoreHeaderCommon.tsx:30`), alors que Figma prend un Button tertiary à icône seule, sans fond. En attendant : signaler.
+- **Corps de la fenêtre dans le code.** Le code place le contenu dans un élément `<main>` (`ModalCoreBody.tsx:15`). Une page qui a déjà son `<main>` en a alors deux. En attendant : signaler.
+- **Focus après la fermeture.** Si l'élément qui avait le focus avant l'ouverture a disparu, la place du focus n'est pas définie. Le guide ARIA demande un élément qui permet de poursuivre le parcours. En attendant : signaler.
+- **Largeur en desktop.** Le code garde une largeur de 100 % (`ModalCommon.css:7`), sans largeur maximale propre en desktop (`ModalCommon.css:67`), alors que Figma montre 720 px en type=default et 480 px en type=confirmation. La largeur cible n'est pas tranchée. En attendant : signaler.
+- **Attribut title dans le code.** Le code pose aussi `title` en attribut HTML sur le `<dialog>` (`ModalCore.tsx:18`), ce qui peut afficher une infobulle au survol de la fenêtre. En attendant : signaler.
+- **Action en cours ou en échec.** L'effet du Button tertiary, et ce que fait le Dialog quand l'action du Button primary charge ou échoue, ne sont pas définis. En attendant : signaler.
+- **Clic hors de la fenêtre pendant une saisie.** En type=default, fermer le Dialog sur un clic hors de la fenêtre peut faire perdre une saisie en cours. En attendant : signaler.
+- **Couleur de l'icône dans le code.** Le Heading du code met l'icône d'un titre de niveau 2 en `--blue-1000` (`IconCommon.css:64`), alors que Figma la met en color/gray/900, dans le _LeadingIcon. En attendant : signaler.
+- **Confirmation sur un Dialog.** Aucune règle ne dit si un Dialog en type=confirmation peut s'ouvrir par-dessus un Dialog en type=default, par exemple pour confirmer l'abandon d'une saisie. En attendant : signaler.
+- **Voile dans le code.** Le code a un voile bleu à 40 % (`ModalApollo.css:8`), alors que Figma a un voile gris. En attendant : signaler.
+- **Action destructive.** Button n'a pas de variante pour une action destructive, comme une suppression. Le Button primary reste donc bleu en type=confirmation. En attendant : Button primary.
 
 ## Pour l'IA qui lit cette fiche
 

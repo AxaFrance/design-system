@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "_Tab",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "6d6ef143e4f590b8a76969270df74482547d6189",
     "library": "B2C",
@@ -490,7 +491,7 @@
       },
       "label": {
         "textColor": {
-          "token": "color/gray/900"
+          "token": "color/gray/700"
         },
         "textStyle": "label/2/semibold",
         "textAlign": "center",
@@ -634,7 +635,10 @@
             "strokeWeight": {
               "token": "border/width/2"
             },
-            "strokeAlign": "inside"
+            "strokeAlign": "inside",
+            "radius": {
+              "token": "border/radius/4"
+            }
           }
         }
       },
@@ -760,6 +764,11 @@
     ]
   },
   "tokens": {
+    "border/radius/4": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "31b5a8a1b3e357eefb3ba1a6bf4d8f85f93bbab1"
+    },
     "border/width/1": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -795,10 +804,10 @@
       "collection": "Primitive",
       "key": "a221368bce559430e99d794dd8575360a84e91a2"
     },
-    "color/gray/900": {
+    "color/gray/700": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
-      "key": "d79e9ad46847476669d7028a19c83d08c1bdfa1c"
+      "key": "6831a991c0cce7ca390e5e11b802ec1ae51cab06"
     },
     "color/red/300": {
       "library": "Fondations Canopée",
@@ -852,5 +861,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

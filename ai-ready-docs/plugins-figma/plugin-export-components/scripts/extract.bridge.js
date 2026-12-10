@@ -3,8 +3,8 @@
 // component set (or of a single component). Returns the JSON of the sheet, as text.
 const ID_COMPONENT_SET = "COMPONENT_SET_ID"
 
-const VERSION = "0.8.1";
-const FORMAT = "0.8";
+const VERSION = "0.9.0";
+const FORMAT = "0.9";
 // The library written in the JSON. The Figma file name does not fit: in a Figma
 // branch, it is the name of the branch. To review for the B2B components.
 const LIBRARY = "B2C";
@@ -45,6 +45,7 @@ const ORDER = [
         "tone",
         "colorScheme",
         "size",
+        "iconOnly",
         "type",
         "breakpoint",
         "orientation",
@@ -99,13 +100,13 @@ const TRUE_FALSE_VARIANTS = {
     even: ["true", "false"],
     fullWidth: ["true", "false"],
     bordered: ["true", "false"],
+    iconOnly: ["true", "false"],
 };
 // Names not to use, with what to write instead.
 const SYNONYMS = {
     variant: "hierarchy, tone ou type, selon son rôle",
     mode: "tone",
     invalid: "tone",
-    theme: "_theme",
     direction: "orientation, ou fullWidth pour des éléments étirés",
 };
 // Order of the axes for grouping overrides: structural first, state last.
@@ -115,6 +116,7 @@ const PRIORITY = [
     "tone",
     "colorScheme",
     "size",
+    "iconOnly",
     "breakpoint",
     "orientation",
     "placement",
@@ -1754,12 +1756,13 @@ async function extractDetail(target, opts) {
             };
     }
     // meta
-    // version and tokensVersion are null here: the plugin fills them after the extraction,
+    // version, tokensVersion and codeVersion are null here: the plugin fills them after the extraction,
     // the bridge script leaves them as null.
     const meta = {
         name: withoutCopyPrefix(target.name),
         version: null,
         tokensVersion: null,
+        codeVersion: null,
         type: "atom",
     };
     // an icon exposed in the panel is not listed: a small component without text and without
@@ -2035,6 +2038,13 @@ async function extractDetail(target, opts) {
             }
             issues.push(i);
         }
+    }
+    // The code version comes from outside too: options.computeCodeVersion() returns { version, issues }.
+    if (options.computeCodeVersion) {
+        const computation = await options.computeCodeVersion();
+        meta.codeVersion = computation.version;
+        for (const i of computation.issues)
+            issues.push(i);
     }
     for (const e of ctx.errors)
         issues.push({

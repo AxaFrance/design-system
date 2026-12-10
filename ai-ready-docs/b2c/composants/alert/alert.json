@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Alert",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "composed",
     "extends": "Pagination",
     "figmaKey": "27ab7855048ffc0b412c0457ee62657a9ce7c071",
@@ -80,8 +81,7 @@
           "label",
           "state",
           "colorScheme",
-          "size",
-          "breakpoint"
+          "size"
         ]
       }
     ]
@@ -266,8 +266,7 @@
                         "values": {
                           "state": "default",
                           "colorScheme": "default",
-                          "size": "medium",
-                          "breakpoint": "0"
+                          "size": "medium"
                         }
                       }
                     ]
@@ -280,73 +279,7 @@
       },
       {
         "when": {
-          "tone": "information",
-          "breakpoint": "1024"
-        },
-        "tree": [
-          {
-            "name": "icon",
-            "type": "instance",
-            "component": "icon/emoji-objects"
-          },
-          {
-            "name": "content",
-            "type": "frame",
-            "children": [
-              {
-                "name": "content",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "title",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  }
-                ]
-              },
-              {
-                "name": "footer",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "pagination",
-                    "type": "instance",
-                    "hidden": true,
-                    "component": "Pagination",
-                    "values": {
-                      "breakpoint": "0"
-                    }
-                  },
-                  {
-                    "name": "actions",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "action",
-                        "type": "instance",
-                        "component": "Link",
-                        "values": {
-                          "state": "default",
-                          "colorScheme": "default",
-                          "size": "medium",
-                          "breakpoint": "1024"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "when": {
-          "tone": "success",
-          "breakpoint": "1024"
+          "tone": "success"
         },
         "tree": [
           {
@@ -396,8 +329,7 @@
                         "values": {
                           "state": "default",
                           "colorScheme": "default",
-                          "size": "medium",
-                          "breakpoint": "1024"
+                          "size": "medium"
                         }
                       }
                     ]
@@ -410,73 +342,7 @@
       },
       {
         "when": {
-          "tone": "success",
-          "breakpoint": "0"
-        },
-        "tree": [
-          {
-            "name": "icon",
-            "type": "instance",
-            "component": "icon/check-circle"
-          },
-          {
-            "name": "content",
-            "type": "frame",
-            "children": [
-              {
-                "name": "content",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "title",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  }
-                ]
-              },
-              {
-                "name": "footer",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "pagination",
-                    "type": "instance",
-                    "hidden": true,
-                    "component": "Pagination",
-                    "values": {
-                      "breakpoint": "0"
-                    }
-                  },
-                  {
-                    "name": "actions",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "action",
-                        "type": "instance",
-                        "component": "Link",
-                        "values": {
-                          "state": "default",
-                          "colorScheme": "default",
-                          "size": "medium",
-                          "breakpoint": "0"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "when": {
-          "tone": "warning",
-          "breakpoint": "1024"
+          "tone": "warning"
         },
         "tree": [
           {
@@ -526,8 +392,7 @@
                         "values": {
                           "state": "default",
                           "colorScheme": "default",
-                          "size": "medium",
-                          "breakpoint": "1024"
+                          "size": "medium"
                         }
                       }
                     ]
@@ -540,73 +405,7 @@
       },
       {
         "when": {
-          "tone": "warning",
-          "breakpoint": "0"
-        },
-        "tree": [
-          {
-            "name": "icon",
-            "type": "instance",
-            "component": "icon/warning"
-          },
-          {
-            "name": "content",
-            "type": "frame",
-            "children": [
-              {
-                "name": "content",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "title",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  }
-                ]
-              },
-              {
-                "name": "footer",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "pagination",
-                    "type": "instance",
-                    "hidden": true,
-                    "component": "Pagination",
-                    "values": {
-                      "breakpoint": "0"
-                    }
-                  },
-                  {
-                    "name": "actions",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "action",
-                        "type": "instance",
-                        "component": "Link",
-                        "values": {
-                          "state": "default",
-                          "colorScheme": "default",
-                          "size": "medium",
-                          "breakpoint": "0"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "when": {
-          "tone": "error",
-          "breakpoint": "1024"
+          "tone": "error"
         },
         "tree": [
           {
@@ -656,8 +455,7 @@
                         "values": {
                           "state": "default",
                           "colorScheme": "default",
-                          "size": "medium",
-                          "breakpoint": "1024"
+                          "size": "medium"
                         }
                       }
                     ]
@@ -670,73 +468,7 @@
       },
       {
         "when": {
-          "tone": "error",
-          "breakpoint": "0"
-        },
-        "tree": [
-          {
-            "name": "icon",
-            "type": "instance",
-            "component": "icon/error"
-          },
-          {
-            "name": "content",
-            "type": "frame",
-            "children": [
-              {
-                "name": "content",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "title",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  }
-                ]
-              },
-              {
-                "name": "footer",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "pagination",
-                    "type": "instance",
-                    "hidden": true,
-                    "component": "Pagination",
-                    "values": {
-                      "breakpoint": "0"
-                    }
-                  },
-                  {
-                    "name": "actions",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "action",
-                        "type": "instance",
-                        "component": "Link",
-                        "values": {
-                          "state": "default",
-                          "colorScheme": "default",
-                          "size": "medium",
-                          "breakpoint": "0"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "when": {
-          "tone": "neutral",
-          "breakpoint": "1024"
+          "tone": "neutral"
         },
         "tree": [
           {
@@ -786,73 +518,7 @@
                         "values": {
                           "state": "default",
                           "colorScheme": "default",
-                          "size": "medium",
-                          "breakpoint": "1024"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "when": {
-          "tone": "neutral",
-          "breakpoint": "0"
-        },
-        "tree": [
-          {
-            "name": "icon",
-            "type": "instance",
-            "component": "icon/info"
-          },
-          {
-            "name": "content",
-            "type": "frame",
-            "children": [
-              {
-                "name": "content",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "title",
-                    "type": "text"
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  }
-                ]
-              },
-              {
-                "name": "footer",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "pagination",
-                    "type": "instance",
-                    "hidden": true,
-                    "component": "Pagination",
-                    "values": {
-                      "breakpoint": "0"
-                    }
-                  },
-                  {
-                    "name": "actions",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "action",
-                        "type": "instance",
-                        "component": "Link",
-                        "values": {
-                          "state": "default",
-                          "colorScheme": "default",
-                          "size": "medium",
-                          "breakpoint": "0"
+                          "size": "medium"
                         }
                       }
                     ]
@@ -921,11 +587,11 @@
         "layout": {
           "sizingH": "fixed",
           "width": {
-            "token": "icon/size/small"
+            "token": "icon/size/medium"
           },
           "sizingV": "fixed",
           "height": {
-            "token": "icon/size/small"
+            "token": "icon/size/medium"
           }
         }
       },
@@ -967,7 +633,7 @@
         "textColor": {
           "token": "color/azure/700"
         },
-        "textStyle": "body/1/regular",
+        "textStyle": "body/2/regular",
         "layout": {
           "sizingH": "fill",
           "textAlignVertical": "center"
@@ -1246,7 +912,7 @@
       "collection": "Primitive",
       "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
     },
-    "icon/size/small": {
+    "icon/size/medium": {
       "library": "Fondations Canopée",
       "collection": "Size",
       "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
@@ -1268,9 +934,9 @@
     }
   },
   "textStyles": {
-    "body/1/regular": {
+    "body/2/regular": {
       "library": null,
-      "key": "4f1ce1e577bd77712c8f60a2fd9d0510e72fcbe2"
+      "key": "432b58a5d1fb9849fccebcd3a81e25ac571b6947"
     },
     "title/1/semibold": {
       "library": null,
@@ -1317,8 +983,8 @@
     {
       "level": "info",
       "rule": "token-unpublished",
-      "where": "tokens.icon/size/small",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small."
+      "where": "tokens.icon/size/medium",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium."
     },
     {
       "level": "info",
@@ -1335,8 +1001,20 @@
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "textStyles.body/1/regular",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : body/1/regular."
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "textStyles.body/2/regular",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/regular."
     },
     {
       "level": "info",
@@ -1357,5 +1035,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : color/green/700."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

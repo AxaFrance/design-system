@@ -50,8 +50,8 @@ const post = (message: PluginToUiMessage): void =>
   figma.ui.postMessage(message);
 
 // >>> START EXTRACTION
-const VERSION = "0.8.1";
-const FORMAT = "0.8";
+const VERSION = "0.9.0";
+const FORMAT = "0.9";
 // The library written in the JSON. The Figma file name does not fit: in a Figma
 // branch, it is the name of the branch. To review for the B2B components.
 const LIBRARY = "B2C";
@@ -100,6 +100,7 @@ const ORDER: string[][] = [
     "tone",
     "colorScheme",
     "size",
+    "iconOnly",
     "type",
     "breakpoint",
     "orientation",
@@ -154,13 +155,13 @@ const TRUE_FALSE_VARIANTS: Record<string, string[]> = {
   even: ["true", "false"],
   fullWidth: ["true", "false"],
   bordered: ["true", "false"],
+  iconOnly: ["true", "false"],
 };
 // Names not to use, with what to write instead.
 const SYNONYMS: Record<string, string> = {
   variant: "hierarchy, tone ou type, selon son rôle",
   mode: "tone",
   invalid: "tone",
-  theme: "_theme",
   direction: "orientation, ou fullWidth pour des éléments étirés",
 };
 // Order of the axes for grouping overrides: structural first, state last.
@@ -170,6 +171,7 @@ const PRIORITY = [
   "tone",
   "colorScheme",
   "size",
+  "iconOnly",
   "breakpoint",
   "orientation",
   "placement",
@@ -2002,6 +2004,11 @@ interface ExtractOptions {
     textStyles: Index;
     values?: FigmaValues;
   }) => Promise<{ version: string | null; issues: Issue[] }>;
+  // the last stable version of Canopée published: the network is never called in the extraction
+  computeCodeVersion?: () => Promise<{
+    version: string | null;
+    issues: Issue[];
+  }>;
 }
 async function extract(
   target: Layer,
@@ -2220,12 +2227,13 @@ async function extractDetail(
   }
 
   // meta
-  // version and tokensVersion are null here: the plugin fills them after the extraction,
+  // version, tokensVersion and codeVersion are null here: the plugin fills them after the extraction,
   // the bridge script leaves them as null.
   const meta: Meta = {
     name: withoutCopyPrefix(target.name),
     version: null,
     tokensVersion: null,
+    codeVersion: null,
     type: "atom",
   };
   // an icon exposed in the panel is not listed: a small component without text and without
@@ -2509,6 +2517,13 @@ async function extractDetail(
     }
   }
 
+  // The code version comes from outside too: options.computeCodeVersion() returns { version, issues }.
+  if (options.computeCodeVersion) {
+    const computation = await options.computeCodeVersion();
+    meta.codeVersion = computation.version;
+    for (const i of computation.issues) issues.push(i);
+  }
+
   for (const e of ctx.errors)
     issues.push({
       level: "error",
@@ -2727,6 +2742,7 @@ function readableLocation(where: unknown): string {
   m = /^textStyles\.(.+)$/.exec(w);
   if (m) return "Style de texte " + m[1];
   if (w === "meta.tokensVersion") return "Version des design tokens";
+  if (w === "meta.codeVersion") return "Version du code";
   if (w.indexOf("styles.") === 0) {
     const rest = w.slice("styles.".length);
     const i = rest.indexOf(".");
@@ -3842,6 +3858,7 @@ function sheetForVersion(
   if (c.meta) {
     delete c.meta.version;
     delete c.meta.tokensVersion;
+    delete c.meta.codeVersion;
     delete c.meta.library;
     delete c.meta.figmaKey;
   }
@@ -4430,6 +4447,42 @@ async function computeTokensVersion(
         "Aucune version publiée de Canopée ne contient tous les tokens du composant.",
     });
   return { version: null, issues };
+}
+
+// The code version: the highest stable tag (x.y.z, no rc or next) of the repo, read from the
+// tags already cached by the reader. null with a warning when GitHub fails or when no tag fits.
+async function computeCodeVersion(
+  reader: GitHubReader,
+): Promise<{ version: string | null; issues: Issue[] }> {
+  const failure = (
+    rule: string,
+    message: string,
+  ): { version: null; issues: Issue[] } => ({
+    version: null,
+    issues: [{ level: "warning", rule, where: "meta.codeVersion", message }],
+  });
+  try {
+    const versions = (await reader.versions())
+      .filter((n) => VERSION_PATTERN.test(n))
+      .sort(compareVersions);
+    if (!versions.length)
+      return failure(
+        "code-version",
+        "Aucune version publiée de Canopée : la version du code n'a pas pu être calculée.",
+      );
+    return { version: versions[versions.length - 1], issues: [] };
+  } catch (e) {
+    const status = isRecord(e) ? e.status : undefined;
+    if (status === 403 || status === 429)
+      return failure(
+        "code-version-github-limit",
+        "GitHub limite les appels depuis ce poste : la version du code n'a pas pu être calculée. Réessayer plus tard.",
+      );
+    return failure(
+      "code-version-unreachable",
+      "GitHub ne répond pas : la version du code n'a pas pu être calculée.",
+    );
+  }
 }
 
 // GitHub reader, read only, on the public repo. The list of tags and the files already
@@ -5242,6 +5295,7 @@ const handlers: Handlers = {
         textStyles: Index;
         values?: FigmaValues;
       }) => computeTokensVersion(inputs, githubReader),
+      computeCodeVersion: () => computeCodeVersion(githubReader),
     });
     // the version: the shared base says where we start from, and the comparison says by how much we go up
     const baseRead = readStored(c.node, BASE_KEY, isSheetLike);
@@ -5255,6 +5309,7 @@ const handlers: Handlers = {
       try {
         const sub = await extractDetail(s.node, {
           computeTokensVersion: async () => ({ version: null, issues: [] }),
+          computeCodeVersion: async () => ({ version: null, issues: [] }),
         });
         subs.push({
           name: s.name,
@@ -5610,6 +5665,7 @@ const testHooks = {
   analyzeVersion,
   chooseVersion,
   computeTokensVersion,
+  computeCodeVersion,
   publishedPaths,
   createPublishedValues,
   normalizeValue,

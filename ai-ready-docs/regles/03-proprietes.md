@@ -23,6 +23,7 @@ Dans la colonne Valeurs, une liste de valeurs séparées par des virgules est un
 | tone | Variante | neutral, information, success, warning, error | Ce que le composant veut dire. information pour une information, success pour une réussite, warning pour un risque ou un point d'attention, error pour un échec ou un blocage, et neutral quand il ne signale rien. Un composant qui n'a pas tous les tons le dit dans sa fiche. Exemple : une alerte en succès, un champ en erreur. Jamais mode, réservé aux modes de variables, ni invalid, qui ne couvre que l'erreur. | Oui, sous un autre nom |
 | colorScheme | Variante | Propres au composant. Exemple : default, business, inverse, blue | Le jeu de couleurs du composant, quand la couleur est une question d'habillage et pas de sens. Exemple : inverse pour un bouton sur fond foncé, blue pour une ligne de tableau. | Oui, sous un autre nom |
 | size | Variante | x-small, small, medium, large, x-large, xx-large | La taille du composant. Les mêmes mots pour tous, repris des mots-clés du CSS, et chaque composant n'utilise que les valeurs dont il a besoin. Un mot ne donne pas une taille universelle : le small d'un composant n'a pas forcément la taille du small d'un autre, et chaque fiche donne ses pixels. | Oui |
+| iconOnly | Variante | true, false | Le composant n'affiche que son icon, sans libellé visible. Une variante et non un booléen, car le libellé disparaît et la forme change. Exemple : un Button réduit à une croix pour fermer une fenêtre. | Non, pas encore. Le code suivra quand `Button` et `ClickIcon` seront fusionnés. |
 | type | Variante | Propres au composant, reprises du code | Les différentes typologies d'un même composant : même rôle, structure différente. Exemples : rectangle, circle ou action pour Skeleton, et picture, profile ou logo pour Avatar. | Oui, parfois sous un autre nom |
 | breakpoint | Variante | Les seuils du code, en pixels | La largeur d'écran à partir de laquelle la variante s'applique, sans unité. Le B2C et le B2B gardent chacun leurs seuils, ceux de leur CSS. Exemple : 0 et 1024, quand le CSS bascule au-delà de 1023 px. | Non, Figma seulement. Le code utilise les media queries. |
 | orientation | Variante | horizontal, vertical | Le sens dans lequel le contenu se dispose. | Oui, parfois sous un autre nom |
@@ -56,7 +57,6 @@ Une propriété texte a pour valeur par défaut son propre nom, avec une majuscu
 | variant | hierarchy, tone ou type, selon son rôle |
 | mode | tone |
 | invalid | tone |
-| theme | _theme |
 | direction | orientation, ou fullWidth pour des éléments étirés |
 
 ## Appliquer les propriétés
@@ -66,7 +66,7 @@ Une propriété texte a pour valeur par défaut son propre nom, avec une majuscu
 - Si le rendu change, c'est une variante. Si un élément apparaît ou disparaît, c'est un booléen. Seule exception, quand une variante type ou actions choisit l'élément affiché, sa valeur none le retire. Exemple : type=none dans ClickItem et ContentItem, actions=none dans ContentItem.
 - Un élément que le designer peut à la fois masquer et remplacer a deux propriétés, un booléen pour l'afficher et une propriété de contenu pour le remplir. Exemple : showIcon et icon.
 - showLabel=false n'est permis que quand un autre texte visible nomme déjà l'élément, comme le titre d'une FormCard ou l'en-tête d'une colonne de tableau. Dans le code, l'élément se relie à ce texte avec `aria-labelledby`. Seule exception, la Checkbox d'un en-tête de tableau, qui sélectionne toutes les lignes, prend son nom d'un `aria-label`, « Tout sélectionner ».
-- Un composant qui contient un titre expose son niveau sous le nom titleLevel, seulement quand le niveau change le rendu dans Figma. Exemple : titleLevel de Stepper. Sinon, sa fiche fixe le niveau, comme pour la Modal, ou laisse le code le choisir selon la structure de la page, comme pour l'Alert.
+- Un composant qui contient un titre expose son niveau sous le nom titleLevel, seulement quand le niveau change le rendu dans Figma. Exemple : titleLevel de Stepper. Sinon, sa fiche fixe le niveau, comme pour le Dialog, ou laisse le code le choisir selon la structure de la page, comme pour l'Alert.
 - Les niveaux d'importance passent par hierarchy, pas par des composants séparés. Exemple : un seul Button, pas un Button Primary et un Button Secondary.
 - Tout composant qui peut charger a la propriété loading, même quand son code obtient aujourd'hui ce cas autrement. Le code adopte ensuite la même propriété, pour que tous les composants se règlent de la même façon. Exemple : un champ dont le code affiche un Spinner à la place de son icon.
 - Pour un nombre, comme un pourcentage, la variante propose quelques valeurs et garde le nom du code. Exemple : value sur une ProgressBar, avec 0, 5, 10 et ainsi de suite jusqu'à 100.
@@ -76,7 +76,7 @@ Une propriété texte a pour valeur par défaut son propre nom, avec une majuscu
 ### Les éléments d'un composant
 
 - Quand un composant en contient un autre, les propriétés du composant contenu sont exposées dans le panneau de celui qui le contient. Elles gardent leur nom et ne sont pas recréées. Exemple : un champ contient un libellé, le texte du libellé se règle depuis le panneau du champ.
-- Depuis le panneau du parent, le designer règle les contenus d'une instance exposée (textes, icônes, booléens d'affichage) et les choix que sa fiche autorise. Il ne règle pas ce que le parent règle déjà, comme l'état, le ton, le breakpoint, la taille ou le thème de l'instance.
+- Depuis le panneau du parent, le designer règle les contenus d'une instance exposée (textes, icônes, booléens d'affichage) et les choix que sa fiche autorise. Il ne règle pas ce que le parent règle déjà, comme l'état, le ton, le breakpoint ou la taille de l'instance.
 - Une propriété qui ne règle qu'un élément porte le nom de cet élément en préfixe. Exemple : iconPlacement pour placer l'icon d'un titre.
 - Une liste d'éléments répétés devient un slot nommé items, quel que soit le nom du code, même quand Figma l'affiche aujourd'hui avec des booléens numérotés. Exemple : items pour les _Tab de Tabs, comme dans le code, et items pour les colonnes de Table, que le code passe par `children`.
 - Quand le code ne reçoit qu'un nombre et construit lui-même les éléments, ce nombre devient une variante, avec le nom du code. Exemple : stepsCount pour les barres de LevelSelector. Quand Figma ne sait pas calculer les éléments affichés, ils passent quand même par un slot. Exemple : items de Pagination, que le code calcule à partir de `numberPages` et `currentPage`.
@@ -84,9 +84,9 @@ Une propriété texte a pour valeur par défaut son propre nom, avec une majuscu
 
 ### Les propriétés hors nomenclature
 
-Une propriété qui commence par un tiret bas est hors nomenclature. Soit elle ne sert qu'au prototype et n'aura jamais d'équivalent dans le code, soit elle est provisoire et disparaîtra. Le tiret bas prévient les designers, et permet à un outil qui relie Figma au code de l'ignorer. Exemples : _animation, qui anime le Spinner dans un prototype, et _showCursor, qui affiche ou masque le curseur de saisie d'un champ. Le thème est aussi hors nomenclature, parce que ses couleurs passent par les modes de variables. Quand un composant a une variante par thème, elle s'écrit _theme, avec les valeurs client et prospect.
+Une propriété qui commence par un tiret bas est hors nomenclature. Soit elle ne sert qu'au prototype et n'aura jamais d'équivalent dans le code, soit elle est provisoire et disparaîtra. Le tiret bas prévient les designers, et permet à un outil qui relie Figma au code de l'ignorer. Exemples : _animation, qui anime le Spinner dans un prototype, et _showCursor, qui affiche ou masque le curseur de saisie d'un champ.
 
-Aucune règle ne dit quel composant a une propriété _theme. L'équipe design system le tranche au cas par cas avec les développeurs de Canopée, selon les contraintes du code, et la fiche du composant consigne la décision. Un composant sans _theme sert aux deux thèmes, avec le rendu de sa variante prospect dans Figma. Le designer règle alors le thème des composants qu'il contient, dans son panneau, par leurs propriétés exposées. Exemple : le Button de FileInput.
+Le B2C ne garde qu'un thème, l'ancien thème prospect. Aucun composant n'a donc de propriété _theme. Les templates qui en ont encore une la perdront quand ils seront retravaillés.
 
 Les propriétés marquées Figma seulement dans les tableaux n'ont pas de tiret bas. Elles font partie de la nomenclature, c'est simplement le code qui gère ces cas tout seul.
 

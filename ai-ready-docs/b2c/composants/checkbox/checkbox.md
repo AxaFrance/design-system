@@ -30,7 +30,7 @@ L'option est cochée. Dans un groupe, chaque Checkbox se coche indépendamment d
 
 ### tone=error
 
-Après l'envoi du formulaire, une Checkbox obligatoire n'est pas cochée, ou aucune option d'un groupe obligatoire ne l'est. La Checkbox, ou toutes les Checkbox du groupe, passent en tone=error. Un seul FormHelperText tone=error, sous la Checkbox ou sous le groupe, dit quoi faire. Dès qu'une option est cochée, la Checkbox ou le groupe repasse en tone=neutral.
+Après l'envoi du formulaire, une Checkbox obligatoire n'est pas cochée, ou aucune option d'un groupe obligatoire ne l'est. La Checkbox, ou toutes les Checkbox du groupe, passent en tone=error. Un seul HelperText tone=error, sous la Checkbox ou sous le groupe, dit quoi faire. Dès qu'une option est cochée, la Checkbox ou le groupe repasse en tone=neutral.
 
 ### tone=warning
 
@@ -51,7 +51,7 @@ Sur un écran de moins de 1024 px de large. Le libellé utilise la version mobil
 ## Exemples
 
 - Conditions à accepter avant l'envoi : une Checkbox seule, label « J'accepte les conditions générales », checked=false au départ.
-- Conditions non acceptées, après l'envoi du formulaire : tone=error, avec le FormHelperText tone=error « Acceptez les conditions générales pour continuer. » sous la Checkbox.
+- Conditions non acceptées, après l'envoi du formulaire : tone=error, avec le HelperText tone=error « Acceptez les conditions générales pour continuer. » sous la Checkbox.
 - Garanties à ajouter : un groupe de Checkbox, labels « Bris de glace », « Assistance 0 km », « Véhicule de remplacement ».
 - Garantie indisponible pour ce contrat : disabled=true, label « Véhicule de remplacement », avec un texte qui dit pourquoi.
 - Ligne de tableau dont le titre nomme déjà l'option : showLabel=false, dans une cellule de tableau.
@@ -100,7 +100,7 @@ Référence : [ARIA Authoring Practices Guide, Checkbox Pattern](https://www.w3.
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-checkbox-checkboxtext--checkboxtext) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-form-checkbox-checkboxtext--checkboxtext).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-checkbox-checkboxtext--checkboxtext).
 
 Code source : [dossier CheckboxText sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Form/Checkbox/CheckboxText).
 
@@ -108,11 +108,10 @@ Détail de l'implémentation : [page CheckboxText du plugin Copilot](https://git
 
 Cette fiche sur GitHub : [checkbox.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/checkbox/checkbox.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { CheckboxText } from "@axa-fr/canopee-react/prospect";
-import { CheckboxText } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -135,7 +134,7 @@ Exemple :
 | disabled | Sans équivalent, le code retire `disabled` (`CheckboxCommon.tsx:7`) |
 | state | Sans équivalent, le code n'utilise que `:hover` et `:focus-within` en CSS |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les attributs d'un `<input>`, sauf `type`, `disabled`, `aria-invalid` et `aria-errormessage`. Sans équivalent dans Figma : `name`, `value`, `onChange`, `defaultChecked`, `required`, `message`, `messageType`, `containerProps`.
+breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les attributs d'un `<input>`, sauf `type`, `disabled`, `aria-invalid` et `aria-errormessage`. Sans équivalent dans Figma : `name`, `value`, `onChange`, `defaultChecked`, `required`, `message`, `messageType`, `containerProps`.
 
 ## Noms à ne pas employer
 
@@ -151,10 +150,11 @@ Ces noms désignent Checkbox. Le seul nom à employer est Checkbox.
 - **1.0.0 - 18/11/26.** La Checkbox a une propriété disabled, absente du code, pour qu'une option indisponible reste visible.
 - **1.0.0 - 18/11/26.** tone=error et tone=warning n'existent qu'en checked=false. Une Checkbox ou un groupe en erreur n'a aucune option cochée.
 - **1.0.0 - 18/11/26.** La Checkbox porte son libellé, à droite, comme `CheckboxText` dans le code. showLabel=false masque ce libellé quand un autre texte visible nomme déjà l'option, comme dans FormCard. La case seule n'est plus un composant à part.
-- **1.0.0 - 18/11/26.** Le message d'erreur ne fait pas partie de la Checkbox. Un FormHelperText se pose sous la Checkbox ou sous le groupe, pour qu'un groupe n'ait qu'un seul message.
+- **1.0.0 - 18/11/26.** Le message d'erreur ne fait pas partie de la Checkbox. Un HelperText se pose sous la Checkbox ou sous le groupe, pour qu'un groupe n'ait qu'un seul message.
 - **1.0.0 - 18/11/26.** Une Checkbox de consentement n'est jamais cochée au départ : le RGPD ne reconnaît pas une case précochée comme un consentement (considérant 32).
 - **1.0.0 - 25/11/26.** En checked=true, la case reprend color/blue/700, la couleur de la marque, comme tous les éléments interactifs. Cette décision remplace la couleur choisie le 18/11/26.
-- **1.0.0 - 01/12/26.** La coche est l'icône icon/check-small, en icon/size/small, qui remplit la case de 24 px avec un trait plus fin que icon/check. Cette décision remplace la coche choisie le 18/11/26.
+- **1.0.0 - 01/12/26.** La coche est l'icône icon/check-small, en icon/size/medium, qui remplit la case de 24 px avec un trait plus fin que icon/check. Cette décision remplace la coche choisie le 18/11/26.
+- **1.0.0 - 10/12/26.** L'anneau de focus est arrondi à 10 px, l'arrondi de la case plus 4 px, pour rester parallèle à son contour. Il était à angles droits. Le token border/radius/10 a été créé pour lui.
 
 ## Points ouverts
 
@@ -162,8 +162,7 @@ Ces noms désignent Checkbox. Le seul nom à employer est Checkbox.
 - **Message dans le code.** `CheckboxText` affiche son propre message avec `message` et `messageType` (`CheckboxTextCommon.tsx:44`). Il le relie avec `aria-errormessage`, pas `aria-describedby` (`CheckboxTextCommon.tsx:39`). Il ne pose `aria-invalid` que si `message` est renseigné : avec `variant="error"` seul, l'erreur se voit mais le lecteur d'écran ne l'annonce pas. En attendant : pour une Checkbox seule, passer le message par `message` et `messageType`. Pour un groupe, signaler.
 - **disabled dans le code.** Le code n'a pas de disabled (`CheckboxCommon.tsx:7`). En attendant : signaler.
 - **Hover et focus dans le code.** Le code n'a pas de halo. Son focus reprend le rendu du hover, sans anneau (`CheckboxApollo.css:13`). En attendant : signaler.
-- **Couleurs dans le code.** Au repos, le contour est bleu en prospect (`CheckboxApollo.css:8`). En client, il est gris clair (`CheckboxLF.css:8`) et n'atteint que 2,85:1 sur fond blanc, sous les 3:1 du WCAG. Dans les deux thèmes, en checked=false, le contour passe en bleu foncé au hover et au focus (`CheckboxApollo.css:13`, `CheckboxLF.css:13`), alors que Figma le garde en color/gray/500. Le rouge d'erreur diffère selon le thème (`CheckboxApollo.css:25`, `CheckboxLF.css:25`). Figma fait foi. En attendant : signaler.
-- **Épaisseur et arrondi dans le code.** En client, le contour passe à 3 px au hover, au focus et en checked=true (`CheckboxLF.css:10`), et l'arrondi fait 4 px (`CheckboxLF.css:6`). En attendant : signaler.
+- **Couleurs dans le code.** Au repos, le contour est bleu (`CheckboxApollo.css:8`). En checked=false, le contour passe en bleu foncé au hover et au focus (`CheckboxApollo.css:13`), alors que Figma le garde en color/gray/500. Figma fait foi. En attendant : signaler.
 - **Coche en tone=error et tone=warning dans le code.** Le code masque la coche d'une Checkbox cochée en tone=error ou tone=warning (`CheckboxCommon.css:25`, `CheckboxCommon.css:45`). Elle y paraît donc non cochée. En attendant : passer la Checkbox en tone=neutral dès qu'elle est cochée.
 - **Usage de tone=warning.** Ni Figma ni le code ne disent quand une Checkbox prend tone=warning. En attendant : signaler.
 - **État mixte.** Une Checkbox qui coche tout un groupe, comme « Tout sélectionner », a un troisième état quand une partie seulement du groupe est cochée (ARIA Authoring Practices Guide). La nomenclature prévoit la valeur mixed pour checked, mais ni Figma ni le code ne l'ont. En attendant : signaler.

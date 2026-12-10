@@ -60,8 +60,8 @@ Sur un écran de moins de 1024 px de large. La zone n'affiche que le Button « I
 
 - Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
 - Une zone de dépôt, avec les textes « Glisser et déposer un fichier » et « ou », puis un Button « Importer fichier », sans action propre : toute la zone réagit au clic.
-- Une aide, facultative : un FormHelperText neutre et sans icône, sous la zone.
-- Un message, obligatoire en tone=error : un second FormHelperText d'erreur, sous l'aide.
+- Une aide, facultative : un HelperText neutre et sans icône, sous la zone.
+- Un message, obligatoire en tone=error : un second HelperText d'erreur, sous l'aide.
 
 ## Rédaction
 
@@ -95,7 +95,7 @@ Un élément `<input type="file">`, transparent, qui couvre toute la zone de dé
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-fileupload-inputfile--inputfile) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-form-fileupload-inputfile--inputfile).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-fileupload-inputfile--inputfile).
 
 Code source : [dossier InputFile sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Form/FileUpload/InputFile).
 
@@ -103,11 +103,10 @@ Détail de l'implémentation : [page FileUpload du plugin Copilot](https://githu
 
 Cette fiche sur GitHub : [fileinput.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/fileinput/fileinput.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { InputFile } from "@axa-fr/canopee-react/prospect";
-import { InputFile } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -137,7 +136,7 @@ Exemple :
 | disabled | `disabled`, sans rendu prévu dans le code, voir les points ouverts |
 | state | Sans équivalent, le code utilise `:hover` et `:focus` |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. breakpoint n'a pas d'équivalent dans le code : une media query affiche les textes de la zone à partir de 1024 px. Le composant accepte les attributs d'un `<input>`, comme `accept`, `multiple`, `name` ou `onChange`, sauf `type`. `messageType` vaut `error` par défaut (`InputFileCommon.tsx:113`). Sans équivalent dans Figma : `onMoreButtonClick`, `onSideButtonClick`, `labelProps`, `containerProps`, et `children`, que FileUpload utilise pour afficher la liste des fichiers.
+breakpoint n'a pas d'équivalent dans le code : une media query affiche les textes de la zone à partir de 1024 px. Le composant accepte les attributs d'un `<input>`, comme `accept`, `multiple`, `name` ou `onChange`, sauf `type`. `messageType` vaut `error` par défaut (`InputFileCommon.tsx:113`). Sans équivalent dans Figma : `onMoreButtonClick`, `onSideButtonClick`, `labelProps`, `containerProps`, et `children`, que FileUpload utilise pour afficher la liste des fichiers.
 
 ## Noms à ne pas employer
 
@@ -158,10 +157,11 @@ Ces noms désignent FileInput. Le seul nom à employer est FileInput.
 - **1.0.0 - 25/11/26.** Les textes de la zone de dépôt passent en color/blue/700, comme le Button. Cette décision remplace celle du 23/11/26.
 - **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
 - **1.0.0 - 02/12/26.** Dans Figma, le calque de la zone de dépôt s'appelle input, et non plus dropzone, comme la zone de saisie des autres champs. Ses deux textes gardent les noms dropzone-label et or-label, tirés des clés `dropzone` et `or` de `dropzoneLabels` dans le code.
+- **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. Le Button de FileInput n'a plus de _theme, et le designer n'a plus de thème à régler dans le panneau de FileInput. Pour le Button, cette décision remplace celle du 24/11/26.
 
 ## Points ouverts
 
-- **Couleurs et épaisseurs dans le code.** Le code trace la bordure avec une outline en pointillés bleu foncé (`InputFileCommon.css:34`, `InputFileApollo.css:5`, `InputFileLF.css:5`). La bordure passe à 2 px au hover et au focus, sans changer de couleur (`InputFileCommon.css:56`). Dans le thème prospect, le Button prend un fond bleu foncé et un texte blanc au hover et au focus (`InputFileApollo.css:10`). En erreur, le rouge diffère entre les thèmes (`InputFileApollo.css:23`, `InputFileLF.css:22`). En attendant : signaler.
+- **Couleurs et épaisseurs dans le code.** Le code trace la bordure avec une outline en pointillés bleu foncé (`InputFileCommon.css:34`, `InputFileApollo.css:5`). La bordure passe à 2 px au hover et au focus, sans changer de couleur (`InputFileCommon.css:56`). Le Button prend un fond bleu foncé et un texte blanc au hover et au focus (`InputFileApollo.css:10`). En attendant : signaler.
 - **Focus dans le code.** Le code entoure le Button d'une outline au focus (`InputFileCommon.css:61`), alors que Figma met le focus sur la bordure de la zone. En attendant : signaler.
 - **Désactivé dans le code.** Le code accepte `disabled`, mais n'a aucun rendu désactivé pour la zone de dépôt. En attendant : signaler.
 - **Lien des messages dans le code.** Le code relie le message d'erreur avec `aria-errormessage` (`InputFileCommon.tsx:170`), au lieu de `aria-describedby`. En attendant : signaler.

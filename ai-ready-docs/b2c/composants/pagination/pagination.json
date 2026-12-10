@@ -1,11 +1,12 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Pagination",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "composed",
-    "extends": "IconButton",
+    "extends": "Button",
     "figmaKey": "9a12f970154602267e0d6822b7b650b645f4d517",
     "library": "B2C",
     "breakpoints": [
@@ -35,25 +36,41 @@
     },
     "exposed": [
       {
-        "from": "IconButton",
+        "from": "Button",
         "props": [
+          "leftIcon",
+          "showRightIcon",
+          "rightIcon",
+          "showLeftIcon",
+          "label",
           "icon",
           "state",
           "disabled",
           "loading",
           "hierarchy",
-          "colorScheme"
+          "colorScheme",
+          "size",
+          "iconOnly",
+          "breakpoint"
         ]
       },
       {
-        "from": "IconButton",
+        "from": "Button",
         "props": [
+          "rightIcon",
           "icon",
+          "showLeftIcon",
+          "showRightIcon",
+          "label",
+          "leftIcon",
           "state",
           "disabled",
           "loading",
           "hierarchy",
-          "colorScheme"
+          "colorScheme",
+          "size",
+          "iconOnly",
+          "breakpoint"
         ]
       }
     ]
@@ -109,13 +126,16 @@
           {
             "name": "prev-button",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "true",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -230,13 +250,16 @@
           {
             "name": "next-button",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -254,13 +277,16 @@
           {
             "name": "prev-button",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "true",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -375,13 +401,16 @@
           {
             "name": "next-button",
             "type": "instance",
-            "component": "IconButton",
+            "component": "Button",
             "values": {
               "state": "default",
               "disabled": "false",
               "loading": "false",
               "hierarchy": "secondary",
-              "colorScheme": "default"
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
             },
             "properties": {
               "icon": {
@@ -393,7 +422,7 @@
       }
     ],
     "uses": [
-      "IconButton",
+      "Button",
       "_PaginationItem"
     ]
   },
@@ -741,9 +770,9 @@
     }
   },
   "components": {
-    "IconButton": {
+    "Button": {
       "library": "B2C",
-      "key": "921b5fa9be9ebca368ea2a027222ebc806a6dad6"
+      "key": "cbe527a60bc95af0ec43a05d55103c699fa75f2d"
     },
     "_PaginationItem": {
       "library": "B2C",
@@ -769,7 +798,7 @@
       "level": "info",
       "rule": "token-unpublished",
       "where": "structure.uses",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small, dans un composant inclus."
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium, dans un composant inclus."
     },
     {
       "level": "info",
@@ -784,5 +813,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

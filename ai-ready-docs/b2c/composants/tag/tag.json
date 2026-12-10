@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Tag",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "01d45958c08d2ff9337d8942a096d2665832f4e2",
     "library": "B2C",
@@ -476,5 +477,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : color/green/700."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

@@ -54,8 +54,8 @@ L'élément HTML et le rôle ARIA de l'ensemble, l'ordre de lecture et de tabula
 
 ## Code
 Si le template existe dans le code :
-Liens : la page Storybook du template, une par thème, son dossier sur GitHub, sa page dans le plugin Copilot, et cette fiche sur GitHub, qui est le lien de documentation renseigné dans Figma.
-Import : l'import par thème.
+Liens : la page Storybook du template, son dossier sur GitHub, sa page dans le plugin Copilot, et cette fiche sur GitHub, qui est le lien de documentation renseigné dans Figma.
+Import : l'import du template.
 Exemple : un exemple correct, le plus court possible.
 Écarts : les noms qui diffèrent entre Figma et le code, et ce qui n'existe que d'un côté.
 
@@ -64,7 +64,7 @@ Exemple : un exemple correct, le plus court possible.
 
 Si le template n'existe pas dans le code :
 Composants : les composants du code à assembler, par leur nom dans la nomenclature.
-Import : l'import de ces composants, par thème.
+Import : l'import de ces composants.
 Exemple : un exemple d'assemblage correct, le plus court possible.
 
 ## Noms à ne pas employer
@@ -97,7 +97,7 @@ Cette fiche fait foi. Si elle ne répond pas à une question, écrit « Non docu
 
 ## Ce que le Markdown ne contient pas
 
-Comme pour un composant, le Markdown ne recopie pas ce que Figma sait déjà : les propriétés et leurs valeurs, les tailles, les couleurs, les tokens et les thèmes. Le JSON généré depuis Figma s'en charge.
+Comme pour un composant, le Markdown ne recopie pas ce que Figma sait déjà : les propriétés et leurs valeurs, les tailles, les couleurs et les tokens. Le JSON généré depuis Figma s'en charge.
 
 ## Avant de terminer une fiche
 

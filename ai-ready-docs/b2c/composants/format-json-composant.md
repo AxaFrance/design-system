@@ -2,7 +2,7 @@
 
 Le JSON est la partie de la fiche qui décrit le composant tel qu'il existe dans Figma : ses propriétés, ses variantes, sa structure et ses styles. Il est généré depuis Figma par le plugin « Canopée, composants », jamais écrit à la main. L'usage, le fonctionnel et le code sont dans le Markdown, qui suit la trame commune à toutes les fiches. Les deux fichiers restent séparés.
 
-Version du format : 0.8.
+Version du format : 0.9.
 
 ## Les principes
 
@@ -20,7 +20,7 @@ Version du format : 0.8.
 
 ```json
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": { },
   "api": { },
   "variants": [ ],
@@ -31,7 +31,7 @@ Version du format : 0.8.
   "components": { },
   "modeCollections": { },
   "issues": [ ],
-  "_tool": "canopee-export-components 0.8.0"
+  "_tool": "canopee-export-components 0.9.0"
 }
 ```
 
@@ -46,6 +46,7 @@ L'identité du composant.
   "name": "Button",
   "version": "1.0.0",
   "tokensVersion": "2.0.0",
+  "codeVersion": "3.0.0",
   "type": "atom",
   "figmaKey": "…",
   "library": "B2C",
@@ -53,8 +54,10 @@ L'identité du composant.
 }
 ```
 
-- `version` est la version du composant, propre à lui. Le plugin la calcule à chaque export, en comparant le composant et ses sous-composants sans Markdown au dernier export. Un tel sous-composant exporté seul reçoit aussi une version dans son JSON, mais cette version ne compte pas : seule celle de son composant fait foi. Un composant imbriqué qui a sa propre fiche, comme le Button d'une Modal, garde sa propre version. Une modification à l'intérieur du Button ne change pas la version de la Modal : seul compte ce que la Modal règle sur l'instance du Button, comme sa variante ou son texte.
+- `version` est la version du composant, propre à lui. Le plugin la calcule à chaque export, en comparant le composant et ses sous-composants sans Markdown au dernier export. Un tel sous-composant exporté seul reçoit aussi une version dans son JSON, mais cette version ne compte pas : seule celle de son composant fait foi. Un composant imbriqué qui a sa propre fiche, comme le Button d'un Dialog, garde sa propre version. Une modification à l'intérieur du Button ne change pas la version du Dialog : seul compte ce que le Dialog règle sur l'instance du Button, comme sa variante ou son texte.
 - `tokensVersion` est la première version publiée de Canopée dont le fichier de design tokens contient tous les tokens et styles de texte du composant, avec les mêmes valeurs que dans Figma. Elle vaut `null` quand aucune version ne convient ou que le plugin n'a pas pu la calculer, et un défaut dit pourquoi.
+- `codeVersion` est la version de Canopée en production au moment de l'export : la plus récente version publiée, hors version de test. Dans le code, tous les composants portent la version globale de Canopée, donc tous les JSON d'un même export ont la même `codeVersion`. Elle ne dit pas si le code suit déjà la version design du composant : c'est le rôle du tableau des écarts de la fiche. Elle vaut `null` quand le plugin n'a pas pu la lire, et un défaut dit pourquoi.
+- `tokensVersion` et `codeVersion` ne comptent pas dans le calcul de `version`. Elles changent quand Canopée publie une nouvelle version : les JSON sont donc réexportés après chaque version publiée.
 - `templateLevel` vaut `block`, `section` ou `page` pour un template, selon sa page dans la librairie Figma. Un composant n'a pas ce champ.
 - `type` vaut `atom`, ou `composed` quand le composant expose une autre instance dans le panneau de Figma. `extends` nomme alors la première instance exposée qui porte un texte ou dépasse 48 px, comme un Button, et sinon la première instance exposée. Pour un template, il vaut `template`, et `extends` reste écrit si le template est bâti sur un autre composant.
 - `figmaKey` est la clé du composant dans la librairie. Elle permet de retrouver le vrai composant.
@@ -75,7 +78,7 @@ Les propriétés, dans l'ordre de la nomenclature.
 ```
 
 - `enum` pour une variante, `boolean` pour un booléen. Les textes, les swaps et les slots sont décrits dans `structure.slots`.
-- `exposed` liste les instances exposées dans le panneau de Figma, dans toutes les variantes, une seule fois chacune, dans l'ordre des calques de la variante par défaut, puis des autres, avec les propriétés que le designer règle depuis le composant. Exemple : le FormLabel et les deux FormHelperText d'un TextInput. Une icône exposée n'y figure pas. Un petit composant qui a ses propres propriétés, comme un IconButton, y figure.
+- `exposed` liste les instances exposées dans le panneau de Figma, dans toutes les variantes, une seule fois chacune, dans l'ordre des calques de la variante par défaut, puis des autres, avec les propriétés que le designer règle depuis le composant. Exemple : le FormLabel et les deux HelperText d'un TextInput. Une icône exposée n'y figure pas. Un petit composant qui a ses propres propriétés, comme un Button, y figure.
 - `controls` dit quel calque la propriété règle, et comment : `visible` règle l'affichage du calque, `text` son texte, `component` le composant placé dans une instance.
 - Les booléens ne figurent pas dans `variants`, qui ne liste que les combinaisons de variantes.
 - La propriété breakpoint ne figure pas dans `props`. Dans le code, c'est la largeur de l'écran qui choisit le rendu, sans prop à régler. Ses valeurs se lisent dans `meta.breakpoints`.
@@ -160,9 +163,9 @@ Les styles en cascade : ceux de la variante par défaut, puis ce qui change selo
 - `layout.clip` dit si la racine coupe ce qui dépasse. Il est toujours écrit sur la racine.
 - Un calque posé en absolu porte ses `constraints`, par exemple `{ "horizontal": "stretch", "vertical": "stretch" }`, à côté de `absolute`, `x` et `y`.
 - Un calque de texte porte son `layout` quand il s'écarte des valeurs par défaut de Figma : `sizingH` et `sizingV` (`fixed`, `hug` ou `fill`, `hug` par défaut), et `textAlignVertical` (`top` par défaut). Un texte sans `layout` est en `hug` et aligné en haut.
-- La couleur d'une icône se note sur son vecteur : `left-icon/vector` désigne le premier vecteur de l'instance placée dans le calque `left-icon`, là où Figma pose la couleur. Seule une icône, ou un autre élément sans JSON, porte une clé en `/vector`. Le nom de ces éléments commence par `icon/`, `pictogram/`, `logo/`, `flag/` ou `native/`. Le JSON d'une Modal ne note donc pas la couleur des icônes de son Button : c'est le JSON du Button qui la donne.
+- La couleur d'une icône se note sur son vecteur : `left-icon/vector` désigne le premier vecteur de l'instance placée dans le calque `left-icon`, là où Figma pose la couleur. Seule une icône, ou un autre élément sans JSON, porte une clé en `/vector`. Le nom de ces éléments commence par `icon/`, `pictogram/`, `logo/`, `flag/` ou `native/`. Le JSON d'un Dialog ne note donc pas la couleur des icônes de son Button : c'est le JSON du Button qui la donne.
 - Le calque d'une instance imbriquée porte tous les styles que Figma lit sur l'instance. Le composant n'en règle que trois : la taille dans la mise en page (`sizingH`, `sizingV`), la position en absolu et l'opacité. Les autres, comme le fond ou les marges, recopient ceux du composant imbriqué.
-- Les modes de variables fixés sur le composant, comme le thème, se notent aussi ici. La clé de leur collection se lit dans l'index `modeCollections`.
+- Les modes de variables fixés sur le composant, comme le mode mobile de la typographie, se notent aussi ici. La clé de leur collection se lit dans l'index `modeCollections`.
 - Pour un composant qui a des breakpoints, le style par défaut est celui du plus petit, le mobile, même si Figma propose le desktop par défaut. Une surcharge dont le `when` cite un breakpoint plus grand vaut à partir de cette largeur, comme une media query du code.
 
 ## tokens

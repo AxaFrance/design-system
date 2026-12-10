@@ -76,7 +76,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 ## Contenu
 
 - Un title, obligatoire, sauf en type=icon et en type=none, où un seul des trois textes suffit.
-- À gauche, selon type, une photo, une icône dans un _IconCircle, un trait, ou rien.
+- À gauche, selon type, une photo, une icône dans un _LeadingIcon, un trait, ou rien.
 - À droite, aucune action, deux Button ou un Switch. Une seule action : Non documenté.
 
 ## Rédaction
@@ -99,14 +99,14 @@ Un élément `<div>`, dont les textes sont des `<span>`. En size=large, le title
 - L'icône et le trait sont décoratifs.
 - Les deux Button se placent dans un conteneur de rôle group, nommé d'après l'information. Exemple : « Actions sur l'adresse ».
 - Le Switch prend le title pour nom accessible, relié par `aria-labelledby`.
-- Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Sur fond blanc, les textes en color/gray/900 atteignent 19,3:1, et ceux en color/gray/600 atteignent 5,7:1.
+- Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Sur fond blanc, les textes en color/gray/900 atteignent 19,3:1, ceux en color/gray/700 8,5:1, et ceux en color/gray/600 5,7:1.
 - Plusieurs ContentItem l'un sous l'autre, en liste `<ul>` ou non : Non documenté.
 
 ## Code
 
-Storybook de ContentItemMono, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-contentitemmono--content-item-mono) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-contentitemmono--content-item-mono).
+Storybook de ContentItemMono : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-contentitemmono--content-item-mono).
 
-Storybook de ContentItemDuoAction, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/story/components-list-contentitemduoaction--playground) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/story/components-list-contentitemduoaction--playground).
+Storybook de ContentItemDuoAction : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/story/components-list-contentitemduoaction--playground).
 
 Code source : [dossier ContentItemMono](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/ContentItemMono) et [dossier ContentItemDuoAction](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/ContentItemDuoAction) sur GitHub.
 
@@ -114,11 +114,10 @@ Détail de l'implémentation : [page ContentItemMono](https://github.com/AxaFran
 
 Cette fiche sur GitHub : [contentitem.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/contentitem/contentitem.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { ContentItemMono, ContentItemDuoAction } from "@axa-fr/canopee-react/prospect";
-import { ContentItemMono, ContentItemDuoAction } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus. L'icône est un fichier SVG, importé à part.
@@ -146,13 +145,13 @@ Exemple :
 | subtitle | `subtitle`, ou `subtitle1` en `type="icon"` |
 | description | `subtitle2`, en `type="icon"` seulement |
 | La photo de l'Avatar, exposé dans le panneau | `picture`, l'adresse de l'image |
-| L'icône du _IconCircle, en type=icon | `iconProps` |
+| L'icône du _LeadingIcon, en type=icon | `iconProps` |
 | actions=buttons | `state="edit"` et `buttons` |
 | actions=switch | `state="toggle"` et `toggleProps`, les props du `Toggle`, le Switch du code |
 | Le texte alternatif de la photo | `basePictureProps.alt`, vide par défaut |
 | showTitle, showSubtitle, showDescription | Sans équivalent, un texte omis ne s'affiche pas |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. En `type="picture"`, le code exige `title` et `subtitle`. En `type="stick"`, il exige `title`.
+En `type="picture"`, le code exige `title` et `subtitle`. En `type="stick"`, il exige `title`.
 
 ## Noms à ne pas employer
 
@@ -166,22 +165,24 @@ Ces noms désignent ContentItem. Le seul nom à employer est ContentItem.
 - **1.0.0 - 26/11/26.** ContentItem est un composant, et non plus un template, car le DataAgent le contient et un composant ne contient pas de template.
 - **1.0.0 - 26/11/26.** ContentItemDuo reste un composant à part, car une paire de libellé et de valeur n'a pas les mêmes propriétés.
 - **1.0.0 - 26/11/26.** Les actions passent par une variante actions, et non par un slot. La variante empêche d'afficher à la fois des Button et un Switch.
-- **1.0.0 - 26/11/26.** En type=icon, l'icône est posée dans un rond de 48 px, comme celle de la Modal en mobile et comme le fond de l'Avatar sans photo. Le rond a la taille de la photo du type picture.
+- **1.0.0 - 26/11/26.** En type=icon, l'icône est posée dans un rond de 48 px, comme celle du Dialog en mobile et comme le fond de l'Avatar sans photo. Le rond a la taille de la photo du type picture.
 - **1.0.0 - 26/11/26.** En type=stick, le trait garde color/blue/700, la couleur de la marque. C'est une exception à la règle qui réserve ce bleu aux éléments interactifs.
 - **1.0.0 - 26/11/26.** Le title est en color/gray/900, car le ContentItem présente un contenu et ne se clique pas.
 - **1.0.0 - 26/11/26.** ContentItem n'a pas de propriété _theme, sous réserve de validation par les développeurs de Canopée. Figma garde le rendu du thème prospect.
 - **1.0.0 - 30/11/26.** En type=icon, l'icône passe en color/gray/900, dans un rond color/azure/050, comme toute icône posée dans un rond de fond. Elle atteint 16,6:1 sur ce fond.
-- **1.0.0 - 01/12/26.** En type=icon, le rond et son icône sont un sous-composant, _IconCircle, partagé par la Modal et ContentItem. Il ne se modifie qu'à un seul endroit. Le designer choisit l'icône dans le panneau du _IconCircle, exposé dans celui du composant.
+- **1.0.0 - 01/12/26.** En type=icon, le rond et son icône sont un sous-composant, _LeadingIcon, partagé par le Dialog et ContentItem. Il ne se modifie qu'à un seul endroit. Le designer choisit l'icône dans le panneau du _LeadingIcon, exposé dans celui du composant.
 - **1.0.0 - 01/12/26.** En size=large, le title prend le style heading/h3 de la librairie Figma Fondations Canopée, en Source Sans Pro Semibold. Avant, il était en Publico Headline Bold, sans style de texte, car aucun style de Fondations n'a cette police à cette taille.
 - **1.0.0 - 02/12/26.** type=none retire l'élément de gauche, comme dans ClickItem. Il remplace le booléen showIcon, qui ne servait qu'en type=icon.
 - **1.0.0 - 02/12/26.** En size=large, le ContentItem présente la personne principale d'une page, et son title sert de titre de section. Ce title devient donc un titre HTML, de `<h2>` à `<h4>` selon la structure de la page.
-- **1.0.0 - 02/12/26.** La photo et le _IconCircle existent dans toutes les variantes, masqués selon type, comme dans ClickItem. Une instance garde ainsi l'icône ou la photo choisies quand le designer change de type. Le trait, purement visuel, n'existe qu'en type=stick.
-- **1.0.0 - 02/12/26.** En actions=buttons, les deux Button tertiary restent sur tous les écrans, sans IconButton, car les variantes mobiles ont la place pour leurs libellés.
+- **1.0.0 - 02/12/26.** La photo et le _LeadingIcon existent dans toutes les variantes, masqués selon type, comme dans ClickItem. Une instance garde ainsi l'icône ou la photo choisies quand le designer change de type. Le trait, purement visuel, n'existe qu'en type=stick.
+- **1.0.0 - 02/12/26.** En actions=buttons, les deux Button tertiary restent sur tous les écrans, avec leur libellé, car les variantes mobiles ont la place pour leurs libellés.
+- **1.0.0 - 10/12/26.** Le subtitle passe en color/gray/700 dans tous les types, pour se distinguer de la description en color/gray/600. Avant, il était en color/gray/600 ou en color/gray/900 selon le type.
+- **1.0.0 - 10/12/26.** Le rond de l'icône passe de color/azure/050 à color/gray/050, comme tout rond de décor. L'icône y atteint 17,2:1. Pour la couleur du rond, cette décision remplace celle du 30/11/26.
+- **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. L'absence de _theme n'a donc plus à être validée avec les développeurs de Canopée.
 
 ## Points ouverts
 
-- **Police du titre large dans le code.** En size=large, Figma met le title en heading/h3, en Source Sans Pro Semibold. Le code le met en Publico Headline, en Light dans le thème prospect (`ContentItemMonoApollo.css:44`) et en Bold dans le thème client (`ContentItemMonoLF.css:44`). En attendant : Figma fait foi, et signaler.
-- **Propriété _theme à valider.** Les développeurs de Canopée n'ont pas encore validé l'absence de _theme. En attendant : signaler.
+- **Police du titre large dans le code.** En size=large, Figma met le title en heading/h3, en Source Sans Pro Semibold. Le code le met en Publico Headline Light (`ContentItemMonoApollo.css:44`). En attendant : Figma fait foi, et signaler.
 - **Nom du Switch dans le code.** Le title n'a pas d'`id` (`ContentItemMonoCore.tsx:42`), et le Switch ne peut donc pas s'y relier. En attendant : `aria-label` sur le `Toggle`, avec le texte du title.
 - **Icône dans le code.** Le code affiche l'icône seule, sans rond, et en bleu (`IconCommon.css:24`). En attendant : signaler.
 - **Deux composants dans le code.** Le code n'a pas de composant unique ContentItem. En attendant : le tableau des écarts s'applique.

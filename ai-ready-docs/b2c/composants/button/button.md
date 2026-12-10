@@ -4,7 +4,7 @@ Utilise des design tokens qui ne sont pas encore dans une version publiée de Ca
 
 ## Description
 
-Le Button déclenche une action dans la page. Son importance se règle avec hierarchy, de primary pour l'action que l'utilisateur doit faire en priorité, à tertiary pour une action complémentaire.
+Le Button déclenche une action dans la page. Il porte un libellé, ou une icône seule en iconOnly=true. Son importance se règle avec hierarchy, de primary pour l'action que l'utilisateur doit faire en priorité, à tertiary pour une action complémentaire.
 
 ## Quand l'utiliser
 
@@ -13,12 +13,14 @@ Le Button déclenche une action dans la page. Son importance se règle avec hier
 - Déclencher une action dans la page : soumettre, enregistrer, finaliser, continuer.
 - Confirmer ou annuler une action dans une fenêtre modale.
 - Ouvrir une fenêtre modale, un menu ou un panneau dans la page.
+- Déclencher une action simple et courante, que l'icône suffit à faire comprendre, quand un libellé visible ne tient pas : iconOnly=true. Exemple : fermer une fenêtre, modifier un élément, afficher plus d'actions.
 
 ### À ne pas utiliser pour
 
 - Naviguer vers une autre page : prendre Link. Seule exception, un appel à l'action qui doit avoir l'apparence d'un bouton, comme « Obtenir un tarif » : Button dans la maquette. Le code le rend avec un Link, voir les décisions.
 - Une action posée dans un texte ou à côté d'un libellé, comme « En savoir plus » : prendre Link.
-- Une action représentée par une icône seule, quand la place manque pour un libellé : prendre IconButton.
+- iconOnly=true pour une action que l'icône seule ne rend pas évidente, ou pour une action critique qui demande une confirmation : garder le libellé.
+- iconOnly=true pour l'action d'une ligne de liste, quand la place permet un libellé : prendre hierarchy=tertiary, avec un libellé.
 - Activer ou désactiver une option : prendre Switch si l'effet est immédiat, sinon Checkbox.
 - Choisir une option parmi plusieurs : prendre Radio ou Checkbox, ou FormCard pour une option présentée en carte.
 
@@ -64,6 +66,10 @@ Le Button des actions du Header.
 
 Le plus petit Button, surtout en hierarchy=tertiary, mais possible avec tous les niveaux. Exemple : l'action d'une ligne de liste.
 
+### iconOnly=true
+
+Le bouton n'affiche qu'une icône, sans libellé visible, quand la place manque pour un libellé. Il est rond et mesure 40 px sur tous les écrans. Il n'existe qu'en size=medium, et qu'en colorScheme=default ou colorScheme=inverse. En loading=true, un Spinner remplace l'icône. Son nom accessible est obligatoire, voir la rubrique Accessibilité. La flèche d'un ClickItem est un Button en iconOnly=true et hierarchy=secondary, sans action propre : elle signale que tout le ClickItem se clique.
+
 ### breakpoint=0
 
 Sur un écran de moins de 1024 px de large. size=large et size=medium prennent une hauteur plus petite, et size=small garde la sienne. Le libellé utilise la version mobile de son style de texte.
@@ -72,22 +78,30 @@ Sur un écran de moins de 1024 px de large. size=large et size=medium prennent u
 
 - Action principale d'un formulaire : hierarchy=primary, label « Enregistrer ».
 - Début et fin d'un parcours : hierarchy=primary, label « Commencer », puis « Finaliser ».
-- Confirmation dans un Dialog : hierarchy=primary, label « Confirmer la résiliation » plutôt que « Oui », et hierarchy=secondary, label « Annuler ».
+- Confirmation dans un Dialog en type confirmation : hierarchy=primary, label « Confirmer la résiliation » plutôt que « Oui », et hierarchy=secondary, label « Annuler ».
 - Étape facultative d'un parcours : hierarchy=primary, label « Continuer », et hierarchy=tertiary, label « Passer cette étape ».
 - Encart promotionnel sur fond bleu : hierarchy=primary, colorScheme=inverse, label « Obtenir un tarif ».
 - Formulaire en cours d'enregistrement : hierarchy=primary, loading=true, label « Enregistrer ».
+- Fermer un Dialog : iconOnly=true, hierarchy=tertiary, icon icon/cross, nom accessible « Fermer la fenêtre ».
+- Modifier une ligne de liste, faute de place pour un libellé : iconOnly=true, hierarchy=tertiary, icon icon/edit, nom accessible « Modifier l'adresse ».
+- Ouvrir un menu d'actions : iconOnly=true, hierarchy=tertiary, icon icon/more-vert, nom accessible « Afficher plus d'actions ».
+- Fermer un Banner : iconOnly=true, hierarchy=tertiary, colorScheme=inverse, icon icon/cross, nom accessible « Fermer la bannière ».
 
 ## Interdits
 
 - colorScheme=business avec une autre hierarchy que primary.
+- iconOnly=true en size=large, en size=small ou en colorScheme=business.
+- Un Button qui a sa propre action dans un composant cliquable en entier, comme une ligne de liste qui ouvre une page. L'utilisateur ne saurait pas ce que fait son clic, et le HTML interdit un bouton dans un bouton.
+- Une icône prise ailleurs que dans la bibliothèque d'icônes de Canopée, Material Symbols dans le code.
 - loading=true avec disabled=true, state=hover ou state=press.
 - Modifier localement la taille ou les couleurs du bouton, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 - Ajouter un calque dans le bouton au lieu d'activer un emplacement d'icône.
 
 ## Contenu
 
-- Un libellé, obligatoire, sur une seule ligne.
-- Une icône au plus, à gauche avec leftIcon ou à droite avec rightIcon. Le composant permet les deux, mais l'usage n'en garde qu'une.
+- Un libellé, obligatoire, sur une seule ligne, sauf en iconOnly=true.
+- En iconOnly=true, une icône, obligatoire, et un nom accessible, obligatoire, qui n'est pas affiché.
+- Avec un libellé, une icône au plus, à gauche avec leftIcon ou à droite avec rightIcon. Le composant permet les deux, mais l'usage n'en garde qu'une.
 - L'icône prend toujours la couleur du texte.
 
 ## Rédaction
@@ -98,6 +112,7 @@ Sur un écran de moins de 1024 px de large. size=large et size=medium prennent u
 - **Casse.** Une majuscule au début, pas de ponctuation finale. Jamais tout en majuscules, ni une majuscule à chaque mot.
 - **Pronoms.** « mon », « ma » ou « mes » seulement si le bouton mène à l'Espace Client connecté. « notre » ou « nos » seulement dans une communication institutionnelle. Jamais « votre ». « nous » seulement pour un bouton de contact, comme « Nous contacter », ou pour mener vers une offre depuis un encart promotionnel.
 - **Parcours à étapes.** « Commencer » au début, « Finaliser » à la fin, « Précédent » et « Suivant » entre deux étapes, « Retour » pour quitter, plutôt que « Revenir » ou « Retourner ».
+- **Nom accessible.** En iconOnly=true, le nom accessible décrit l'action, pas l'icône : « Fermer », et non « Croix ». Il suit la même forme que le libellé, avec un complément si plusieurs actions se ressemblent dans la page : « Modifier l'adresse ».
 - **Fenêtres modales.** Le bouton reprend les termes du titre ou du texte de la modale, avec la même formulation pour une même action. Si le titre pose une question, le bouton y répond. Si la réponse est oui ou non, il précise l'action par un verbe.
 
 ## Comportement
@@ -106,7 +121,7 @@ Sur un écran de moins de 1024 px de large. size=large et size=medium prennent u
 - Au repos, le bouton est à l'état par défaut ou désactivé. Le survol, l'appui et le focus ne viennent que de l'interaction.
 - Désactivé, le bouton ne réagit ni au clic ni au clavier.
 - Pendant un chargement, le bouton ne réagit ni au clic ni au clavier, et son aspect ne change pas au survol ni à l'appui. Contrairement à un bouton désactivé, il reste atteignable au clavier et garde son anneau de focus.
-- Sur desktop, plusieurs boutons voisins s'affichent sur une même ligne. Sur mobile, ils s'empilent en colonne, sauf dans un parcours, une Modal ou un Dialog, où ils restent sur une ligne.
+- Sur desktop, plusieurs boutons voisins s'affichent sur une même ligne. Sur mobile, ils s'empilent en colonne, sauf dans un parcours ou un Dialog, où ils restent sur une ligne.
 - Sur une ligne, le primary est le dernier bouton à droite, dans une fenêtre modale comme dans un parcours.
 
 ## Accessibilité
@@ -118,10 +133,11 @@ Un élément `<button>` natif, de rôle ARIA button.
 - `aria-haspopup="dialog"` quand il ouvre une fenêtre modale. Quand il ouvre un panneau par-dessus la page, comme le DropdownMenu en desktop, il porte `popovertarget`, qui ouvre le panneau, `aria-controls`, qui pointe vers son `id`, et `aria-expanded`, qui dit s'il est ouvert. `aria-haspopup="menu"` ne sert qu'à un menu qui se parcourt avec les flèches du clavier.
 - `aria-busy="true"` et `aria-disabled="true"` pendant un chargement, à la place de l'attribut `disabled`, pour que le bouton garde le focus.
 - Le libellé visible nomme l'action. Un nom accessible avec aria-label ne sert que si aucun libellé pertinent n'est possible.
+- En iconOnly=true, le nom accessible passe par `aria-label`, obligatoire. `aria-labelledby` le remplace quand un texte de la page, même masqué, nomme déjà l'action. `title` peut compléter le nom, jamais le remplacer.
 - Le lecteur d'écran annonce le nom du bouton quand il reçoit le focus.
 - Un chargement est annoncé, par exemple « Chargement en cours ».
 - L'indicateur de focus reste toujours visible.
-- Le texte contraste avec le fond à 4,5:1 au moins, et l'anneau de focus à 3:1 au moins en colorScheme=default (WCAG).
+- Le texte contraste avec le fond à 4,5:1 au moins, l'icône d'un bouton en iconOnly=true à 3:1 au moins, et l'anneau de focus à 3:1 au moins en colorScheme=default (WCAG).
 - La zone cliquable mesure au moins 24 × 24 px (WCAG 2.2).
 - Un bouton désactivé n'est pas atteignable au clavier. La raison de l'indisponibilité est donc écrite dans le texte autour, pas seulement dans le bouton.
 - Le bouton s'atteint avec Tab et s'active avec Entrée ou Espace, dans un ordre de tabulation logique.
@@ -131,7 +147,7 @@ Référence : [ARIA Authoring Practices Guide, Button Pattern](https://www.w3.or
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-button--button) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-button--button).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-button--button).
 
 Code source : [dossier Button sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Button).
 
@@ -139,11 +155,12 @@ Détail de l'implémentation : [page Button du plugin Copilot](https://github.co
 
 Cette fiche sur GitHub : [button.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/button/button.md).
 
-Import, selon le thème :
+En iconOnly=true, le code utilise encore un composant à part, ClickIcon : [Storybook de ClickIcon](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-clickicon--clickicon), [dossier ClickIcon sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/ClickIcon) et [page ClickIcon du plugin Copilot](https://github.com/AxaFrance/design-system/blob/main/plugins/canopee-prospect-client/skills/canopee-prospect-client/references/01-button.md#clickicon).
+
+Import :
 
 ```tsx
-import { Button } from "@axa-fr/canopee-react/prospect";
-import { Button } from "@axa-fr/canopee-react/client";
+import { Button, ClickIcon } from "@axa-fr/canopee-react/prospect";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -159,6 +176,10 @@ import { Icon } from "@axa-fr/canopee-react/prospect";
 <Button variant="primary" iconRight={<Icon src={arrowForward} size="S" variant="primary" />}>
   Continuer
 </Button>
+
+import closeIcon from "@material-symbols/svg-400/outlined/close.svg";
+
+<ClickIcon src={closeIcon} variant="ghost" aria-label="Fermer" onClick={onClose} />
 ```
 
 Écarts entre Figma et le code :
@@ -175,12 +196,17 @@ import { Icon } from "@axa-fr/canopee-react/prospect";
 | leftIcon, affichée par showLeftIcon | `iconLeft` |
 | rightIcon, affichée par showRightIcon | `iconRight` |
 | loading | `loading` |
+| iconOnly=true | `ClickIcon` |
+| icon, en iconOnly=true | `src` de `ClickIcon` |
+| iconOnly=true, hierarchy=secondary | `ClickIcon variant="default"` |
+| iconOnly=true, hierarchy=tertiary | `ClickIcon variant="ghost"` |
+| iconOnly=true, disabled=true | `ClickIcon iconVariant="disabled"` |
 
-`variant` vaut `primary` par défaut. Le code n'a pas de variante pour hierarchy=tertiary en colorScheme=inverse. Sans équivalent dans le code : state, que le code rend par `:hover`, `:focus-visible` et `:active`, et _theme, qui correspond au chemin d'import, `/prospect` ou `/client`. size n'a pas d'équivalent non plus : le code n'a qu'une taille. breakpoint n'a pas d'équivalent non plus. Dans le code, une media query agrandit seulement le libellé à partir de 1024 px, et le bouton garde la même hauteur. Sans équivalent dans Figma : `type`, qui vaut `button` par défaut, les autres attributs HTML du `<button>`, et la variante `ghost`.
+`variant` vaut `primary` par défaut. Le code n'a pas de variante pour hierarchy=tertiary en colorScheme=inverse. Sans équivalent dans le code : state, que le code rend par `:hover`, `:focus-visible` et `:active`. size n'a pas d'équivalent non plus : le code n'a qu'une taille. breakpoint n'a pas d'équivalent non plus. Dans le code, une media query agrandit seulement le libellé à partir de 1024 px, et le bouton garde la même hauteur. Sans équivalent dans Figma : `type`, qui vaut `button` par défaut, les autres attributs HTML du `<button>`, et la variante `ghost`. `ClickIcon` n'a pas d'équivalent pour hierarchy=primary, colorScheme=inverse et loading=true. Sa prop `size` vaut `S` par défaut, soit les 40 px du Button en iconOnly=true, et `iconVariant` ne prend que `disabled`.
 
 ## Noms à ne pas employer
 
-Bouton, CTA, call to action, bouton d'action, bouton principal, bouton secondaire, Button Primary, Button Secondary, Button Tertiary, Ghost Button.
+Bouton, CTA, call to action, bouton d'action, bouton principal, bouton secondaire, Button Primary, Button Secondary, Button Tertiary, Ghost Button, IconButton, ClickIcon, Click Icon, bouton icône, bouton d'icône, icône cliquable, icon button.
 
 Ces noms désignent Button. Le seul nom à employer est Button.
 
@@ -216,21 +242,30 @@ Ces noms désignent Button. Le seul nom à employer est Button.
 - **1.0.0 - 24/11/26.** hierarchy=secondary et hierarchy=tertiary ont aussi une variante colorScheme=inverse, pour une action moins prioritaire sur un fond foncé ou coloré. Ils suivent les états du colorScheme=default : seul le fond change, et le libellé, l'icône et la border du secondary restent en color/white. Au hover et au focus, le fond passe en color/blue/800, la nuance qui suit un fond color/blue/700, puis en color/blue/900 au press. Désactivés, ils prennent le rendu du colorScheme=default : un fond color/gray/050, sans border, et un libellé color/gray/400. Le secondary inverse, retiré le 16/10/26, revient donc.
 - **1.0.0 - 25/11/26.** Le Button reprend color/blue/700, la couleur de la marque, déjà utilisée par le code. En hierarchy=primary, son fond passe en color/blue/800 au hover et au focus, puis en color/blue/900 au press. Dans les autres cas, le texte, l'icône, le Spinner et la border passent en color/blue/700.
 - **1.0.0 - 02/12/26.** Comme celui du Header, le Button primary du Banner ne compte pas dans la limite d'un seul primary par page, car le Banner porte un message de service. Pour le Banner, cette décision remplace celle du 27/10/26.
-- **1.0.0 - 02/12/26.** Une action qui complète un contenu se choisit de la même façon dans Link, Button et IconButton. Un Link sert dans un texte ou à côté d'un libellé. Un Button en hierarchy=tertiary sert pour l'action d'une ligne de liste. Un IconButton sert seulement quand la place manque pour un libellé.
+- **1.0.0 - 02/12/26.** Une action qui complète un contenu se choisit de la même façon dans Link et Button. Un Link sert dans un texte ou à côté d'un libellé. Un Button en hierarchy=tertiary sert pour l'action d'une ligne de liste. Un Button en iconOnly=true sert seulement quand la place manque pour un libellé.
 - **1.0.0 - 09/12/26.** Le secondary redevient un bouton plein clair, sans border. Il suit le modèle de Base Web, le design system d'Uber. Son fond passe de color/blue/050 au repos à color/blue/100 au hover et au focus, puis à color/blue/200 au press. Cette décision remplace celle du 30/10/26, qui en faisait un bouton à contour, et celle du 04/11/26 pour le secondary.
 - **1.0.0 - 09/12/26.** En colorScheme=inverse, le secondary n'a pas de border. Son fond passe de color/blue/800 au repos à color/blue/900 au hover et au focus. Au press, il garde ce color/blue/900, car c'est la nuance la plus foncée de la palette. Pour le fond et la border du secondary, cette décision remplace celle du 24/11/26.
+- **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Cette décision remplace celle du 23/10/26 sur le thème.
+- **1.0.0 - 10/12/26.** Button et IconButton deviennent un seul composant, Button, avec une variante iconOnly. Les développeurs de Canopée prévoient de fusionner aussi `Button` et `ClickIcon` dans le code. Cette décision remplace celle du 27/10/26, qui faisait de l'icône seule un composant à part.
+- **1.0.0 - 10/12/26.** En iconOnly=true, le Button garde le rendu de l'ancien IconButton : rond, 40 px sur tous les écrans, et seulement en size=medium. Aucun usage actuel ne pose un bouton à icône à côté d'un Button. Les autres tailles s'ajouteront si un besoin apparaît.
+- **1.0.0 - 10/12/26.** En iconOnly=true, le Button n'a pas de colorScheme business, comme l'ancien IconButton. Une souscription demande un libellé.
+- **1.0.0 - 10/12/26.** En iconOnly=true et loading=true, un Spinner de 24 px remplace l'icône. L'icône est rangée dans un cadre content masqué, sinon elle réapparaîtrait dès que le designer change d'icône.
+- **1.0.0 - 10/12/26.** Chaque élément existe dans les deux valeurs d'iconOnly, masqué là où il ne s'affiche pas, comme le veut la règle des calques. Une instance garde ainsi son libellé et son icône quand le designer change de valeur.
 
 ## Points ouverts
 
 - **Rendu du code.** Tant que le code n'a pas suivi, le rendu diffère de Figma : `secondary` a un fond blanc au repos et n'a pas les mêmes couleurs au hover et au press, `tertiary` est un bouton plein clair, le press éclaircit au lieu de foncer, et `ghost` existe encore. En attendant : le code utilise les noms du tableau des écarts, et n'utilise plus `ghost`.
-- **Inverse dans le code.** Dans les deux thèmes, `secondary-inverse` prend un fond gris clair et un libellé bleu au hover et au press (`ButtonApollo.css:125`, `ButtonLF.css:122`). Figma garde le libellé en color/white et fonce le fond, jusqu'à color/blue/900. Le code n'a pas de tertiary inverse. En attendant : signaler.
+- **Inverse dans le code.** `secondary-inverse` prend un fond gris clair et un libellé bleu au hover et au press (`ButtonApollo.css:125`). Figma garde le libellé en color/white et fonce le fond, jusqu'à color/blue/900. Le code n'a pas de tertiary inverse. En attendant : signaler.
 - **Autres fonds foncés.** Les nuances color/blue/800 et color/blue/900 du secondary et du tertiary en colorScheme=inverse sont prévues pour un fond color/blue/700. Sur un autre fond foncé ou coloré, comme celui du Banner, elles pourraient former une tache. En attendant : signaler.
 - **Chargement dans le code.** Le code désactive le bouton pendant un chargement (`disabled={disabled || loading}`). Le bouton et son Spinner deviennent gris, et le bouton perd le focus. Il n'a pas non plus `aria-busy`. Le code affiche aussi ce Spinner sur un bouton seulement désactivé. En attendant : `loading` s'utilise sans surcharge de style, l'écart se corrige dans le code.
 - **Anneau de focus.** Il est en color/blue/400 et à 2 px du bouton dans Figma, en `--blue-650` et à 3 px dans le code. En attendant : rien ne change à l'usage, l'écart se corrige dans le code.
 - **Focus en inverse.** En colorScheme=inverse, l'anneau de focus color/blue/400 atteint 2,19:1 sur un fond color/blue/700, sous les 3:1 demandés par les principes d'interaction. En attendant : signaler.
-- **Groupe de boutons.** Hors de Modal et Dialog, qui fixent leur propre ordre, l'ordre des boutons à gauche du primary n'est pas documenté, ni celui des boutons empilés en colonne sur mobile, ni la place du groupe dans la page (aligné à gauche, centré ou aligné à droite). En attendant : signaler.
+- **Groupe de boutons.** Hors du Dialog, qui fixe son propre ordre, l'ordre des boutons à gauche du primary n'est pas documenté, ni celui des boutons empilés en colonne sur mobile, ni la place du groupe dans la page (aligné à gauche, centré ou aligné à droite). En attendant : signaler.
 - **Autres usages du medium.** En dehors du Header, size=medium peut servir dans des cas précis, qui ne sont pas encore documentés. En attendant : signaler.
 - **Tailles dans le code.** Le code n'a pas de propriété de taille, et son bouton mesure 56 px sur desktop comme sur mobile. En attendant : signaler.
+- **Deux composants dans le code.** Le code a encore `Button` et `ClickIcon`. En attendant : un Button en iconOnly=true s'écrit avec `ClickIcon`, selon le tableau des écarts, toujours avec un nom accessible. hierarchy=primary et colorScheme=inverse ne s'y utilisent pas.
+- **Chargement de ClickIcon.** `ClickIcon` n'a pas de chargement. En attendant : signaler.
+- **Primary en iconOnly=true.** Rien ne dit si un Button primary en iconOnly=true compte dans la limite d'un seul primary par page. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

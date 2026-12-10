@@ -64,11 +64,11 @@ Un élément `<a href>` quand l'entrée mène vers une page, un `<button>` quand
 - L'icône et le chevron sont décoratifs et ne sont pas annoncés.
 - Chaque ligne s'atteint avec la touche Tab. Entrée ouvre la page d'un lien, et Entrée ou Espace déclenche l'action d'un bouton.
 - Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Le libellé atteint 15:1 sur fond blanc, et 11,9:1 sur le fond gris du hover.
-- La ligne mesure 40 px de haut, au-dessus des 24 px que demande le WCAG 2.2 pour une zone cliquable.
+- La ligne mesure 48 px de haut, au-dessus des 24 px que demande le WCAG 2.2 pour une zone cliquable.
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-list-clickitem--clickitem) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-list-clickitem--clickitem).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-list-clickitem--clickitem).
 
 Code source : [dossier ClickItem sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/List/ClickItem).
 
@@ -76,11 +76,10 @@ Détail de l'implémentation : [page ClickItem du plugin Copilot](https://github
 
 Cette fiche sur GitHub : [_menuitem.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/_menuitem/_menuitem.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { MenuBurger } from "@axa-fr/canopee-react/prospect";
-import { MenuBurger } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -107,7 +106,7 @@ import settings from "@material-symbols/svg-400/rounded/settings-fill.svg";
 | Sans équivalent | `state`, qui vaut `default`, `disabled` ou `loading` |
 | Sans équivalent | `ariaLabelForActionIcon`, qui remplace le libellé comme nom accessible |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. En `variant="small"`, le code masque le sous-titre, les textes secondaires et le Tag (`ClickItemCommon.css:63`).
+En `variant="small"`, le code masque le sous-titre, les textes secondaires et le Tag (`ClickItemCommon.css:63`).
 
 ## Noms à ne pas employer
 
@@ -125,11 +124,11 @@ Ces noms désignent _MenuItem. Le seul nom à employer est _MenuItem.
 - **1.0.0 - 26/11/26.** La ligne suit le pattern Fond des principes d'interaction : au hover, son fond passe en color/gray/100. Au focus, son contour color/blue/400 de 2 px se trace à l'intérieur de la ligne, comme pour _SelectListItem.
 - **1.0.0 - 26/11/26.** En desktop, le libellé passe à 16 px, comme dans le code, au lieu des 14 px de l'ancien ClickItem.
 - **1.0.0 - 30/11/26.** La ligne a un arrondi border/radius/8, comme le panneau du DropdownMenu, pour que le fond du hover et le contour du focus ne forment pas un rectangle net.
+- **1.0.0 - 10/12/26.** La ligne passe de 40 à 48 px de haut, avec un padding de 12 px en haut et en bas au lieu de 8 px. Les lignes sont plus espacées et plus faciles à viser, surtout au doigt.
 
 ## Points ouverts
 
-- **Libellé en client.** Dans le thème client, le code met le libellé en `--gray-1000` et en regular (`ClickItemLF.css:40`). En attendant : signaler.
-- **Survol et focus dans le code.** Au survol et au focus, le code souligne le libellé dans les deux thèmes, sans fond gris (`ClickItemCommon.css:70`). En client, le libellé passe aussi du gris au bleu au survol (`ClickItemLF.css:43`). Au focus clavier, la ligne garde en plus le contour par défaut du navigateur. En attendant : signaler.
+- **Survol et focus dans le code.** Au survol et au focus, le code souligne le libellé, sans fond gris (`ClickItemCommon.css:70`). Au focus clavier, la ligne garde en plus le contour par défaut du navigateur. En attendant : signaler.
 - **Entrée désactivée dans le code.** Avec `state="disabled"` ou `state="loading"`, le code désactive le bouton sans changer son rendu, car son style désactivé ne vise que les grands formats (`ClickItemCommon.tsx:42`, `ClickItemCommon.css:98`). En attendant : signaler.
 - **Composant dans le code.** Le code n'a pas de composant à part : il passe le ClickItem en `variant="small"`. En attendant : signaler.
 - **Navigation.** Une entrée qui mène vers une autre page est rendue en `<button>`, et non en lien (`ClickItemWrapper.tsx:14`). En attendant : signaler.

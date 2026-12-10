@@ -94,7 +94,7 @@ Un conteneur `role="tablist"` qui contient les _Tab. Chaque _Tab est un `<button
 - Le contenu affiché suit la liste dans le DOM, juste après elle.
 - Le focus clavier reste toujours visible.
 - Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Il demande 3:1 pour ce qui montre un état.
-- Sur fond blanc, le libellé atteint 19,3:1 hors sélection. Il atteint 15:1 quand le _Tab est sélectionné.
+- Hors sélection, le libellé en color/gray/700 atteint 8,5:1 sur fond blanc, 6,7:1 sur le fond du hover et 5,3:1 sur celui du press. Il atteint 15:1 quand le _Tab est sélectionné.
 - Le trait du _Tab sélectionné atteint 15:1.
 - L'anneau de focus atteint 6,9:1.
 - La sélection se voit au trait sous le libellé, pas seulement à la couleur du texte.
@@ -104,7 +104,7 @@ Référence : [ARIA Authoring Practices Guide, Tabs Pattern](https://www.w3.org/
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-tabbar--tabbar) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-tabbar--tabbar). Pour chaque onglet, Storybook de ItemTabBar : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-itemtabbar--itemtabbar) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-tabbar-itemtabbar--itemtabbar).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-tabbar--tabbar). Pour chaque onglet, Storybook de ItemTabBar : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-itemtabbar--itemtabbar).
 
 Code source : [dossier TabBar sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/TabBar), et [dossier ItemTabBar](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/ItemTabBar) pour chaque onglet.
 
@@ -112,11 +112,10 @@ Détail de l'implémentation : [page TabBar du plugin Copilot](https://github.co
 
 Cette fiche sur GitHub : [tabs.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/tabs/tabs.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { TabBar } from "@axa-fr/canopee-react/prospect";
-import { TabBar } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -147,7 +146,7 @@ Exemple :
 | breakpoint | Sans équivalent, une media query change la taille à partir de 1024 px |
 | Contenu sous Tabs | `content` de chaque élément de `items`, affiché par TabBar dans un `role="tabpanel"` |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. TabBar se sert du libellé comme clé : deux `title` identiques entrent en conflit. Chaque élément de `items` accepte aussi `handleSelectTab`, appelé à chaque clic sur son _Tab, même déjà affiché, et à chaque flèche qui l'affiche, mais pas au chargement. TabBar garde le _Tab affiché en interne : `preSelectedTabIndex` ne sert qu'au premier affichage.
+TabBar se sert du libellé comme clé : deux `title` identiques entrent en conflit. Chaque élément de `items` accepte aussi `handleSelectTab`, appelé à chaque clic sur son _Tab, même déjà affiché, et à chaque flèche qui l'affiche, mais pas au chargement. TabBar garde le _Tab affiché en interne : `preSelectedTabIndex` ne sert qu'au premier affichage.
 
 ## Noms à ne pas employer
 
@@ -168,13 +167,15 @@ Ces noms désignent Tabs. Le seul nom à employer est Tabs.
 - **1.0.0 - 20/11/26.** Dans Figma, Tabs a une largeur d'exemple, 522 px en desktop et 343 px en mobile.
 - **1.0.0 - 20/11/26.** Tabs a une propriété breakpoint, avec une variante par largeur d'écran : breakpoint=1024 pour desktop et breakpoint=0 pour mobile. La valeur par défaut est breakpoint=1024.
 - **1.0.0 - 23/11/26.** La propriété qui étire les _Tab s'appelle fullWidth, comme dans MUI. Elle s'appelait placement, mais center veut dire « centré » dans la nomenclature, alors que les _Tab s'étirent. Le code l'écrit `direction="center"`.
+- **1.0.0 - 10/12/26.** Hors sélection, le libellé du _Tab passe de color/gray/900 à color/gray/700, dans tous les états. En color/gray/900, les _Tab non sélectionnés ressortaient presque autant que le _Tab sélectionné. Sur le fond gris du hover et du press, le libellé garde un contraste suffisant. Le jeu de couleurs du menu du Header ne change pas.
+- **1.0.0 - 10/12/26.** L'anneau de focus du _Tab est arrondi à 4 px, comme celui de tout composant sans arrondi. Il était à angles droits.
 
 ## Points ouverts
 
 - **Nom de la liste dans le code.** TabBar ne donne pas de nom accessible à sa liste `role="tablist"`, et ne permet pas d'en passer un (`TabBarCommon.tsx:109`). En attendant : signaler.
 - **Focus du contenu dans le code.** TabBar ne met pas `tabindex="0"` sur le contenu affiché (`TabBarCommon.tsx:128`). En attendant : la rubrique Accessibilité de cette fiche s'applique.
-- **Rendu de la liste dans le code.** Le trait sous la liste prend une couleur de l'ancienne palette, `--blue-200`, au lieu de color/gray/200 (`TabBarApollo.css:5`, `TabBarLF.css:5`). En attendant : signaler.
-- **Rendu des _Tab dans le code.** Le code affiche un trait de 4 px au hover et sur le _Tab sélectionné (`ItemTabBarCommon.css:24`), sans fond au hover ni au press (`ItemTabBarCommon.css:16`). Hors sélection, le libellé est en graisse regular (`ItemTabBarCommon.css:13`), et en bleu dans le thème prospect (`ItemTabBarApollo.css:5`). L'interligne vaut 125 % (`ItemTabBarCommon.css:14`). Le contour de focus est écarté de 2 px de tous les côtés (`ItemTabBarCommon.css:32`). Le _Tab fait 52 px de haut au moins en desktop (`ItemTabBarCommon.css:44`), contre 56 px dans Figma. Ses couleurs viennent de l'ancienne palette (`ItemTabBarCommon.css:6`). En attendant : signaler.
+- **Rendu de la liste dans le code.** Le trait sous la liste prend une couleur de l'ancienne palette, `--blue-200`, au lieu de color/gray/200 (`TabBarApollo.css:5`). En attendant : signaler.
+- **Rendu des _Tab dans le code.** Le code affiche un trait de 4 px au hover et sur le _Tab sélectionné (`ItemTabBarCommon.css:24`), sans fond au hover ni au press (`ItemTabBarCommon.css:16`). Hors sélection, le libellé est en graisse regular (`ItemTabBarCommon.css:13`), et en bleu (`ItemTabBarApollo.css:5`). L'interligne vaut 125 % (`ItemTabBarCommon.css:14`). Le contour de focus est écarté de 2 px de tous les côtés (`ItemTabBarCommon.css:32`). Le _Tab fait 52 px de haut au moins en desktop (`ItemTabBarCommon.css:44`), contre 56 px dans Figma. Ses couleurs viennent de l'ancienne palette (`ItemTabBarCommon.css:6`). En attendant : signaler.
 - **Largeur en fullWidth=true dans le code.** Le code ajoute à chaque _Tab la même part de la place libre (`TabBarCommon.css:22`) : un libellé plus long donne un _Tab plus large. En attendant : signaler.
 - **_Tab choisi par la page.** TabBar ne permet pas à la page de changer le _Tab affiché après le premier affichage. En attendant : signaler.
 - **_Tab indisponible.** Le _Tab n'a pas d'état désactivé dans Figma. TabBar ne transmet à ItemTabBar que `title` (`TabBarCommon.tsx:110`). Un `disabled` passé dans `items` reste donc sans effet, alors que le plugin Copilot l'annonce (`10-navigation.md:28`). En attendant : signaler.

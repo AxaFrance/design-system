@@ -83,6 +83,7 @@ export interface Meta {
   name: string;
   version: string | null;
   tokensVersion: string | null;
+  codeVersion: string | null;
   type: string;
   extends?: string | null;
   templateLevel?: string;

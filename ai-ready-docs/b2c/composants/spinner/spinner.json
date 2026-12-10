@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Spinner",
     "version": "1.0.0",
     "tokensVersion": "2.0.0",
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "f5b2f8759e53f2fe2ae4163ae5a9b6ab1bdc5810",
     "library": "B2C",
@@ -749,5 +750,5 @@
       "message": "Propriété hors nomenclature (tiret bas) : un outil qui relie Figma au code l'ignore."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

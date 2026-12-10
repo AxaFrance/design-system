@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Skeleton",
     "version": "1.0.0",
     "tokensVersion": "2.0.0",
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "36d13c66ecc14c81caf25fec854acd7988b1f6cd",
     "library": "B2C",
@@ -477,5 +478,5 @@
   },
   "modeCollections": {},
   "issues": [],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

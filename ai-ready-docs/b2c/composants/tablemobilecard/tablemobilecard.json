@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "TableMobileCard",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "276691e6be871703a44d22707ceeae009ab91930",
     "library": "B2C",
@@ -195,26 +196,38 @@
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : body/1/regular, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/regular, dans un composant inclus."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : body/1/regular/line-height, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/regular/font-size, dans un composant inclus."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : body/1/semibold, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/regular/line-height, dans un composant inclus."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : body/1/semibold/line-height, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/semibold/font-size, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/semibold/line-height, dans un composant inclus."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

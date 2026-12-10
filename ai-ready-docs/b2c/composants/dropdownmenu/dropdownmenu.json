@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "DropdownMenu",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "7491774a04e292b1a936bb92a3f1aec2e2daf9c1",
     "library": "B2C",
@@ -16,22 +17,12 @@
     ]
   },
   "api": {
-    "props": {
-      "_theme": {
-        "type": "enum",
-        "enum": [
-          "prospect",
-          "client"
-        ],
-        "default": "prospect"
-      }
-    }
+    "props": {}
   },
   "variants": [
     {
       "values": {
-        "breakpoint": "1024",
-        "_theme": "prospect"
+        "breakpoint": "1024"
       },
       "position": [
         40,
@@ -40,31 +31,10 @@
     },
     {
       "values": {
-        "breakpoint": "1024",
-        "_theme": "client"
-      },
-      "position": [
-        795,
-        40
-      ]
-    },
-    {
-      "values": {
-        "breakpoint": "0",
-        "_theme": "prospect"
+        "breakpoint": "0"
       },
       "position": [
         380,
-        40
-      ]
-    },
-    {
-      "values": {
-        "breakpoint": "0",
-        "_theme": "client"
-      },
-      "position": [
-        1135,
         40
       ]
     }
@@ -160,8 +130,8 @@
                   "hierarchy": "secondary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -180,8 +150,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -195,8 +165,7 @@
       },
       {
         "when": {
-          "breakpoint": "1024",
-          "_theme": "prospect"
+          "breakpoint": "1024"
         },
         "tree": [
           {
@@ -265,8 +234,8 @@
                   "hierarchy": "secondary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -285,218 +254,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "large",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
-                },
-                "properties": {
-                  "label": {
-                    "text": "Tertiary"
-                  }
-                }
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "when": {
-          "breakpoint": "1024",
-          "_theme": "client"
-        },
-        "tree": [
-          {
-            "name": "items",
-            "type": "slot",
-            "children": [
-              {
-                "name": "item",
-                "type": "instance",
-                "component": "_MenuItem",
-                "values": {
-                  "state": "default",
+                  "iconOnly": "false",
                   "breakpoint": "1024"
-                }
-              },
-              {
-                "name": "item",
-                "type": "instance",
-                "component": "_MenuItem",
-                "values": {
-                  "state": "default",
-                  "breakpoint": "1024"
-                }
-              },
-              {
-                "name": "item",
-                "type": "instance",
-                "component": "_MenuItem",
-                "values": {
-                  "state": "default",
-                  "breakpoint": "1024"
-                }
-              },
-              {
-                "name": "item",
-                "type": "instance",
-                "component": "_MenuItem",
-                "values": {
-                  "state": "default",
-                  "breakpoint": "1024"
-                }
-              },
-              {
-                "name": "item",
-                "type": "instance",
-                "component": "_MenuItem",
-                "values": {
-                  "state": "default",
-                  "breakpoint": "1024"
-                }
-              }
-            ]
-          },
-          {
-            "name": "children",
-            "type": "slot",
-            "children": [
-              {
-                "name": "secondary-button",
-                "type": "instance",
-                "component": "Button",
-                "values": {
-                  "state": "default",
-                  "disabled": "false",
-                  "loading": "false",
-                  "hierarchy": "secondary",
-                  "colorScheme": "default",
-                  "size": "large",
-                  "breakpoint": "1024",
-                  "_theme": "client"
-                },
-                "properties": {
-                  "label": {
-                    "text": "Secondary"
-                  }
-                }
-              },
-              {
-                "name": "tertiary-button",
-                "type": "instance",
-                "component": "Button",
-                "values": {
-                  "state": "default",
-                  "disabled": "false",
-                  "loading": "false",
-                  "hierarchy": "tertiary",
-                  "colorScheme": "default",
-                  "size": "large",
-                  "breakpoint": "1024",
-                  "_theme": "client"
-                },
-                "properties": {
-                  "label": {
-                    "text": "Tertiary"
-                  }
-                }
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "when": {
-          "breakpoint": "0",
-          "_theme": "client"
-        },
-        "tree": [
-          {
-            "name": "items",
-            "type": "slot",
-            "children": [
-              {
-                "name": "item",
-                "type": "instance",
-                "component": "_MenuItem",
-                "values": {
-                  "state": "default",
-                  "breakpoint": "0"
-                }
-              },
-              {
-                "name": "item",
-                "type": "instance",
-                "component": "_MenuItem",
-                "values": {
-                  "state": "default",
-                  "breakpoint": "0"
-                }
-              },
-              {
-                "name": "item",
-                "type": "instance",
-                "component": "_MenuItem",
-                "values": {
-                  "state": "default",
-                  "breakpoint": "0"
-                }
-              },
-              {
-                "name": "item",
-                "type": "instance",
-                "component": "_MenuItem",
-                "values": {
-                  "state": "default",
-                  "breakpoint": "0"
-                }
-              },
-              {
-                "name": "item",
-                "type": "instance",
-                "component": "_MenuItem",
-                "values": {
-                  "state": "default",
-                  "breakpoint": "0"
-                }
-              }
-            ]
-          },
-          {
-            "name": "children",
-            "type": "slot",
-            "children": [
-              {
-                "name": "secondary-button",
-                "type": "instance",
-                "component": "Button",
-                "values": {
-                  "state": "default",
-                  "disabled": "false",
-                  "loading": "false",
-                  "hierarchy": "secondary",
-                  "colorScheme": "default",
-                  "size": "large",
-                  "breakpoint": "0",
-                  "_theme": "client"
-                },
-                "properties": {
-                  "label": {
-                    "text": "Secondary"
-                  }
-                }
-              },
-              {
-                "name": "tertiary-button",
-                "type": "instance",
-                "component": "Button",
-                "values": {
-                  "state": "default",
-                  "disabled": "false",
-                  "loading": "false",
-                  "hierarchy": "tertiary",
-                  "colorScheme": "default",
-                  "size": "large",
-                  "breakpoint": "0",
-                  "_theme": "client"
                 },
                 "properties": {
                   "label": {
@@ -517,8 +276,7 @@
   "styles": {
     "default": {
       "when": {
-        "breakpoint": "0",
-        "_theme": "prospect"
+        "breakpoint": "0"
       },
       "modes": {
         "Typography": "prospect-mobile"
@@ -573,13 +331,13 @@
         },
         "padding": {
           "top": {
-            "token": "spacing/8"
+            "token": "spacing/12"
           },
           "right": {
             "token": "spacing/8"
           },
           "bottom": {
-            "token": "spacing/8"
+            "token": "spacing/12"
           },
           "left": {
             "token": "spacing/8"
@@ -603,13 +361,13 @@
         },
         "padding": {
           "top": {
-            "token": "spacing/8"
+            "token": "spacing/12"
           },
           "right": {
             "token": "spacing/8"
           },
           "bottom": {
-            "token": "spacing/8"
+            "token": "spacing/12"
           },
           "left": {
             "token": "spacing/8"
@@ -633,13 +391,13 @@
         },
         "padding": {
           "top": {
-            "token": "spacing/8"
+            "token": "spacing/12"
           },
           "right": {
             "token": "spacing/8"
           },
           "bottom": {
-            "token": "spacing/8"
+            "token": "spacing/12"
           },
           "left": {
             "token": "spacing/8"
@@ -663,13 +421,13 @@
         },
         "padding": {
           "top": {
-            "token": "spacing/8"
+            "token": "spacing/12"
           },
           "right": {
             "token": "spacing/8"
           },
           "bottom": {
-            "token": "spacing/8"
+            "token": "spacing/12"
           },
           "left": {
             "token": "spacing/8"
@@ -693,13 +451,13 @@
         },
         "padding": {
           "top": {
-            "token": "spacing/8"
+            "token": "spacing/12"
           },
           "right": {
             "token": "spacing/8"
           },
           "bottom": {
-            "token": "spacing/8"
+            "token": "spacing/12"
           },
           "left": {
             "token": "spacing/8"
@@ -809,6 +567,9 @@
           "breakpoint": "1024"
         },
         "styles": {
+          "modes": {
+            "Typography": "prospect-desktop"
+          },
           "root": {
             "radius": {
               "token": "border/radius/8"
@@ -826,6 +587,16 @@
               "left": {
                 "token": "spacing/8"
               }
+            },
+            "layout": {
+              "direction": "column",
+              "mainAlign": "center",
+              "clip": false,
+              "sizingH": "fixed",
+              "width": {
+                "raw": 300
+              },
+              "sizingV": "hug"
             },
             "effects": [
               {
@@ -842,6 +613,20 @@
             ]
           },
           "secondary-button": {
+            "padding": {
+              "top": {
+                "token": "spacing/16"
+              },
+              "right": {
+                "token": "spacing/24"
+              },
+              "bottom": {
+                "token": "spacing/16"
+              },
+              "left": {
+                "token": "spacing/24"
+              }
+            },
             "layout": {
               "direction": "row",
               "mainAlign": "center",
@@ -853,6 +638,20 @@
             }
           },
           "tertiary-button": {
+            "padding": {
+              "top": {
+                "token": "spacing/16"
+              },
+              "right": {
+                "token": "spacing/24"
+              },
+              "bottom": {
+                "token": "spacing/16"
+              },
+              "left": {
+                "token": "spacing/24"
+              }
+            },
             "layout": {
               "direction": "row",
               "mainAlign": "center",
@@ -861,187 +660,6 @@
                 "token": "size/56"
               },
               "sizingH": "fill"
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "_theme": "client"
-        },
-        "styles": {
-          "secondary-button": {
-            "radius": {
-              "token": "border/radius/8"
-            }
-          },
-          "tertiary-button": {
-            "radius": {
-              "token": "border/radius/8"
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "breakpoint": "1024",
-          "_theme": "prospect"
-        },
-        "styles": {
-          "modes": {
-            "Typography": "prospect-desktop"
-          },
-          "root": {
-            "layout": {
-              "direction": "column",
-              "mainAlign": "center",
-              "clip": false,
-              "sizingH": "fixed",
-              "width": {
-                "raw": 300
-              },
-              "sizingV": "hug"
-            }
-          },
-          "secondary-button": {
-            "padding": {
-              "top": {
-                "token": "spacing/16"
-              },
-              "right": {
-                "token": "spacing/24"
-              },
-              "bottom": {
-                "token": "spacing/16"
-              },
-              "left": {
-                "token": "spacing/24"
-              }
-            }
-          },
-          "tertiary-button": {
-            "padding": {
-              "top": {
-                "token": "spacing/16"
-              },
-              "right": {
-                "token": "spacing/24"
-              },
-              "bottom": {
-                "token": "spacing/16"
-              },
-              "left": {
-                "token": "spacing/24"
-              }
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "breakpoint": "1024",
-          "_theme": "client"
-        },
-        "styles": {
-          "modes": {
-            "Typography": "client-desktop"
-          },
-          "root": {
-            "layout": {
-              "direction": "column",
-              "clip": false,
-              "sizingH": "fixed",
-              "width": {
-                "raw": 300
-              },
-              "sizingV": "hug"
-            }
-          },
-          "secondary-button": {
-            "padding": {
-              "top": {
-                "token": "spacing/16"
-              },
-              "right": {
-                "token": "spacing/16"
-              },
-              "bottom": {
-                "token": "spacing/16"
-              },
-              "left": {
-                "token": "spacing/16"
-              }
-            }
-          },
-          "tertiary-button": {
-            "padding": {
-              "top": {
-                "token": "spacing/16"
-              },
-              "right": {
-                "token": "spacing/16"
-              },
-              "bottom": {
-                "token": "spacing/16"
-              },
-              "left": {
-                "token": "spacing/16"
-              }
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "breakpoint": "0",
-          "_theme": "client"
-        },
-        "styles": {
-          "modes": {
-            "Typography": "client-mobile"
-          },
-          "root": {
-            "layout": {
-              "direction": "column",
-              "crossAlign": "end",
-              "clip": false,
-              "sizingH": "fixed",
-              "width": {
-                "raw": 375
-              },
-              "sizingV": "hug"
-            }
-          },
-          "secondary-button": {
-            "padding": {
-              "top": {
-                "token": "spacing/12"
-              },
-              "right": {
-                "token": "spacing/16"
-              },
-              "bottom": {
-                "token": "spacing/12"
-              },
-              "left": {
-                "token": "spacing/16"
-              }
-            }
-          },
-          "tertiary-button": {
-            "padding": {
-              "top": {
-                "token": "spacing/12"
-              },
-              "right": {
-                "token": "spacing/16"
-              },
-              "bottom": {
-                "token": "spacing/12"
-              },
-              "left": {
-                "token": "spacing/16"
-              }
             }
           }
         }
@@ -1123,19 +741,13 @@
       "rule": "raw-value",
       "where": "styles.root.effects[0].color",
       "message": "Valeur brute (#33333340) : la relier à une variable.",
-      "occurrences": 2
-    },
-    {
-      "level": "info",
-      "rule": "prop-outside-nomenclature",
-      "where": "api.props._theme",
-      "message": "Propriété hors nomenclature (tiret bas) : un outil qui relie Figma au code l'ignore."
+      "occurrences": 1
     },
     {
       "level": "info",
       "rule": "token-unpublished",
       "where": "structure.uses",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small, dans un composant inclus."
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium, dans un composant inclus."
     },
     {
       "level": "info",
@@ -1162,5 +774,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

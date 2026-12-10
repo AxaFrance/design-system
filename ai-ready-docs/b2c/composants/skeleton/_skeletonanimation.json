@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "_SkeletonAnimation",
     "version": "1.0.0",
     "tokensVersion": "2.0.0",
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "2d25347955d4eee28cbc3698b141585cadde2269",
     "library": "B2C",
@@ -124,5 +125,5 @@
       "message": "Propriété hors nomenclature (tiret bas) : un outil qui relie Figma au code l'ignore."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

@@ -16,9 +16,9 @@ L'Alert affiche un message court et important, sans interrompre ce que fait l'ut
 ### À ne pas utiliser pour
 
 - Un message qui concerne toute la page ou tout le service, comme une maintenance prévue : prendre Banner.
-- L'erreur d'un seul champ de formulaire : prendre le FormHelperText d'erreur du champ.
-- Le résultat d'une action : prendre le FormHelperText de l'élément concerné. Une action qui ne se rattache à aucun élément, comme une demande envoyée : Non documenté.
-- Une information qui demande une réponse avant de continuer : prendre Dialog pour une question courte à deux réponses, Modal sinon.
+- L'erreur d'un seul champ de formulaire : prendre le HelperText d'erreur du champ.
+- Le résultat d'une action : prendre le HelperText de l'élément concerné. Une action qui ne se rattache à aucun élément, comme une demande envoyée : Non documenté.
+- Une information qui demande une réponse avant de continuer : prendre Dialog en type confirmation, pour une question courte à deux réponses.
 
 ## Règles selon les propriétés
 
@@ -108,12 +108,13 @@ Un élément `<section>`. Il porte `role="alert"` en tone=error et en tone=warni
 - Ils atteignent 7,3:1 en tone=warning.
 - Ils atteignent 7,8:1 en tone=error.
 - Le lien atteint 12,9:1 au moins, sur tous les fonds.
+- Avec showPagination=true, le compteur, en color/gray/600, atteint 4,9:1 au moins, sur tous les fonds.
 
 Références : [ARIA Authoring Practices Guide, Alert Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alert/), [MUI, Alert](https://mui.com/material-ui/react-alert/) et [Carbon, Notification](https://carbondesignsystem.com/components/notification/usage/).
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-message--message) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-message--message). Avec plusieurs messages, Storybook de MultiMessage : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-multimessage--multimessage) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-multimessage--multimessage).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-message--message). Avec plusieurs messages, Storybook de MultiMessage : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-multimessage--multimessage).
 
 Code source : [dossier Message sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Message), et [dossier MultiMessage](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/MultiMessage) pour plusieurs messages.
 
@@ -121,11 +122,10 @@ Détail de l'implémentation : [page Message du plugin Copilot](https://github.c
 
 Cette fiche sur GitHub : [alert.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/alert/alert.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { Message, MultiMessage } from "@axa-fr/canopee-react/prospect";
-import { Message, MultiMessage } from "@axa-fr/canopee-react/client";
 ```
 
 Les exemples importent aussi `Link`, et le type de la liste des messages avec `import { type MultiMessageItem }`, depuis le même chemin.
@@ -182,7 +182,7 @@ const messages: MultiMessageItem[] = [
 | La taille de l'icône, 24 px | `iconSize`, 24 par défaut, à ne pas changer |
 | breakpoint | Sans équivalent, une media query change la taille du titre à partir de 1024 px |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. `heading` règle le niveau du titre, `h4` par défaut. MultiMessage accepte aussi `defaultActiveIndex`, le premier message affiché, et `activeIndex` avec `onChangeActive`, pour que la page choisisse le message affiché. `prevLabel` et `nextLabel` renomment les flèches, et `prevButtonProps` et `nextButtonProps` leur passent d'autres attributs. Une liste `items` vide n'affiche rien. Un `activeIndex` hors de la liste affiche le premier ou le dernier message.
+`heading` règle le niveau du titre, `h4` par défaut. MultiMessage accepte aussi `defaultActiveIndex`, le premier message affiché, et `activeIndex` avec `onChangeActive`, pour que la page choisisse le message affiché. `prevLabel` et `nextLabel` renomment les flèches, et `prevButtonProps` et `nextButtonProps` leur passent d'autres attributs. Une liste `items` vide n'affiche rien. Un `activeIndex` hors de la liste affiche le premier ou le dernier message.
 
 ## Noms à ne pas employer
 
@@ -203,6 +203,7 @@ Ces noms désignent Alert. Le seul nom à employer est Alert.
 - **1.0.0 - 23/11/26.** L'Alert a une propriété breakpoint, avec une variante par largeur d'écran : breakpoint=1024 pour desktop et breakpoint=0 pour mobile. La valeur par défaut est breakpoint=1024.
 - **1.0.0 - 23/11/26.** Par défaut, le lien n'a pas d'icône, et son texte est « Label », comme celui de tout composant. L'icône icon/open-in-new reste à afficher pour un lien qui ouvre un nouvel onglet.
 - **1.0.0 - 01/12/26.** showFooter affiche ou masque tout le pied de l'Alert, avec le lien et la pagination. Il remplace showActions, dont le nom laissait croire qu'il ne masquait que le lien. Le pied reste un seul calque, car Figma ne replie pas un cadre dont tout le contenu est masqué.
+- **1.0.0 - 10/12/26.** La description passe en body/2/regular, comme celle du Banner. En body/1, elle aurait la même taille que le titre en mobile.
 
 ## Points ouverts
 
@@ -211,7 +212,7 @@ Ces noms désignent Alert. Le seul nom à employer est Alert.
 - **Compteur des messages.** Le compteur dit « Page 1 sur 3 » pour des messages, car MultiMessage reprend le texte de la Pagination (`PaginationCommon.tsx:68`). En attendant : signaler.
 - **Nom de la pagination.** Le code impose le nom « Pagination des messages » (`MultiMessageFooter.tsx:43`). Deux Alert à plusieurs messages sur un même écran ont une pagination du même nom. En attendant : signaler.
 - **Rôle dans le plugin Copilot.** Le plugin n'annonce aucun rôle hors tone=error et tone=warning (`06-message-feedback.md:39`). Le code pose `role="status"` (`Message.helpers.ts:10`). Le plugin ne documente pas MultiMessage. En attendant : le code fait foi.
-- **Rendu dans le code.** En tone=warning, le fond prend une couleur rouge (`MessageApollo.css:37`). Dans le thème client, l'Alert a un fond blanc (`MessageLF.css:6`). Elle y a aussi un contour de la couleur du ton (`MessageLF.css:7`). Son arrondi y vaut 12 px (`MessageLF.css:8`). Sa description y est grise, et non de la couleur du ton (`MessageLF.css:12`). Les couleurs viennent de l'ancienne palette (`MessageApollo.css:5`). Seul le titre change de taille à partir de 1024 px, pas la description (`MessageApollo.css:20`). Avec plusieurs messages, le pied est écarté de 24 px, contre 8 px dans Figma : ces 24 px viennent d'une marge de 20 px (`MultiMessageCommon.css:10`) et d'un écart de 4 px entre les lignes du message (`MessageCommon.css:29`). L'icône y est écartée du texte de 16 px dans le thème prospect et de 12 px dans le thème client (`MultiMessageApollo.css:4`, `MultiMessageLF.css:4`), contre 8 px dans Figma. En attendant : signaler.
+- **Rendu dans le code.** En tone=warning, le fond prend une couleur rouge (`MessageApollo.css:37`). Les couleurs viennent de l'ancienne palette (`MessageApollo.css:5`). Le titre mesure 16 px en mobile et 18 px en desktop (`MessageApollo.css:11`, `MessageApollo.css:20`), contre 18 et 20 px dans Figma. Avec plusieurs messages, le pied est écarté de 24 px, contre 8 px dans Figma : ces 24 px viennent d'une marge de 20 px (`MultiMessageCommon.css:10`) et d'un écart de 4 px entre les lignes du message (`MessageCommon.css:29`). L'icône y est écartée du texte de 16 px (`MultiMessageApollo.css:4`), contre 8 px dans Figma. En attendant : signaler.
 - **Annonce d'un changement de message.** Avec plusieurs messages, le code change le contenu et le rôle d'une même zone (`MultiMessageCommon.tsx:83`). L'annonce de chaque nouveau message par les lecteurs d'écran n'est pas vérifiée. En attendant : tester avec un lecteur d'écran, et signaler.
 - **Focus d'une flèche désactivée.** La flèche se désactive alors qu'elle a le focus, sur le premier ou le dernier message (`PaginationCommon.tsx:62`, `PaginationCommon.tsx:79`). La place du focus n'est pas définie. En attendant : signaler.
 - **Alert au chargement de la page.** Une Alert affichée après un rechargement, comme un paiement refusé, n'est ni annoncée ni mise au focus. La façon de la signaler n'est pas définie. En attendant : signaler.

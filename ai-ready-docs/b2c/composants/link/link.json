@@ -1,16 +1,13 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Link",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "21dffdf1d3f75cb371d309d059f95d8242b53557",
     "library": "B2C",
-    "breakpoints": [
-      0,
-      1024
-    ],
     "documentationLinks": [
       "https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/link/link.md"
     ]
@@ -69,8 +66,7 @@
       "values": {
         "state": "default",
         "colorScheme": "default",
-        "size": "small",
-        "breakpoint": "1024"
+        "size": "small"
       },
       "position": [
         380,
@@ -81,92 +77,40 @@
       "values": {
         "state": "default",
         "colorScheme": "default",
-        "size": "small",
-        "breakpoint": "0"
+        "size": "medium"
+      },
+      "position": [
+        40,
+        40
+      ]
+    },
+    {
+      "values": {
+        "state": "default",
+        "colorScheme": "inverse",
+        "size": "small"
       },
       "position": [
         380,
-        104
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "colorScheme": "default",
-        "size": "medium",
-        "breakpoint": "1024"
-      },
-      "position": [
-        40,
-        40
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "colorScheme": "default",
-        "size": "medium",
-        "breakpoint": "0"
-      },
-      "position": [
-        40,
-        104
+        116
       ]
     },
     {
       "values": {
         "state": "default",
         "colorScheme": "inverse",
-        "size": "small",
-        "breakpoint": "1024"
-      },
-      "position": [
-        380,
-        192
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "colorScheme": "inverse",
-        "size": "small",
-        "breakpoint": "0"
-      },
-      "position": [
-        380,
-        256
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "colorScheme": "inverse",
-        "size": "medium",
-        "breakpoint": "1024"
+        "size": "medium"
       },
       "position": [
         40,
-        192
-      ]
-    },
-    {
-      "values": {
-        "state": "default",
-        "colorScheme": "inverse",
-        "size": "medium",
-        "breakpoint": "0"
-      },
-      "position": [
-        40,
-        256
+        116
       ]
     },
     {
       "values": {
         "state": "hover",
         "colorScheme": "default",
-        "size": "small",
-        "breakpoint": "1024"
+        "size": "small"
       },
       "position": [
         488,
@@ -177,20 +121,7 @@
       "values": {
         "state": "hover",
         "colorScheme": "default",
-        "size": "small",
-        "breakpoint": "0"
-      },
-      "position": [
-        488,
-        104
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "colorScheme": "default",
-        "size": "medium",
-        "breakpoint": "1024"
+        "size": "medium"
       },
       "position": [
         148,
@@ -200,69 +131,30 @@
     {
       "values": {
         "state": "hover",
-        "colorScheme": "default",
-        "size": "medium",
-        "breakpoint": "0"
-      },
-      "position": [
-        148,
-        104
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
         "colorScheme": "inverse",
-        "size": "small",
-        "breakpoint": "1024"
+        "size": "small"
       },
       "position": [
         488,
-        192
+        116
       ]
     },
     {
       "values": {
         "state": "hover",
         "colorScheme": "inverse",
-        "size": "small",
-        "breakpoint": "0"
-      },
-      "position": [
-        488,
-        256
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "colorScheme": "inverse",
-        "size": "medium",
-        "breakpoint": "1024"
+        "size": "medium"
       },
       "position": [
         148,
-        192
-      ]
-    },
-    {
-      "values": {
-        "state": "hover",
-        "colorScheme": "inverse",
-        "size": "medium",
-        "breakpoint": "0"
-      },
-      "position": [
-        148,
-        256
+        116
       ]
     },
     {
       "values": {
         "state": "focus",
         "colorScheme": "default",
-        "size": "small",
-        "breakpoint": "1024"
+        "size": "small"
       },
       "position": [
         596,
@@ -273,20 +165,7 @@
       "values": {
         "state": "focus",
         "colorScheme": "default",
-        "size": "small",
-        "breakpoint": "0"
-      },
-      "position": [
-        596,
-        104
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "colorScheme": "default",
-        "size": "medium",
-        "breakpoint": "1024"
+        "size": "medium"
       },
       "position": [
         256,
@@ -296,61 +175,23 @@
     {
       "values": {
         "state": "focus",
-        "colorScheme": "default",
-        "size": "medium",
-        "breakpoint": "0"
-      },
-      "position": [
-        256,
-        104
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
         "colorScheme": "inverse",
-        "size": "small",
-        "breakpoint": "1024"
+        "size": "small"
       },
       "position": [
         596,
-        192
+        116
       ]
     },
     {
       "values": {
         "state": "focus",
         "colorScheme": "inverse",
-        "size": "small",
-        "breakpoint": "0"
-      },
-      "position": [
-        596,
-        256
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "colorScheme": "inverse",
-        "size": "medium",
-        "breakpoint": "1024"
+        "size": "medium"
       },
       "position": [
         256,
-        192
-      ]
-    },
-    {
-      "values": {
-        "state": "focus",
-        "colorScheme": "inverse",
-        "size": "medium",
-        "breakpoint": "0"
-      },
-      "position": [
-        256,
-        256
+        116
       ]
     }
   ],
@@ -472,11 +313,10 @@
       "when": {
         "state": "default",
         "colorScheme": "default",
-        "size": "medium",
-        "breakpoint": "0"
+        "size": "medium"
       },
       "modes": {
-        "Typography": "prospect-mobile"
+        "Typography": "prospect-desktop"
       },
       "root": {
         "radius": {
@@ -511,11 +351,11 @@
         "layout": {
           "sizingH": "fixed",
           "width": {
-            "token": "icon/size/small"
+            "token": "icon/size/medium"
           },
           "sizingV": "fixed",
           "height": {
-            "token": "icon/size/small"
+            "token": "icon/size/medium"
           }
         }
       },
@@ -533,7 +373,7 @@
         "textColor": {
           "token": "color/blue/700"
         },
-        "textStyle": "label/1/semibold",
+        "textStyle": "label/2/semibold",
         "layout": {
           "textAlignVertical": "center"
         }
@@ -564,11 +404,11 @@
         "layout": {
           "sizingH": "fixed",
           "width": {
-            "token": "icon/size/small"
+            "token": "icon/size/medium"
           },
           "sizingV": "fixed",
           "height": {
-            "token": "icon/size/small"
+            "token": "icon/size/medium"
           }
         }
       },
@@ -615,38 +455,28 @@
             "layout": {
               "sizingH": "fixed",
               "width": {
-                "token": "icon/size/extra-small"
+                "token": "icon/size/small"
               },
               "sizingV": "fixed",
               "height": {
-                "token": "icon/size/extra-small"
+                "token": "icon/size/small"
               }
             }
           },
           "label": {
-            "textStyle": "label/2/semibold"
+            "textStyle": "label/3/semibold"
           },
           "right-icon": {
             "layout": {
               "sizingH": "fixed",
               "width": {
-                "token": "icon/size/extra-small"
+                "token": "icon/size/small"
               },
               "sizingV": "fixed",
               "height": {
-                "token": "icon/size/extra-small"
+                "token": "icon/size/small"
               }
             }
-          }
-        }
-      },
-      {
-        "when": {
-          "breakpoint": "1024"
-        },
-        "styles": {
-          "modes": {
-            "Typography": "prospect-desktop"
           }
         }
       },
@@ -662,81 +492,9 @@
             "strokeWeight": {
               "token": "border/width/2"
             },
-            "strokeAlign": "inside"
-          }
-        }
-      },
-      {
-        "when": {
-          "state": "hover",
-          "size": "small",
-          "breakpoint": "1024"
-        },
-        "styles": {
-          "underline": {
-            "layout": {
-              "absolute": true,
-              "x": 0,
-              "y": 22,
-              "constraints": {
-                "horizontal": "stretch",
-                "vertical": "max"
-              },
-              "sizingH": "fixed",
-              "width": {
-                "raw": 38
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "border/width/2"
-              }
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "state": "focus",
-          "size": "small",
-          "breakpoint": "1024"
-        },
-        "styles": {
-          "underline": {
-            "layout": {
-              "absolute": true,
-              "x": 0,
-              "y": 22,
-              "constraints": {
-                "horizontal": "stretch",
-                "vertical": "max"
-              },
-              "sizingH": "fixed",
-              "width": {
-                "raw": 38
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "border/width/2"
-              }
-            }
-          },
-          "focus-ring": {
-            "layout": {
-              "absolute": true,
-              "x": -4,
-              "y": -4,
-              "constraints": {
-                "horizontal": "stretch",
-                "vertical": "stretch"
-              },
-              "sizingH": "fixed",
-              "width": {
-                "raw": 46
-              },
-              "sizingV": "fixed",
-              "height": {
-                "raw": 32
-              }
+            "strokeAlign": "inside",
+            "radius": {
+              "token": "border/radius/4"
             }
           }
         }
@@ -744,8 +502,7 @@
       {
         "when": {
           "state": "default",
-          "size": "small",
-          "breakpoint": "0"
+          "size": "small"
         },
         "styles": {
           "underline": {
@@ -772,8 +529,7 @@
       {
         "when": {
           "state": "hover",
-          "size": "small",
-          "breakpoint": "0"
+          "size": "small"
         },
         "styles": {
           "underline": {
@@ -800,8 +556,7 @@
       {
         "when": {
           "state": "focus",
-          "size": "small",
-          "breakpoint": "0"
+          "size": "small"
         },
         "styles": {
           "underline": {
@@ -846,112 +601,8 @@
       },
       {
         "when": {
-          "state": "default",
-          "size": "medium",
-          "breakpoint": "1024"
-        },
-        "styles": {
-          "underline": {
-            "layout": {
-              "absolute": true,
-              "x": 0,
-              "y": 23,
-              "constraints": {
-                "horizontal": "stretch",
-                "vertical": "max"
-              },
-              "sizingH": "fixed",
-              "width": {
-                "raw": 43
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "border/width/1"
-              }
-            }
-          }
-        }
-      },
-      {
-        "when": {
           "state": "hover",
-          "size": "medium",
-          "breakpoint": "1024"
-        },
-        "styles": {
-          "underline": {
-            "layout": {
-              "absolute": true,
-              "x": 0,
-              "y": 22,
-              "constraints": {
-                "horizontal": "stretch",
-                "vertical": "max"
-              },
-              "sizingH": "fixed",
-              "width": {
-                "raw": 43
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "border/width/2"
-              }
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "state": "focus",
-          "size": "medium",
-          "breakpoint": "1024"
-        },
-        "styles": {
-          "underline": {
-            "layout": {
-              "absolute": true,
-              "x": 0,
-              "y": 22,
-              "constraints": {
-                "horizontal": "stretch",
-                "vertical": "max"
-              },
-              "sizingH": "fixed",
-              "width": {
-                "raw": 43
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "border/width/2"
-              }
-            }
-          },
-          "focus-ring": {
-            "layout": {
-              "absolute": true,
-              "x": -4,
-              "y": -4,
-              "constraints": {
-                "horizontal": "stretch",
-                "vertical": "stretch"
-              },
-              "sizingH": "fixed",
-              "width": {
-                "raw": 51
-              },
-              "sizingV": "fixed",
-              "height": {
-                "raw": 32
-              }
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "state": "hover",
-          "size": "medium",
-          "breakpoint": "0"
+          "size": "medium"
         },
         "styles": {
           "underline": {
@@ -978,8 +629,7 @@
       {
         "when": {
           "state": "focus",
-          "size": "medium",
-          "breakpoint": "0"
+          "size": "medium"
         },
         "styles": {
           "underline": {
@@ -1025,6 +675,11 @@
     ]
   },
   "tokens": {
+    "border/radius/4": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "31b5a8a1b3e357eefb3ba1a6bf4d8f85f93bbab1"
+    },
     "border/width/1": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -1050,15 +705,15 @@
       "collection": "Primitive",
       "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
     },
-    "icon/size/extra-small": {
+    "icon/size/medium": {
       "library": "Fondations Canopée",
       "collection": "Size",
-      "key": "e519598c6039fae5541d56b0787ac7c1c0ca7673"
+      "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
     },
     "icon/size/small": {
       "library": "Fondations Canopée",
       "collection": "Size",
-      "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
+      "key": "48b4e2d854e0cefc187acccc930efd930fc442f1"
     },
     "spacing/4": {
       "library": "Fondations Canopée",
@@ -1067,13 +722,13 @@
     }
   },
   "textStyles": {
-    "label/1/semibold": {
-      "library": null,
-      "key": "93f55f2c2de90c39788c6b9212105e0463dd959d"
-    },
     "label/2/semibold": {
       "library": null,
       "key": "fb08d79b8680b675f8f78bedc146317e675eb5dc"
+    },
+    "label/3/semibold": {
+      "library": null,
+      "key": "e1c5ad1fb2cff8b0d0b2f72e93708b6ed1b98f42"
     }
   },
   "components": {
@@ -1092,8 +747,8 @@
     {
       "level": "info",
       "rule": "token-unpublished",
-      "where": "tokens.icon/size/extra-small",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/extra-small."
+      "where": "tokens.icon/size/medium",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium."
     },
     {
       "level": "info",
@@ -1104,15 +759,15 @@
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "textStyles.label/1/semibold",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold."
+      "where": "textStyles.label/2/semibold",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "textStyles.label/2/semibold",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold."
+      "where": "textStyles.label/3/semibold",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/3/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

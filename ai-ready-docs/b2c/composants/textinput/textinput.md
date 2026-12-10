@@ -83,9 +83,9 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
 - Un placeholder, facultatif, que la valeur saisie remplace.
 - Une icône ou une unité à droite, facultative.
-- Une aide, facultative : un FormHelperText neutre et sans icône, sous le champ.
-- Un message, obligatoire en tone=warning ou tone=error : un second FormHelperText, du même ton que le champ, sous l'aide.
-- L'aide et le message sont deux FormHelperText, et chacun se remplit par sa propriété message.
+- Une aide, facultative : un HelperText neutre et sans icône, sous le champ.
+- Un message, obligatoire en tone=warning ou tone=error : un second HelperText, du même ton que le champ, sous l'aide.
+- L'aide et le message d'erreur ou d'avertissement sont deux HelperText. Chacun reçoit son texte dans sa propriété message.
 
 ## Rédaction
 
@@ -121,7 +121,7 @@ Un élément `<input type="text">`, relié à son libellé par un `<label>` dont
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-input-inputtext--inputtext) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-form-input-inputtext--inputtext).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-input-inputtext--inputtext).
 
 Code source : [dossier InputText sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Form/InputText).
 
@@ -129,11 +129,10 @@ Détail de l'implémentation : [page InputText du plugin Copilot](https://github
 
 Cette fiche sur GitHub : [textinput.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/textinput/textinput.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { InputText } from "@axa-fr/canopee-react/prospect";
-import { InputText } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -168,7 +167,7 @@ Exemple :
 | loading | Sans équivalent, voir les points ouverts |
 | state et filled | Sans équivalent, le code utilise `:hover`, `:focus` et la valeur saisie |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les attributs d'un `<input>`, comme `type`, `name` ou `autoComplete`. Sans équivalent dans Figma : `onMoreButtonClick`, `onSideButtonClick` et `containerProps`.
+breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les attributs d'un `<input>`, comme `type`, `name` ou `autoComplete`. Sans équivalent dans Figma : `onMoreButtonClick`, `onSideButtonClick` et `containerProps`.
 
 ## Noms à ne pas employer
 
@@ -181,7 +180,7 @@ Ces noms désignent TextInput. Le seul nom à employer est TextInput.
 - **1.0.0 - 18/11/26.** La propriété editable disparaît. L'action « Modifier » vient du FormLabel inclus dans le TextInput, dont les propriétés se règlent depuis le TextInput, comme dans le code. Une valeur bloquée est un champ en disabled=true, et la saisie en cours un champ en state=focus et filled=true.
 - **1.0.0 - 18/11/26.** Les états suivent les principes d'interaction du pattern Contour. Au hover, la bordure passe à 2 px sans changer de couleur, et au focus en color/blue/400, 2 px. Une valeur saisie passe en color/gray/900 sans toucher à la bordure. L'ancienne version et le code mettent du bleu foncé au hover, au focus et en filled=true.
 - **1.0.0 - 18/11/26.** En tone=warning et tone=error, la bordure prend la couleur du ton, en 1 px au repos et en 2 px au hover, comme en tone=neutral. Le message porte le sens, en plus de la couleur.
-- **1.0.0 - 18/11/26.** L'aide et le message sont deux FormHelperText inclus dans le TextInput et réglables depuis lui, comme `helper` et `message` dans le code. Une consigne et une erreur peuvent ainsi s'afficher ensemble.
+- **1.0.0 - 18/11/26.** L'aide et le message sont deux HelperText inclus dans le TextInput et réglables depuis lui, comme `helper` et `message` dans le code. Une consigne et une erreur peuvent ainsi s'afficher ensemble.
 - **1.0.0 - 18/11/26.** En disabled=true, seul le champ passe en gris. Le libellé et l'aide restent lisibles, car un champ désactivé montre aussi une valeur bloquée.
 - **1.0.0 - 18/11/26.** L'icône est un asset de Fondations Canopée, masquée par défaut. Elle correspond à l'emplacement `unit` du code.
 - **1.0.0 - 18/11/26.** loading=true affiche un Spinner small à droite de la valeur, à la place de l'icône.
@@ -192,7 +191,6 @@ Ces noms désignent TextInput. Le seul nom à employer est TextInput.
 ## Points ouverts
 
 - **Couleurs et épaisseurs dans le code.** Le code met une bordure bleu foncé au hover et au focus (`InputTextAtomApollo.css:13`), et en filled=true (`InputTextAtomApollo.css:46`). En erreur et en avertissement, sa bordure fait 2 px au repos et 3 px au hover (`InputTextAtomCommon.css:83`), et garde la couleur du ton au focus. En attendant : signaler.
-- **Thème client dans le code.** Le code du thème client garde un arrondi de 4 px (`InputTextAtomLF.css:6`). En attendant : signaler.
 - **Chargement dans le code.** Le code n'a pas d'état de chargement. Sa story Loading vide le champ et le désactive, alors que loading=true garde la valeur saisie. En attendant : passer un Spinner dans `unit`, en gardant la valeur saisie.
 - **Message de succès dans le code.** Le code accepte `messageType="success"`, que la fiche exclut. En attendant : ne pas l'utiliser.
 - **Lien des messages dans le code.** Le code relie le message d'erreur avec `aria-errormessage`, au lieu de `aria-describedby`. Le code ne met pas le message d'avertissement dans `aria-describedby` (`InputTextCommon.tsx:64`). Il le relie par `aria-errormessage`, mais ce lien reste sans effet sans `aria-invalid="true"` (`InputTextAtomCommon.tsx:46`). Le lecteur d'écran annonce le message quand il apparaît, mais ne le relit pas quand le champ reprend le focus. En attendant : signaler.

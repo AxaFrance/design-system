@@ -35,11 +35,20 @@ Ces changements ne modifient pas la version :
 
 - des variantes déplacées dans la page Figma ;
 - le nom du fichier Figma et les clés internes de Figma, par exemple après un export depuis une autre librairie ;
-- les numéros de version reportés dans le Markdown.
+- les numéros de version reportés dans le Markdown ;
+- une nouvelle version de Canopée, qui change seulement la version du code et la version requise des design tokens.
 
 ## La version de Canopée requise
 
 En tête du Markdown, une ligne indique la version minimale de Canopée dont le composant a besoin. Exemple : « Utilise les design tokens de Canopée 2.0.0 ou d'une version plus récente. » Quand le composant utilise un design token absent de toutes les versions publiées, la ligne devient « Utilise des design tokens qui ne sont pas encore dans une version publiée de Canopée. » Le plugin la calcule à chaque export, à partir des versions publiées sur GitHub. Dans un projet qui utilise une version plus ancienne de Canopée, certains design tokens du composant risquent de manquer.
+
+## La version du code
+
+Le JSON donne aussi la version de Canopée en production au moment de l'export, dans le champ codeVersion. Dans le code, tous les composants portent la version globale de Canopée : si Canopée publie la 3.0.0, tous les composants passent en 3.0.0 côté code. Les deux numéros se lisent côte à côte. Par exemple, le JSON de Button peut porter la version 1.0.0 et la version du code 3.0.0 : Button 1.0.0 a été exporté quand Canopée 3.0.0 était en production.
+
+La version du code ne dit pas si le code suit déjà la version design du composant. Le tableau des écarts entre Figma et le code, dans la fiche, le dit.
+
+Après chaque version publiée de Canopée, l'équipe design system réexporte tous les JSON. La version du code et la version requise des design tokens restent ainsi à jour.
 
 ## Exporter un composant modifié
 

@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "FormLabel",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "composed",
     "extends": "Link",
     "figmaKey": "ce6bf2d97aff5d9deefb5aa4d0763b09325bca29",
@@ -70,8 +71,7 @@
           "showLeftIcon",
           "state",
           "colorScheme",
-          "size",
-          "breakpoint"
+          "size"
         ]
       },
       {
@@ -84,8 +84,7 @@
           "showLeftIcon",
           "state",
           "colorScheme",
-          "size",
-          "breakpoint"
+          "size"
         ]
       }
     ]
@@ -177,8 +176,7 @@
                 "values": {
                   "state": "default",
                   "colorScheme": "default",
-                  "size": "small",
-                  "breakpoint": "0"
+                  "size": "small"
                 },
                 "properties": {
                   "label": {
@@ -195,82 +193,7 @@
             "values": {
               "state": "default",
               "colorScheme": "default",
-              "size": "small",
-              "breakpoint": "0"
-            },
-            "properties": {
-              "label": {
-                "text": "En savoir plus"
-              },
-              "leftIcon": {
-                "swap": "icon/info-outline"
-              },
-              "showLeftIcon": true
-            }
-          }
-        ]
-      },
-      {
-        "when": {
-          "breakpoint": "1024"
-        },
-        "tree": [
-          {
-            "name": "header",
-            "type": "frame",
-            "children": [
-              {
-                "name": "content",
-                "type": "frame",
-                "children": [
-                  {
-                    "name": "content",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "label",
-                        "type": "text"
-                      },
-                      {
-                        "name": "required",
-                        "type": "text"
-                      }
-                    ]
-                  },
-                  {
-                    "name": "description",
-                    "type": "text"
-                  }
-                ]
-              },
-              {
-                "name": "side-button",
-                "type": "instance",
-                "hidden": true,
-                "component": "Link",
-                "values": {
-                  "state": "default",
-                  "colorScheme": "default",
-                  "size": "small",
-                  "breakpoint": "1024"
-                },
-                "properties": {
-                  "label": {
-                    "text": "Modifier"
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "name": "more-button",
-            "type": "instance",
-            "component": "Link",
-            "values": {
-              "state": "default",
-              "colorScheme": "default",
-              "size": "small",
-              "breakpoint": "1024"
+              "size": "small"
             },
             "properties": {
               "label": {
@@ -476,19 +399,19 @@
       "level": "info",
       "rule": "token-unpublished",
       "where": "structure.uses",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/extra-small, dans un composant inclus."
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small, dans un composant inclus."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/3/semibold, dans un composant inclus."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/3/semibold/line-height, dans un composant inclus."
     },
     {
       "level": "info",
@@ -503,5 +426,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

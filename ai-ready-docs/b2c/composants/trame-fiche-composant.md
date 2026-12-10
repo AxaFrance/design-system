@@ -49,8 +49,8 @@ Exemple : disabled ne sert jamais à masquer une permission manquante.
 L'élément HTML, le rôle ARIA et les attributs selon l'usage, puis le nom accessible, la navigation au clavier, le focus et les annonces.
 
 ## Code
-Liens : la page Storybook du composant, une par thème, son dossier sur GitHub, sa page dans le plugin Copilot, et cette fiche sur GitHub, qui est le lien de documentation renseigné dans Figma. Le lien de documentation d'un sous-composant sans Markdown à lui pointe vers la fiche de son composant.
-Import : l'import par thème.
+Liens : la page Storybook du composant, son dossier sur GitHub, sa page dans le plugin Copilot, et cette fiche sur GitHub, qui est le lien de documentation renseigné dans Figma. Le lien de documentation d'un sous-composant sans Markdown à lui pointe vers la fiche de son composant.
+Import : l'import du composant.
 Exemple : un exemple correct, le plus court possible.
 Écarts : les noms qui diffèrent entre Figma et le code, et ce qui n'existe que d'un côté.
 
@@ -91,7 +91,7 @@ Cette fiche fait foi. Si elle ne répond pas à une question, écrit « Non docu
 
 ## Ce que le Markdown ne contient pas
 
-- Tout ce que Figma sait déjà : les propriétés et leurs valeurs, les états, les tailles, les couleurs, les tokens et les thèmes.
+- Tout ce que Figma sait déjà : les propriétés et leurs valeurs, les états, les tailles, les couleurs et les tokens.
 - Le JSON généré depuis Figma s'en charge.
 - Recopié à la main, tout ça deviendrait faux à la première modification du composant.
 

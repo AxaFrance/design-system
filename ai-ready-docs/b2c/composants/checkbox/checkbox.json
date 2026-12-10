@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Checkbox",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "de8005c5bc15de5ce107df96db6d33bb192dc9ed",
     "library": "B2C",
@@ -734,11 +735,11 @@
             "layout": {
               "sizingH": "fixed",
               "width": {
-                "token": "icon/size/small"
+                "token": "icon/size/medium"
               },
               "sizingV": "fixed",
               "height": {
-                "token": "icon/size/small"
+                "token": "icon/size/medium"
               }
             }
           },
@@ -812,7 +813,10 @@
             "strokeWeight": {
               "token": "border/width/2"
             },
-            "strokeAlign": "inside"
+            "strokeAlign": "inside",
+            "radius": {
+              "token": "border/radius/10"
+            }
           }
         }
       },
@@ -953,6 +957,11 @@
     ]
   },
   "tokens": {
+    "border/radius/10": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "9651f503bb887dd77fcd2ee9c8770c8aa7767504"
+    },
     "border/radius/6": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -1033,7 +1042,7 @@
       "collection": "Primitive",
       "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
     },
-    "icon/size/small": {
+    "icon/size/medium": {
       "library": "Fondations Canopée",
       "collection": "Size",
       "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
@@ -1076,8 +1085,14 @@
     {
       "level": "info",
       "rule": "token-unpublished",
-      "where": "tokens.icon/size/small",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small."
+      "where": "tokens.border/radius/10",
+      "message": "Token absent de toutes les versions publiées de Canopée : border/radius/10."
+    },
+    {
+      "level": "info",
+      "rule": "token-unpublished",
+      "where": "tokens.icon/size/medium",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium."
     },
     {
       "level": "info",
@@ -1086,5 +1101,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

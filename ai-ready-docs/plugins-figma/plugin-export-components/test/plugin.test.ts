@@ -480,10 +480,12 @@ const withVersions = (
   sheet: MockData,
   version: string,
   tokensVersion: string,
+  codeVersion: string,
 ) => {
   const f = JSON.parse(JSON.stringify(sheet));
   f.meta.version = version;
   f.meta.tokensVersion = tokensVersion;
+  f.meta.codeVersion = codeVersion;
   return JSON.stringify(f, null, 2) + "\n";
 };
 
@@ -554,7 +556,7 @@ describe("The fake button", () => {
       "issues",
       "_tool",
     ]);
-    expect(sheet.formatVersion).toBe("0.8");
+    expect(sheet.formatVersion).toBe("0.9");
     expect(sheet._tool).toMatch(/^canopee-export-components \d/);
   });
   it("meta: name, version, tokens version, type, Figma key, library, documentation links", async () => {
@@ -563,6 +565,7 @@ describe("The fake button", () => {
       name: "Button",
       version: null,
       tokensVersion: null,
+      codeVersion: null,
       type: "atom",
       figmaKey: "KEY-BUTTON",
       library: "B2C",
@@ -574,12 +577,13 @@ describe("The fake button", () => {
     expect(sheet.meta.library).toBe("B2C");
     expect(!JSON.stringify(sheet).includes("DS IA ready")).toBeTruthy();
   });
-  it("meta: version and tokensVersion follow the name, in this order", async () => {
+  it("meta: version, tokensVersion and codeVersion follow the name, in this order", async () => {
     const { sheet } = await button();
     expect(Object.keys(sheet.meta)).toStrictEqual([
       "name",
       "version",
       "tokensVersion",
+      "codeVersion",
       "type",
       "figmaKey",
       "library",
@@ -1381,8 +1385,8 @@ describe("The grouping of the overrides", () => {
   it("rules: the check follows a name to avoid added in the doc", async () => {
     const page = replaceText(
       propertiesPage(),
-      "| theme | _theme |",
-      "| theme | _theme |\n| hierarchy | importance |",
+      "| invalid | tone |",
+      "| invalid | tone |\n| hierarchy | importance |",
     );
     const { p } = await openWithRules({ rules: page });
     await p.send({ type: "check" });
@@ -1942,7 +1946,7 @@ describe("The plugin, through messages", () => {
     expect(msg.type).toBe("sheet");
     expect(msg.file).toBe("button.json");
     expect(msg.changelogFile).toBe("button-changelog.md");
-    expect(msg.json).toBe(withVersions(sheet, "1.0.0", "2.1.0"));
+    expect(msg.json).toBe(withVersions(sheet, "1.0.0", "2.1.0", "2.1.0"));
   });
   it("file name: lowercase, without path separator", async () => {
     const { fileName, changelogName } = (await button()).plugin.__test;
@@ -2077,7 +2081,7 @@ describe("The À corriger list", () => {
     expect(i.location).toBe("left-icon, largeur");
     expect(i.ids.length).toBe(2);
     expect(i.variants).toBe(2);
-    expect(msg.json).toBe(withVersions(sheet, "1.0.0", "2.1.0"));
+    expect(msg.json).toBe(withVersions(sheet, "1.0.0", "2.1.0", "2.1.0"));
     expect(msg.changes).toBe(null);
     expect(plain(msg.summary)).toStrictEqual({
       variants: 2,
@@ -4701,6 +4705,7 @@ describe("A template, recognized by its page in the library", () => {
       "name",
       "version",
       "tokensVersion",
+      "codeVersion",
       "type",
       "templateLevel",
       "figmaKey",
@@ -5255,6 +5260,7 @@ describe("check-sheet.mjs", () => {
       name: "Button",
       version: "1.2.0",
       tokensVersion: "2.0.0",
+      codeVersion: "2.1.0",
       documentationLinks: [LINK],
     },
     api: {
@@ -5508,6 +5514,14 @@ describe("check-sheet.mjs", () => {
     expect(r.code).toBe(1);
     expect(r.output).toMatch(/ERREUR {4}JSON sans version des design tokens/);
   });
+  it("a code version that is neither null nor x.y.z exits with 1", () => {
+    for (const bad of [undefined, "3.1.0-rc.1", "next"]) {
+      const r = check(sheet(), { codeVersion: bad });
+      expect(r.code, String(bad)).toBe(1);
+      expect(r.output).toMatch(/ERREUR {4}JSON avec une version du code/);
+    }
+    expect(check(sheet(), { codeVersion: null }).code).toBe(0);
+  });
   it("a null design tokens version asks for the unpublished tokens line", () => {
     const unpublished =
       "Utilise des design tokens qui ne sont pas encore dans une version publiée de Canopée.";
@@ -5602,7 +5616,7 @@ describe("The change level and the next version", () => {
     const { changeLevel } = await tools();
     expect(changeLevel(real03(), copy())).toBe(null);
   });
-  it("do not count: position of the variants, issues, tool, format, meta.version, meta.tokensVersion", async () => {
+  it("do not count: position of the variants, issues, tool, format, meta.version, meta.tokensVersion, meta.codeVersion", async () => {
     const { changeLevel } = await tools();
     const b = copy();
     for (const v of b.variants)
@@ -5612,6 +5626,7 @@ describe("The change level and the next version", () => {
     b.formatVersion = "0.9";
     b.meta.version = "3.0.0";
     b.meta.tokensVersion = "4.0.0";
+    b.meta.codeVersion = "9.0.0";
     expect(changeLevel(real03(), b)).toBe(null);
   });
   it("property value added: minor", async () => {
@@ -6055,6 +6070,85 @@ describe("The version level and the lines of the changelog", () => {
       ),
       "what does not count does not trigger the safety net",
     ).toBeTruthy();
+  });
+});
+
+describe("The code version", () => {
+  const tools = async () => (await button()).plugin.__test;
+  const tags = (names: string[]) => ({
+    versions: async () => names,
+    paths: async () => new Set<string>(),
+  });
+  it("the highest stable version, without rc, next or other tags", async () => {
+    const { computeCodeVersion } = await tools();
+    const r = await computeCodeVersion(
+      tags(["2.9.0", "3.1.0-rc.1", "next", "3.0.10", "3.0.2", "1.0.0", "v4.0.0"]),
+    );
+    expect(plain(r)).toStrictEqual({ version: "3.0.10", issues: [] });
+  });
+  it("GitHub fails: null and a warning on meta.codeVersion", async () => {
+    const { computeCodeVersion } = await tools();
+    const r = await computeCodeVersion({
+      versions: async () => {
+        throw new Error("réseau");
+      },
+      paths: async () => new Set<string>(),
+    });
+    expect(plain(r)).toStrictEqual({
+      version: null,
+      issues: [
+        {
+          level: "warning",
+          rule: "code-version-unreachable",
+          where: "meta.codeVersion",
+          message:
+            "GitHub ne répond pas : la version du code n'a pas pu être calculée.",
+        },
+      ],
+    });
+  });
+  it("the GitHub limit (403 or 429) has its own rule", async () => {
+    const { computeCodeVersion } = await tools();
+    const r = await computeCodeVersion({
+      versions: async () => {
+        throw Object.assign(new Error("limite"), { status: 429 });
+      },
+      paths: async () => new Set<string>(),
+    });
+    expect(r.version).toBe(null);
+    expect(r.issues[0].rule).toBe("code-version-github-limit");
+    expect(r.issues[0].where).toBe("meta.codeVersion");
+  });
+  it("no valid tag: null and a warning", async () => {
+    const { computeCodeVersion } = await tools();
+    const r = await computeCodeVersion(tags(["next", "3.1.0-rc.1"]));
+    expect(plain(r)).toStrictEqual({
+      version: null,
+      issues: [
+        {
+          level: "warning",
+          rule: "code-version",
+          where: "meta.codeVersion",
+          message:
+            "Aucune version publiée de Canopée : la version du code n'a pas pu être calculée.",
+        },
+      ],
+    });
+  });
+  it("codeVersion does not change the design version", async () => {
+    const { changeLevel } = await tools();
+    const a = plain((await button()).sheet);
+    const b = plain((await button()).sheet);
+    a.meta.codeVersion = "3.0.0";
+    b.meta.codeVersion = "4.0.0";
+    expect(changeLevel(a, b)).toBe(null);
+  });
+  it("the export fills codeVersion, right after tokensVersion", async () => {
+    const { msg } = await generate();
+    const meta = JSON.parse(msg.json).meta;
+    const keys = Object.keys(meta);
+    expect(keys[keys.indexOf("tokensVersion") + 1]).toBe("codeVersion");
+    expect(meta.codeVersion).toBe("2.1.0");
   });
 });
 
@@ -6764,9 +6858,9 @@ describe("The version in the plugin", () => {
     await p.send({ type: "generate" });
     expect(p.lastMessage().version.none).toBe(true);
   });
-  it("the format is 0.8, and the plugin version starts with the format", async () => {
+  it("the format is 0.9, and the plugin version starts with the format", async () => {
     const { p } = await openPlugin();
-    expect(p.__test.FORMAT).toBe("0.8");
+    expect(p.__test.FORMAT).toBe("0.9");
     expect(p.__test.VERSION.startsWith(p.__test.FORMAT + ".")).toBeTruthy();
   });
 });

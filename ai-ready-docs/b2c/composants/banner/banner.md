@@ -15,8 +15,8 @@ Le Banner affiche un message important qui concerne toute la page ou l'ensemble 
 ### À ne pas utiliser pour
 
 - Un message qui concerne une partie de l'écran : prendre Alert.
-- L'erreur d'un seul champ de formulaire : prendre le FormHelperText d'erreur du champ.
-- Une information qui demande une réponse avant de continuer : prendre Dialog pour une question courte à deux réponses, Modal sinon.
+- L'erreur d'un seul champ de formulaire : prendre le HelperText d'erreur du champ.
+- Une information qui demande une réponse avant de continuer : prendre Dialog en type confirmation, pour une question courte à deux réponses.
 
 ## Règles selon les propriétés
 
@@ -40,10 +40,6 @@ La description est entière, et « Voir moins » la coupe de nouveau à trois li
 
 Sur un écran de moins de 1024 px de large.
 
-### _theme=client
-
-Dans cette variante, le Button est en _theme=client. La croix reste ronde, comme dans le thème prospect. Le Link est le même dans les deux thèmes.
-
 ## Exemples
 
 - Dossier à mettre à jour : tone=information, title « Pensez à mettre à jour votre dossier client », description « Vos informations personnelles doivent être actualisées afin de maintenir la protection de vos données. », Button « Mettre à jour », showExpandButton=false.
@@ -64,7 +60,7 @@ Dans cette variante, le Button est en _theme=client. La croix reste ronde, comme
 - Une description, facultative.
 - Une icône, obligatoire, de la librairie Figma Fondations Canopée.
 - Un Button au plus.
-- Une croix de fermeture, facultative : un IconButton.
+- Une croix de fermeture, facultative : un Button à icône seule.
 - « Voir plus » ou « Voir moins » sous la description : un Link.
 
 ## Rédaction
@@ -89,7 +85,7 @@ Un élément `<section>`, nommé par son titre. L'icône est décorative et n'es
 - Le Banner n'a pas de rôle d'annonce. Il est lu à son tour dans la page, sans couper le lecteur d'écran.
 - Le Banner ne prend pas le focus quand la page s'affiche.
 - « Voir plus » et « Voir moins » ont `aria-expanded`, comme le prévoit l'ARIA Authoring Practices Guide pour une zone qui se déplie.
-- La croix s'appelle « Fermer la bannière », comme dans la fiche IconButton.
+- La croix s'appelle « Fermer la bannière », comme dans la fiche Button.
 - La touche Tab atteint « Voir plus » ou « Voir moins », puis le Button, puis la croix.
 - Les textes et l'icône atteignent 9,1:1 sur le fond de tone=information, et 8,9:1 sur le fond de tone=error.
 - Le Button suit l'accessibilité de la fiche Button.
@@ -98,7 +94,7 @@ Références : [Material Design, Banners](https://m2.material.io/components/bann
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-messagebar--messagebar) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-messagebar--messagebar).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-messagebar--messagebar).
 
 Code source : [dossier MessageBar sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/MessageBar).
 
@@ -106,11 +102,10 @@ Détail de l'implémentation : [page MessageBar du plugin Copilot](https://githu
 
 Cette fiche sur GitHub : [banner.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/banner/banner.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { MessageBar } from "@axa-fr/canopee-react/prospect";
-import { MessageBar } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus. L'icône est un fichier SVG, importé à part.
@@ -152,7 +147,7 @@ Le `<section>` est nommé par le titre avec `aria-labelledby` (`MessageBarCommon
 | showExpandButton, « Voir plus » et « Voir moins » | Voir les points ouverts |
 | showCloseButton et la croix | Voir les points ouverts |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`.
+
 
 ## Noms à ne pas employer
 
@@ -186,10 +181,14 @@ Ces noms désignent Banner. Le seul nom à employer est Banner.
 - **1.0.0 - 27/11/26.** Le Banner a une propriété _theme, car son Button change de forme et de typographie d'un thème à l'autre. Dans le code, le Banner lui-même ne change pas d'un thème à l'autre : seuls les composants qu'il contient changent, comme le Button (`MessageBarLF.tsx:3`). La croix reste ronde dans les deux thèmes, comme dans le code (`ClickIconCommon.css:7`). Le designer règle le Button, le Link et la croix dans le panneau du Banner, où ils sont exposés.
 - **1.0.0 - 02/12/26.** Comme celui du Header, le Button primary du Banner ne compte pas dans la limite d'un seul primary par page, car le Banner porte un message de service, et non le contenu de la page.
 - **1.0.0 - 02/12/26.** « Voir plus » est un Link avec icon/keyboard-arrow-down à droite, et « Voir moins » avec icon/keyboard-arrow-up, comme le prévoit la fiche Link pour un texte qui se déplie.
+- **1.0.0 - 10/12/26.** L'icône passe de 24 à 32 px, avec la taille icon/size/large. Le contenu prend une marge haute de 4 px, pour que le titre reste centré sur l'icône, comme dans le code (`MessageBarAll.css:34`).
+- **1.0.0 - 10/12/26.** La description passe en body/2/regular.
+- **1.0.0 - 10/12/26.** En desktop, la croix passe dans le coin du Banner, comme en mobile : c'est là que l'utilisateur cherche une croix. Elle est à 20 px du haut et de la droite, ce qui la garde centrée sur le titre. Le groupe du contenu perd sa marge droite de 48 px, qui empêchait le Button de passer sous la croix. Cette décision remplace celles du 25/11/26 sur la position de la croix et sur cette marge.
+- **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Pour le _theme, cette décision remplace celle du 27/11/26.
 
 ## Points ouverts
 
-- **Rendu dans le code.** Le code a des fonds clairs (`MessageBarAll.css:11`, `MessageBarAll.css:17`), avec un titre de la couleur du ton (`MessageBarAll.css:48`). Ses couleurs viennent de l'ancienne palette. En mobile, il replie la description et le Button dans un `AccordionCore` (`MessageBarCommon.tsx:88`, `MessageBarCommon.tsx:102`). Figma suit les décisions. En attendant : Figma fait foi, et signaler l'écart.
+- **Rendu dans le code.** Le code a des fonds clairs (`MessageBarAll.css:11`, `MessageBarAll.css:17`), avec un titre de la couleur du ton (`MessageBarAll.css:48`). Ses couleurs viennent de l'ancienne palette. Son icône mesure 24 px, la taille par défaut d'Icon (`IconCommon.css:7`). En mobile, il replie la description et le Button dans un `AccordionCore` (`MessageBarCommon.tsx:88`, `MessageBarCommon.tsx:102`). Figma suit les décisions. En attendant : Figma fait foi, et signaler l'écart.
 - **Marges latérales.** En desktop, les marges de 120 px, déjà dans le code (`MessageBarAll.css:97`), n'ont pas de design token. Le contenu du Banner devrait s'aligner sur celui de la page à chaque breakpoint, mais Canopée n'a encore ni grille, ni marge de page, ni largeur de conteneur en design token. En attendant : 120 px.
 - **Titre.** Le titre est un paragraphe, et non un titre HTML (`MessageBarSummary.tsx:26`). En attendant : signaler.
 - **Région en mobile.** Le plugin Copilot annonce une `region` en mobile dans tous les cas (`06-message-feedback.md:144`). Le code ne la rend qu'avec une description (`MessageBarCommon.tsx:88`). En attendant : le code fait foi.
@@ -198,7 +197,7 @@ Ces noms désignent Banner. Le seul nom à employer est Banner.
 - **Fin du message.** Ce que devient le Banner quand la situation est résolue n'est pas défini. En attendant : signaler.
 - **Fermeture.** Ce que devient un Banner fermé à la visite suivante, et où va le focus après la fermeture, ne sont pas définis. En attendant : signaler.
 - **Croix et ton.** Rien ne dit s'il faut masquer la croix en tone=error, quand le problème doit être réglé avant de continuer. En attendant : signaler.
-- **Position de la croix.** La croix est en haut à droite du contenu en desktop, et à 4 px du haut et de la droite du Banner en mobile. Figma ne relie cette position à aucun design token. En attendant : ces positions.
+- **Position de la croix.** La croix est à 20 px du haut et de la droite du Banner en desktop, et à 4 px en mobile. Figma ne relie cette position à aucun design token. En attendant : ces positions.
 - **Croix dans le code.** La croix n'existe pas encore dans le code. En attendant : signaler.
 - **« Voir plus » dans le code.** « Voir plus » et « Voir moins » n'existent pas encore dans le code. En desktop, le code affiche toujours la description entière, sans la couper (`MessageBarCommon.tsx:88`). En attendant : signaler.
 - **Hover de la croix.** Au hover puis au press, la croix prend un rond color/blue/800, puis color/blue/900, des nuances prévues pour un fond color/blue/700. Sur le fond color/red/700 de tone=error, ce rond bleu forme une tache. En attendant : signaler.

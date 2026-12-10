@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Button",
     "version": null,
     "tokensVersion": null,
+    "codeVersion": null,
     "type": "atom",
     "figmaKey": "KEY-BUTTON",
     "library": "B2C",

@@ -1,11 +1,12 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Accordion",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "composed",
-    "extends": "IconButton",
+    "extends": "Button",
     "figmaKey": "750c5c1e993db04688a16ca37395438939204050",
     "library": "B2C",
     "breakpoints": [
@@ -64,14 +65,22 @@
     },
     "exposed": [
       {
-        "from": "IconButton",
+        "from": "Button",
         "props": [
+          "rightIcon",
+          "leftIcon",
+          "showRightIcon",
+          "showLeftIcon",
+          "label",
           "icon",
           "state",
           "disabled",
           "loading",
           "hierarchy",
-          "colorScheme"
+          "colorScheme",
+          "size",
+          "iconOnly",
+          "breakpoint"
         ]
       }
     ]
@@ -764,13 +773,16 @@
               {
                 "name": "expand-button",
                 "type": "instance",
-                "component": "IconButton",
+                "component": "Button",
                 "values": {
                   "state": "default",
                   "disabled": "false",
                   "loading": "false",
                   "hierarchy": "tertiary",
-                  "colorScheme": "default"
+                  "colorScheme": "default",
+                  "size": "medium",
+                  "iconOnly": "true",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "icon": {
@@ -815,13 +827,16 @@
               {
                 "name": "expand-button",
                 "type": "instance",
-                "component": "IconButton",
+                "component": "Button",
                 "values": {
                   "state": "default",
                   "disabled": "false",
                   "loading": "false",
                   "hierarchy": "tertiary",
-                  "colorScheme": "inverse"
+                  "colorScheme": "inverse",
+                  "size": "medium",
+                  "iconOnly": "true",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "icon": {
@@ -866,13 +881,16 @@
               {
                 "name": "expand-button",
                 "type": "instance",
-                "component": "IconButton",
+                "component": "Button",
                 "values": {
                   "state": "default",
                   "disabled": "false",
                   "loading": "false",
                   "hierarchy": "tertiary",
-                  "colorScheme": "default"
+                  "colorScheme": "default",
+                  "size": "medium",
+                  "iconOnly": "true",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "icon": {
@@ -916,13 +934,16 @@
               {
                 "name": "expand-button",
                 "type": "instance",
-                "component": "IconButton",
+                "component": "Button",
                 "values": {
                   "state": "default",
                   "disabled": "false",
                   "loading": "false",
                   "hierarchy": "tertiary",
-                  "colorScheme": "inverse"
+                  "colorScheme": "inverse",
+                  "size": "medium",
+                  "iconOnly": "true",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "icon": {
@@ -940,7 +961,7 @@
       }
     ],
     "uses": [
-      "IconButton",
+      "Button",
       "icon/account-balance"
     ]
   },
@@ -1032,11 +1053,11 @@
         "layout": {
           "sizingH": "fixed",
           "width": {
-            "token": "icon/size/small"
+            "token": "icon/size/medium"
           },
           "sizingV": "fixed",
           "height": {
-            "token": "icon/size/small"
+            "token": "icon/size/medium"
           }
         }
       },
@@ -1150,37 +1171,7 @@
               "sizingV": "hug"
             }
           },
-          "header": {
-            "padding": {
-              "top": {
-                "token": "spacing/16"
-              },
-              "right": {
-                "token": "spacing/24"
-              },
-              "bottom": {
-                "token": "spacing/16"
-              },
-              "left": {
-                "token": "spacing/24"
-              }
-            }
-          },
           "children": {
-            "padding": {
-              "top": {
-                "token": "spacing/24"
-              },
-              "right": {
-                "token": "spacing/24"
-              },
-              "bottom": {
-                "token": "spacing/24"
-              },
-              "left": {
-                "token": "spacing/24"
-              }
-            },
             "gap": {
               "token": "spacing/24"
             }
@@ -1391,7 +1382,7 @@
       "collection": "Primitive",
       "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
     },
-    "icon/size/small": {
+    "icon/size/medium": {
       "library": "Fondations Canopée",
       "collection": "Size",
       "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
@@ -1424,9 +1415,9 @@
     }
   },
   "components": {
-    "IconButton": {
+    "Button": {
       "library": "B2C",
-      "key": "921b5fa9be9ebca368ea2a027222ebc806a6dad6"
+      "key": "cbe527a60bc95af0ec43a05d55103c699fa75f2d"
     },
     "icon/account-balance": {
       "library": null,
@@ -1451,8 +1442,20 @@
     {
       "level": "info",
       "rule": "token-unpublished",
-      "where": "tokens.icon/size/small",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small."
+      "where": "tokens.icon/size/medium",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold/line-height, dans un composant inclus."
     },
     {
       "level": "info",
@@ -1461,5 +1464,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

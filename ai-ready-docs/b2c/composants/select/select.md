@@ -84,8 +84,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - L'option choisie. En multiple=true, le nombre d'options choisies dans le champ, et les options choisies en Tags sous le champ : c'est un _SelectTagList, le groupe de Tags du Select ([_selecttaglist.json](_selecttaglist.json)).
 - Une flèche, à droite, qui ouvre la liste.
 - La liste des options. En multiple=false, c'est la liste du navigateur. En multiple=true, c'est un _SelectList ([_selectlist.json](_selectlist.json)), dont chaque ligne est un _SelectListItem ([_selectlistitem.json](_selectlistitem.json)) : une option et sa Checkbox.
-- Une aide, facultative : un FormHelperText neutre et sans icône, sous le champ.
-- Un message, obligatoire en tone=warning ou tone=error : un second FormHelperText, du même ton que le champ, sous l'aide.
+- Une aide, facultative : un HelperText neutre et sans icône, sous le champ.
+- Un message, obligatoire en tone=warning ou tone=error : un second HelperText, du même ton que le champ, sous l'aide.
 
 ## Rédaction
 
@@ -132,7 +132,7 @@ En multiple=true, un élément `<button>` ouvre la liste, et `aria-controls` le 
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-dropdown-dropdown--dropdown) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-form-input-dropdown--dropdown). Le choix multiple n'a pas encore de page Storybook publiée.
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-dropdown-dropdown--dropdown). Le choix multiple n'a pas encore de page Storybook publiée.
 
 Code source : [dossier Dropdown sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Form/Dropdown), et [dossier DropdownMultiSelect](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Form/DropdownMultiSelect) pour le choix multiple.
 
@@ -140,11 +140,10 @@ Détail de l'implémentation : [page Dropdown du plugin Copilot](https://github.
 
 Cette fiche sur GitHub : [select.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/select/select.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { Dropdown, DropdownMultiSelect } from "@axa-fr/canopee-react/prospect";
-import { Dropdown, DropdownMultiSelect } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -193,7 +192,7 @@ Exemple :
 | open | Sans équivalent, le navigateur ouvre la liste de `Dropdown`, et `DropdownMultiSelect` l'ouvre avec l'attribut `popover` |
 | state et filled | Sans équivalent, le code utilise `:hover`, `:focus` et la valeur choisie |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. breakpoint n'a pas d'équivalent dans le code. `Dropdown` accepte les attributs d'un `<select>`, comme `name` ou `onChange`. Il accepte aussi `multiple` (`DropdownCommon.tsx:16`), mais cette prop ne s'utilise pas : le choix multiple passe par `DropdownMultiSelect`. `DropdownMultiSelect` demande `name` et `items`. Il garde le choix en interne : la page ne peut ni le modifier ni le vider après l'affichage, et `defaultValue` préremplit le champ au premier affichage seulement. Dans `DropdownMultiSelect`, `messageType` se renseigne toujours avec `message`, sinon la bordure ne prend pas la couleur du ton. Sans équivalent dans Figma : `onMoreButtonClick`, `onSideButtonClick`, `containerProps` dans `Dropdown`, et `hideThreshold` et `inputProps` dans `DropdownMultiSelect`.
+breakpoint n'a pas d'équivalent dans le code. `Dropdown` accepte les attributs d'un `<select>`, comme `name` ou `onChange`. Il accepte aussi `multiple` (`DropdownCommon.tsx:16`), mais cette prop ne s'utilise pas : le choix multiple passe par `DropdownMultiSelect`. `DropdownMultiSelect` demande `name` et `items`. Il garde le choix en interne : la page ne peut ni le modifier ni le vider après l'affichage, et `defaultValue` préremplit le champ au premier affichage seulement. Dans `DropdownMultiSelect`, `messageType` se renseigne toujours avec `message`, sinon la bordure ne prend pas la couleur du ton. Sans équivalent dans Figma : `onMoreButtonClick`, `onSideButtonClick`, `containerProps` dans `Dropdown`, et `hideThreshold` et `inputProps` dans `DropdownMultiSelect`.
 
 ## Noms à ne pas employer
 
@@ -209,7 +208,7 @@ Ces noms désignent Select. Le seul nom à employer est Select.
 - **1.0.0 - 20/11/26.** Les Tags sont en tone=neutral, car une option choisie n'a pas de statut. En disabled=true, ils passent aussi en disabled=true.
 - **1.0.0 - 20/11/26.** En multiple=true, les lignes de la liste sont blanches, sans trait entre elles, comme dans Material UI. La case cochée suffit à montrer le choix. L'ancienne version alternait un fond bleu clair et un fond blanc, comme le code.
 - **1.0.0 - 20/11/26.** Une seule variante par breakpoint et par valeur de multiple montre la liste ouverte, au moment où l'utilisateur l'ouvre : sur un champ au focus, vide et neutre. La liste s'ouvre aussi sur un champ rempli ou en erreur, sans variante dédiée dans Figma.
-- **1.0.0 - 20/11/26.** L'aide et le message sont deux FormHelperText inclus dans le Select et réglables depuis lui, comme `helper` et `message` dans le code.
+- **1.0.0 - 20/11/26.** L'aide et le message sont deux HelperText inclus dans le Select et réglables depuis lui, comme `helper` et `message` dans le code.
 - **1.0.0 - 20/11/26.** En disabled=true, seul le champ passe en gris. Le libellé et l'aide restent lisibles, car un champ désactivé montre aussi un choix bloqué.
 - **1.0.0 - 20/11/26.** Le Select a 84 variantes. Pour chaque breakpoint et chaque valeur de multiple, il a toutes les combinaisons de state, filled et tone, deux variantes en disabled=true et une en open=true.
 - **1.0.0 - 20/11/26.** Dans Figma, les thèmes prospect et client avaient chacun leur Select. Un seul Select sert maintenant aux deux thèmes, celui du thème prospect, avec un arrondi de 8 px.
@@ -217,17 +216,16 @@ Ces noms désignent Select. Le seul nom à employer est Select.
 - **1.0.0 - 30/11/26.** Le _SelectListItem a un arrondi border/radius/8, comme le _MenuItem, pour que le fond du hover et le contour du focus ne forment pas un rectangle net.
 - **1.0.0 - 30/11/26.** En multiple=true, le champ affiche le nombre d'options choisies, et les Tags se placent sous le champ, comme dans le code. Cette décision remplace celle du 20/11/26, qui plaçait les Tags dans le champ.
 - **1.0.0 - 01/12/26.** Le Select n'a pas de propriété loading, par exception à la règle des propriétés : ses options sont connues d'avance dans les parcours actuels. La propriété s'ajoutera au premier besoin réel d'une liste qui charge.
-- **1.0.0 - 02/12/26.** L'aide est un FormHelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
+- **1.0.0 - 02/12/26.** L'aide est un HelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
 - **1.0.0 - 02/12/26.** Le slot de _SelectTagList s'appelle items, comme tout slot d'éléments répétés.
 - **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
 - **1.0.0 - 02/12/26.** Les Tags du _SelectTagList s'appellent item, et non plus tag, comme tout élément répété.
 
 ## Points ouverts
 
-- **Couleurs et épaisseurs dans le code.** Dans le thème prospect, le code met une bordure bleue au repos (`DropdownApollo.css:8`). Dans les deux thèmes, elle passe en bleu foncé au hover et au focus (`DropdownApollo.css:23`, `DropdownLF.css:24`). En erreur et en avertissement, sa bordure fait 2 px au repos (`DropdownCommon.css:55`) et 3 px au hover comme au focus (`DropdownCommon.css:58`), et garde la couleur du ton au focus. En attendant : signaler.
+- **Couleurs et épaisseurs dans le code.** Le code met une bordure bleue au repos (`DropdownApollo.css:8`). Elle passe en bleu foncé au hover et au focus (`DropdownApollo.css:23`). En erreur et en avertissement, sa bordure fait 2 px au repos (`DropdownCommon.css:55`) et 3 px au hover comme au focus (`DropdownCommon.css:58`), et garde la couleur du ton au focus. En attendant : signaler.
 - **Texte choisi dans le code.** Le code affiche l'option choisie en semi-gras (`DropdownCommon.css:12`), et le résumé du choix multiple en semi-gras bleu foncé (`DropdownMultiSelectCommon.css:29`). Figma les affiche en regular. En attendant : signaler.
 - **Interligne et taille du texte dans le code.** Sur desktop, le code utilise un interligne de 1,25 (`DropdownCommon.css:49`), plus serré que celui du style label/1/regular. Dans la liste à choix multiple, le libellé des options reste à 16 px sur desktop (`ItemMultiSelectCommon.css:20`), alors que Figma passe à 18 px. En attendant : signaler.
-- **Thème client dans le code.** Le code du thème client garde un arrondi de 4 px (`DropdownLF.css:5`). En attendant : signaler.
 - **Flèche de la liste ouverte.** Le code tourne la flèche vers le haut quand la liste est ouverte (`DropdownApollo.css:11`). Figma garde la flèche vers le bas. En attendant : signaler.
 - **Ton des Tags dans le code.** Les Tags de `DropdownMultiSelect` n'ont pas de `variant` (`DropdownMultiSelectCommon.tsx:194`), et prennent donc `variant="info"`, la valeur par défaut de Tag (`TagCommon.tsx:21`). En attendant : signaler.
 - **Seuil des Tags dans le code.** Le commentaire de `hideThreshold` annonce 3 Tags par défaut (`DropdownMultiSelectCommon.tsx:38`), mais le code en affiche 2 avant le Tag « +N » : il reprend la valeur par défaut de `TagList` (`TagListCommon.tsx:20`). En attendant : deux Tags, puis « +N ».

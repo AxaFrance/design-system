@@ -46,10 +46,6 @@ La taille par défaut, pour la plupart des Link.
 
 Un Link placé dans un composant compact, à côté d'un texte plus petit. Exemple : les actions « Modifier » et « En savoir plus » de FormLabel, ou « Voir plus » d'un Banner.
 
-### breakpoint=0
-
-Sur un écran de moins de 1024 px de large. Le libellé utilise la version mobile de son style de texte.
-
 ### showRightIcon=true
 
 Pour un Link qui ouvre sa destination dans un nouvel onglet, avec l'icône icon/open-in-new. Pour un Link qui déplie un texte, comme « Voir plus », avec icon/keyboard-arrow-down, puis icon/keyboard-arrow-up pour « Voir moins ». Une autre icône à droite : Non documenté.
@@ -106,7 +102,7 @@ Référence : [ARIA Authoring Practices Guide, Link Pattern](https://www.w3.org/
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-link--link) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-link--link).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-link--link).
 
 Code source : [dossier Link sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Link).
 
@@ -114,11 +110,10 @@ Détail de l'implémentation : [page Link du plugin Copilot](https://github.com/
 
 Cette fiche sur GitHub : [link.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/link/link.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { Link } from "@axa-fr/canopee-react/prospect";
-import { Link } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -141,7 +136,7 @@ Exemple :
 | Aucun équivalent | `variant="button-primary"` et six autres variantes `button-*`, pour un lien à l'apparence d'un Button |
 | Aucun équivalent | `as`, pour rendre le composant de navigation d'un routeur, comme celui de React Router |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. Sans équivalent dans Figma : `className`. size n'a pas d'équivalent dans le code, qui n'a qu'une taille.
+Sans équivalent dans Figma : `className`. size n'a pas d'équivalent dans le code, qui n'a qu'une taille.
 
 ## Noms à ne pas employer
 
@@ -156,7 +151,7 @@ Ces noms désignent Link. Le seul nom à employer est Link.
 - **1.0.0 - 10/11/26.** Le Link suit les principes d'interaction du pattern Contour : pas d'état press, un soulignement qui passe à 2 px au survol et au focus sans changement de couleur, et un anneau au focus.
 - **1.0.0 - 10/11/26.** Le soulignement est un calque underline, relié à border/width/1, puis à border/width/2 au survol et au focus. Figma ne laisse pas l'épaisseur du soulignement d'un texte changer d'une variante à l'autre quand le texte est relié à une propriété.
 - **1.0.0 - 10/11/26.** Le libellé garde la même graisse, semibold, dans toutes les variantes, parce que Figma ne laisse pas non plus la graisse d'un texte relié à une propriété changer d'une variante à l'autre. Il est en label/1/semibold en size=medium, et en label/2/semibold en size=small.
-- **1.0.0 - 10/11/26.** Les icônes viennent de la librairie Fondations Canopée, comme tous les assets. Elles prennent la taille icon/size/small en size=medium, et icon/size/extra-small en size=small.
+- **1.0.0 - 10/11/26.** Les icônes viennent de la librairie Fondations Canopée, comme tous les assets. Elles prennent la taille icon/size/medium en size=medium, et icon/size/extra-small en size=small.
 - **1.0.0 - 10/11/26.** La hauteur du Link suit son contenu, comme dans le code. Sans icône, il mesure l'interligne de son style de texte.
 - **1.0.0 - 17/11/26.** Link a deux tailles : size=medium, la valeur par défaut, et size=small, avec un texte et des icônes plus petits, pour les actions de FormLabel.
 - **1.0.0 - 17/11/26.** Les actions « Modifier » et « En savoir plus » de FormLabel passent par Link, rendu en `<button>` dans le code. Sans marge, elles s'alignent sur le libellé, comme le recommandent Primer, Atlassian et Polaris pour une action placée dans du texte.
@@ -165,17 +160,21 @@ Ces noms désignent Link. Le seul nom à employer est Link.
 - **1.0.0 - 24/11/26.** « Voir plus » et « Voir moins » d'un Banner passent aussi par un Link small, rendu en `<button>` dans le code, comme les actions de FormLabel.
 - **1.0.0 - 25/11/26.** Le texte, le soulignement et l'icône du Link reprennent color/blue/700, la couleur de la marque, déjà utilisée par le code. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 27/11/26.** Un Link peut déclencher une action secondaire, posée à côté du texte qu'elle complète, et non plus seulement dans FormLabel et Banner. Le « En savoir plus » de ContentItemDuo en est un exemple. Une action principale reste un Button.
-- **1.0.0 - 02/12/26.** Une action qui complète un contenu se choisit de la même façon dans Link, Button et IconButton. Un Link sert dans un texte ou à côté d'un libellé. Un Button tertiary sert pour l'action d'une ligne de liste. Un IconButton sert seulement quand la place manque pour un libellé.
+- **1.0.0 - 02/12/26.** Une action qui complète un contenu se choisit de la même façon dans Link et Button. Un Link sert dans un texte ou à côté d'un libellé. Un Button tertiary sert pour l'action d'une ligne de liste. Un Button à icône seule sert seulement quand la place manque pour un libellé.
 - **1.0.0 - 02/12/26.** Un Link qui sert d'action secondaire peut ouvrir une fenêtre modale, car il est rendu en `<button>`. Il porte alors `aria-haspopup="dialog"`, comme un Button.
 - **1.0.0 - 02/12/26.** L'icône de droite sert aussi à un Link qui déplie ou replie un texte, avec icon/keyboard-arrow-down puis icon/keyboard-arrow-up, comme « Voir plus » dans le Banner.
+- **1.0.0 - 10/12/26.** Le libellé passe en label/2/semibold en size=medium, et en label/3/semibold en size=small. Le Link garde ainsi la même taille sur tous les écrans : 16 px en size=medium et 14 px en size=small. Il reste réglé sur le mode desktop de la typographie, où label/2 fait 16 px, et n'a donc plus de propriété breakpoint. Pour le style du libellé, cette décision remplace celle du 10/11/26.
+- **1.0.0 - 10/12/26.** Les icônes mesurent la hauteur de l'interligne du libellé : icon/size/small, 20 px, en size=small, et icon/size/medium, 24 px, en size=medium. Pour la taille des icônes en size=small, cette décision remplace celle du 10/11/26.
+- **1.0.0 - 10/12/26.** L'anneau de focus est arrondi à 4 px, comme celui de tout composant sans arrondi. Il était à angles droits.
 
 ## Points ouverts
 
-- **Graisse dans le code.** Le code met le Link en regular dans le thème client, sauf quand il ouvre un nouvel onglet, et en colorScheme=inverse dans les deux thèmes. Figma le met en semibold partout. En attendant : signaler.
+- **Graisse dans le code.** Le code met le Link en regular en colorScheme=inverse. Figma le met en semibold partout. En attendant : signaler.
 - **Survol dans le code.** Le code change la couleur du Link au survol et garde un soulignement de 1 px. En attendant : rien ne change à l'usage, l'écart se corrige dans le code.
 - **Focus dans le code.** L'anneau de focus est en `--blue-650` et à 3 px du Link dans le code, contre color/blue/400 et 2 px dans Figma. En attendant : rien ne change à l'usage, l'écart se corrige dans le code.
 - **Focus en inverse.** En colorScheme=inverse, l'anneau de focus color/blue/400 atteint 2,19:1 sur un fond color/blue/700, sous les 3:1 demandés par les principes d'interaction. En attendant : signaler.
-- **Taille small dans le code.** Le code n'a qu'une taille de Link (`LinkCommon.css:8`). En attendant : signaler.
+- **Tailles dans le code.** Le code n'a qu'une taille de Link, 16 px en mobile et 18 px en desktop (`LinkCommon.css:8`, `LinkCommon.css:17`). En attendant : signaler.
+- **Taille en mobile.** label/2 fait 14 px en mobile, alors que le Link garde 16 px en size=medium. En attendant : le Link reste réglé sur le mode desktop de la typographie.
 - **Icônes.** Aucune source ne dit quand utiliser l'icône de gauche hors d'un FormLabel, ni une icône de droite autre que icon/open-in-new et les flèches d'un texte qui se déplie. En attendant : signaler.
 - **Nouvel onglet.** L'icône open_in_new du code n'a pas de texte alternatif : un lecteur d'écran n'annonce pas l'ouverture dans un nouvel onglet. En attendant : signaler.
 - **Libellé peu explicite.** L'ancienne documentation propose l'attribut `title` pour le compléter, alors que `title` n'est pas lu de façon fiable. En attendant : signaler.

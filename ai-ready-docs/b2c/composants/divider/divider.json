@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Divider",
     "version": "1.0.0",
     "tokensVersion": "2.0.0",
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "0841d322d140783b9b43fc5aed99d67a34ccf0a6",
     "library": "B2C",
@@ -142,5 +143,5 @@
   "components": {},
   "modeCollections": {},
   "issues": [],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

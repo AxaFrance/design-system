@@ -17,7 +17,7 @@ Le FormLabel est le libellé d'un champ de formulaire, qui dit à l'utilisateur 
 ### À ne pas utiliser pour
 
 - Ajouter un libellé au-dessus d'un champ de Canopée : le champ a déjà son FormLabel.
-- L'aide ou le message sous un champ : prendre FormHelperText.
+- L'aide ou le message sous un champ : prendre HelperText.
 - Un titre de page ou de section : prendre le template Heading.
 
 ## Règles selon les propriétés
@@ -88,7 +88,7 @@ Un élément `<label>`. Son attribut `for` reprend l'`id` du champ, pour relier 
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-itemlabel--itemlabel) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-form-itemlabel--itemlabel).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-itemlabel--itemlabel).
 
 Code source : [dossier ItemLabel sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Form/ItemLabel).
 
@@ -96,11 +96,10 @@ Détail de l'implémentation : [page ItemLabel du plugin Copilot](https://github
 
 Cette fiche sur GitHub : [formlabel.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/formlabel/formlabel.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { ItemLabel } from "@axa-fr/canopee-react/prospect";
-import { ItemLabel } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -131,7 +130,7 @@ import { InputText } from "@axa-fr/canopee-react/prospect";
 | showMoreButton, et le texte de l'action | `moreButtonLabel` |
 | Les actions, des Link | Des Button en `variant="ghost"`, imposé par le composant |
 
-Dans le code, une action s'affiche dès que son texte est renseigné, et le composant ne s'affiche pas sans libellé. Le thème passe par le chemin d'import, `/prospect` ou `/client`. breakpoint n'a pas d'équivalent dans le code. Une media query agrandit le libellé et la description à partir de 1024 px. Sans équivalent dans Figma : `htmlFor`, `onSideButtonClick`, `onMoreButtonClick`, `sideButtonProps`, `moreButtonProps`, et les autres attributs de `<label>`.
+Dans le code, une action s'affiche dès que son texte est renseigné, et le composant ne s'affiche pas sans libellé. breakpoint n'a pas d'équivalent dans le code. Une media query agrandit le libellé et la description à partir de 1024 px. Sans équivalent dans Figma : `htmlFor`, `onSideButtonClick`, `onMoreButtonClick`, `sideButtonProps`, `moreButtonProps`, et les autres attributs de `<label>`.
 
 ## Noms à ne pas employer
 

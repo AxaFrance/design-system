@@ -19,7 +19,7 @@ L'Avatar représente un interlocuteur par une image ronde.
 - Une image décorative ou d'illustration : Non documenté.
 - Une image éloignée des informations de l'interlocuteur : l'Avatar se place à côté de son nom, de ses coordonnées ou de son message.
 - Afficher le logo AXA comme marque, quand AXA n'est pas un interlocuteur : prendre logo/axa, dans la librairie Fondations Canopée.
-- Une icône qui déclenche une action : prendre IconButton.
+- Une icône qui déclenche une action : prendre Button à icône seule.
 
 ## Règles selon les propriétés
 
@@ -73,7 +73,7 @@ Un élément `<img>`.
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-basepicture--basepicture) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-basepicture--basepicture).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-basepicture--basepicture).
 
 Code source : [dossier BasePicture sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/BasePicture).
 
@@ -81,11 +81,10 @@ Détail de l'implémentation : Non documenté. Le plugin Copilot n'a pas de page
 
 Cette fiche sur GitHub : [avatar.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/avatar/avatar.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { BasePicture } from "@axa-fr/canopee-react/prospect";
-import { BasePicture } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -105,7 +104,7 @@ Exemple :
 | type=logo | `<BasePicture />` : sans `src`, le code affiche le logo AXA |
 | type=profile | Aucun équivalent |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. Sans équivalent dans Figma : `className` et les autres attributs de `<img>`. Dans le code, d'autres composants affichent un BasePicture. CardRadio le règle avec `src` et `basePictureProps`, ClickItem avec `basePictureProps`, ContentItemMono avec `picture`, et DataAgent avec `agentProps.picture` (`DataAgentCommon.tsx:36`).
+Sans équivalent dans Figma : `className` et les autres attributs de `<img>`. Dans le code, d'autres composants affichent un BasePicture. CardRadio le règle avec `src` et `basePictureProps`, ClickItem avec `basePictureProps`, ContentItemMono avec `picture`, et DataAgent avec `agentProps.picture` (`DataAgentCommon.tsx:36`).
 
 ## Noms à ne pas employer
 
@@ -118,9 +117,10 @@ Ces noms désignent Avatar. Le seul nom à employer est Avatar.
 - **1.0.0 - 10/11/26.** Dans Figma, les thèmes prospect et client partagent un seul Avatar, car leurs deux versions avaient le même rendu. L'Avatar du thème prospect est celui qui reste.
 - **1.0.0 - 10/11/26.** type remplace l'ancienne propriété Style (Trombi, Profil, Logo). Les variantes qui portaient chacune une photo d'exemple disparaissent, et une photo se change dans l'instance.
 - **1.0.0 - 10/11/26.** type=picture est la valeur par défaut, car c'est l'usage le plus fréquent.
-- **1.0.0 - 10/11/26.** Le logo et l'icône viennent de Fondations Canopée, logo/axa et icon/person. L'icône prend la taille icon/size/small, et le logo la taille size/48.
+- **1.0.0 - 10/11/26.** Le logo et l'icône viennent de Fondations Canopée, logo/axa et icon/person. L'icône prend la taille icon/size/medium, et le logo la taille size/48.
 - **1.0.0 - 12/11/26.** Le texte alternatif se limite au nom de la personne, sans « Photo de profil de », car le lecteur d'écran annonce déjà une image.
-- **1.0.0 - 30/11/26.** En type=profile, le fond passe en color/azure/050 et la silhouette en color/gray/900, comme le rond des icônes de la Modal et de ContentItem.
+- **1.0.0 - 30/11/26.** En type=profile, le fond passe en color/azure/050 et la silhouette en color/gray/900, comme le rond des icônes du Dialog et de ContentItem.
+- **1.0.0 - 10/12/26.** En type=profile, le fond passe de color/azure/050 à color/gray/050, comme le rond des icônes du Dialog, du ContentItem et du ClickItem. Pour la couleur du fond, cette décision remplace celle du 30/11/26.
 
 ## Points ouverts
 

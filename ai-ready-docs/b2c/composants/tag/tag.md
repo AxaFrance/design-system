@@ -99,7 +99,7 @@ Un élément `<div>`, sans rôle ARIA.
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-tag--tag) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-tag--tag).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-tag--tag).
 
 Code source : [dossier Tag sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Tag).
 
@@ -107,11 +107,10 @@ Détail de l'implémentation : [page Tag du plugin Copilot](https://github.com/A
 
 Cette fiche sur GitHub : [tag.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/tag/tag.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { Tag } from "@axa-fr/canopee-react/prospect";
-import { Tag } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -131,7 +130,7 @@ Exemple :
 | label | `children` |
 | disabled | Sans équivalent |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. Sans équivalent dans Figma : `className` et les autres attributs de `<div>`. Dans le code, d'autres composants affichent un Tag : Accordion et ClickItem le règlent avec `tagLabel` et `tagProps`, Heading et TimelineVertical avec `tag` et `tagProps`. Dans Heading, le Tag vaut `variant="neutral"` par défaut. Dans un ClickItem désactivé, il passe en `neutral`.
+Sans équivalent dans Figma : `className` et les autres attributs de `<div>`. Dans le code, d'autres composants affichent un Tag : Accordion et ClickItem le règlent avec `tagLabel` et `tagProps`, Heading et TimelineVertical avec `tag` et `tagProps`. Dans Heading, le Tag vaut `variant="neutral"` par défaut. Dans un ClickItem désactivé, il passe en `neutral`.
 
 breakpoint n'a pas d'équivalent dans le code. Une media query agrandit le texte à partir de 1024 px, et les marges ne changent pas.
 
@@ -151,7 +150,7 @@ Ces noms désignent Tag. Le seul nom à employer est Tag.
 
 ## Points ouverts
 
-- **Bordure et fond dans le code.** Le code ne suit pas encore les décisions du 13/11/26 : il affiche une bordure dans les deux thèmes, et un fond blanc dans le thème client. En attendant : signaler.
+- **Bordure et fond dans le code.** Le code ne suit pas encore les décisions du 13/11/26 : il affiche une bordure. En attendant : signaler.
 - **Marges dans le code.** Le code a 2 px de marge en haut et en bas, contre 0 dans Figma. Il garde 8 px sur les côtés sur toutes les largeurs d'écran, contre 6 px en mobile dans Figma. En attendant : signaler.
 - **Fond de tone=success.** Sans bordure, le fond très pâle de tone=success se distingue mal d'une page blanche. En attendant : signaler.
 - **Retour à la ligne dans le code.** Le code n'empêche pas un texte long de passer à la ligne. En attendant : respecter la limite de 21 caractères.
@@ -160,7 +159,7 @@ Ces noms désignent Tag. Le seul nom à employer est Tag.
 - **Filtre.** Canopée n'a pas de composant de filtre pour le B2C. En attendant : signaler.
 - **Annonce d'un statut qui change.** Canopée ne fournit pas de composant pour faire cette annonce. En attendant : une zone `aria-live` dans la page.
 - **Accessibilité de l'ancienne documentation.** Elle demande `aria-label`, `tabindex="-1"` et une liste `<ul>`, ce que le code ne fait pas. En attendant : la rubrique Accessibilité de cette fiche s'applique.
-- **disabled dans le code.** Le Tag du code n'a pas de prop `disabled`. Dans un ClickItem désactivé, le Tag passe en `variant="neutral"`, et son texte reste en `--gray-800` (#5C5C5C, `TagApollo.css:36`, `TagLF.css:37`), plus foncé que le color/gray/400 de Figma (`ClickItemCommon.tsx:75`). DropdownMultiSelect, le Select à choix multiple du code, garde ses Tags en `variant="info"`, même désactivé (`DropdownMultiSelectCommon.tsx:194`). En attendant : signaler.
+- **disabled dans le code.** Le Tag du code n'a pas de prop `disabled`. Dans un ClickItem désactivé, le Tag passe en `variant="neutral"`, et son texte reste en `--gray-800` (#5C5C5C, `TagApollo.css:36`), plus foncé que le color/gray/400 de Figma (`ClickItemCommon.tsx:75`). DropdownMultiSelect, le Select à choix multiple du code, garde ses Tags en `variant="info"`, même désactivé (`DropdownMultiSelectCommon.tsx:194`). En attendant : signaler.
 - **Exemple du plugin Copilot.** Sa page Tag affiche « Résilié » en `variant="error"`, alors que cette fiche le met en tone=neutral. En attendant : tone=neutral.
 
 ## Pour l'IA qui lit cette fiche

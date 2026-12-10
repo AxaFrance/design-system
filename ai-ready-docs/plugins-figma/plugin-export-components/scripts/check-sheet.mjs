@@ -1,7 +1,7 @@
 // Checks that a Markdown sheet follows its JSON and the outline: each « propriété=valeur » quoted in
 // the Markdown must exist in the JSON, each variant value should have its rule, the title
 // is « # <meta.name> <meta.version> », the design tokens line follows the title and quotes
-// meta.tokensVersion, each decision starts with the version that introduced it and its date (without a
+// meta.tokensVersion (meta.codeVersion is null or x.y.z), each decision starts with the version that introduced it and its date (without a
 // version newer than meta.version), each open point says what applies in the meantime,
 // the documentation link set in Figma appears in the Code section, the level of a template
 // is block, section or page, and the instruction for the AI closes the sheet.
@@ -179,6 +179,11 @@ else if (
       meta.version +
       " »",
   );
+if (
+  meta.codeVersion !== null &&
+  !versionPattern.test(String(meta.codeVersion))
+)
+  errors.push("JSON avec une version du code qui n'est pas x.y.z ou null");
 // A null tokensVersion means that no published version holds the tokens of the component, with
 // their values: the sheet then says so in its own line.
 const UNPUBLISHED_TOKENS_LINE =

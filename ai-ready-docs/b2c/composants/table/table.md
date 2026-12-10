@@ -129,7 +129,7 @@ Référence : [ARIA Authoring Practices Guide, Table Pattern](https://www.w3.org
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-table--table) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-table--table).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-table--table).
 
 Code source : [dossier Table sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Table).
 
@@ -137,11 +137,10 @@ Détail de l'implémentation : [page Table du plugin Copilot](https://github.com
 
 Cette fiche sur GitHub : [table.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/table/table.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { Table, Tag } from "@axa-fr/canopee-react/prospect";
-import { Table, Tag } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -193,7 +192,7 @@ Exemple :
 | showSortButton | `onSort` de `Table.Th` |
 | sort | Sans équivalent, le code n'affiche que l'icône des deux sens, voir les points ouverts |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. `Table.THead` vaut `blue` par défaut, `Table.TBody` vaut `white`, et `Table.Tr` vaut `S`, alors que Figma prend size=medium par défaut. `size` de `Table.Tr` ne change que la hauteur des `Table.Td` (`TableCommon.css:102`). `onSort` ne reçoit aucun argument et ne trie rien : la page trie ses données et garde l'ordre en cours. Le composant ne pose pas `scope="col"`, et le développeur le passe à chaque `Table.Th`. Sans équivalent dans Figma : `position="center"` de `Table.Th` et `Table.Td`, `checkboxPosition` de `Table.Th`, et `size` de `Table.Td`.
+`Table.THead` vaut `blue` par défaut, `Table.TBody` vaut `white`, et `Table.Tr` vaut `S`, alors que Figma prend size=medium par défaut. `size` de `Table.Tr` ne change que la hauteur des `Table.Td` (`TableCommon.css:102`). `onSort` ne reçoit aucun argument et ne trie rien : la page trie ses données et garde l'ordre en cours. Le composant ne pose pas `scope="col"`, et le développeur le passe à chaque `Table.Th`. Sans équivalent dans Figma : `position="center"` de `Table.Th` et `Table.Td`, `checkboxPosition` de `Table.Th`, et `size` de `Table.Td`.
 
 ## Noms à ne pas employer
 
@@ -209,7 +208,7 @@ Ces noms désignent Table. Le seul nom à employer est Table.
 - **1.0.0 - 25/11/26.** Un _TableCell n'a plus que trois types : text, number et children. Les 17 anciens types de contenu, du Tag au Select, passent par le slot de type=children.
 - **1.0.0 - 25/11/26.** Le _TableCell porte ses propres textes, au lieu du template ContentItemMono, car un composant ne contient pas de template. Le texte et le nombre sont en body/2/semibold, à 16 px en semibold comme dans le code. Les cellules n'ont plus d'icône, comme `Table.Td`.
 - **1.0.0 - 25/11/26.** Les cellules ont trois hauteurs, 40, 56 et 80 px, comme l'en-tête et le code. Les hauteurs de 120 et 160 px, qui ne servaient pas, disparaissent. size=medium est la valeur par défaut, la plus utilisée dans la librairie Figma.
-- **1.0.0 - 25/11/26.** _TableHeaderCell et _TableCell restent deux composants, comme `Table.Th` et `Table.Td`, car leurs propriétés diffèrent. Par défaut, l'en-tête n'affiche que son libellé. Son bouton de tri est un IconButton tertiary, avec l'icône icon/unfold-more de Fondations.
+- **1.0.0 - 25/11/26.** _TableHeaderCell et _TableCell restent deux composants, comme `Table.Th` et `Table.Td`, car leurs propriétés diffèrent. Par défaut, l'en-tête n'affiche que son libellé. Son bouton de tri est un Button tertiary à icône seule, avec l'icône icon/unfold-more de Fondations.
 - **1.0.0 - 25/11/26.** Les parties du Table n'ont pas de propriété _theme, sous réserve de validation par les développeurs de Canopée. Dans le code, seul le fond bleu de l'en-tête change entre les thèmes. Les composants posés dans les cellules gardent leur propre _theme.
 - **1.0.0 - 25/11/26.** Sur un écran de moins de 1024 px de large, le Table laisse la place à TableMobileCard, un composant à part, comme dans le code. Dans Figma, une variante de breakpoint garderait les colonnes du Table, sans pouvoir les changer en cartes.
 - **1.0.0 - 01/12/26.** Dans un _TableCell, la donnée passe toujours par value, en type=text comme en type=number. La propriété label disparaît, car dans TableMobileCard label désigne le nom de la colonne, et non la donnée.
@@ -220,10 +219,11 @@ Ces noms désignent Table. Le seul nom à employer est Table.
 - **1.0.0 - 02/12/26.** La Checkbox d'un en-tête de tableau sélectionne toutes les lignes. Elle n'a pas de libellé visible, et son nom vient d'un `aria-label`, « Tout sélectionner ». C'est une exception : d'habitude, un élément sans libellé visible prend le nom d'un autre texte visible, avec `aria-labelledby`.
 - **1.0.0 - 02/12/26.** Dans _TableCell, la valeur de base de colorScheme s'appelle default, et non plus white, et blue colore la cellule. Dans _TableHeaderCell, l'en-tête bleu s'appelle default, et non plus blue, et gray donne l'en-tête gris.
 - **1.0.0 - 02/12/26.** Les colonnes du Table et les cellules d'une _TableColumn s'appellent item, et non plus column et cell, comme tout élément répété.
+- **1.0.0 - 10/12/26.** Le texte de _TableHeaderCell passe en title/2/semibold. En title/1, qui mesure maintenant 20 px en desktop, le texte de l'en-tête aurait été 4 px plus grand que celui des cellules. En title/2, il n'est que 2 px plus grand, comme avant, et prend le même niveau que dans le B2B.
+- **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. L'absence de _theme n'a donc plus à être validée avec les développeurs de Canopée, et les composants posés dans les cellules n'en ont plus non plus. Pour le _theme, cette décision remplace celle du 25/11/26.
 
 ## Points ouverts
 
-- **Thème client.** Dans le code, l'en-tête bleu prend `--blue-080` en prospect et `--blue-100` en client (`TableApollo.css:5`, `TableLF.css:5`). Figma garde un seul fond, color/blue/050. La suppression de _theme reste à valider avec les développeurs de Canopée. En attendant : signaler.
 - **Libellé de l'en-tête.** Le code met le libellé en bleu sur l'en-tête bleu (`TableCommon.css:129`), alors que Figma le met en color/gray/900. En attendant : signaler.
 - **Trait entre les lignes.** Le code trace les lignes en `--blue-200` (`TableCommon.css:103`), alors que Figma prend le Divider, en color/gray/200. En attendant : signaler.
 - **Tri.** Le bouton de tri du code n'a pas de nom accessible (`Th.tsx:36`), et son icône ne montre pas l'ordre du tri. Le composant ne pose pas `aria-sort`, mais `Table.Th` le transmet à son `<th>` (`Th.tsx:31`). L'ordre du tri n'est pas défini. En attendant : passer `aria-sort` à l'en-tête de la colonne triée, et signaler le reste.

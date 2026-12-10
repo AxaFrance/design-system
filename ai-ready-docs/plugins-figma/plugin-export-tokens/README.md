@@ -73,7 +73,7 @@ Chaque type de changement présent a sa chip, avec son nombre. Toutes sont activ
 
 La carte est repliée à l'ouverture du plugin : elle ne montre que le niveau et le résumé des compteurs. Un clic sur son titre la déplie ou la replie.
 
-Pour un token de contexte de modifier, le mode s'affiche sous le nom, par exemple client-mobile. Un mode qui reprend la valeur par défaut compte comme une valeur modifiée, pas comme une suppression. Un style de texte ou une ombre se résument en un mot plutôt qu'en JSON, avec le détail des propriétés qui changent juste en dessous quand ils sont modifiés. Une description qui change seule s'affiche de la même façon, sur une ligne description sous le token. Quand la valeur change aussi, seule la valeur s'affiche. Une description générée par le plugin compte aussi : si une version du plugin la reformule, les tokens concernés apparaissent comme modifiés au dépôt suivant.
+Pour un token de contexte de modifier, le mode s'affiche sous le nom, par exemple prospect-mobile. Un mode qui reprend la valeur par défaut compte comme une valeur modifiée, pas comme une suppression. Un style de texte ou une ombre se résument en un mot plutôt qu'en JSON, avec le détail des propriétés qui changent juste en dessous quand ils sont modifiés. Une description qui change seule s'affiche de la même façon, sur une ligne description sous le token. Quand la valeur change aussi, seule la valeur s'affiche. Une description générée par le plugin compte aussi : si une version du plugin la reformule, les tokens concernés apparaissent comme modifiés au dépôt suivant.
 
 Une étiquette donne le niveau du changement, du plus élevé au plus bas :
 

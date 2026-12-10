@@ -110,7 +110,7 @@ Références : [Carbon, accessibilité de la Pagination](https://carbondesignsys
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-pagination--pagination) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-pagination--pagination). Pour chaque numéro, Storybook de ItemPagination : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/story/components-pagination-itempagination--playground) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/story/components-pagination-itempagination--playground).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-pagination--pagination). Pour chaque numéro, Storybook de ItemPagination : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/story/components-pagination-itempagination--playground).
 
 Code source : [dossier Pagination sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Pagination), avec le dossier ItemPagination pour chaque numéro.
 
@@ -118,11 +118,10 @@ Détail de l'implémentation : [page Pagination du plugin Copilot](https://githu
 
 Cette fiche sur GitHub : [pagination.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/pagination/pagination.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { Pagination } from "@axa-fr/canopee-react/prospect";
-import { Pagination } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -168,7 +167,7 @@ Ces noms désignent Pagination. Le seul nom à employer est Pagination.
 ## Décisions
 
 - **1.0.0 - 20/11/26.** Dans Figma, les thèmes prospect et client partagent un seul _PaginationItem. Ses variantes étaient identiques.
-- **1.0.0 - 20/11/26.** Les flèches sont des IconButton secondaires, avec les icônes icon/keyboard-arrow-left et icon/keyboard-arrow-right de la librairie Figma Fondations Canopée. Ils remplacent l'ancien ClickIcon de Figma.
+- **1.0.0 - 20/11/26.** Les flèches sont des Button secondary à icône seule, avec les icônes icon/keyboard-arrow-left et icon/keyboard-arrow-right de la librairie Figma Fondations Canopée. Ils remplacent l'ancien ClickIcon de Figma.
 - **1.0.0 - 20/11/26.** Les _PaginationItem se posent dans le slot items. items remplace les anciennes propriétés currentPage et numberPages, car Figma ne sait pas calculer les numéros à afficher. items n'accepte que des _PaginationItem.
 - **1.0.0 - 20/11/26.** Par défaut, items contient 7 _PaginationItem, numérotés de 1 à 7, avec la page 1 en cours.
 - **1.0.0 - 20/11/26.** Les « ... » sont une valeur de la propriété texte page, comme dans le code, et non plus une variante. Ils prennent la couleur des numéros.
@@ -191,7 +190,7 @@ Ces noms désignent Pagination. Le seul nom à employer est Pagination.
 - **Page en cours dans le code.** `aria-current="page"` n'est posé que sur le lien par défaut (`ItemPaginationCommon.tsx:28`). Un numéro rendu par `asItem` le perd, même si ce composant affiche un lien. En attendant : signaler.
 - **Nom des numéros dans le code.** Le code ne donne à chaque numéro que son chiffre comme nom accessible (`ItemPaginationCommon.tsx:36`). Le lecteur d'écran annonce « 3, lien », sans dire qu'il s'agit d'une page. Le code ne permet pas de nommer un numéro autrement (`Pagination.helper.ts:25`). En attendant : signaler.
 - **Attributs de la Pagination dans le code.** Seuls `aria-label` et `className` sont transmis à l'élément `<nav>` (`PaginationCommon.tsx:50`, `PaginationCommon.tsx:55`). Un `aria-labelledby` ou un `id` passé à Pagination est ignoré. En attendant : nommer la Pagination par `aria-label`.
-- **Rendu dans le code.** Le code n'a ni hover ni press sur les numéros (`ItemPaginationCommon.css:2`). Son contour de focus touche le numéro, sans écart (`ItemPaginationCommon.css:16`). Les numéros ont la couleur de Figma, sous un autre nom de token : `--blue-1000` dans le code, color/blue/700 dans Figma (`ItemPaginationApollo.css:5`, `ItemPaginationLF.css:5`). La couleur du contour de la Pagination vient de l'ancienne palette (`PaginationApollo.css:5`, `PaginationLF.css:5`). Les flèches restent des ClickIcon (`PaginationCommon.tsx:59`). Leur fond est bleu clair (`ClickIconApollo.css:5`, `ClickIconLF.css:5`). Aucune règle CSS ne donne de couleur au compteur, qui prend celle du texte qui l'entoure (`PaginationCommon.tsx:68`). En attendant : signaler.
+- **Rendu dans le code.** Le code n'a ni hover ni press sur les numéros (`ItemPaginationCommon.css:2`). Son contour de focus touche le numéro, sans écart (`ItemPaginationCommon.css:16`). Les numéros ont la couleur de Figma, sous un autre nom de token : `--blue-1000` dans le code, color/blue/700 dans Figma (`ItemPaginationApollo.css:5`). La couleur du contour de la Pagination vient de l'ancienne palette (`PaginationApollo.css:5`). Les flèches restent des ClickIcon (`PaginationCommon.tsx:59`). Leur fond est bleu clair (`ClickIconApollo.css:5`). Aucune règle CSS ne donne de couleur au compteur, qui prend celle du texte qui l'entoure (`PaginationCommon.tsx:68`). En attendant : signaler.
 - **Plugin Copilot.** Le plugin décrit `asItem` comme une fonction qui reçoit le numéro (`10-navigation.md:179`). Le code attend un composant, posé à la place du lien (`Pagination.helper.ts:9`). Le plugin donne aussi `numberPages` et `currentPage` comme facultatifs (`10-navigation.md:174`). Le code les rend obligatoires (`Pagination.helper.ts:6`). En attendant : le code fait foi.
 - **Flèches masquées.** Le cas où masquer les flèches n'est pas défini. En attendant : signaler.
 - **Focus d'une flèche désactivée.** La flèche se désactive alors qu'elle a le focus, quand l'utilisateur atteint la première ou la dernière page (`PaginationCommon.tsx:62`, `PaginationCommon.tsx:79`). La place du focus n'est pas définie. En attendant : signaler.

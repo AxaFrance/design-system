@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "ContentItem",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "composed",
     "extends": "Button",
     "figmaKey": "ea7d34df2703fee6796f6b530f43bdba4689387b",
@@ -84,19 +85,22 @@
         ]
       },
       {
-        "from": "_IconCircle",
+        "from": "_LeadingIcon",
         "props": [
           "icon",
-          "size"
+          "type",
+          "size",
+          "colorScheme"
         ]
       },
       {
         "from": "Button",
         "props": [
+          "icon",
+          "showLeftIcon",
           "rightIcon",
           "leftIcon",
           "label",
-          "showLeftIcon",
           "showRightIcon",
           "state",
           "disabled",
@@ -104,17 +108,18 @@
           "hierarchy",
           "colorScheme",
           "size",
-          "breakpoint",
-          "_theme"
+          "iconOnly",
+          "breakpoint"
         ]
       },
       {
         "from": "Button",
         "props": [
+          "icon",
+          "showLeftIcon",
           "rightIcon",
           "leftIcon",
           "label",
-          "showLeftIcon",
           "showRightIcon",
           "state",
           "disabled",
@@ -122,8 +127,8 @@
           "hierarchy",
           "colorScheme",
           "size",
-          "breakpoint",
-          "_theme"
+          "iconOnly",
+          "breakpoint"
         ]
       },
       {
@@ -556,9 +561,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -596,8 +603,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -616,8 +623,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -663,9 +670,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -703,8 +712,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -723,8 +732,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -770,9 +779,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -809,8 +820,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -829,8 +840,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -876,9 +887,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -916,8 +929,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -936,8 +949,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -982,9 +995,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -1021,8 +1036,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -1041,8 +1056,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -1088,9 +1103,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -1128,8 +1145,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -1148,8 +1165,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -1195,9 +1212,11 @@
           {
             "name": "icon",
             "type": "instance",
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -1235,8 +1254,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -1255,8 +1274,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -1303,9 +1322,11 @@
           {
             "name": "icon",
             "type": "instance",
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -1342,8 +1363,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -1362,8 +1383,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -1410,9 +1431,11 @@
           {
             "name": "icon",
             "type": "instance",
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -1450,8 +1473,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -1470,8 +1493,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -1517,9 +1540,11 @@
           {
             "name": "icon",
             "type": "instance",
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -1557,8 +1582,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -1577,8 +1602,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -1625,9 +1650,11 @@
           {
             "name": "icon",
             "type": "instance",
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -1664,8 +1691,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -1684,8 +1711,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -1732,9 +1759,11 @@
           {
             "name": "icon",
             "type": "instance",
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -1772,8 +1801,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -1792,8 +1821,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -1840,9 +1869,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -1884,8 +1915,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -1904,8 +1935,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -1953,9 +1984,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -1996,8 +2029,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -2016,8 +2049,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -2065,9 +2098,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -2109,8 +2144,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -2129,8 +2164,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -2177,9 +2212,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -2221,8 +2258,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -2241,8 +2278,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -2290,9 +2327,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -2333,8 +2372,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -2353,8 +2392,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -2402,9 +2441,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -2446,8 +2487,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -2466,8 +2507,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -2514,9 +2555,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -2554,8 +2597,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -2574,8 +2617,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -2623,9 +2666,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -2662,8 +2707,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -2682,8 +2727,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -2731,9 +2776,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -2771,8 +2818,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -2791,8 +2838,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "1024",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "label": {
@@ -2839,9 +2886,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -2879,8 +2928,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -2899,8 +2948,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -2948,9 +2997,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -2987,8 +3038,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -3007,8 +3058,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -3056,9 +3107,11 @@
             "name": "icon",
             "type": "instance",
             "hidden": true,
-            "component": "_IconCircle",
+            "component": "_LeadingIcon",
             "values": {
-              "size": "medium"
+              "type": "circle",
+              "size": "medium",
+              "colorScheme": "default"
             }
           },
           {
@@ -3096,8 +3149,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -3116,8 +3169,8 @@
                   "hierarchy": "tertiary",
                   "colorScheme": "default",
                   "size": "small",
-                  "breakpoint": "0",
-                  "_theme": "prospect"
+                  "iconOnly": "false",
+                  "breakpoint": "0"
                 },
                 "properties": {
                   "label": {
@@ -3148,7 +3201,7 @@
       "Avatar",
       "Button",
       "Switch",
-      "_IconCircle"
+      "_LeadingIcon"
     ]
   },
   "styles": {
@@ -3208,7 +3261,7 @@
       },
       "icon": {
         "background": {
-          "token": "color/azure/050"
+          "token": "color/gray/050"
         },
         "radius": {
           "token": "border/radius/full"
@@ -3255,7 +3308,7 @@
       },
       "subtitle": {
         "textColor": {
-          "token": "color/gray/600"
+          "token": "color/gray/700"
         },
         "textStyle": "subtitle/2/regular",
         "layout": {
@@ -3364,9 +3417,6 @@
             }
           },
           "subtitle": {
-            "textColor": {
-              "token": "color/gray/900"
-            },
             "textStyle": "subtitle/1/regular"
           }
         }
@@ -3407,9 +3457,6 @@
             }
           },
           "subtitle": {
-            "textColor": {
-              "token": "color/gray/900"
-            },
             "textStyle": "subtitle/1/regular"
           }
         }
@@ -3863,20 +3910,25 @@
       "collection": "Primitive",
       "key": "1fcf11522d356a0d693232bf2ced5fbcc75d781a"
     },
-    "color/azure/050": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "ec904b02238e2af5ea94a55745ccb3e6821e5ace"
-    },
     "color/blue/700": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
     },
+    "color/gray/050": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "9a7161bb3eb2c89a2754cb33f96c5a8387652a88"
+    },
     "color/gray/600": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "d12a13846395d779ce6239438a435137917d7841"
+    },
+    "color/gray/700": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "6831a991c0cce7ca390e5e11b802ec1ae51cab06"
     },
     "color/gray/900": {
       "library": "Fondations Canopée",
@@ -3959,7 +4011,7 @@
       "library": "B2C",
       "key": "87be75e4b6a4d6d35a7c71451d39f33bb18bc455"
     },
-    "_IconCircle": {
+    "_LeadingIcon": {
       "library": "B2C",
       "key": "66f2f2b091244d7763a8ffed628a6005853fd719"
     }
@@ -3988,7 +4040,7 @@
       "level": "info",
       "rule": "token-unpublished",
       "where": "structure.uses",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small, dans un composant inclus."
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium, dans un composant inclus."
     },
     {
       "level": "info",
@@ -4045,5 +4097,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : title/2/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

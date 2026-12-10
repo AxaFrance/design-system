@@ -11,7 +11,7 @@ Le Spinner indique qu'un contenu est en cours de chargement, ou qu'une action es
 ### À utiliser pour
 
 - Indiquer que des données sont en cours de chargement, ou qu'une action est en cours de traitement.
-- Indiquer le chargement dans un Button, un IconButton ou un TextInput, qui affiche alors un Spinner.
+- Indiquer le chargement dans un Button ou un TextInput, qui affiche alors un Spinner.
 
 ### À ne pas utiliser pour
 
@@ -85,7 +85,7 @@ Référence : [WAI-ARIA 1.2, rôle status](https://www.w3.org/TR/wai-aria-1.2/#s
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-spinner--spinner) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-spinner--spinner).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-spinner--spinner).
 
 Code source : [dossier Spinner sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Spinner).
 
@@ -93,11 +93,10 @@ Détail de l'implémentation : [page Spinner du plugin Copilot](https://github.c
 
 Cette fiche sur GitHub : [spinner.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/spinner/spinner.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { Spinner } from "@axa-fr/canopee-react/prospect";
-import { Spinner } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -120,7 +119,7 @@ Exemple :
 | _animation | Aucun équivalent |
 | Aucun équivalent | `text`, le nom accessible |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. Sans équivalent dans Figma : `className`.
+Sans équivalent dans Figma : `className`.
 
 ## Noms à ne pas employer
 
@@ -138,14 +137,13 @@ Ces noms désignent Spinner. Le seul nom à employer est Spinner.
 - **1.0.0 - 10/11/26.** _animation ne sert qu'à animer le Spinner dans un prototype Figma.
 - **1.0.0 - 17/11/26.** size=x-small ajoute un Spinner de 16 px, pour le petit Button. Sa marge passe à 2 px et son trait à 2 px, pour que l'anneau reste lisible à cette taille.
 - **1.0.0 - 25/11/26.** En colorScheme=default, le Spinner reprend color/blue/700, comme le Button qui le contient pendant un chargement.
-- **1.0.0 - 01/12/26.** Les valeurs blue et white de colorScheme deviennent default et inverse, comme pour Button, IconButton, Link et Accordion. Sur un fond foncé, tous ces composants prennent ainsi colorScheme=inverse.
+- **1.0.0 - 01/12/26.** Les valeurs blue et white de colorScheme deviennent default et inverse, comme pour Button, Link et Accordion. Sur un fond foncé, tous ces composants prennent ainsi colorScheme=inverse.
 
 ## Points ouverts
 
 - **Taille moyenne du code.** Le code propose encore `size={32}`, que Figma n'a plus. En attendant : ne pas l'utiliser.
 - **Rôle ARIA du code.** Le code pose role="alert" par défaut, et toujours `aria-live="assertive"`, même pour un chargement qui laisse l'utilisateur continuer. En attendant : signaler.
 - **Mouvement réduit.** Le CSS du Spinner ne tient pas compte de `prefers-reduced-motion`. En attendant : signaler.
-- **Épaisseur du trait.** Le code du thème client trace un trait de 2 px en size=small et de 4 px en size=large, contre 3 px dans Figma pour ces deux tailles. En attendant : rien ne change à l'usage, l'écart se corrige dans le code.
 - **Fichier en cours d'envoi.** Dans le code, la ligne d'un fichier en cours d'envoi affiche un Spinner bleu, alors que la fiche le donne en colorScheme=gray. En attendant : signaler.
 - **Spinner du Button dans le code.** Le code met toujours un Spinner de 24 px dans un Button (`ButtonCommon.tsx:56`), même dans un petit bouton. En attendant : signaler.
 

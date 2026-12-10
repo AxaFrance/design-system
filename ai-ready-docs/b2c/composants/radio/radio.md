@@ -30,7 +30,7 @@ L'option est sélectionnée. Dans un même groupe, un Radio au plus est en check
 
 ### tone=error
 
-Après l'envoi du formulaire, le choix est obligatoire et aucune option n'est sélectionnée. Tous les Radio du groupe passent en tone=error. Sous le groupe, un seul FormHelperText tone=error dit quoi faire. Dès qu'une option est sélectionnée, le groupe repasse en tone=neutral.
+Après l'envoi du formulaire, le choix est obligatoire et aucune option n'est sélectionnée. Tous les Radio du groupe passent en tone=error. Sous le groupe, un seul HelperText tone=error dit quoi faire. Dès qu'une option est sélectionnée, le groupe repasse en tone=neutral.
 
 ### tone=warning
 
@@ -51,7 +51,7 @@ Sur un écran de moins de 1024 px de large. Le libellé utilise la version mobil
 ## Exemples
 
 - Fréquence de paiement : deux Radio, labels « Mensuel » et « Annuel », en checked=false tous les deux, car ce choix engage l'utilisateur.
-- Choix obligatoire laissé vide, après l'envoi du formulaire : tous les Radio du groupe en tone=error, avec le FormHelperText tone=error « Choisissez une fréquence de paiement. » sous le groupe.
+- Choix obligatoire laissé vide, après l'envoi du formulaire : tous les Radio du groupe en tone=error, avec le HelperText tone=error « Choisissez une fréquence de paiement. » sous le groupe.
 - Option indisponible pour ce contrat : disabled=true, label « Trimestriel », avec un texte qui dit pourquoi.
 - Carte d'option : FormCard, dont le Radio est en showLabel=false, car le titre de la carte nomme déjà l'option.
 
@@ -101,7 +101,7 @@ Référence : [ARIA Authoring Practices Guide, Radio Group Pattern](https://www.
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-radio-radiotext--radiotext) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-form-radio-radiotext--radiotext).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-form-radio-radiotext--radiotext).
 
 Code source : [dossier RadioText sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Form/Radio/RadioText).
 
@@ -109,11 +109,10 @@ Détail de l'implémentation : [page Radio du plugin Copilot](https://github.com
 
 Cette fiche sur GitHub : [radio.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/radio/radio.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { RadioText } from "@axa-fr/canopee-react/prospect";
-import { RadioText } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -140,7 +139,7 @@ Exemple :
 | disabled | Sans équivalent, le code retire `disabled` (`RadioCommon.tsx:5`) |
 | state | Sans équivalent, le code n'utilise que `:hover` et `:focus-within` en CSS |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les attributs d'un `<input>`, sauf `type` et `disabled`. Sans équivalent dans Figma : `name`, `value`, `onChange`, `defaultChecked`, `labelProps`.
+breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les attributs d'un `<input>`, sauf `type` et `disabled`. Sans équivalent dans Figma : `name`, `value`, `onChange`, `defaultChecked`, `labelProps`.
 
 ## Noms à ne pas employer
 
@@ -158,13 +157,14 @@ Ces noms désignent Radio. Le seul nom à employer est Radio.
 - **1.0.0 - 18/11/26.** Le Radio porte son libellé, à droite, comme `RadioText` dans le code. showLabel=false masque ce libellé quand un autre texte visible nomme déjà l'option, comme dans FormCard. Le bouton radio seul n'est plus un composant à part.
 - **1.0.0 - 25/11/26.** En checked=true, le contour et le point reprennent color/blue/700, la couleur de la marque, comme tous les éléments interactifs. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 01/12/26.** Aucune option n'est sélectionnée au départ, sauf pour un choix qui n'engage à rien. Un utilisateur pressé garderait sinon le choix fait pour lui, sans voir la question. Le GOV.UK Design System le déconseille pour la même raison.
+- **1.0.0 - 10/12/26.** L'anneau de focus est arrondi à 16 px, l'arrondi du bouton radio plus 4 px, pour rester parallèle à son contour. Il était à angles droits.
 
 ## Points ouverts
 
 - **Nom dans le code.** Le Radio de Figma, avec son libellé, s'appelle `RadioText` dans le code. `Radio`, dans le code, est le bouton radio seul. En attendant : utiliser `RadioText`, ou `Radio` en showLabel=false.
 - **disabled dans le code.** Le code n'a pas de disabled (`RadioCommon.tsx:5`). En attendant : signaler.
 - **Hover et focus dans le code.** Le code n'a pas de halo. Son focus reprend le rendu du hover, sans anneau (`RadioCommon.css:33`). En attendant : signaler.
-- **Couleurs dans le code.** Au repos, le contour est bleu en prospect (`RadioApollo.css:5`) et gris foncé en client (`RadioLF.css:5`). En checked=true, au hover et au focus, il passe à un bleu plus foncé qu'au repos (`RadioApollo.css:11`). En tone=error et tone=warning, le fond reste blanc (`RadioCommon.css:6`), et le rouge diffère selon le thème (`RadioApollo.css:21`, `RadioLF.css:21`). Les couleurs de Figma font foi. En attendant : signaler.
+- **Couleurs dans le code.** Au repos, le contour est bleu (`RadioApollo.css:5`). En checked=true, au hover et au focus, il passe à un bleu plus foncé qu'au repos (`RadioApollo.css:11`). En tone=error et tone=warning, le fond reste blanc (`RadioCommon.css:6`). Les couleurs de Figma font foi. En attendant : signaler.
 - **Point en tone=error et tone=warning dans le code.** Le code masque le point d'un Radio sélectionné en tone=error ou tone=warning (`RadioCommon.css:40`, `RadioCommon.css:56`). Un Radio sélectionné y paraît donc non sélectionné. En attendant : passer le groupe en tone=neutral dès qu'une option est sélectionnée.
 - **Usage de tone=warning.** Ni Figma ni le code ne disent quand un groupe de Radio prend tone=warning. En attendant : signaler.
 - **Titre du groupe dans le code.** Dans Figma, le titre d'un groupe est un FormLabel. Aucun composant du code ne rend ce FormLabel en `<legend>`. En attendant : écrire le `<fieldset>` et sa `<legend>` à la main, comme dans l'exemple.

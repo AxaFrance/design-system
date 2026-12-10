@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "_MenuItem",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "6869cd8df2c95a4b71fa6850aff748982a3d5ae7",
     "library": "B2C",
@@ -196,13 +197,13 @@
         },
         "padding": {
           "top": {
-            "token": "spacing/8"
+            "token": "spacing/12"
           },
           "right": {
             "token": "spacing/8"
           },
           "bottom": {
-            "token": "spacing/8"
+            "token": "spacing/12"
           },
           "left": {
             "token": "spacing/8"
@@ -219,21 +220,18 @@
           "width": {
             "raw": 343
           },
-          "sizingV": "fixed",
-          "height": {
-            "raw": 40
-          }
+          "sizingV": "hug"
         }
       },
       "icon": {
         "layout": {
           "sizingH": "fixed",
           "width": {
-            "token": "icon/size/small"
+            "token": "icon/size/medium"
           },
           "sizingV": "fixed",
           "height": {
-            "token": "icon/size/small"
+            "token": "icon/size/medium"
           }
         }
       },
@@ -255,11 +253,11 @@
         "layout": {
           "sizingH": "fixed",
           "width": {
-            "token": "icon/size/small"
+            "token": "icon/size/medium"
           },
           "sizingV": "fixed",
           "height": {
-            "token": "icon/size/small"
+            "token": "icon/size/medium"
           }
         }
       },
@@ -287,10 +285,7 @@
               "width": {
                 "raw": 284
               },
-              "sizingV": "fixed",
-              "height": {
-                "raw": 40
-              }
+              "sizingV": "hug"
             }
           }
         }
@@ -352,7 +347,7 @@
               },
               "sizingV": "fixed",
               "height": {
-                "raw": 40
+                "raw": 48
               }
             }
           }
@@ -379,7 +374,7 @@
               },
               "sizingV": "fixed",
               "height": {
-                "raw": 40
+                "raw": 48
               }
             }
           }
@@ -418,7 +413,7 @@
       "collection": "Primitive",
       "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
     },
-    "icon/size/small": {
+    "icon/size/medium": {
       "library": "Fondations Canopée",
       "collection": "Size",
       "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
@@ -460,8 +455,8 @@
     {
       "level": "info",
       "rule": "token-unpublished",
-      "where": "tokens.icon/size/small",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small."
+      "where": "tokens.icon/size/medium",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium."
     },
     {
       "level": "info",
@@ -470,5 +465,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

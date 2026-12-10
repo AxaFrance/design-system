@@ -1,11 +1,12 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "ContentItemDuo",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "composed",
-    "extends": "FormHelperText",
+    "extends": "HelperText",
     "figmaKey": "1499f0f99052a33b666c912513a6c485d722b35e",
     "library": "B2C",
     "breakpoints": [
@@ -57,7 +58,7 @@
     },
     "exposed": [
       {
-        "from": "FormHelperText",
+        "from": "HelperText",
         "props": [
           "showIcon",
           "message",
@@ -75,8 +76,7 @@
           "showLeftIcon",
           "state",
           "colorScheme",
-          "size",
-          "breakpoint"
+          "size"
         ]
       }
     ]
@@ -196,7 +196,7 @@
                 "name": "message",
                 "type": "instance",
                 "hidden": true,
-                "component": "FormHelperText",
+                "component": "HelperText",
                 "values": {
                   "tone": "warning",
                   "breakpoint": "0"
@@ -209,8 +209,7 @@
                 "values": {
                   "state": "default",
                   "colorScheme": "default",
-                  "size": "small",
-                  "breakpoint": "0"
+                  "size": "small"
                 },
                 "properties": {
                   "label": {
@@ -244,7 +243,7 @@
                 "name": "message",
                 "type": "instance",
                 "hidden": true,
-                "component": "FormHelperText",
+                "component": "HelperText",
                 "values": {
                   "tone": "warning",
                   "breakpoint": "1024"
@@ -257,8 +256,7 @@
                 "values": {
                   "state": "default",
                   "colorScheme": "default",
-                  "size": "small",
-                  "breakpoint": "1024"
+                  "size": "small"
                 },
                 "properties": {
                   "label": {
@@ -292,8 +290,7 @@
                 "values": {
                   "state": "default",
                   "colorScheme": "default",
-                  "size": "small",
-                  "breakpoint": "1024"
+                  "size": "small"
                 },
                 "properties": {
                   "label": {
@@ -311,7 +308,7 @@
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "warning",
               "breakpoint": "1024"
@@ -341,8 +338,7 @@
                 "values": {
                   "state": "default",
                   "colorScheme": "default",
-                  "size": "small",
-                  "breakpoint": "0"
+                  "size": "small"
                 },
                 "properties": {
                   "label": {
@@ -360,7 +356,7 @@
             "name": "message",
             "type": "instance",
             "hidden": true,
-            "component": "FormHelperText",
+            "component": "HelperText",
             "values": {
               "tone": "warning",
               "breakpoint": "0"
@@ -370,7 +366,7 @@
       }
     ],
     "uses": [
-      "FormHelperText",
+      "HelperText",
       "Link"
     ]
   },
@@ -645,7 +641,7 @@
     }
   },
   "components": {
-    "FormHelperText": {
+    "HelperText": {
       "library": "B2C",
       "key": "ff44f9fe2270f928a96a8ca2b509b56c7d45cc74"
     },
@@ -669,6 +665,12 @@
     },
     {
       "level": "info",
+      "rule": "token-unpublished",
+      "where": "structure.uses",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small, dans un composant inclus."
+    },
+    {
+      "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
       "message": "Valeur absente de toutes les versions publiées de Canopée : caption/2/regular, dans un composant inclus."
@@ -689,13 +691,13 @@
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/3/semibold, dans un composant inclus."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/3/semibold/line-height, dans un composant inclus."
     },
     {
       "level": "info",
@@ -722,5 +724,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

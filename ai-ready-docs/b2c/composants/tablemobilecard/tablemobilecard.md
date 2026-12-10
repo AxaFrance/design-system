@@ -81,7 +81,7 @@ Une liste de définitions `<dl>`. Chaque _TableMobileCardRow regroupe un libell�
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-tablemobilecard--table-mobile-card) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-tablemobilecard--table-mobile-card).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-tablemobilecard--table-mobile-card).
 
 Code source : [dossier TableMobileCard sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/TableMobileCard).
 
@@ -89,11 +89,10 @@ Détail de l'implémentation : [page TableMobileCard du plugin Copilot](https://
 
 Cette fiche sur GitHub : [tablemobilecard.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/tablemobilecard/tablemobilecard.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { TableMobileCard, Tag } from "@axa-fr/canopee-react/prospect";
-import { TableMobileCard, Tag } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -128,7 +127,7 @@ Exemple :
 | Un _TableMobileCardRow sur deux en colorScheme=blue | `variant="alternate"` de `TableMobileCard` |
 | showDivider=false sur le dernier _TableMobileCardRow | Sans équivalent, le code retire le trait de la dernière ligne |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. `TableMobileCard` vaut `alternate` par défaut, et `TableMobileCard.DRow` vaut `row`.
+`TableMobileCard` vaut `alternate` par défaut, et `TableMobileCard.DRow` vaut `row`.
 
 ## Noms à ne pas employer
 
@@ -147,6 +146,8 @@ Ces noms désignent TableMobileCard. Le seul nom à employer est TableMobileCard
 - **1.0.0 - 02/12/26.** Le slot de la TableMobileCard s'appelle items, comme tout slot d'éléments répétés.
 - **1.0.0 - 02/12/26.** Dans _TableMobileCardRow, la valeur de base de colorScheme s'appelle default, et non plus white, et blue colore la ligne.
 - **1.0.0 - 02/12/26.** Les lignes posées dans le slot items s'appellent item, et non plus row, comme tout élément répété.
+- **1.0.0 - 10/12/26.** Les textes du _TableMobileCardRow reviennent en body/2, qui fait maintenant 16 px en mobile, la taille du code. body/1 y fait désormais 18 px. Pour le style des textes, cette décision remplace celles du 25/11/26 et du 01/12/26.
+- **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. L'absence de _theme n'a donc plus à être validée avec les développeurs de Canopée.
 
 ## Points ouverts
 
@@ -156,7 +157,6 @@ Ces noms désignent TableMobileCard. Le seul nom à employer est TableMobileCard
 - **Tri et sélection.** Ce que deviennent le tri et la sélection d'un Table une fois affiché en cartes n'est pas défini. En attendant : signaler.
 - **Contenus et mise en page non définis.** Le nombre maximal de _TableMobileCardRow, le format des nombres, des montants et des dates, et l'espace entre deux cartes ne sont pas définis. En attendant : signaler.
 - **Largeur de bascule.** La page d'exemple de Storybook passe aux TableMobileCard à 667 px de large ou moins (`Table.tsx:241`), et non sous 1024 px. En attendant : 1024 px.
-- **Propriété _theme à valider.** La TableMobileCard et son _TableMobileCardRow n'ont pas de propriété _theme, comme les sous-composants du Table. Ce choix reste à valider avec les développeurs de Canopée. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

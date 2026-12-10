@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Avatar",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "7a44fe984b9253385813a2d1a0e138495e5ab5af",
     "library": "B2C",
@@ -178,7 +179,7 @@
           },
           "background": {
             "background": {
-              "token": "color/azure/050"
+              "token": "color/gray/050"
             },
             "layout": {
               "sizingH": "fixed",
@@ -195,11 +196,11 @@
             "layout": {
               "sizingH": "fixed",
               "width": {
-                "token": "icon/size/small"
+                "token": "icon/size/medium"
               },
               "sizingV": "fixed",
               "height": {
-                "token": "icon/size/small"
+                "token": "icon/size/medium"
               }
             }
           },
@@ -246,15 +247,15 @@
     ]
   },
   "tokens": {
-    "color/azure/050": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "ec904b02238e2af5ea94a55745ccb3e6821e5ace"
-    },
     "color/blue/700": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
+    },
+    "color/gray/050": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "9a7161bb3eb2c89a2754cb33f96c5a8387652a88"
     },
     "color/gray/900": {
       "library": "Fondations Canopée",
@@ -266,7 +267,7 @@
       "collection": "Primitive",
       "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
     },
-    "icon/size/small": {
+    "icon/size/medium": {
       "library": "Fondations Canopée",
       "collection": "Size",
       "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
@@ -300,9 +301,9 @@
     {
       "level": "info",
       "rule": "token-unpublished",
-      "where": "tokens.icon/size/small",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small."
+      "where": "tokens.icon/size/medium",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

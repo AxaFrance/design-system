@@ -42,7 +42,7 @@ Un bouton.
 
 ### size=medium
 
-56 px, la valeur par défaut. Un champ de formulaire. En type=circle, 48 px : un Avatar ou un _IconCircle.
+56 px, la valeur par défaut. Un champ de formulaire. En type=circle, 48 px : un Avatar ou un _LeadingIcon.
 
 ### size=large
 
@@ -96,7 +96,7 @@ Chaque Skeleton est un élément `<div>`, sans rôle ni nom accessible.
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-skeleton--skeleton) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-skeleton--skeleton). Pour une zone entière, SkeletonGrid : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-skeletongrid--docs) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-skeletongrid--docs).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-skeleton--skeleton). Pour une zone entière, SkeletonGrid : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-skeletongrid--docs).
 
 Code source : [dossier Skeleton sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Skeleton), et [dossier SkeletonGrid](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/SkeletonGrid).
 
@@ -104,11 +104,10 @@ Détail de l'implémentation : [page Skeleton du plugin Copilot](https://github.
 
 Cette fiche sur GitHub : [skeleton.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/skeleton/skeleton.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { Skeleton, SkeletonGrid } from "@axa-fr/canopee-react/prospect";
-import { Skeleton, SkeletonGrid } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -132,7 +131,7 @@ Exemple, un avatar et une ligne de texte dans une zone qui charge :
 | size | `size`, avec `XS`, `S`, `M`, `L`, `XL` et `XXL` |
 | L'animation, un _SkeletonAnimation | Sans équivalent, le code anime un dégradé en CSS |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. Le Skeleton prend `width: 100%`, et le cercle une largeur égale à sa hauteur. Sans équivalent dans Figma : `colSize` et `rowSize`, qui placent le Skeleton dans la grille de SkeletonGrid. SkeletonGrid, SkeletonList et `ExitLayoutSkeleton` assemblent plusieurs Skeleton, et n'ont pas de composant Figma.
+Le Skeleton prend `width: 100%`, et le cercle une largeur égale à sa hauteur. Sans équivalent dans Figma : `colSize` et `rowSize`, qui placent le Skeleton dans la grille de SkeletonGrid. SkeletonGrid, SkeletonList et `ExitLayoutSkeleton` assemblent plusieurs Skeleton, et n'ont pas de composant Figma.
 
 ## Noms à ne pas employer
 

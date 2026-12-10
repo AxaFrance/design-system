@@ -65,7 +65,7 @@ Sur un écran de moins de 1024 px de large. Le libellé utilise la version mobil
 
 - Un clic sur le Switch ou sur son libellé fait passer checked de false à true, ou l'inverse. La poignée glisse de gauche à droite, ou l'inverse.
 - Le changement s'applique tout de suite, sans bouton de validation.
-- Si le changement ne peut pas s'appliquer, par exemple après une erreur du serveur, le Switch revient à sa position d'avant, et un FormHelperText d'erreur, sous le Switch, dit pourquoi.
+- Si le changement ne peut pas s'appliquer, par exemple après une erreur du serveur, le Switch revient à sa position d'avant, et un HelperText d'erreur, sous le Switch, dit pourquoi.
 - En disabled=true, le Switch ne réagit ni au clic ni au clavier.
 
 ## Accessibilité
@@ -85,7 +85,7 @@ Référence : [ARIA Authoring Practices Guide, Switch Pattern](https://www.w3.or
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-toggle--toggle) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-toggle--toggle).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-toggle--toggle).
 
 Code source : [dossier Toggle sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Toggle).
 
@@ -93,11 +93,10 @@ Détail de l'implémentation : [page Toggle du plugin Copilot](https://github.co
 
 Cette fiche sur GitHub : [switch.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/switch/switch.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { Toggle } from "@axa-fr/canopee-react/prospect";
-import { Toggle } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -119,7 +118,7 @@ Exemple :
 | label, affiché par showLabel | Sans équivalent, le libellé s'écrit à part, dans un `<label>` relié par `htmlFor` |
 | state | Sans équivalent, le code n'utilise que `:focus-visible` en CSS |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les attributs d'un `<input>`, sauf `type` et `style`, et `className` s'applique au `<label>` qui enveloppe le Switch (`ToggleCommon.tsx:26`). Sans équivalent dans Figma : `id`, `name`, `onChange`, `defaultChecked`.
+breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les attributs d'un `<input>`, sauf `type` et `style`, et `className` s'applique au `<label>` qui enveloppe le Switch (`ToggleCommon.tsx:26`). Sans équivalent dans Figma : `id`, `name`, `onChange`, `defaultChecked`.
 
 ## Noms à ne pas employer
 
@@ -142,6 +141,7 @@ Ces noms désignent Switch. Le seul nom à employer est Switch.
 - **1.0.0 - 18/11/26.** L'anneau de focus entoure la piste et le libellé, comme celui de Checkbox et Radio, car un clic sur le libellé bascule aussi le Switch.
 - **1.0.0 - 25/11/26.** En checked=true, la piste reprend color/blue/700, la couleur de la marque et du code. Au hover et au focus, elle passe en color/blue/800. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 01/12/26.** Le Switch n'a pas de propriété loading pour le moment, par exception à la règle des propriétés. Pendant l'enregistrement d'un réglage, rien ne montre que l'action est en cours.
+- **1.0.0 - 10/12/26.** L'anneau de focus est arrondi à 16 px, l'arrondi de la piste plus 4 px, pour rester parallèle à son contour. Il était à angles droits.
 
 ## Points ouverts
 

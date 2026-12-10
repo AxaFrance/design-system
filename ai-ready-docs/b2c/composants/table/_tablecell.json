@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "_TableCell",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "253737fcb1f206525208bd9f3cb07ebb8527d410",
     "library": "B2C",
@@ -988,5 +989,5 @@
       "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/2/regular."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

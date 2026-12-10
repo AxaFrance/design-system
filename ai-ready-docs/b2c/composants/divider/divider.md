@@ -64,7 +64,7 @@ Référence : [WAI-ARIA 1.2, rôle separator](https://www.w3.org/TR/wai-aria-1.2
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-divider--divider) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-divider--divider).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-divider--divider).
 
 Code source : [dossier Divider sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Divider).
 
@@ -72,11 +72,10 @@ Détail de l'implémentation : [page Divider du plugin Copilot](https://github.c
 
 Cette fiche sur GitHub : [divider.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/divider/divider.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { Divider } from "@axa-fr/canopee-react/prospect";
-import { Divider } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -94,7 +93,7 @@ Exemple :
 | orientation=horizontal | `<Divider />` |
 | orientation=vertical | Aucun équivalent |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. Sans équivalent dans Figma : `className`.
+Sans équivalent dans Figma : `className`.
 
 ## Noms à ne pas employer
 

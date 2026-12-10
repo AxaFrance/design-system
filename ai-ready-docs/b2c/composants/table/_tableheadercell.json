@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "_TableHeaderCell",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "composed",
     "extends": "Checkbox",
     "figmaKey": "9ded644ed13e6b8c1eca820361debcfdbe8320cf",
@@ -103,14 +104,22 @@
         ]
       },
       {
-        "from": "IconButton",
+        "from": "Button",
         "props": [
+          "rightIcon",
+          "leftIcon",
+          "showRightIcon",
+          "showLeftIcon",
+          "label",
           "icon",
           "state",
           "disabled",
           "loading",
           "hierarchy",
-          "colorScheme"
+          "colorScheme",
+          "size",
+          "iconOnly",
+          "breakpoint"
         ]
       }
     ]
@@ -596,13 +605,16 @@
                 "name": "sort-button",
                 "type": "instance",
                 "hidden": true,
-                "component": "IconButton",
+                "component": "Button",
                 "values": {
                   "state": "default",
                   "disabled": "false",
                   "loading": "false",
                   "hierarchy": "tertiary",
-                  "colorScheme": "default"
+                  "colorScheme": "default",
+                  "size": "medium",
+                  "iconOnly": "true",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "icon": {
@@ -655,13 +667,16 @@
                 "name": "sort-button",
                 "type": "instance",
                 "hidden": true,
-                "component": "IconButton",
+                "component": "Button",
                 "values": {
                   "state": "default",
                   "disabled": "false",
                   "loading": "false",
                   "hierarchy": "tertiary",
-                  "colorScheme": "default"
+                  "colorScheme": "default",
+                  "size": "medium",
+                  "iconOnly": "true",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "icon": {
@@ -714,13 +729,16 @@
                 "name": "sort-button",
                 "type": "instance",
                 "hidden": true,
-                "component": "IconButton",
+                "component": "Button",
                 "values": {
                   "state": "default",
                   "disabled": "false",
                   "loading": "false",
                   "hierarchy": "tertiary",
-                  "colorScheme": "default"
+                  "colorScheme": "default",
+                  "size": "medium",
+                  "iconOnly": "true",
+                  "breakpoint": "1024"
                 },
                 "properties": {
                   "icon": {
@@ -742,9 +760,9 @@
       }
     ],
     "uses": [
+      "Button",
       "Checkbox",
-      "Divider",
-      "IconButton"
+      "Divider"
     ]
   },
   "styles": {
@@ -829,7 +847,7 @@
         "textColor": {
           "token": "color/gray/900"
         },
-        "textStyle": "title/1/semibold",
+        "textStyle": "title/2/semibold",
         "layout": {
           "sizingH": "fill"
         }
@@ -1008,12 +1026,16 @@
     }
   },
   "textStyles": {
-    "title/1/semibold": {
+    "title/2/semibold": {
       "library": null,
-      "key": "66c000bb46416a8e1c0fa469d5f40c196e8b80fb"
+      "key": "14a2482cb78f8f45f990156848cbf5c1dbe1e91d"
     }
   },
   "components": {
+    "Button": {
+      "library": "B2C",
+      "key": "cbe527a60bc95af0ec43a05d55103c699fa75f2d"
+    },
     "Checkbox": {
       "library": "B2C",
       "key": "de8005c5bc15de5ce107df96db6d33bb192dc9ed"
@@ -1021,10 +1043,6 @@
     "Divider": {
       "library": "B2C",
       "key": "0841d322d140783b9b43fc5aed99d67a34ccf0a6"
-    },
-    "IconButton": {
-      "library": "B2C",
-      "key": "921b5fa9be9ebca368ea2a027222ebc806a6dad6"
     },
     "icon/keyboard-arrow-down": {
       "library": null,
@@ -1045,7 +1063,7 @@
       "level": "info",
       "rule": "token-unpublished",
       "where": "structure.uses",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small, dans un composant inclus."
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium, dans un composant inclus."
     },
     {
       "level": "info",
@@ -1062,9 +1080,21 @@
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "textStyles.title/1/semibold",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold."
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "textStyles.title/2/semibold",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : title/2/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }

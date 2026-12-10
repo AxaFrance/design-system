@@ -1,0 +1,358 @@
+{
+  "formatVersion": "0.9",
+  "meta": {
+    "name": "_LeadingIcon",
+    "version": "1.0.0",
+    "tokensVersion": null,
+    "codeVersion": "2.0.0",
+    "type": "atom",
+    "figmaKey": "66f2f2b091244d7763a8ffed628a6005853fd719",
+    "library": "B2C",
+    "documentationLinks": [
+      "https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/_leadingicon/_leadingicon.md"
+    ]
+  },
+  "api": {
+    "props": {
+      "colorScheme": {
+        "type": "enum",
+        "enum": [
+          "default",
+          "blue"
+        ],
+        "default": "default"
+      },
+      "size": {
+        "type": "enum",
+        "enum": [
+          "medium",
+          "large"
+        ],
+        "default": "medium"
+      },
+      "type": {
+        "type": "enum",
+        "enum": [
+          "circle",
+          "icon"
+        ],
+        "default": "circle"
+      }
+    }
+  },
+  "variants": [
+    {
+      "values": {
+        "colorScheme": "default",
+        "size": "medium",
+        "type": "circle"
+      },
+      "position": [
+        40,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "default",
+        "size": "medium",
+        "type": "icon"
+      },
+      "position": [
+        248,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "default",
+        "size": "large",
+        "type": "circle"
+      },
+      "position": [
+        40,
+        144
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "default",
+        "size": "large",
+        "type": "icon"
+      },
+      "position": [
+        248,
+        144
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "type": "circle"
+      },
+      "position": [
+        144,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "medium",
+        "type": "icon"
+      },
+      "position": [
+        352,
+        40
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "large",
+        "type": "circle"
+      },
+      "position": [
+        144,
+        144
+      ]
+    },
+    {
+      "values": {
+        "colorScheme": "blue",
+        "size": "large",
+        "type": "icon"
+      },
+      "position": [
+        352,
+        144
+      ]
+    }
+  ],
+  "structure": {
+    "slots": {
+      "icon": {
+        "accepts": "Instance",
+        "default": {
+          "swap": "icon/account-balance"
+        },
+        "controls": [
+          {
+            "layer": "icon",
+            "attribute": "component"
+          }
+        ]
+      }
+    },
+    "trees": [
+      {
+        "when": {},
+        "tree": [
+          {
+            "name": "icon",
+            "type": "instance",
+            "component": "icon/account-balance"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      "icon/account-balance"
+    ]
+  },
+  "styles": {
+    "default": {
+      "when": {
+        "colorScheme": "default",
+        "size": "medium",
+        "type": "circle"
+      },
+      "root": {
+        "background": {
+          "token": "color/gray/050"
+        },
+        "radius": {
+          "token": "border/radius/full"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/12"
+          },
+          "right": {
+            "token": "spacing/12"
+          },
+          "bottom": {
+            "token": "spacing/12"
+          },
+          "left": {
+            "token": "spacing/12"
+          }
+        },
+        "gap": {
+          "raw": 0
+        },
+        "layout": {
+          "direction": "row",
+          "mainAlign": "center",
+          "crossAlign": "center",
+          "clip": true,
+          "sizingH": "hug",
+          "sizingV": "hug"
+        }
+      },
+      "icon": {
+        "layout": {
+          "sizingH": "fixed",
+          "width": {
+            "token": "icon/size/medium"
+          },
+          "sizingV": "fixed",
+          "height": {
+            "token": "icon/size/medium"
+          }
+        }
+      },
+      "icon/vector": {
+        "background": {
+          "token": "color/gray/900"
+        }
+      }
+    },
+    "overrides": [
+      {
+        "when": {
+          "type": "icon"
+        },
+        "styles": {
+          "root": {
+            "background": null,
+            "padding": {
+              "top": {
+                "raw": 0
+              },
+              "right": {
+                "raw": 0
+              },
+              "bottom": {
+                "raw": 0
+              },
+              "left": {
+                "raw": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "colorScheme": "blue"
+        },
+        "styles": {
+          "icon/vector": {
+            "background": {
+              "token": "color/blue/700"
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "size": "large"
+        },
+        "styles": {
+          "icon": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "token": "icon/size/large"
+              },
+              "sizingV": "fixed",
+              "height": {
+                "token": "icon/size/large"
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "colorScheme": "default",
+          "type": "icon"
+        },
+        "styles": {
+          "icon/vector": {
+            "background": {
+              "token": "color/gray/800"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "tokens": {
+    "border/radius/full": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "1fcf11522d356a0d693232bf2ced5fbcc75d781a"
+    },
+    "color/blue/700": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
+    },
+    "color/gray/050": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "9a7161bb3eb2c89a2754cb33f96c5a8387652a88"
+    },
+    "color/gray/800": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "fe28dbe1aed177067927c271ad02e997ffda2c24"
+    },
+    "color/gray/900": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "d79e9ad46847476669d7028a19c83d08c1bdfa1c"
+    },
+    "icon/size/large": {
+      "library": "Fondations Canopée",
+      "collection": "Size",
+      "key": "ebb4b656e42b227b6d082b8a9ef0951f75bdc872"
+    },
+    "icon/size/medium": {
+      "library": "Fondations Canopée",
+      "collection": "Size",
+      "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
+    },
+    "spacing/12": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "6cfd5a3c3e9c964463b4b26cce753ba1aec30649"
+    }
+  },
+  "textStyles": {},
+  "components": {
+    "icon/account-balance": {
+      "library": null,
+      "key": "b3851c784ccef4c351dfa539b744499293b1b010"
+    }
+  },
+  "modeCollections": {},
+  "issues": [
+    {
+      "level": "info",
+      "rule": "token-unpublished",
+      "where": "tokens.icon/size/large",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/large."
+    },
+    {
+      "level": "info",
+      "rule": "token-unpublished",
+      "where": "tokens.icon/size/medium",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium."
+    }
+  ],
+  "_tool": "canopee-export-components 0.9.0"
+}

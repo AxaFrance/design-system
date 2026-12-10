@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.8",
+  "formatVersion": "0.9",
   "meta": {
     "name": "_TableMobileCardRow",
     "version": "1.0.0",
     "tokensVersion": null,
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "57a62fe31483395aeda180f200a12d08a1ec5d3d",
     "library": "B2C",
@@ -315,7 +316,7 @@
         "textColor": {
           "token": "color/gray/900"
         },
-        "textStyle": "body/1/regular",
+        "textStyle": "body/2/regular",
         "layout": {
           "sizingH": "fill"
         }
@@ -324,7 +325,7 @@
         "textColor": {
           "token": "color/gray/900"
         },
-        "textStyle": "body/1/semibold",
+        "textStyle": "body/2/semibold",
         "textAlign": "right",
         "layout": {
           "sizingH": "fill"
@@ -566,13 +567,13 @@
     }
   },
   "textStyles": {
-    "body/1/regular": {
+    "body/2/regular": {
       "library": null,
-      "key": "4f1ce1e577bd77712c8f60a2fd9d0510e72fcbe2"
+      "key": "432b58a5d1fb9849fccebcd3a81e25ac571b6947"
     },
-    "body/1/semibold": {
+    "body/2/semibold": {
       "library": null,
-      "key": "f8cfaeac6c5c58690e6b59867b741a2e6a2a5374"
+      "key": "30159f4182b8120f1db33dba6c3bdc6ebfab204c"
     }
   },
   "components": {
@@ -586,15 +587,15 @@
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "textStyles.body/1/regular",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : body/1/regular."
+      "where": "textStyles.body/2/regular",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/regular."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "textStyles.body/1/semibold",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : body/1/semibold."
+      "where": "textStyles.body/2/semibold",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : body/2/semibold."
     }
   ],
-  "_tool": "canopee-export-components 0.8.1"
+  "_tool": "canopee-export-components 0.9.0"
 }
