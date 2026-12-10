@@ -181,6 +181,7 @@ Ces noms désignent Tabs. Le seul nom à employer est Tabs.
 - **_Tab indisponible.** Le _Tab n'a pas d'état désactivé dans Figma. TabBar ne transmet à ItemTabBar que `title` (`TabBarCommon.tsx:110`). Un `disabled` passé dans `items` reste donc sans effet, alors que le plugin Copilot l'annonce (`10-navigation.md:28`). En attendant : signaler.
 - **Débordement.** Le comportement quand les _Tab dépassent la largeur de l'écran n'est pas défini. En attendant : signaler.
 - **Nombre et longueur.** Ni le nombre maximal de _Tab, ni la longueur maximale de leur libellé ne sont fixés. En attendant : signaler.
+- **Bordure au press.** Au press, la border-bottom color/gray/200 de 2 px d'un _Tab non sélectionné est posée sur un fond color/gray/200, et ne se voit pas. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 
