@@ -14,6 +14,7 @@ Quelques icônes de la librairie ne reprennent pas le nom de Material Symbols. L
 | icon/info | info-fill.svg |
 | icon/info-outline | info.svg |
 | icon/error | error-fill.svg |
+| icon/dangerous | dangerous-fill.svg |
 | icon/warning | warning-fill.svg |
 | icon/check-circle | check_circle-fill.svg |
 | icon/emoji-objects | emoji_objects-fill.svg |
