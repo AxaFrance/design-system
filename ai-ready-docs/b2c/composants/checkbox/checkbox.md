@@ -42,7 +42,7 @@ L'option ne peut pas être cochée ou décochée pour l'instant. Un texte à cô
 
 ### showLabel=false
 
-Le libellé de la Checkbox est masqué. C'est permis seulement quand un autre texte visible nomme déjà l'option, comme le titre d'une FormCard ou d'une ligne de tableau.
+Le libellé de la Checkbox est masqué. C'est permis seulement quand un autre texte visible nomme déjà l'option, comme le titre d'une FormCard ou d'une ligne de tableau. Seule exception, la case « Tout sélectionner » d'un en-tête de Table, qui prend son nom d'un `aria-label`.
 
 ### breakpoint=0
 
@@ -88,7 +88,7 @@ Sur un écran de moins de 1024 px de large. Le libellé utilise la version mobil
 
 Un élément `<input type="checkbox">` dans un `<label>`. Les Checkbox d'un même groupe sont regroupées dans un `<fieldset>`, dont la `<legend>` porte le titre du groupe.
 
-- Le nom accessible est le libellé. En showLabel=false, la Checkbox se relie au texte qui la nomme, avec `aria-labelledby`. Le lecteur d'écran annonce le nom, le rôle et l'état. Exemple : « J'accepte les conditions générales, case à cocher, non cochée ».
+- Le nom accessible est le libellé. En showLabel=false, la Checkbox se relie au texte qui la nomme, avec `aria-labelledby`, sauf la case « Tout sélectionner » d'un en-tête de Table, nommée par `aria-label`. Le lecteur d'écran annonce le nom, le rôle et l'état. Exemple : « J'accepte les conditions générales, case à cocher, non cochée ».
 - La touche Tab passe d'une Checkbox à la suivante, y compris dans un groupe. La touche Espace la coche ou la décoche.
 - Le focus clavier reste toujours visible, et son anneau entoure la case et son libellé.
 - En tone=error, la Checkbox porte `aria-invalid="true"` et se relie à son message avec `aria-describedby`. Pour un groupe, c'est le `<fieldset>` qui se relie au message.

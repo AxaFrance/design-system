@@ -149,7 +149,7 @@ Ces noms désignent Stepper. Le seul nom à employer est Stepper.
 - **1.0.0 - 02/12/26.** Le sous-titre affiche « Étape 1 sur 8 » par défaut, un exemple de son format, comme « Page 1 sur 7 » dans la Pagination.
 - **1.0.0 - 02/12/26.** Le sous-titre garde le nom subtitle, proche de `currentSubtitle` dans le code. Il dit pourtant la position dans le parcours, comme « Étape 2 sur 4 », et ne complète pas le titre. Il se place donc au-dessus du titre, en label/2/regular, le style des textes courts d'interface.
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Cette décision remplace celle du 17/11/26 sur les deux thèmes.
-- **1.0.0 - 11/12/26.** En titleLevel=2, le titre passe de color/blue/700 à color/gray/900, comme en titleLevel=1. Le bleu des titres en heading/h2 ne sert plus qu'au site vitrine axa.fr. Pour la couleur du titre, cette décision remplace celle du 01/12/26.
+- **1.0.0 - 11/12/26.** En titleLevel=2, le titre passe de color/blue/700 à color/gray/900, comme en titleLevel=1. color/blue/700 est réservé aux éléments qui se cliquent, et seul le site vitrine axa.fr le garde pour ses titres en heading/h2. Pour la couleur du titre, cette décision remplace celle du 01/12/26.
 
 ## Points ouverts
 

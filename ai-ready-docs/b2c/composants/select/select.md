@@ -60,7 +60,7 @@ Le libellé est masqué. C'est permis seulement quand un autre texte visible nom
 
 ### breakpoint=0
 
-Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobile de leur style.
+Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobile de leur style, sauf les Link du FormLabel, qui gardent leur taille.
 
 ## Exemples
 
@@ -120,9 +120,9 @@ En multiple=true, un élément `<button>` ouvre la liste, et `aria-controls` le 
 - Le nom accessible est le libellé. Le placeholder ne le remplace jamais.
 - En multiple=true, le lecteur d'écran annonce aussi le nombre d'options choisies sur le total, sans remplacer le libellé. Exemple : « 2 éléments sélectionnés sur 5 ». Le moyen de l'annoncer : Non documenté. Les Tags sont masqués au lecteur d'écran : ce nombre les remplace.
 - En showLabel=false, le champ prend son nom accessible avec `aria-labelledby`, qui pointe vers le texte visible qui le nomme.
-- L'aide est lue avec le champ, grâce à `aria-describedby`.
+- En multiple=false, l'aide est lue avec le champ, grâce à `aria-describedby`.
 - En tone=error, en multiple=false, le champ porte `aria-invalid="true"`, et `aria-describedby` le relie au message, avec l'aide.
-- En tone=warning, `aria-describedby` relie le message au champ, sans `aria-invalid`.
+- En multiple=false et tone=warning, `aria-describedby` relie le message au champ, sans `aria-invalid`.
 - En multiple=false, un champ obligatoire porte l'attribut `required`, que le lecteur d'écran annonce.
 - En multiple=false, un champ qui demande une donnée personnelle porte l'attribut `autocomplete` adapté, comme `country-name` pour un pays (WCAG 1.3.5).
 - En multiple=true, l'élément qui porte l'obligation, l'erreur et le lien vers l'aide et le message : Non documenté. Un `<button>` n'accepte ni `required` ni `aria-invalid`.
@@ -214,7 +214,7 @@ Ces noms désignent Select. Le seul nom à employer est Select.
 - **1.0.0 - 20/11/26.** Dans Figma, les thèmes prospect et client avaient chacun leur Select. Un seul Select sert maintenant aux deux thèmes, celui du thème prospect, avec un arrondi de 8 px.
 - **1.0.0 - 23/11/26.** Au focus, une ligne de la liste garde le fond color/gray/100 du hover, et prend un anneau color/blue/400 de 2 px à l'intérieur de la ligne.
 - **1.0.0 - 30/11/26.** Le _SelectListItem a un arrondi border/radius/8, comme le _MenuItem, pour que le fond du hover et le contour du focus ne forment pas un rectangle net.
-- **1.0.0 - 30/11/26.** En multiple=true, le champ affiche le nombre d'options choisies, et les Tags se placent sous le champ, comme dans le code. Cette décision remplace celle du 20/11/26, qui plaçait les Tags dans le champ.
+- **1.0.0 - 30/11/26.** En multiple=true, le champ affiche le nombre d'options choisies, et les Tags se placent sous le champ, comme dans le code. Avant, les Tags se plaçaient dans le champ.
 - **1.0.0 - 01/12/26.** Le Select n'a pas de propriété loading, par exception à la règle des propriétés : ses options sont connues d'avance dans les parcours actuels. La propriété s'ajoutera au premier besoin réel d'une liste qui charge.
 - **1.0.0 - 02/12/26.** L'aide est un HelperText, dont la propriété message affiche « Message » par défaut, comme dans TextInput. Un designer qui oublie de la remplacer le voit tout de suite dans sa maquette.
 - **1.0.0 - 02/12/26.** Le slot de _SelectTagList s'appelle items, comme tout slot d'éléments répétés.

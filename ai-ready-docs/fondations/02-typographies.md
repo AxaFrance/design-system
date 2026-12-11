@@ -17,7 +17,7 @@ Un style se choisit selon le rôle du texte, jamais parce que sa taille tombe ju
 
 Ce rôle et cet exemple sont aussi la description de chaque style dans Figma.
 
-Un composant dont le titre structure la page prend un style heading, même si c'est le titre d'un composant. Exemple : le titre du Dialog est en heading/h2, car le code en fait un titre de niveau 2.
+Le titre d'un composant prend un style heading quand il structure la page, comme un titre de section. Exemple : le titre du Dialog est en heading/h2, car le code en fait un `<h2>` (`ModalCoreHeaderCommon.tsx:37`, `HeadingCommon.tsx:73`).
 
 Une description prend la famille du rôle qu'elle joue. Elle est en body quand elle porte le message, comme dans Alert, Banner ou Dialog. Elle est en subtitle quand elle complète un titre, comme dans ClickItem ou ContentItem, et en caption quand elle annote un champ, comme dans FormLabel.
 

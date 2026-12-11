@@ -108,7 +108,7 @@ Un élément `<section>`. Il porte `role="alert"` en tone=error et en tone=warni
 - Ils atteignent 7,3:1 en tone=warning.
 - Ils atteignent 7,8:1 en tone=error.
 - Le lien atteint 12,9:1 au moins, sur tous les fonds.
-- Avec showPagination=true, le compteur, en color/gray/600, atteint 4,9:1 au moins, sur tous les fonds.
+- Avec showPagination=true, le compteur, en color/gray/600 sur le fond color/white de la pagination, atteint 5,7:1.
 
 Références : [ARIA Authoring Practices Guide, Alert Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alert/), [MUI, Alert](https://mui.com/material-ui/react-alert/) et [Carbon, Notification](https://carbondesignsystem.com/components/notification/usage/).
 
@@ -222,7 +222,7 @@ Ces noms désignent Alert. Le seul nom à employer est Alert.
 - **Neutral ou information.** Aucune source ne dit quand prendre tone=neutral plutôt que tone=information. En attendant : signaler.
 - **Fond de tone=success.** Le fond très pâle de tone=success se distingue mal d'une page blanche, comme pour le Tag. En attendant : signaler.
 - **Action sur place.** Une action qui ne mène pas à une autre page, comme réessayer un envoi, demande un Button, que l'Alert n'accepte pas. Le code et le plugin Copilot en acceptent un (`MessageCommon.tsx:24`, `06-message-feedback.md:51`). En attendant : signaler.
-- **Icône d'erreur dans le code.** En tone=error, le code affiche encore icon/error, le fichier `error-fill.svg` (`constants.ts:3`), alors que Figma prend icon/dangerous. En attendant : signaler.
+- **Icône d'erreur dans le code.** En tone=error, le code affiche encore `error-fill.svg`, le fichier de icon/error (`constants.ts:3`), alors que Figma prend icon/dangerous. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

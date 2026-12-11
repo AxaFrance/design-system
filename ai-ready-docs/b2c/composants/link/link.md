@@ -158,7 +158,7 @@ Ces noms désignent Link. Le seul nom à employer est Link.
 - **1.0.0 - 17/11/26.** Le texte, le soulignement et l'icône du Link prennent la couleur réservée aux éléments interactifs, color/blue/600, au lieu du color/blue/700 de la marque. En colorScheme=inverse, ils restent en color/white.
 - **1.0.0 - 17/11/26.** Une navigation qui doit avoir l'apparence d'un bouton passe par Button dans la maquette, et par un Link en variante `button-primary`, `button-secondary`… dans le code, pour rester un lien. MUI et Polaris font de même, avec un bouton qui accepte une adresse.
 - **1.0.0 - 24/11/26.** « Voir plus » et « Voir moins » d'un Banner passent aussi par un Link small, rendu en `<button>` dans le code, comme les actions de FormLabel.
-- **1.0.0 - 25/11/26.** Le texte, le soulignement et l'icône du Link reprennent color/blue/700, la couleur de la marque, déjà utilisée par le code. Cette décision remplace celle du 17/11/26.
+- **1.0.0 - 25/11/26.** Le texte, le soulignement et l'icône du Link reprennent color/blue/700, la couleur de la marque, déjà utilisée par le code. En colorScheme=inverse, ils restent en color/white. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 27/11/26.** Un Link peut déclencher une action secondaire, posée à côté du texte qu'elle complète, et non plus seulement dans FormLabel et Banner. Le « En savoir plus » de ContentItemDuo en est un exemple. Une action principale reste un Button.
 - **1.0.0 - 02/12/26.** Une action qui complète un contenu se choisit de la même façon dans Link et Button. Un Link sert dans un texte ou à côté d'un libellé. Un Button tertiary sert pour l'action d'une ligne de liste. Un Button à icône seule sert seulement quand la place manque pour un libellé.
 - **1.0.0 - 02/12/26.** Un Link qui sert d'action secondaire peut ouvrir un Dialog, car il est rendu en `<button>`. Il porte alors `aria-haspopup="dialog"`, comme un Button.
@@ -174,7 +174,7 @@ Ces noms désignent Link. Le seul nom à employer est Link.
 - **Focus dans le code.** L'anneau de focus est en `--blue-650` et à 3 px du Link dans le code, contre color/blue/400 et 2 px dans Figma. En attendant : rien ne change à l'usage, l'écart se corrige dans le code.
 - **Focus en inverse.** En colorScheme=inverse, l'anneau de focus color/blue/400 atteint 2,19:1 sur un fond color/blue/700, sous les 3:1 demandés par les principes d'interaction. En attendant : signaler.
 - **Tailles dans le code.** Le code n'a qu'une taille de Link, 16 px en mobile et 18 px en desktop (`LinkCommon.css:8`, `LinkCommon.css:17`). En attendant : signaler.
-- **Taille en mobile.** label/2 fait 14 px en mobile, alors que le Link garde 16 px en size=medium. En attendant : le Link reste réglé sur le mode desktop de la typographie.
+- **Taille en mobile.** label/2 fait 14 px en mobile, alors que le Link garde 16 px en size=medium. En attendant : le Link reste réglé sur le mode desktop de la typographie, comme le dit la décision du 10/12/26 sur sa taille.
 - **Icônes.** Aucune source ne dit quand utiliser l'icône de gauche hors d'un FormLabel, ni une icône de droite autre que icon/open-in-new et les flèches d'un texte qui se déplie. En attendant : signaler.
 - **Nouvel onglet.** L'icône open_in_new du code n'a pas de texte alternatif : un lecteur d'écran n'annonce pas l'ouverture dans un nouvel onglet. En attendant : signaler.
 - **Libellé peu explicite.** L'ancienne documentation propose l'attribut `title` pour le compléter, alors que `title` n'est pas lu de façon fiable. En attendant : signaler.

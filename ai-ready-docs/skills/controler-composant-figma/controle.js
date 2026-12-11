@@ -126,7 +126,8 @@ const defs = set.componentPropertyDefinitions;
 
 // 1. Le set : mêmes calques partout et liens aux propriétés.
 // Les variantes se comparent entre breakpoints, à valeurs égales pour les autres propriétés :
-// un élément d'état, de type ou de nombre n'existe que dans ses variantes (regles/04-calques.md).
+// un élément purement visuel, ou qui ne s'affiche qu'à l'ouverture, n'existe que dans les variantes
+// concernées (regles/04-calques.md).
 const typeDe = (v) => v.name.split(",").map((x) => x.trim()).filter((x) => !/^breakpoint=/.test(x)).join(", ");
 const parType = {};
 for (const v of set.children) (parType[typeDe(v)] = parType[typeDe(v)] || []).push(v);

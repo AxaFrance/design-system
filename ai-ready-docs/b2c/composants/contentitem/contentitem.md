@@ -161,8 +161,8 @@ Ces noms désignent ContentItem. Le seul nom à employer est ContentItem.
 
 ## Décisions
 
-- **1.0.0 - 26/11/26.** ContentItem réunit les anciens ContentItemMono et ContentItemDuoAction, qui avaient les mêmes propriétés, à part les actions. Les deux anciens composants restent sur la page Legacy de la librairie Figma, sous les noms _legacy/ContentItemMono et _legacy/ContentItemDuoAction.
-- **1.0.0 - 26/11/26.** ContentItem est un composant, et non plus un template, car le DataAgent le contient et un composant ne contient pas de template.
+- **1.0.0 - 26/11/26.** ContentItem réunit les anciens ContentItemMono et ContentItemDuoAction, qui avaient les mêmes propriétés, à part les actions. Les deux anciens composants ont été retirés de la librairie Figma. Seul le DataAgent, sur la page Legacy, garde encore des instances de l'ancien ContentItemMono.
+- **1.0.0 - 26/11/26.** ContentItem est un composant, et non plus un template, car un composant comme le DataAgent doit pouvoir le contenir, et un composant ne contient pas de template.
 - **1.0.0 - 26/11/26.** ContentItemDuo reste un composant à part, car une paire de libellé et de valeur n'a pas les mêmes propriétés.
 - **1.0.0 - 26/11/26.** Les actions passent par une variante actions, et non par un slot. La variante empêche d'afficher à la fois des Button et un Switch.
 - **1.0.0 - 26/11/26.** En type=icon, l'icône est posée dans un rond de 48 px, comme celle du Dialog en mobile et comme le fond de l'Avatar sans photo. Le rond a la taille de la photo du type picture.

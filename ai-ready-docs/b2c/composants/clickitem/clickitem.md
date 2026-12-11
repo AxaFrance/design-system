@@ -62,7 +62,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Interdits
 
-- Un Button, un Link ou un autre élément interactif dans le ClickItem.
+- Un Button qui a sa propre action, un Link ou un autre élément interactif dans le ClickItem. Sa flèche, un Button à icône seule sans action propre, fait exception.
 - loading=true avec disabled=true.
 - Modifier localement la taille, l'espacement ou les couleurs du ClickItem, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 

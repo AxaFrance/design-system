@@ -44,7 +44,7 @@ Une action sur la valeur du champ, le plus souvent « Modifier », pour changer 
 
 ### breakpoint=0
 
-Sur un écran de moins de 1024 px de large. Le libellé et la description utilisent la version mobile de leur style de texte.
+Sur un écran de moins de 1024 px de large. Le libellé et la description utilisent la version mobile de leur style de texte. Les Link gardent leur taille, réglée sur le mode desktop.
 
 ## Exemples
 

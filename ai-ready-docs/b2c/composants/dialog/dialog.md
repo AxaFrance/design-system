@@ -182,7 +182,7 @@ Ces noms désignent Dialog. Le seul nom à employer est Dialog.
 - **1.0.0 - 24/11/26.** L'icône est un asset de Fondations Canopée, posé dans un rond. L'ancien composant Icon de Figma, qui l'entourait, n'existe plus.
 - **1.0.0 - 24/11/26.** scrollable remplace l'ancienne propriété _scrollable, qui ne servait qu'au prototype. En scrollable=true, le corps de la fenêtre a une hauteur fixe qui défile dans un prototype, avec une barre native/Scrollbar et un trait au-dessus des Button. Les marges autour des Button se resserrent comme dans le code.
 - **1.0.0 - 24/11/26.** Dans Figma, la fenêtre a une largeur d'exemple de 720 px en type=default et de 480 px en type=confirmation, en desktop. Dans une maquette, sa hauteur suit son contenu.
-- **1.0.0 - 24/11/26.** En mobile, les Button restent sur une ligne et se partagent la largeur, comme dans le code, alors qu'ailleurs ils s'empilent en colonne.
+- **1.0.0 - 24/11/26.** En mobile, les Button restent sur une ligne et se partagent la largeur, comme dans le code, alors qu'ailleurs, hors d'un parcours, ils s'empilent en colonne.
 - **1.0.0 - 24/11/26.** En type=confirmation, la fenêtre reprend l'en-tête du type=default, avec le même style de titre. Elle n'a ni sous-titre ni croix : l'utilisateur répond avec un des deux Button, ou ferme avec Échap.
 - **1.0.0 - 24/11/26.** En type=confirmation, la fenêtre n'a pas d'icône, comme l'AlertDialog de Radix. Une icône ajouterait un choix sans règle pour le designer.
 - **1.0.0 - 24/11/26.** En type=confirmation, les marges sont plus serrées, car la fenêtre est plus petite et son texte plus court : 24 px autour du contenu et avant les Button, et 8 px entre le titre et la description, en desktop comme en mobile.
@@ -200,7 +200,7 @@ Ces noms désignent Dialog. Le seul nom à employer est Dialog.
 - **1.0.0 - 10/12/26.** Le composant s'appelle Dialog, comme l'élément HTML `<dialog>` sur lequel le code le construit, et comme dans MUI et Fluent. Le code l'appelle encore `Modal`.
 - **1.0.0 - 10/12/26.** Chaque élément existe dans les deux types, masqué là où il ne s'affiche pas, comme le veut la règle des calques. Une instance garde ainsi son titre, sa description et son sous-titre quand le designer change de type.
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Pour le _theme, cette décision remplace celle du 27/11/26.
-- **1.0.0 - 11/12/26.** Le titre passe de color/blue/700 à color/gray/900, dans les deux types. Le bleu des titres en heading/h2 ne sert plus qu'au site vitrine axa.fr. Pour la couleur du titre, cette décision remplace celle du 01/12/26.
+- **1.0.0 - 11/12/26.** Le titre passe de color/blue/700 à color/gray/900, dans les deux types. color/blue/700 est réservé aux éléments qui se cliquent, et seul le site vitrine axa.fr le garde pour ses titres en heading/h2. Pour la couleur du titre, cette décision remplace celle du 01/12/26.
 
 ## Points ouverts
 

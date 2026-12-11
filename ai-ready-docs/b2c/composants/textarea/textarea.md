@@ -51,7 +51,7 @@ Le libellé est masqué. C'est permis seulement quand un autre texte visible nom
 
 ### breakpoint=0
 
-Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobile de leur style.
+Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobile de leur style, sauf les Link du FormLabel, qui gardent leur taille.
 
 ## Exemples
 

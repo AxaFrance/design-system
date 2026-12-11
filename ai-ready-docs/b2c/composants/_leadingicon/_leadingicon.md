@@ -96,10 +96,10 @@ Ces noms désignent _LeadingIcon. Le seul nom à employer est _LeadingIcon.
 
 ## Décisions
 
-- **1.0.0 - 01/12/26.** Le _IconCircle est un sous-composant partagé par le Dialog et le ContentItem, pour que le rond ne se modifie qu'à un seul endroit. Avant, chacun construisait son rond à la main.
+- **1.0.0 - 01/12/26.** Le _LeadingIcon, alors nommé _IconCircle, est un sous-composant partagé par le Dialog et le ContentItem, pour que le rond ne se modifie qu'à un seul endroit. Avant, chacun construisait son rond à la main.
 - **1.0.0 - 01/12/26.** Le rond est en color/azure/050 et l'icône en color/gray/900, comme toute icône posée dans un rond de fond.
 - **1.0.0 - 01/12/26.** Deux tailles seulement, medium et large, celles dont le Dialog et le ContentItem ont besoin.
-- **1.0.0 - 02/12/26.** Le ClickItem pose aussi un _IconCircle pour son icône, comme le ContentItem.
+- **1.0.0 - 02/12/26.** Le ClickItem pose aussi un _LeadingIcon pour son icône, comme le ContentItem.
 - **1.0.0 - 10/12/26.** Le rond passe de color/azure/050 à color/gray/050, la couleur de tout rond de décor. Dans le ClickItem, il ne ressemble plus au rond bleuté de la flèche, qui se clique. Pour la couleur du rond, cette décision remplace celle du 01/12/26.
 - **1.0.0 - 10/12/26.** Le _IconCircle devient le _LeadingIcon, car il peut maintenant s'afficher sans rond. Il gagne type, circle ou icon, et colorScheme, default ou blue, pour que le designer choisisse le rendu de l'icône. Le _LeadingIcon n'accepte pas de pictogramme : quand un designer remplace l'icône par un pictogramme, Figma ne lui applique ni la taille ni la couleur du _LeadingIcon.
 

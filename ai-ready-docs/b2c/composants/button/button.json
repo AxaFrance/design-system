@@ -6333,6 +6333,11 @@
             "background": {
               "token": "color/gray/400"
             }
+          },
+          "icon/vector": {
+            "background": {
+              "token": "color/gray/400"
+            }
           }
         }
       },
@@ -6395,32 +6400,6 @@
           "root": {
             "background": {
               "token": "color/orange/800"
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "disabled": "true",
-          "colorScheme": "default"
-        },
-        "styles": {
-          "icon/vector": {
-            "background": {
-              "token": "color/gray/400"
-            }
-          }
-        }
-      },
-      {
-        "when": {
-          "disabled": "true",
-          "colorScheme": "inverse"
-        },
-        "styles": {
-          "icon/vector": {
-            "background": {
-              "token": "color/gray/400"
             }
           }
         }

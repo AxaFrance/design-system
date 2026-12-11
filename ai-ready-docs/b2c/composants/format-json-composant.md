@@ -127,7 +127,7 @@ Les calques, les contenus que l'usage remplit, et les composants imbriqués.
 - `hidden: true` signale un calque masqué par défaut. Figma ne donne pas le réglage Fill d'un calque masqué : quand un calque est masqué dans toutes les variantes, le JSON lui donne une largeur fixe, même s'il est en Fill dans Figma.
 - `uses` liste tous les composants imbriqués dans les calques propres du composant, qu'ils soient ou non dans un ensemble de variantes, sans doublon et triés par nom. Ils sont cités par référence, leur intérieur est décrit dans leur propre JSON.
 - Les arbres et les slots nomment les composants. Leur clé se lit dans l'index `components`.
-- Une instance d'un composant à variantes porte aussi `values`, les valeurs de la variante utilisée. Exemple : `{ "name": "spinner", "type": "instance", "component": "Spinner", "values": { "colorScheme": "white", "size": "small", "_animation": "1" } }`.
+- Une instance d'un composant à variantes porte aussi `values`, les valeurs de la variante utilisée. Exemple : `{ "name": "spinner", "type": "instance", "component": "Spinner", "values": { "colorScheme": "inverse", "size": "small", "_animation": "1" } }`.
 - Quand le composant change un texte, un booléen ou un swap de l'instance par rapport à sa valeur par défaut, l'instance porte aussi `properties`. Un texte s'écrit `{ "text": … }`, un swap `{ "swap": … }` avec le nom du composant placé, et un booléen par sa valeur. Les propriétés sont triées par nom. Exemple : `"properties": { "label": { "text": "Importer fichier" }, "leftIcon": { "swap": "icon/arrow-forward" }, "showLeftIcon": true }`. Une instance laissée à ses valeurs par défaut n'a pas ce champ.
 
 ## styles

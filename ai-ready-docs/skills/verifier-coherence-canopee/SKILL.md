@@ -5,7 +5,7 @@ description: Vérifier que Canopée est cohérent d'un bout à l'autre, dans la 
 
 # Vérifier la cohérence de Canopée
 
-Une modification de Canopée touche souvent plusieurs endroits à la fois : un composant dans Figma, ses instances, sa fiche, son JSON, les règles communes et les fiches qui le citent. Ce skill vérifie que tous ces endroits disent la même chose. L'agent IA qui le suit lance quatre agents en parallèle, qui lisent sans rien modifier. Il trie ensuite ce qu'ils signalent, et le corrige avec le designer ou le développeur qui a demandé la vérification.
+Une modification de Canopée touche souvent plusieurs endroits à la fois : un composant dans Figma, ses instances, sa fiche, son JSON, les règles communes et les fiches qui le citent. Ce skill vérifie que tous ces endroits disent la même chose. L'agent IA qui le suit lance quatre agents en parallèle, qui lisent sans rien modifier. Il trie ensuite ce qu'ils signalent, et le corrige avec le designer qui a demandé la vérification.
 
 Ce skill demande :
 - Figma Desktop, avec le fichier de la librairie B2C au premier plan ;
@@ -18,7 +18,7 @@ Ce skill demande :
 1. L'agent note la clé du fichier Figma de la librairie B2C, la suite de caractères qui suit `/design/` dans son URL.
 2. Il note aussi le commit de la vérification précédente, en tête de [ecarts-connus.md](ecarts-connus.md), et le commit actuel, donné par `git rev-parse --short HEAD`.
 3. Il lit ecarts-connus.md. Ces écarts sont voulus, ou déjà notés en point ouvert : les agents ne les signalent pas.
-4. Il lance en parallèle les quatre agents de [consignes.md](consignes.md), en remplaçant les quatre valeurs listées en tête de ce fichier. Chaque agent reçoit sa consigne seule, sans le contexte de la conversation.
+4. Il lance en parallèle les quatre agents de [consignes.md](consignes.md), en remplaçant les quatre valeurs listées en tête de consignes.md. Chaque agent reçoit sa consigne seule, sans le contexte de la conversation.
 5. Il attend les quatre rapports. Le contrôle technique de Figma prend le plus de temps, souvent une dizaine de minutes.
 
 ## Les quatre agents
@@ -35,11 +35,11 @@ Figma n'exécute qu'un script à la fois. Le contrôle technique lance des scrip
 ## Trier les résultats
 
 L'agent range chaque point signalé dans une de ces trois catégories.
-- Une correction sans choix de conception, comme une phrase fausse, un lien cassé, un calque mal nommé ou un JSON en retard. L'agent la fait, puis la signale en une ligne.
+- Une correction sans choix de conception, comme une phrase fausse, un lien cassé, un calque dont le nom ne suit pas la nomenclature ou un JSON en retard. L'agent la fait, puis la signale en une ligne.
 - Un écart que le designer confirme comme voulu. L'agent l'ajoute à ecarts-connus.md, avec la raison donnée par le designer.
-- Un choix de conception, comme une couleur, une icône, une taille, un nom ou une règle. L'agent le présente au designer, un point à la fois, avec une recommandation, et attend son accord pour l'appliquer.
+- Un choix de conception, comme une couleur, une icône, une taille, un nom de composant ou de propriété, ou une règle. L'agent le présente au designer, un point à la fois, avec une recommandation, et attend son accord pour l'appliquer.
 
-Une correction dans Figma suit la [nomenclature](../../regles/) et les [principes d'interaction](../../regles/06-principes-d-interaction.md). Une correction de fiche suit la [trame des fiches](../../b2c/composants/trame-fiche-composant.md). L'agent écrit chaque choix de conception dans la rubrique Décisions de la fiche, avec la version du composant et la date.
+Une correction dans Figma suit la [nomenclature](../../regles/) et les [principes d'interaction](../../regles/06-principes-d-interaction.md). Une correction de fiche suit la [trame des fiches](../../b2c/composants/trame-fiche-composant.md). L'agent écrit chaque choix de conception dans la rubrique Décisions de la fiche, avec la version du composant, la date et la raison donnée par le designer.
 
 ## Terminer
 

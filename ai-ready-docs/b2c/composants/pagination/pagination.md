@@ -46,6 +46,10 @@ Un numéro de page a le focus clavier.
 
 L'utilisateur appuie sur un numéro de page. La page en cours n'a pas d'état press.
 
+### current=true
+
+Sur un _PaginationItem : c'est le numéro de la page affichée. Il prend un fond color/blue/700 et un numéro en color/white, et n'a pas de hover. Un seul numéro est en current=true à la fois.
+
 ## Exemples
 
 - Résultats de recherche sur 20 pages, en breakpoint=1024, avec la page 10 affichée. items montre 1, « ... », 9, 10 en page en cours, 11, « ... » puis 20.
