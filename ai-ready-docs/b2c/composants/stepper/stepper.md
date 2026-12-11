@@ -149,6 +149,7 @@ Ces noms désignent Stepper. Le seul nom à employer est Stepper.
 - **1.0.0 - 02/12/26.** Le sous-titre affiche « Étape 1 sur 8 » par défaut, un exemple de son format, comme « Page 1 sur 7 » dans la Pagination.
 - **1.0.0 - 02/12/26.** Le sous-titre garde le nom subtitle, proche de `currentSubtitle` dans le code. Il dit pourtant la position dans le parcours, comme « Étape 2 sur 4 », et ne complète pas le titre. Il se place donc au-dessus du titre, en label/2/regular, le style des textes courts d'interface.
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Cette décision remplace celle du 17/11/26 sur les deux thèmes.
+- **1.0.0 - 11/12/26.** En titleLevel=2, le titre passe de color/blue/700 à color/gray/900, comme en titleLevel=1. Le bleu des titres en heading/h2 ne sert plus qu'au site vitrine. Pour la couleur du titre, cette décision remplace celle du 01/12/26.
 
 ## Points ouverts
 
@@ -159,7 +160,7 @@ Ces noms désignent Stepper. Le seul nom à employer est Stepper.
 - **Aide et message dans le code.** Le code affiche l'aide (`helper`) et le message (`message`) dans deux éléments séparés, l'un sous l'autre, et le message y est un succès par défaut. Figma n'en garde qu'un, le HelperText, neutre par défaut. En attendant : un seul des deux à la fois.
 - **Plugin Copilot.** Ses pages Stepper et ProgressBarGroup comptent les étapes à partir de 1, alors que le code compte à partir de 0. La page ProgressBarGroup et son Storybook le présentent aussi comme utilisable seul, sans Stepper. En attendant : la fiche fait foi.
 - **Ancienne documentation.** Une page de l'ancienne documentation du B2C décrit une navigation au clavier d'étape en étape, alors que le Stepper n'est pas interactif. En attendant : la fiche fait foi.
-- **Couleur du titre dans le code.** Le Heading du code met un titre de niveau 1 en `--blue-1000` (`HeadingApollo.css:11`), alors que Figma le met en color/gray/900. En titleLevel=2, Figma et le code le mettent tous les deux en bleu. En attendant : signaler.
+- **Couleur du titre dans le code.** Le Heading du code met un titre de niveau 1 en `--blue-1000` (`HeadingApollo.css:11`), alors que Figma le met en color/gray/900. Il met aussi en bleu un titre de niveau 2 (`HeadingApollo.css:19`), que Figma met en color/gray/900. En attendant : signaler.
 - **Place du sous-titre dans le code.** Le code affiche le sous-titre sous le titre, dans un `<p>` qui suit la balise de titre (`HeadingWithSubheadings.tsx:20`), alors que Figma le place au-dessus. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
