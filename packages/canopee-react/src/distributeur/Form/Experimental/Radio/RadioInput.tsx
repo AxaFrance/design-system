@@ -11,16 +11,42 @@ import { RadioGroup } from "./RadioGroup";
 import { RadioInputOptions } from "./_radioInputOptions";
 
 export type RadioInputPropsButtonVariant = InputBaseProps & {
+  /**
+   * The visual variant of the radios, rendered as buttons.
+   * @default "button"
+   */
   variant?: "button";
+  /**
+   * The radio options, each rendered as a `RadioButton`.
+   */
   options: RadioButtonProps[];
+  /**
+   * Not rendered by the component.
+   */
   children?: ReactNode;
 };
 
 export type RadioInputPropsCardVariant = InputBaseProps & {
+  /**
+   * The visual variant of the radios, rendered as cards.
+   */
   variant: "card";
+  /**
+   * Whether to display an "Ajouter" card after the options.
+   */
   showAddButton?: boolean;
+  /**
+   * The layout of the cards. When `vertical` and no `labelPosition` is set, the label is placed on top.
+   * @default "horizontal"
+   */
   orientation?: "horizontal" | "vertical";
+  /**
+   * Callback fired when the "Ajouter" card is clicked.
+   */
   onAdd: () => void;
+  /**
+   * The radio options, each rendered as a `RadioCard`.
+   */
   options: RadioCardProps[];
 };
 
