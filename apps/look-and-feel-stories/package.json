@@ -16,28 +16,28 @@
   "dependencies": {
     "@axa-fr/canopee-css": "*",
     "@axa-fr/canopee-react": "*",
-    "@material-symbols/svg-400": "^0.44.3"
+    "@material-symbols/svg-400": "^0.50.0"
   },
   "devDependencies": {
     "@axa-fr/eslint-config-design-system": "*",
     "@axa-fr/prettier-config-design-system": "*",
-    "@chromatic-com/storybook": "^5.1.2",
-    "@storybook/addon-a11y": "^10.3.5",
-    "@storybook/addon-onboarding": "^10.3.5",
-    "@storybook/addon-docs": "^10.3.5",
-    "@storybook/react": "^10.3.5",
-    "@storybook/react-vite": "^10.3.5",
+    "@chromatic-com/storybook": "^5.6.1",
+    "@storybook/addon-a11y": "^10.6.10",
+    "@storybook/addon-docs": "^10.6.10",
+    "@storybook/addon-onboarding": "^10.6.10",
+    "@storybook/react": "^10.6.10",
+    "@storybook/react-vite": "^10.6.10",
     "@vitejs/plugin-react": "^6.3.1",
     "@whitespace/storybook-addon-html": "^9.0.0",
-    "chromatic": "^18.7.2",
-    "globals": "^17.14.0",
+    "chromatic": "^18.19.1",
+    "globals": "^17.15.0",
     "remark-gfm": "^4.0.1",
-    "storybook": "^10.3.5",
+    "storybook": "^10.6.10",
     "typescript": "~6.0.3",
-    "vite": "^8.3.8"
+    "vite": "^8.4.2"
   },
   "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "^4.62.0"
+    "@rollup/rollup-linux-x64-gnu": "^4.70.2"
   },
   "lint-staged": {
     "*.(js|jsx|ts|tsx)": "eslint --fix",

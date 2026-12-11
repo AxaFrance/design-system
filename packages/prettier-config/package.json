@@ -19,7 +19,7 @@
   },
   "homepage": "https://github.com/AxaFrance/design-system#readme",
   "dependencies": {
-    "prettier": "^3.10.1"
+    "prettier": "^3.10.2"
   },
   "volta": {
     "extends": "../../package.json"
