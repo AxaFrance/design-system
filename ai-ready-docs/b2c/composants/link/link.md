@@ -12,7 +12,7 @@ Le Link est un texte cliquable qui mène vers une autre page, un autre endroit d
 
 - Mener vers une autre page, un autre endroit de la page ou une ressource, comme un document à télécharger.
 - Proposer un autre chemin quand l'utilisateur est bloqué. Exemple : « Trouver le numéro Siret » sous le champ Siret.
-- Une action secondaire, posée à côté du texte qu'elle complète, comme « En savoir plus », « Modifier » ou « Voir plus ». Exemples : les actions d'un FormLabel, d'un Banner ou d'un ContentItemDuo. Dans le code, le Link se rend alors en `<button>`, avec `as="button"`. Cette action peut ouvrir une fenêtre modale, comme « En savoir plus » de FormLabel.
+- Une action secondaire, posée à côté du texte qu'elle complète, comme « En savoir plus », « Modifier » ou « Voir plus ». Exemples : les actions d'un FormLabel, d'un Banner ou d'un ContentItemDuo. Dans le code, le Link se rend alors en `<button>`, avec `as="button"`. Cette action peut ouvrir un Dialog, comme « En savoir plus » de FormLabel.
 
 ### À ne pas utiliser pour
 
@@ -90,7 +90,7 @@ Le libellé se construit d'une de ces façons :
 
 ## Accessibilité
 
-Un élément `<a>` avec un `href`, de rôle ARIA link. Pour une action secondaire, un élément `<button>`, de rôle ARIA button. Quand cette action ouvre une fenêtre modale, le `<button>` porte `aria-haspopup="dialog"`, comme un Button. Quand elle déplie un texte, comme « Voir plus », il porte `aria-expanded`.
+Un élément `<a>` avec un `href`, de rôle ARIA link. Pour une action secondaire, un élément `<button>`, de rôle ARIA button. Quand cette action ouvre un Dialog, le `<button>` porte `aria-haspopup="dialog"`, comme un Button. Quand elle déplie un texte, comme « Voir plus », il porte `aria-expanded`.
 
 - Le nom accessible est le libellé. Quand le libellé visible est peu explicite, comme « En savoir plus », le nom accessible le complète pour dire le sujet. Exemple : « En savoir plus sur la demande de carte grise ». La façon de le compléter : Non documenté.
 - Chaque Link s'atteint avec la touche Tab, dans un ordre qui suit la lecture de la page.
@@ -161,7 +161,7 @@ Ces noms désignent Link. Le seul nom à employer est Link.
 - **1.0.0 - 25/11/26.** Le texte, le soulignement et l'icône du Link reprennent color/blue/700, la couleur de la marque, déjà utilisée par le code. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 27/11/26.** Un Link peut déclencher une action secondaire, posée à côté du texte qu'elle complète, et non plus seulement dans FormLabel et Banner. Le « En savoir plus » de ContentItemDuo en est un exemple. Une action principale reste un Button.
 - **1.0.0 - 02/12/26.** Une action qui complète un contenu se choisit de la même façon dans Link et Button. Un Link sert dans un texte ou à côté d'un libellé. Un Button tertiary sert pour l'action d'une ligne de liste. Un Button à icône seule sert seulement quand la place manque pour un libellé.
-- **1.0.0 - 02/12/26.** Un Link qui sert d'action secondaire peut ouvrir une fenêtre modale, car il est rendu en `<button>`. Il porte alors `aria-haspopup="dialog"`, comme un Button.
+- **1.0.0 - 02/12/26.** Un Link qui sert d'action secondaire peut ouvrir un Dialog, car il est rendu en `<button>`. Il porte alors `aria-haspopup="dialog"`, comme un Button.
 - **1.0.0 - 02/12/26.** L'icône de droite sert aussi à un Link qui déplie ou replie un texte, avec icon/keyboard-arrow-down puis icon/keyboard-arrow-up, comme « Voir plus » dans le Banner.
 - **1.0.0 - 10/12/26.** Le libellé passe en label/2/semibold en size=medium, et en label/3/semibold en size=small. Le Link garde ainsi la même taille sur tous les écrans : 16 px en size=medium et 14 px en size=small. Il reste réglé sur le mode desktop de la typographie, où label/2 fait 16 px, et n'a donc plus de propriété breakpoint. Pour le style du libellé, cette décision remplace celle du 10/11/26.
 - **1.0.0 - 10/12/26.** Les icônes mesurent la hauteur de l'interligne du libellé : icon/size/small, 20 px, en size=small, et icon/size/medium, 24 px, en size=medium. Pour la taille des icônes en size=small, cette décision remplace celle du 10/11/26.
@@ -178,7 +178,7 @@ Ces noms désignent Link. Le seul nom à employer est Link.
 - **Icônes.** Aucune source ne dit quand utiliser l'icône de gauche hors d'un FormLabel, ni une icône de droite autre que icon/open-in-new et les flèches d'un texte qui se déplie. En attendant : signaler.
 - **Nouvel onglet.** L'icône open_in_new du code n'a pas de texte alternatif : un lecteur d'écran n'annonce pas l'ouverture dans un nouvel onglet. En attendant : signaler.
 - **Libellé peu explicite.** L'ancienne documentation propose l'attribut `title` pour le compléter, alors que `title` n'est pas lu de façon fiable. En attendant : signaler.
-- **Fenêtre modale dans le plugin Copilot.** Le plugin Copilot réserve Button à l'ouverture d'une fenêtre modale. En attendant : suivre cette fiche.
+- **Dialog dans le plugin Copilot.** Le plugin Copilot réserve Button à l'ouverture d'un Dialog. En attendant : suivre cette fiche.
 
 ## Pour l'IA qui lit cette fiche
 

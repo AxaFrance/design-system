@@ -9,8 +9,8 @@ Un style se choisit selon le rôle du texte, jamais parce que sa taille tombe ju
 | Famille | Rôle | Exemple |
 |---|---|---|
 | heading | Titre de page ou de section, qui structure la page | Titre de page |
-| title | Titre d'un composant ou d'une de ses parties, cliquable ou non | Titre de Card |
-| subtitle | Texte court sous un title ou un heading, qui le complète | Sous-titre de Card |
+| title | Titre d'un composant ou d'une de ses parties, cliquable ou non | Titre d'un ContentItem |
+| subtitle | Texte court sous un title ou un heading, qui le complète | Sous-titre d'un ContentItem |
 | body | Texte qui se lit comme un contenu | Paragraphe de texte |
 | label | Texte court qui nomme un élément d'interface ou dit son état | Texte de Button |
 | caption | Annotation d'un champ de formulaire | Message d'erreur |

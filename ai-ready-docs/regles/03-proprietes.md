@@ -86,7 +86,7 @@ Une propriété texte a pour valeur par défaut son propre nom, avec une majuscu
 
 Une propriété qui commence par un tiret bas est hors nomenclature. Soit elle ne sert qu'au prototype et n'aura jamais d'équivalent dans le code, soit elle est provisoire et disparaîtra. Le tiret bas prévient les designers, et permet à un outil qui relie Figma au code de l'ignorer. Exemples : _animation, qui anime le Spinner dans un prototype, et _showCursor, qui affiche ou masque le curseur de saisie d'un champ.
 
-Le B2C ne garde qu'un thème, l'ancien thème prospect. Aucun composant n'a donc de propriété _theme. Les templates qui en ont encore une la perdront quand ils seront retravaillés.
+Le B2C ne garde qu'un thème, l'ancien thème prospect. Aucun composant n'a donc de propriété _theme. Les templates qui en ont encore une la perdront quand ils seront retravaillés. Dans les fiches, une décision antérieure au 10/12/26 qui parle des deux thèmes, prospect et client, décrit l'état d'avant cette date.
 
 Les propriétés marquées Figma seulement dans les tableaux n'ont pas de tiret bas. Elles font partie de la nomenclature, c'est simplement le code qui gère ces cas tout seul.
 

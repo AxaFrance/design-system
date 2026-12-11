@@ -185,7 +185,7 @@ Ces noms désignent ClickItem. Le seul nom à employer est ClickItem.
 
 ## Points ouverts
 
-- **Couleurs du titre et de l'icône dans le code.** Le code met le titre en `--blue-1000` (`ClickItemApollo.css:5`), et non en color/blue/700. Il met l'icône en `--blue-1000` (`IconCommon.css:24`), alors que Figma la met en color/gray/900 dans un _LeadingIcon. En attendant : signaler.
+- **Couleur de l'icône dans le code.** Le code met l'icône en `--blue-1000` (`IconCommon.css:24`), alors que Figma la met en color/gray/900 dans un _LeadingIcon. En attendant : signaler.
 - **Survol et focus dans le code.** Le code ne change le rond que si le pointeur passe sur le rond lui-même (`ClickIconApollo.css:7`). Au focus clavier, le rond ne change pas, et le ClickItem garde le contour par défaut du navigateur, car son CSS n'a pas de style de focus. En attendant : signaler.
 - **Nom de la prop dans le code.** `ariaLabelForActionIcon` nomme tout le bouton (`ClickItemCommon.tsx:40`), et non la flèche. En attendant : cette prop suit la règle du nom accessible.
 - **Contenu du bouton dans le code.** Le code place les textes dans des `<p>`, et ses zones, le Tag et le Spinner dans des `<div>` (`ClickItemCommon.tsx:58`, `ClickItemContentCommon.tsx:28`), à l'intérieur d'un `<button>`, ce que le HTML n'autorise pas. En attendant : signaler.

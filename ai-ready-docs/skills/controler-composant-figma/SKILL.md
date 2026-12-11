@@ -29,7 +29,7 @@ Un élément affiché par le navigateur ou le système (native/), comme le curse
 | Règle | Défaut |
 |---|---|
 | entete-different | L'en-tête Header Composants, posé au-dessus du composant, n'a pas le même titre que le nom du composant, ou pas la même description. Une description validée se reporte dans les deux. |
-| structure-differente | Une variante n'a pas les mêmes calques que la majorité des variantes de même type. Le calque `focus-ring` n'est pas compté, car seules certaines variantes l'ont. |
+| structure-differente | Une variante n'a pas les mêmes calques que sa variante d'un autre breakpoint, à valeurs égales pour les autres propriétés. Un élément d'état, de type ou de nombre, comme le halo, la liste ouverte ou les barres selon stepsCount, n'existe que dans ses variantes : le script ne compare donc que les breakpoints. Le calque `focus-ring` n'est pas compté. |
 | lien-propriete-mort, lien-propriete-absent | Un calque est relié à une propriété qui n'existe plus, ou n'est pas relié alors que le même calque l'est dans d'autres variantes. |
 | visibilite-defaut | Un calque relié à un booléen est masqué alors que le booléen vaut true par défaut, ou l'inverse. |
 | couleur-brute | Une couleur n'est reliée à aucun token. Les couleurs d'un drapeau de Fondations (flag/) ne sont pas comptées. |

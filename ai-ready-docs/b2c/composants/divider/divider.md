@@ -32,7 +32,7 @@ Entre deux éléments posés côte à côte. Le trait prend toute la hauteur de 
 
 ## Exemples
 
-- Séparer le contenu d'une fenêtre modale de ses boutons : orientation=horizontal.
+- Séparer le contenu d'un Dialog de ses boutons : orientation=horizontal.
 - Séparer deux lignes d'un tableau : orientation=horizontal.
 - Séparer les liens d'un pied de page : orientation=vertical.
 

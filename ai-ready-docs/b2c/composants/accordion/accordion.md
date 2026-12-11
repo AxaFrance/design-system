@@ -32,7 +32,7 @@ L'Accordion s'affiche d'abord fermé. Seul l'en-tête est visible.
 
 ### open=true
 
-Le contenu s'affiche sous l'en-tête. À réserver à un Accordion que l'utilisateur vient d'ouvrir, ou à une page qui s'ouvre sur une réponse précise.
+Le contenu s'affiche sous l'en-tête, et la flèche pointe vers le haut. À réserver à un Accordion que l'utilisateur vient d'ouvrir, ou à une page qui s'ouvre sur une réponse précise.
 
 ### bordered=true
 

@@ -142,10 +142,10 @@ Exemple, un token d'une collection à deux thèmes : le mode par défaut reste d
 ```json
 "modifiers": {
   "Thème": {
-    "default": "prospect",
+    "default": "clair",
     "contexts": {
-      "prospect": [],
-      "client": [{ "action": { "primaire": { "$type": "color", "$value": "{color.blue.800}" } } }]
+      "clair": [],
+      "sombre": [{ "action": { "primaire": { "$type": "color", "$value": "{color.blue.800}" } } }]
     }
   }
 }

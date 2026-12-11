@@ -40,7 +40,7 @@ Une action sur la valeur du champ, le plus souvent « Modifier », pour changer 
 
 ### showMoreButton=true
 
-« En savoir plus » affiche une explication sans quitter le formulaire : dans la page ou dans une fenêtre modale.
+« En savoir plus » affiche une explication sans quitter le formulaire : dans la page ou dans un Dialog.
 
 ### breakpoint=0
 
@@ -52,7 +52,7 @@ Sur un écran de moins de 1024 px de large. Le libellé et la description utilis
 - Champ facultatif : required=false, label « Numéro de téléphone (facultatif) ».
 - Justificatif : required=true, label « Justificatif de domicile », showDescription=true, description « Facture d'électricité ou quittance de loyer de moins de 3 mois ».
 - Récapitulatif d'un parcours : showSideButton=true, label « Adresse e-mail », action « Modifier ».
-- Champ qui demande une explication : showMoreButton=true, label « Montant à investir », action « En savoir plus » qui ouvre une fenêtre modale.
+- Champ qui demande une explication : showMoreButton=true, label « Montant à investir », action « En savoir plus » qui ouvre un Dialog.
 
 ## Interdits
 

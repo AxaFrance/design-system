@@ -76,7 +76,7 @@ Le Button primary est masqué. Un Dialog sans Button primary : Non documenté. E
 - Le titre dit le sujet ou l'action en quelques mots, sans point final. Exemple : « Modifier votre adresse ».
 - En type=confirmation, le titre pose la question en quelques mots, et finit par un point d'interrogation. Exemple : « Supprimer ce document ? ».
 - En type=confirmation, la description dit ce qui se passe si l'utilisateur confirme, surtout ce qui ne pourra pas être annulé.
-- Les libellés des Button suivent la rubrique Rédaction de la fiche Button, qui a une règle pour les fenêtres modales. En type=confirmation, le Button primary répond au titre par un verbe : « Supprimer le document » pour « Supprimer ce document ? », jamais « Oui » ni « OK ».
+- Les libellés des Button suivent la rubrique Rédaction de la fiche Button, qui a une règle pour les Dialog. En type=confirmation, le Button primary répond au titre par un verbe : « Supprimer le document » pour « Supprimer ce document ? », jamais « Oui » ni « OK ».
 
 ## Comportement
 
@@ -196,7 +196,7 @@ Ces noms désignent Dialog. Le seul nom à employer est Dialog.
 - **1.0.0 - 01/12/26.** Le titre est en color/blue/700, comme tout titre en heading/h2, par exception à la règle des couleurs. Le code le met aussi en bleu (`HeadingApollo.css:19`).
 - **1.0.0 - 02/12/26.** La description passe en color/gray/600, comme les autres descriptions du B2C.
 - **1.0.0 - 10/12/26.** L'icône est en color/gray/900, sur un rond color/gray/050, comme tout rond de décor. Elle y atteint 17,2:1.
-- **1.0.0 - 10/12/26.** Modal et Dialog deviennent un seul composant, Dialog, avec une propriété type : default pour un contenu libre, confirmation pour une question courte. Le code n'a qu'un composant, et Fluent, Carbon, MUI ou Atlassian font de même. Cette décision remplace celles qui faisaient de la fenêtre de confirmation un composant à part, sous un autre nom que la fenêtre à contenu libre.
+- **1.0.0 - 10/12/26.** Modal et Dialog deviennent un seul composant, Dialog, avec une propriété type : default pour un contenu libre, confirmation pour une question courte. Le code n'a qu'un composant, et Fluent, Carbon, MUI ou Atlassian font de même. Cette décision remplace la séparation en deux composants, Modal et Dialog, décidée le 24/11/26 et confirmée le 01/12/26 dans leurs anciennes fiches.
 - **1.0.0 - 10/12/26.** Le composant s'appelle Dialog, comme l'élément HTML `<dialog>` sur lequel le code le construit, et comme dans MUI et Fluent. Le code l'appelle encore `Modal`.
 - **1.0.0 - 10/12/26.** Chaque élément existe dans les deux types, masqué là où il ne s'affiche pas, comme le veut la règle des calques. Une instance garde ainsi son titre, sa description et son sous-titre quand le designer change de type.
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Pour le _theme, cette décision remplace celle du 27/11/26.
@@ -219,7 +219,7 @@ Ces noms désignent Dialog. Le seul nom à employer est Dialog.
 - **Confirmation sur un Dialog.** Aucune règle ne dit si un Dialog en type=confirmation peut s'ouvrir par-dessus un Dialog en type=default, par exemple pour confirmer l'abandon d'une saisie. En attendant : signaler.
 - **Voile dans le code.** Le code a un voile bleu à 40 % (`ModalApollo.css:8`), alors que Figma a un voile gris. En attendant : signaler.
 - **Action destructive.** Button n'a pas de variante pour une action destructive, comme une suppression. Le Button primary reste donc bleu en type=confirmation. En attendant : Button primary.
-- **Couleur du titre dans le code.** Le code met le titre en bleu (`HeadingApollo.css:19`), alors que Figma le met en color/gray/900. En attendant : signaler.
+- **Couleur du titre dans le code.** Le Heading du code met le titre en `--blue-1000` (`HeadingApollo.css:19`), alors que Figma le met en color/gray/900. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

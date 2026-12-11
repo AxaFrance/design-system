@@ -20,7 +20,7 @@ const ASSET = /^(icon|pictogram|logo|flag)\//;
 const ROLES = [
   { nom: /^mask$/, test: (n) => n.isMask === true, attendu: "un masque" },
   { nom: /^focus-ring$/, test: (n) => n.type === "FRAME" && n.layoutPositioning === "ABSOLUTE", attendu: "un cadre posé en absolu" },
-  // Un texte, ou l'instance d'un sous-composant qui porte ce texte, comme le message d'un Stepper, un FormHelperText.
+  // Un texte, ou l'instance d'un sous-composant qui porte ce texte, comme le message d'un Stepper, un HelperText.
   {
     nom: /^(label|title|subtitle|description|caption|helper|message|value)$/,
     test: (n) => n.type === "TEXT" || (n.type === "INSTANCE" && !!n.findOne((x) => x.type === "TEXT")),
@@ -125,8 +125,9 @@ const nomComposant = (mc) => (mc.parent && mc.parent.type === "COMPONENT_SET" ? 
 const defs = set.componentPropertyDefinitions;
 
 // 1. Le set : mêmes calques partout et liens aux propriétés.
-// Les variantes se comparent à l'intérieur d'une même valeur de type, qui change la structure.
-const typeDe = (v) => { const m = /(?:^|, )type=([^,]+)/.exec(v.name); return m ? m[1] : ""; };
+// Les variantes se comparent entre breakpoints, à valeurs égales pour les autres propriétés :
+// un élément d'état, de type ou de nombre n'existe que dans ses variantes (regles/04-calques.md).
+const typeDe = (v) => v.name.split(",").map((x) => x.trim()).filter((x) => !/^breakpoint=/.test(x)).join(", ");
 const parType = {};
 for (const v of set.children) (parType[typeDe(v)] = parType[typeDe(v)] || []).push(v);
 for (const variantes of Object.values(parType)) {
@@ -137,7 +138,7 @@ for (const variantes of Object.values(parType)) {
     (structures[cle] = structures[cle] || []).push(v.name);
   }
   const formes = Object.values(structures).sort((a, b) => b.length - a.length);
-  for (const groupe of formes.slice(1)) for (const nom of groupe) note("structure-differente", nom + " n'a pas les mêmes calques que la majorité des variantes de son type");
+  for (const groupe of formes.slice(1)) for (const nom of groupe) note("structure-differente", nom + " n'a pas les mêmes calques que sa variante d'un autre breakpoint");
 }
 
 // Les calques d'un composant imbriqué sont reliés aux propriétés de ce composant, pas à celles du set.

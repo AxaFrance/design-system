@@ -2237,7 +2237,7 @@ async function extractDetail(
     type: "atom",
   };
   // an icon exposed in the panel is not listed: a small component without text and without
-  // properties of its own. A small component with properties, like an IconButton, is listed
+  // properties of its own. A small component with properties, like a Button with only an icon, is listed
   // in api.exposed, in the order of the layers, but only a component that carries text or
   // exceeds the size of an icon names the base component in extends, if there is one.
   const exposedLayers: InstanceLayer[] = [];

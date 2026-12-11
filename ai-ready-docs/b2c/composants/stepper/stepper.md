@@ -160,7 +160,7 @@ Ces noms désignent Stepper. Le seul nom à employer est Stepper.
 - **Aide et message dans le code.** Le code affiche l'aide (`helper`) et le message (`message`) dans deux éléments séparés, l'un sous l'autre, et le message y est un succès par défaut. Figma n'en garde qu'un, le HelperText, neutre par défaut. En attendant : un seul des deux à la fois.
 - **Plugin Copilot.** Ses pages Stepper et ProgressBarGroup comptent les étapes à partir de 1, alors que le code compte à partir de 0. La page ProgressBarGroup et son Storybook le présentent aussi comme utilisable seul, sans Stepper. En attendant : la fiche fait foi.
 - **Ancienne documentation.** Une page de l'ancienne documentation du B2C décrit une navigation au clavier d'étape en étape, alors que le Stepper n'est pas interactif. En attendant : la fiche fait foi.
-- **Couleur du titre dans le code.** Le Heading du code met un titre de niveau 1 en `--blue-1000` (`HeadingApollo.css:11`), alors que Figma le met en color/gray/900. Il met aussi en bleu un titre de niveau 2 (`HeadingApollo.css:19`), que Figma met en color/gray/900. En attendant : signaler.
+- **Couleur du titre dans le code.** Le Heading du code met les titres de niveau 1 et 2 en `--blue-1000` (`HeadingApollo.css:11`, `HeadingApollo.css:19`), alors que Figma les met en color/gray/900. En attendant : signaler.
 - **Place du sous-titre dans le code.** Le code affiche le sous-titre sous le titre, dans un `<p>` qui suit la balise de titre (`HeadingWithSubheadings.tsx:20`), alors que Figma le place au-dessus. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche

@@ -11,8 +11,8 @@ Le Button déclenche une action dans la page. Il porte un libellé, ou une icôn
 ### À utiliser pour
 
 - Déclencher une action dans la page : soumettre, enregistrer, finaliser, continuer.
-- Confirmer ou annuler une action dans une fenêtre modale.
-- Ouvrir une fenêtre modale, un menu ou un panneau dans la page.
+- Confirmer ou annuler une action dans un Dialog.
+- Ouvrir un Dialog, un menu ou un panneau dans la page.
 - Déclencher une action simple et courante, que l'icône suffit à faire comprendre, quand un libellé visible ne tient pas : iconOnly=true. Exemple : fermer une fenêtre, modifier un élément, afficher plus d'actions.
 
 ### À ne pas utiliser pour
@@ -28,7 +28,7 @@ Le Button déclenche une action dans la page. Il porte un libellé, ou une icôn
 
 ### hierarchy=primary
 
-L'action la plus importante de la page, celle que l'utilisateur doit faire en priorité. Une page n'a qu'un seul Button primary. Le Header, le Banner et chaque fenêtre modale ont droit à leur propre primary, car ils ne font pas partie du contenu de la page. Le Button d'un encart promotionnel posé dans le contenu compte dans cette limite. Il sert aussi à valider un tarif ou un rendez-vous avec un conseiller à la fin d'un parcours.
+L'action la plus importante de la page, celle que l'utilisateur doit faire en priorité. Une page n'a qu'un seul Button primary. Le Header, le Banner et chaque Dialog ont droit à leur propre primary, car ils ne font pas partie du contenu de la page. Le Button d'un encart promotionnel posé dans le contenu compte dans cette limite. Il sert aussi à valider un tarif ou un rendez-vous avec un conseiller à la fin d'un parcours.
 
 ### hierarchy=secondary
 
@@ -56,7 +56,7 @@ Seulement pour le bouton de souscription d'une page de tarif, quand cette page e
 
 ### size=large
 
-La taille par défaut, pour la plupart des actions. Exemples : les boutons d'une fenêtre modale, « Précédent » et « Suivant » dans un parcours.
+La taille par défaut, pour la plupart des actions. Exemples : les boutons d'un Dialog, « Précédent » et « Suivant » dans un parcours.
 
 ### size=medium
 
@@ -113,7 +113,7 @@ Sur un écran de moins de 1024 px de large. size=large et size=medium prennent u
 - **Pronoms.** « mon », « ma » ou « mes » seulement si le bouton mène à l'Espace Client connecté. « notre » ou « nos » seulement dans une communication institutionnelle. Jamais « votre ». « nous » seulement pour un bouton de contact, comme « Nous contacter », ou pour mener vers une offre depuis un encart promotionnel.
 - **Parcours à étapes.** « Commencer » au début, « Finaliser » à la fin, « Précédent » et « Suivant » entre deux étapes, « Retour » pour quitter, plutôt que « Revenir » ou « Retourner ».
 - **Nom accessible.** En iconOnly=true, le nom accessible décrit l'action, pas l'icône : « Fermer », et non « Croix ». Il suit la même forme que le libellé, avec un complément si plusieurs actions se ressemblent dans la page : « Modifier l'adresse ».
-- **Fenêtres modales.** Le bouton reprend les termes du titre ou du texte de la modale, avec la même formulation pour une même action. Si le titre pose une question, le bouton y répond. Si la réponse est oui ou non, il précise l'action par un verbe.
+- **Dialog.** Le bouton reprend les termes du titre ou du texte du Dialog, avec la même formulation pour une même action. Si le titre pose une question, le bouton y répond. Si la réponse est oui ou non, il précise l'action par un verbe.
 
 ## Comportement
 
@@ -122,7 +122,7 @@ Sur un écran de moins de 1024 px de large. size=large et size=medium prennent u
 - Désactivé, le bouton ne réagit ni au clic ni au clavier.
 - Pendant un chargement, le bouton ne réagit ni au clic ni au clavier, et son aspect ne change pas au survol ni à l'appui. Contrairement à un bouton désactivé, il reste atteignable au clavier et garde son anneau de focus.
 - Sur desktop, plusieurs boutons voisins s'affichent sur une même ligne. Sur mobile, ils s'empilent en colonne, sauf dans un parcours ou un Dialog, où ils restent sur une ligne.
-- Sur une ligne, le primary est le dernier bouton à droite, dans une fenêtre modale comme dans un parcours.
+- Sur une ligne, le primary est le dernier bouton à droite, dans un Dialog comme dans un parcours.
 
 ## Accessibilité
 
@@ -130,7 +130,7 @@ Un élément `<button>` natif, de rôle ARIA button.
 
 - `type="button"` par défaut. `type="submit"` quand il envoie un formulaire.
 - `aria-expanded` et `aria-controls` quand il ouvre ou ferme une zone de la page.
-- `aria-haspopup="dialog"` quand il ouvre une fenêtre modale. Quand il ouvre un panneau par-dessus la page, comme le DropdownMenu en desktop, il porte `popovertarget`, qui ouvre le panneau, `aria-controls`, qui pointe vers son `id`, et `aria-expanded`, qui dit s'il est ouvert. `aria-haspopup="menu"` ne sert qu'à un menu qui se parcourt avec les flèches du clavier.
+- `aria-haspopup="dialog"` quand il ouvre un Dialog. Quand il ouvre un panneau par-dessus la page, comme le DropdownMenu en desktop, il porte `popovertarget`, qui ouvre le panneau, `aria-controls`, qui pointe vers son `id`, et `aria-expanded`, qui dit s'il est ouvert. `aria-haspopup="menu"` ne sert qu'à un menu qui se parcourt avec les flèches du clavier.
 - `aria-busy="true"` et `aria-disabled="true"` pendant un chargement, à la place de l'attribut `disabled`, pour que le bouton garde le focus.
 - Le libellé visible nomme l'action. Un nom accessible avec aria-label ne sert que si aucun libellé pertinent n'est possible.
 - En iconOnly=true, le nom accessible passe par `aria-label`, obligatoire. `aria-labelledby` le remplace quand un texte de la page, même masqué, nomme déjà l'action. `title` peut compléter le nom, jamais le remplacer.
@@ -222,7 +222,7 @@ Ces noms désignent Button. Le seul nom à employer est Button.
 - **1.0.0 - 23/10/26.** Les règles de Comportement, d'Accessibilité et de Rédaction, reprises de la page Zeroheight de Button Primary, valent pour tous les niveaux.
 - **1.0.0 - 23/10/26.** Le thème passe par une variante `_theme`, prospect ou client, parce que la forme change : l'arrondi et les marges. Les modes de variables restent réservés aux thèmes de couleurs. Le composant n'utilise que des variables de Fondations.
 - **1.0.0 - 27/10/26.** Une action représentée par une icône seule passe par un composant dédié, IconButton, et non par une variante de Button. Ses règles diffèrent : pas de libellé visible, et un nom accessible obligatoire. Son nom suit le standard du marché.
-- **1.0.0 - 27/10/26.** Une page n'a qu'un seul Button primary, sans compter le Header, et non un seul par zone. Le primary d'une bannière compte dans cette limite. Une fenêtre modale a droit à son propre primary.
+- **1.0.0 - 27/10/26.** Une page n'a qu'un seul Button primary, sans compter le Header, et non un seul par zone. Le primary d'une bannière compte dans cette limite. Un Dialog a droit à son propre primary.
 - **1.0.0 - 27/10/26.** colorScheme=business sert aux actions liées à la souscription ou à une offre commerciale.
 - **1.0.0 - 27/10/26.** Sur mobile, plusieurs boutons voisins s'empilent en colonne, sauf dans un parcours.
 - **1.0.0 - 28/10/26.** Button a une variante loading dans Figma, comme dans le code, parce que les designers en ont besoin dans leurs maquettes.
@@ -246,7 +246,7 @@ Ces noms désignent Button. Le seul nom à employer est Button.
 - **1.0.0 - 09/12/26.** Le secondary redevient un bouton plein clair, sans border. Il suit le modèle de Base Web, le design system d'Uber. Son fond passe de color/blue/050 au repos à color/blue/100 au hover et au focus, puis à color/blue/200 au press. Cette décision remplace celle du 30/10/26, qui en faisait un bouton à contour, et celle du 04/11/26 pour le secondary.
 - **1.0.0 - 09/12/26.** En colorScheme=inverse, le secondary n'a pas de border. Son fond passe de color/blue/800 au repos à color/blue/900 au hover et au focus. Au press, il garde ce color/blue/900, car c'est la nuance la plus foncée de la palette. Pour le fond et la border du secondary, cette décision remplace celle du 24/11/26.
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Cette décision remplace celle du 23/10/26 sur le thème.
-- **1.0.0 - 10/12/26.** Button et IconButton deviennent un seul composant, Button, avec une variante iconOnly. Les développeurs de Canopée prévoient de fusionner aussi `Button` et `ClickIcon` dans le code. Cette décision remplace celle du 27/10/26, qui faisait de l'icône seule un composant à part.
+- **1.0.0 - 10/12/26.** Button et IconButton deviennent un seul composant, Button, avec une variante iconOnly. Les développeurs de Canopée prévoient de fusionner aussi `Button` et `ClickIcon` dans le code. Cette décision remplace celle du 27/10/26, qui faisait de l'icône seule un composant à part, et l'alternative IconButton validée le 23/10/26.
 - **1.0.0 - 10/12/26.** En iconOnly=true, le Button garde le rendu de l'ancien IconButton : rond, 40 px sur tous les écrans, et seulement en size=medium. Aucun usage actuel ne pose un bouton à icône à côté d'un Button. Les autres tailles s'ajouteront si un besoin apparaît.
 - **1.0.0 - 10/12/26.** En iconOnly=true, le Button n'a pas de colorScheme business, comme l'ancien IconButton. Une souscription demande un libellé.
 - **1.0.0 - 10/12/26.** En iconOnly=true et loading=true, un Spinner de 24 px remplace l'icône. L'icône est rangée dans un cadre content masqué, sinon elle réapparaîtrait dès que le designer change d'icône.

@@ -174,7 +174,7 @@ Ces noms désignent HelperText. Le seul nom à employer est HelperText.
 - **Page Storybook.** Sa documentation appelle la prop `type`, alors que le composant attend `messageType`. En attendant : la fiche fait foi.
 - **tone=neutral sans source B2C.** L'ancienne documentation du B2C n'a pas de ton neutre, mais le code a déjà une aide à la saisie, la prop `helper` des champs. Cette fiche en fait un ton, comme les design systems du marché. En attendant : il s'applique.
 - **Résultat d'une action sans élément.** Aucun composant n'affiche le résultat d'une action qui ne se rattache à aucun élément, comme une demande envoyée. Un composant de type toast reste à créer. En attendant : signaler.
-- **Icône d'erreur dans le code.** En tone=error, le code affiche `error-fill.svg` (`ItemMessage.tsx:3`), alors que Figma prend icon/dangerous. En attendant : signaler.
+- **Icône d'erreur dans le code.** En tone=error, le code affiche encore icon/error, le fichier `error-fill.svg` (`ItemMessage.tsx:3`), alors que Figma prend icon/dangerous. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

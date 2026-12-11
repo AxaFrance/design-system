@@ -114,7 +114,7 @@ Exemple :
 
 ```tsx
 import { MessageBar } from "@axa-fr/canopee-react/prospect";
-import errorIcon from "@material-symbols/svg-400/outlined/error-fill.svg";
+import errorIcon from "@material-symbols/svg-400/outlined/dangerous-fill.svg";
 
 <MessageBar
   variant="error"
