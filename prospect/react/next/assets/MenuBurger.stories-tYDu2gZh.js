@@ -1,0 +1,7 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{t as n}from"./jsx-runtime-DclU3Yl9.js";import{Dr as r,Mt as i,ar as a,t as o}from"./prospect-CBwVB8ek.js";import{n as s,t as c}from"./account_balance-fill-BrZaRDgh.js";import{i as l,n as u,r as d,t as f}from"./settings-fill-Bs7PtquH.js";var p=t({Playground:()=>v,__namedExportsOrder:()=>y,default:()=>g}),m,h,g,_,v,y;function b(){return(b=e((()=>{o(),s(),d(),f(),m=n(),{action:h}=__STORYBOOK_MODULE_ACTIONS__,g={title:`Components/MenuBurger 🚧`,component:i},_=[{icon:c,title:`Mon profil`,subtitle:`Informations personnelles`,textSecondary:`Consulter et modifier vos données`,state:`default`,ariaLabelForActionIcon:`Aller à mon profil`,tagLabel:`Nouveau`,tagProps:{variant:`info`},href:`#profil`},{icon:u,title:`Préférences`,subtitle:`Notifications et sécurité`,state:`default`,ariaLabelForActionIcon:`Aller aux préférences`,href:`#preferences`}],v={render:()=>(0,m.jsx)(i,{buttonLabel:`Mon espace`,clickItems:_,children:(0,m.jsx)(a,{variant:`tertiary`,iconLeft:(0,m.jsx)(r,{src:l,variant:`primary`,size:`S`}),onClick:h(`Logout clicked`),children:`Déconnexion`})})},y=[`Playground`],v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+  render: () => <MenuBurger buttonLabel="Mon espace" clickItems={clickItems}>
+      <Button variant="tertiary" iconLeft={<Icon src={logout} variant="primary" size="S" />} onClick={action("Logout clicked")}>
+        Déconnexion
+      </Button>
+    </MenuBurger>
+}`,...v.parameters?.docs?.source}}}})))()}export{v as n,b as r,p as t};
