@@ -82,7 +82,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
 - Un placeholder, affiché tant qu'aucune option n'est choisie. En multiple=false, il est obligatoire, sauf quand une option est choisie par défaut : sans lui, le navigateur choisit la première option, et le champ ne peut pas rester vide.
 - L'option choisie. En multiple=true, le nombre d'options choisies dans le champ, et les options choisies en Tags sous le champ : c'est un _SelectTagList, le groupe de Tags du Select ([_selecttaglist.json](_selecttaglist.json)).
-- Une flèche, à droite, qui ouvre la liste.
+- Une flèche, à droite, qui ouvre la liste. Elle pointe vers le haut quand la liste est ouverte.
 - La liste des options. En multiple=false, c'est la liste du navigateur. En multiple=true, c'est un _SelectList ([_selectlist.json](_selectlist.json)), dont chaque ligne est un _SelectListItem ([_selectlistitem.json](_selectlistitem.json)) : une option et sa Checkbox.
 - Une aide, facultative : un HelperText neutre et sans icône, sous le champ.
 - Un message, obligatoire en tone=warning ou tone=error : un second HelperText, du même ton que le champ, sous l'aide.
@@ -220,13 +220,13 @@ Ces noms désignent Select. Le seul nom à employer est Select.
 - **1.0.0 - 02/12/26.** Le slot de _SelectTagList s'appelle items, comme tout slot d'éléments répétés.
 - **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
 - **1.0.0 - 02/12/26.** Les Tags du _SelectTagList s'appellent item, et non plus tag, comme tout élément répété.
+- **1.0.0 - 11/12/26.** En open=true, la flèche pointe vers le haut, avec icon/keyboard-arrow-up, comme dans le code (`DropdownApollo.css:11`).
 
 ## Points ouverts
 
 - **Couleurs et épaisseurs dans le code.** Le code met une bordure bleue au repos (`DropdownApollo.css:8`). Elle passe en bleu foncé au hover et au focus (`DropdownApollo.css:23`). En erreur et en avertissement, sa bordure fait 2 px au repos (`DropdownCommon.css:55`) et 3 px au hover comme au focus (`DropdownCommon.css:58`), et garde la couleur du ton au focus. En attendant : signaler.
 - **Texte choisi dans le code.** Le code affiche l'option choisie en semi-gras (`DropdownCommon.css:12`), et le résumé du choix multiple en semi-gras bleu foncé (`DropdownMultiSelectCommon.css:29`). Figma les affiche en regular. En attendant : signaler.
 - **Interligne et taille du texte dans le code.** Sur desktop, le code utilise un interligne de 1,25 (`DropdownCommon.css:49`), plus serré que celui du style label/1/regular. Dans la liste à choix multiple, le libellé des options reste à 16 px sur desktop (`ItemMultiSelectCommon.css:20`), alors que Figma passe à 18 px. En attendant : signaler.
-- **Flèche de la liste ouverte.** Le code tourne la flèche vers le haut quand la liste est ouverte (`DropdownApollo.css:11`). Figma garde la flèche vers le bas. En attendant : signaler.
 - **Ton des Tags dans le code.** Les Tags de `DropdownMultiSelect` n'ont pas de `variant` (`DropdownMultiSelectCommon.tsx:194`), et prennent donc `variant="info"`, la valeur par défaut de Tag (`TagCommon.tsx:21`). En attendant : signaler.
 - **Seuil des Tags dans le code.** Le commentaire de `hideThreshold` annonce 3 Tags par défaut (`DropdownMultiSelectCommon.tsx:38`), mais le code en affiche 2 avant le Tag « +N » : il reprend la valeur par défaut de `TagList` (`TagListCommon.tsx:20`). En attendant : deux Tags, puis « +N ».
 - **Lignes de la liste dans le code.** Le code alterne un fond bleu clair et un fond blanc (`MultiSelectListCommon.tsx:27`), et les lignes n'ont pas de hover. En attendant : signaler.

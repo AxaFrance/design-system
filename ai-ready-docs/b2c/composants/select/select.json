@@ -2656,7 +2656,7 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/keyboard-arrow-down"
+                "component": "icon/keyboard-arrow-up"
               }
             ]
           },
@@ -2728,7 +2728,7 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/keyboard-arrow-down"
+                "component": "icon/keyboard-arrow-up"
               }
             ]
           },
@@ -2809,7 +2809,7 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/keyboard-arrow-down"
+                "component": "icon/keyboard-arrow-up"
               }
             ]
           },
@@ -2881,7 +2881,7 @@
               {
                 "name": "icon",
                 "type": "instance",
-                "component": "icon/keyboard-arrow-down"
+                "component": "icon/keyboard-arrow-up"
               }
             ]
           },
@@ -2933,6 +2933,7 @@
       "_SelectList",
       "_SelectTagList",
       "icon/keyboard-arrow-down",
+      "icon/keyboard-arrow-up",
       "native/SelectList"
     ]
   },
@@ -3600,6 +3601,10 @@
     "icon/keyboard-arrow-down": {
       "library": null,
       "key": "d2ac02b1eff15e300cf7c280ae508d0b4ff0e7d0"
+    },
+    "icon/keyboard-arrow-up": {
+      "library": null,
+      "key": "566ccf26732ad7266edfeff796a9a95b2692a04f"
     },
     "native/SelectList": {
       "library": "B2C",
