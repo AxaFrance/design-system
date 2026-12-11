@@ -8,11 +8,9 @@ import { Tr } from "./Tr";
 
 import "@axa-fr/canopee-css/distributeur/Table/Table.css";
 
-const Table = ({
-  className,
-  children,
-  ...othersProps
-}: ComponentPropsWithoutRef<"table">) => {
+export type TableProps = ComponentPropsWithoutRef<"table">;
+
+const Table = ({ className, children, ...othersProps }: TableProps) => {
   const componentClassName = getClassName({
     baseClassName: "af-table",
     className,

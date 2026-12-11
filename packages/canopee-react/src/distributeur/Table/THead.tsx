@@ -1,9 +1,9 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { getClassName } from "../utilities/helpers/getClassName";
 
-type Props = ComponentPropsWithoutRef<"thead"> & {};
+export type THeadProps = ComponentPropsWithoutRef<"thead"> & {};
 
-const THead = ({ children, className, ...otherProps }: Props) => {
+const THead = ({ children, className, ...otherProps }: THeadProps) => {
   const componentClassName = getClassName({
     baseClassName: "af-table__thead",
     className,

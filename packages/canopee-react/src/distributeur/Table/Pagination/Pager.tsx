@@ -5,17 +5,22 @@ import { Li } from "./Li";
 import { LiPoint } from "./LiPoint";
 import { PaginationButton } from "./PaginationButton";
 
-export type PagerComponentProps = Pick<
+export type PagerProps = Pick<
   ComponentPropsWithoutRef<typeof PaginationButton>,
   "onChange"
 > & {
+  /**
+   * Additional class name(s) to apply to the component.
+   */
   className?: string;
   /**
    * Total number of pages in the table
+   * @default 1
    */
   numberPages?: number;
   /**
    * Current page
+   * @default 1
    */
   currentPage?: number;
   /**
@@ -27,14 +32,17 @@ export type PagerComponentProps = Pick<
   mode?: "default" | "light";
   /**
    * Label for the previous button
+   * @default "« Précédent"
    */
   previousLabel?: string;
   /**
    * Label for the next button
+   * @default "Suivant »"
    */
   nextLabel?: string;
   /**
    * Label for page links and select
+   * @default "éléments"
    */
   elementsLabel?: string;
   /**
@@ -54,7 +62,7 @@ const Pager = ({
   nextLabel = "Suivant »",
   elementsLabel = "éléments",
   ofLabel = "sur",
-}: PagerComponentProps) => {
+}: PagerProps) => {
   const hasNext = currentPage < numberPages;
   const hasPrevious = currentPage > 1;
 

@@ -12,8 +12,18 @@ import { getClassName } from "../../utilities/helpers/getClassName";
 import type { TabProps } from "./Tab";
 
 export type TabsStatelessProps = {
+  /**
+   * Tabs to display, as `Tabs.Tab` elements.
+   */
   children: ReactElement<TabProps> | ReactElement<TabProps>[];
+  /**
+   * Index of the active tab.
+   */
   activeIndex: number;
+  /**
+   * Additional class name(s) applied to the tabs container and to each tab item.
+   * @default "af-tabs"
+   */
   className?: string;
   /** Accessible name of the tab list */
   "aria-label"?: string;
