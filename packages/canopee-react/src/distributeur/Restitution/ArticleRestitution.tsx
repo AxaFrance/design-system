@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, PropsWithChildren } from "react";
 import { getClassName } from "../utilities/helpers/getClassName";
 
-type ArticleRestitutionProps = ComponentPropsWithoutRef<"article"> & {};
+export type ArticleRestitutionProps = ComponentPropsWithoutRef<"article"> & {};
 
 export const ArticleRestitution = ({
   children,

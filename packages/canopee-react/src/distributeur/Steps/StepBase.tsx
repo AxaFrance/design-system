@@ -5,9 +5,21 @@ import { Svg } from "../../distributeur";
 import { getClassName } from "../utilities/helpers/getClassName";
 
 export type StepBaseProps = {
+  /**
+   * Unique identifier of the step, also used as React key.
+   */
   id: string;
+  /**
+   * Title of the step.
+   */
   title: string;
+  /**
+   * Content of the step, displayed between the check and chevron icons.
+   */
   children?: ReactNode;
+  /**
+   * Additional class name(s) to apply to the component.
+   */
   className?: string;
   /**
    * Label to add to the title as state indication (e.g. "in progress", "to come"...)

@@ -5,21 +5,31 @@ export type ModalProps = React.DetailedHTMLProps<
   React.DialogHTMLAttributes<HTMLDialogElement>,
   HTMLDialogElement
 > & {
+  /**
+   * Size of the modal.
+   */
   size?: "lg" | "sm";
   /**
    * The content of the modal.
    */
   children: ReactNode;
+  /**
+   * Callback called when the user clicks outside the modal content (on the backdrop).
+   */
   onOutsideTap: (event: React.MouseEvent | React.KeyboardEvent) => void;
   /**
    * `aria-label` of the modal, used for accessibility.
    * When omitted, name the modal with `aria-labelledby` and the `titleId` of its
    * `ModalHeader`.
+   * @default ""
    */
   title?: string;
+  /**
+   * Additional class name(s) to apply to the component.
+   */
   className?: string;
   /**
-   * Size of the modal.
+   * Ref of the `<dialog>` element, e.g. to call `showModal()` and `close()`.
    */
   ref?: React.Ref<HTMLDialogElement>;
 };

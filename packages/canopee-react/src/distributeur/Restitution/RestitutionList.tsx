@@ -1,6 +1,9 @@
 import type { ComponentPropsWithoutRef } from "react";
 
-type RestitutionListProps = ComponentPropsWithoutRef<"ul"> & {
+export type RestitutionListProps = ComponentPropsWithoutRef<"ul"> & {
+  /**
+   * Values displayed as list items.
+   */
   values: string[];
 };
 

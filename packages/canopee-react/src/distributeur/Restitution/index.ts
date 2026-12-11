@@ -1,10 +1,28 @@
 import "@axa-fr/canopee-css/distributeur/Restitution/Restitution.css";
 
-export { ArticleRestitution } from "./ArticleRestitution";
-export { HeaderRestitution } from "./HeaderRestitution";
-export { Restitution } from "./Restitution";
-export { RestitutionList } from "./RestitutionList";
-export { SectionRestitution } from "./SectionRestitution";
-export { SectionRestitutionColumn } from "./SectionRestitutionColumn";
-export { SectionRestitutionRow } from "./SectionRestitutionRow";
-export { SectionRestitutionTitle } from "./SectionRestitutionTitle";
+export {
+  ArticleRestitution,
+  type ArticleRestitutionProps,
+} from "./ArticleRestitution";
+export {
+  HeaderRestitution,
+  type HeaderRestitutionProps,
+} from "./HeaderRestitution";
+export { Restitution, type RestitutionProps } from "./Restitution";
+export { RestitutionList, type RestitutionListProps } from "./RestitutionList";
+export {
+  SectionRestitution,
+  type SectionRestitutionProps,
+} from "./SectionRestitution";
+export {
+  SectionRestitutionColumn,
+  type SectionRestitutionColumnProps,
+} from "./SectionRestitutionColumn";
+export {
+  SectionRestitutionRow,
+  type SectionRestitutionRowProps,
+} from "./SectionRestitutionRow";
+export {
+  SectionRestitutionTitle,
+  type SectionRestitutionTitleProps,
+} from "./SectionRestitutionTitle";

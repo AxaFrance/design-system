@@ -3,11 +3,17 @@ import { getClassName } from "../utilities/helpers/getClassName";
 
 const defaultClassName = "af-steps-new";
 
-type Props = {
+export type StepsProps = {
+  /**
+   * Steps to display (e.g. `Step`).
+   */
   children: ReactNode;
+  /**
+   * Additional class name(s) to apply to the component.
+   */
   className?: string;
 };
-const Steps = ({ children, className }: Props) => {
+const Steps = ({ children, className }: StepsProps) => {
   const componentClassName = getClassName({
     baseClassName: defaultClassName,
     className,
