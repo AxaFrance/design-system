@@ -12,11 +12,17 @@ import { Title } from "../Title/Title";
 export type FileDownloadProps = {
   /** Additional CSS class name applied to the component. */
   className?: string;
-  /** Label displayed on the download button. Default : Télécharger */
+  /**
+   * Label displayed on the download button.
+   * @default "Télécharger"
+   */
   downloadButtonLabel?: string;
   /** Disables the download button. */
   downloadDisabled?: boolean;
-  /** Label displayed on the consult button. Default : Consulter */
+  /**
+   * Label displayed on the consult button.
+   * @default "Consulter"
+   */
   consultButtonLabel?: string;
   /** Disables the consult button. */
   consultDisabled?: boolean;
