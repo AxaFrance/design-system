@@ -1,0 +1,3 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{t as n}from"./client-BsxQ5sgw.js";import{sn as r}from"./MessageBarCommon-DkwGkZ9k.js";var i=t({RadioStory:()=>o,__namedExportsOrder:()=>s,default:()=>a}),a,o,s;function c(){return(c=e((()=>{n(),a={title:`Components/Form/Radio/Radio`,component:r,argTypes:{name:{control:{type:`text`}},value:{control:{type:`text`}},checked:{control:{type:`boolean`}},variant:{control:{type:`select`},options:[`error`,`warning`]}},args:{name:`option1`,value:`option1`}},o={name:`Playground`},s=[`RadioStory`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  name: "Playground"
+}`,...o.parameters?.docs?.source}}}})))()}export{i as n,c as r,o as t};
