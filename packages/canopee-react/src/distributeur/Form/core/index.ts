@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
 export { Field } from "./Field";
-export type { ConsumerFieldProps } from "./Field";
-export { FieldError } from "./FieldError";
+export type { ConsumerFieldProps, FieldProps } from "./Field";
+export { FieldError, type FieldErrorProps } from "./FieldError";
 export { FormClassManager } from "./FormClassManager";
-export { HelpMessage } from "./HelpMessage";
+export { HelpMessage, type HelpMessageProps } from "./HelpMessage";
 export { InputList } from "./InputList";
 export { MessageTypes } from "./MessageTypes";
 
