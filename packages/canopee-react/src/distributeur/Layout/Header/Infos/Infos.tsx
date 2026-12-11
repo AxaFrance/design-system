@@ -9,13 +9,28 @@ import { Svg } from "../../../Svg";
 const defaultClassName = "af-contrat";
 
 export type TInfo = {
+  /**
+   * Value of the information, rendered in a `<dd>`.
+   */
   definition: ReactNode;
+  /**
+   * Id of the term, used to label the definition. Generated if not provided.
+   */
   id?: string;
+  /**
+   * Label of the information, rendered in a `<dt>`.
+   */
   word: ReactNode;
 };
 
-type InfosProps = {
+export type InfosProps = {
+  /**
+   * Additional class name(s) to apply to the component.
+   */
   className?: string;
+  /**
+   * List of information to display as a description list.
+   */
   infos: TInfo[];
 };
 

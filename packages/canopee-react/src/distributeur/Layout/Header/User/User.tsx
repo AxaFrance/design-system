@@ -5,7 +5,7 @@ import { InnerUser } from "./InnerUser";
 
 const defaultClassName = "af-info-user";
 
-type Props = {
+export type UserProps = {
   /**
    * User's name
    */
@@ -62,7 +62,7 @@ const User = ({
   profile,
   onClick,
   title,
-}: Props) => {
+}: UserProps) => {
   const componentClassName = getClassName({
     baseClassName: defaultClassName,
     className,

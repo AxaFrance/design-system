@@ -15,16 +15,40 @@ type ChildrenProps = {
   [key: string]: unknown;
 };
 
-type Props = {
+export type NavBarProps = {
+  /**
+   * Id of the menu list, referenced by the close buttons with `aria-controls`.
+   * @default "mainmenu"
+   */
   id?: string;
+  /**
+   * Suffix of the ids of the close buttons (`open-{toggleMenuId}` and `close-{toggleMenuId}`).
+   * @default "togglemenu"
+   */
   toggleMenuId?: string;
+  /**
+   * Index of the item that initially has the keyboard focus.
+   * @default 0
+   */
   positionInit?: number;
+  /**
+   * Additional class name(s) to apply to the component.
+   */
   className?: string;
+  /**
+   * Whether the menu is open (mobile drawer).
+   */
   isVisible: boolean;
+  /**
+   * Items of the navigation bar (e.g. `NavBarItem`).
+   */
   children: ReactNode;
+  /**
+   * Callback called when a close button (or the mask) of the menu is clicked.
+   */
   onClick: (event: React.MouseEvent) => void;
 };
-const NavBar = ({ positionInit = 0, children, ...otherProps }: Props) => {
+const NavBar = ({ positionInit = 0, children, ...otherProps }: NavBarProps) => {
   const [isMenuFocused, setIsMenuFocused] = useState(false);
   const [position, setPosition] = useState(positionInit);
   const validChildren = useMemo<ReactElement<ChildrenProps>[]>(

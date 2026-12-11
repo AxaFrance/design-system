@@ -1,12 +1,11 @@
 import React, {
-  type ComponentProps,
   type KeyboardEvent,
   type ReactElement,
   useCallback,
   useState,
 } from "react";
 import { getPosition } from "../NavBar.helpers";
-import { NavBarItemBase } from "./NavBarItemBase";
+import { NavBarItemBase, type NavBarItemBaseProps } from "./NavBarItemBase";
 import { getClassName } from "../../../../utilities";
 
 const defaultClassName = "af-nav__item";
@@ -17,12 +16,23 @@ type ChildrenProps = {
   [key: string]: unknown;
 };
 
-type Props = Omit<
-  ComponentProps<typeof NavBarItemBase>,
+export type NavBarItemProps = Omit<
+  NavBarItemBaseProps,
   "handleKeys" | "isMenuOpen" | "position"
 > & {
+  /**
+   * `aria-label` of the submenu list.
+   * @default ""
+   */
   ariaLabel?: string;
+  /**
+   * Submenu items. When set, the item opens a submenu with the arrow keys.
+   */
   children?: ReactElement<ChildrenProps> | ReactElement<ChildrenProps>[];
+  /**
+   * Whether the item is the current one, adds the `af-nav__item--active` class.
+   * @default false
+   */
   active?: boolean;
 };
 
@@ -36,7 +46,7 @@ const NavBarItem = ({
   className,
   active = false,
   ...otherProps
-}: Props) => {
+}: NavBarItemProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [position, setPosition] = useState(0);
 

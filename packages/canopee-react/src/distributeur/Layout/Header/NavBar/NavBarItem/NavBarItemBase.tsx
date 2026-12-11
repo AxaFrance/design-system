@@ -10,10 +10,23 @@ import { getClassName } from "../../../../utilities";
 import { isHandledKey } from "../NavBar.helpers";
 import { handleLinkFocus } from "./NavBarItemBase.helpers";
 
-type Props = HTMLAttributes<HTMLLIElement> & {
+export type NavBarItemBaseProps = HTMLAttributes<HTMLLIElement> & {
+  /**
+   * Element rendered as the item action (e.g. `NavBarItemLink`), receiving the
+   * remaining props, `role`, `tabIndex` and `aria-expanded`.
+   */
   actionElt: ReactElement<HTMLAttributes<HTMLElement>>;
+  /**
+   * Callback called on keydown on the item.
+   */
   handleKeys: (event: KeyboardEvent<HTMLLIElement>) => void;
+  /**
+   * Whether the action element must have the focus.
+   */
   hasFocus?: boolean;
+  /**
+   * Whether the submenu of the item is open, exposed with `aria-expanded`.
+   */
   isMenuOpen?: boolean;
 };
 export const NavBarItemBase = ({
@@ -26,7 +39,7 @@ export const NavBarItemBase = ({
   className,
   actionElt,
   ...otherProps
-}: Props) => {
+}: NavBarItemBaseProps) => {
   const componentClassName = getClassName({
     baseClassName: "af-nav__item",
     className,
