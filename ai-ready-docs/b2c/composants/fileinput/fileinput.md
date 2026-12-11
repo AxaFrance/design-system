@@ -158,6 +158,7 @@ Ces noms désignent FileInput. Le seul nom à employer est FileInput.
 - **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
 - **1.0.0 - 02/12/26.** Dans Figma, le calque de la zone de dépôt s'appelle input, et non plus dropzone, comme la zone de saisie des autres champs. Ses deux textes gardent les noms dropzone-label et or-label, tirés des clés `dropzone` et `or` de `dropzoneLabels` dans le code.
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. Le Button de FileInput n'a plus de _theme, et le designer n'a plus de thème à régler dans le panneau de FileInput. Pour le Button, cette décision remplace celle du 24/11/26.
+- **1.0.0 - 11/12/26.** Les textes « Glisser et déposer un fichier » et « ou » passent de body/1/regular à label/1/regular. Ce sont des textes courts qui nomment la zone de dépôt, comme le libellé du Button voisin, et non un contenu à lire.
 
 ## Points ouverts
 

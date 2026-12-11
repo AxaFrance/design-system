@@ -1246,14 +1246,14 @@
         "textColor": {
           "token": "color/blue/700"
         },
-        "textStyle": "body/1/regular",
+        "textStyle": "label/1/regular",
         "textAlign": "center"
       },
       "or-label": {
         "textColor": {
           "token": "color/blue/700"
         },
-        "textStyle": "body/1/regular",
+        "textStyle": "label/1/regular",
         "textAlign": "center"
       },
       "button": {
@@ -1585,9 +1585,9 @@
     }
   },
   "textStyles": {
-    "body/1/regular": {
+    "label/1/regular": {
       "library": null,
-      "key": "4f1ce1e577bd77712c8f60a2fd9d0510e72fcbe2"
+      "key": "25d5f460b082ed62adea298eec870f2fdb097ee7"
     }
   },
   "components": {
@@ -1702,8 +1702,8 @@
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "textStyles.body/1/regular",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : body/1/regular."
+      "where": "textStyles.label/1/regular",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular."
     }
   ],
   "_tool": "canopee-export-components 0.9.0"

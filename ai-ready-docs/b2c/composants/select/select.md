@@ -221,6 +221,7 @@ Ces noms désignent Select. Le seul nom à employer est Select.
 - **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
 - **1.0.0 - 02/12/26.** Les Tags du _SelectTagList s'appellent item, et non plus tag, comme tout élément répété.
 - **1.0.0 - 11/12/26.** En open=true, la flèche pointe vers le haut, avec icon/keyboard-arrow-up, comme dans le code (`DropdownApollo.css:11`).
+- **1.0.0 - 11/12/26.** En multiple=true, le libellé de chaque option garde la couleur du libellé de sa Checkbox, color/gray/900, et non le color/blue/700 des composants cliquables en entier. Une option est un choix de formulaire, et sa case montre déjà qu'elle se clique : en bleu, la liste ressemblerait à un menu.
 
 ## Points ouverts
 

@@ -69,7 +69,7 @@ Une _TableColumn sans en-tête. Dans quel cas : Non documenté.
 
 ### showDivider=false
 
-Le _TableCell ou le _TableHeaderCell perd le trait posé sous la cellule. Ce trait se masque sur la dernière ligne du tableau, pour ne pas doubler le bord du Table.
+Le _TableCell ou le _TableHeaderCell perd le trait posé sous la cellule. La dernière ligne garde son trait : le Table n'a pas de bord, et ce trait le ferme.
 
 ### showLabel=false
 
@@ -221,6 +221,7 @@ Ces noms désignent Table. Le seul nom à employer est Table.
 - **1.0.0 - 02/12/26.** Les colonnes du Table et les cellules d'une _TableColumn s'appellent item, et non plus column et cell, comme tout élément répété.
 - **1.0.0 - 10/12/26.** Le texte de _TableHeaderCell passe en title/2/semibold. En title/1, qui mesure maintenant 20 px en desktop, le texte de l'en-tête aurait été 4 px plus grand que celui des cellules. En title/2, il n'est que 2 px plus grand, comme avant, et prend le même niveau que dans le B2B.
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. L'absence de _theme n'a donc plus à être validée avec les développeurs de Canopée, et les composants posés dans les cellules n'en ont plus non plus. Pour le _theme, cette décision remplace celle du 25/11/26.
+- **1.0.0 - 11/12/26.** La dernière ligne du Table garde son trait, car le Table n'a pas de bord : ce trait ferme le tableau. La TableMobileCard, qui a une bordure, masque le sien.
 
 ## Points ouverts
 
