@@ -204,6 +204,7 @@ Ces noms désignent Alert. Le seul nom à employer est Alert.
 - **1.0.0 - 23/11/26.** Par défaut, le lien n'a pas d'icône, et son texte est « Label », comme celui de tout composant. L'icône icon/open-in-new reste à afficher pour un lien qui ouvre un nouvel onglet.
 - **1.0.0 - 01/12/26.** showFooter affiche ou masque tout le pied de l'Alert, avec le lien et la pagination. Il remplace showActions, dont le nom laissait croire qu'il ne masquait que le lien. Le pied reste un seul calque, car Figma ne replie pas un cadre dont tout le contenu est masqué.
 - **1.0.0 - 10/12/26.** La description passe en body/2/regular, comme celle du Banner. En body/1, elle aurait la même taille que le titre en mobile.
+- **1.0.0 - 11/12/26.** En tone=error, l'icône passe de icon/error à icon/dangerous. Pour l'icône d'erreur, cette décision remplace celle du 23/11/26.
 
 ## Points ouverts
 
@@ -221,6 +222,7 @@ Ces noms désignent Alert. Le seul nom à employer est Alert.
 - **Neutral ou information.** Aucune source ne dit quand prendre tone=neutral plutôt que tone=information. En attendant : signaler.
 - **Fond de tone=success.** Le fond très pâle de tone=success se distingue mal d'une page blanche, comme pour le Tag. En attendant : signaler.
 - **Action sur place.** Une action qui ne mène pas à une autre page, comme réessayer un envoi, demande un Button, que l'Alert n'accepte pas. Le code et le plugin Copilot en acceptent un (`MessageCommon.tsx:24`, `06-message-feedback.md:51`). En attendant : signaler.
+- **Icône d'erreur dans le code.** En tone=error, le code affiche `error-fill.svg` (`constants.ts:3`), alors que Figma prend icon/dangerous. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

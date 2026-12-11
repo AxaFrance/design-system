@@ -411,7 +411,7 @@
           {
             "name": "icon",
             "type": "instance",
-            "component": "icon/error"
+            "component": "icon/dangerous"
           },
           {
             "name": "content",
@@ -534,8 +534,8 @@
       "Link",
       "Pagination",
       "icon/check-circle",
+      "icon/dangerous",
       "icon/emoji-objects",
-      "icon/error",
       "icon/info",
       "icon/warning"
     ]
@@ -956,13 +956,13 @@
       "library": null,
       "key": "12141d35ab2b89f95abdfa1b2dd818df4e8f0abe"
     },
+    "icon/dangerous": {
+      "library": null,
+      "key": "0fee4e606e815f0e78420a6b9bb4b72324ab3d4c"
+    },
     "icon/emoji-objects": {
       "library": null,
       "key": "53428b277a322c63974475d77077ff509ebdec8c"
-    },
-    "icon/error": {
-      "library": null,
-      "key": "cbaded91f196061dc22e81952c92e816ffabe937"
     },
     "icon/info": {
       "library": null,
