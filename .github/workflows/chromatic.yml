@@ -20,7 +20,7 @@ jobs:
       - name: Build packages
         run: npm run build
 
-      - uses: chromaui/action@be7717762c5efa8c59c1e51b7ee173ae9968aa73 # v18.15.5
+      - uses: chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601 # v18.17.0
         name: Run Chromatic for design-system-slash-react
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_SLASH_REACT }}
@@ -31,7 +31,7 @@ jobs:
           skip: "@(renovate/**|dependabot/**)"
           autoAcceptChanges: "main"
 
-      - uses: chromaui/action@be7717762c5efa8c59c1e51b7ee173ae9968aa73 # v18.15.5
+      - uses: chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601 # v18.17.0
         name: Run Chromatic for design-system-lookandfeel-react
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_LOOKANDFEEL_REACT }}
@@ -41,7 +41,7 @@ jobs:
           onlyChanged: true
           skip: "@(renovate/**|dependabot/**)"
           autoAcceptChanges: "main"
-      - uses: chromaui/action@be7717762c5efa8c59c1e51b7ee173ae9968aa73 # v18.15.5
+      - uses: chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601 # v18.17.0
         name: Run Chromatic for design-system-apollo-react
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_APOLLO_REACT }}
