@@ -204,7 +204,7 @@ Ces noms désignent Alert. Le seul nom à employer est Alert.
 - **1.0.0 - 23/11/26.** Par défaut, le lien n'a pas d'icône, et son texte est « Label », comme celui de tout composant. L'icône icon/open-in-new reste à afficher pour un lien qui ouvre un nouvel onglet.
 - **1.0.0 - 01/12/26.** showFooter affiche ou masque tout le pied de l'Alert, avec le lien et la pagination. Il remplace showActions, dont le nom laissait croire qu'il ne masquait que le lien. Le pied reste un seul calque, car Figma ne replie pas un cadre dont tout le contenu est masqué.
 - **1.0.0 - 10/12/26.** La description passe en body/2/regular, comme celle du Banner. En body/1, elle aurait la même taille que le titre en mobile.
-- **1.0.0 - 11/12/26.** En tone=error, l'icône passe de icon/error à icon/dangerous. Pour tone=error, cette décision remplace celle du 23/11/26 sur les icônes.
+- **1.0.0 - 11/12/26.** En tone=error, l'icône passe de icon/error à icon/dangerous, pour mieux distinguer l'erreur de l'avertissement : les icônes des deux tons étaient trop proches. Pour tone=error, cette décision remplace celle du 23/11/26 sur les icônes.
 
 ## Points ouverts
 

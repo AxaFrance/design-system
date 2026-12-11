@@ -159,7 +159,7 @@ Ces noms désignent HelperText. Le seul nom à employer est HelperText.
 - **1.0.0 - 02/12/26.** tone=success confirme une action, jamais une saisie : un champ n'affiche pas de message de succès.
 - **1.0.0 - 02/12/26.** En tone=neutral, l'aide ne commence par aucun texte masqué : le lecteur d'écran la lit telle quelle, avec le champ. Un texte « Information : » ferait croire au ton information d'Alert, de Banner et de Tag.
 - **1.0.0 - 10/12/26.** Le composant s'appelle HelperText, et non plus FormHelperText, car il se pose aussi sous un élément qui n'est pas un champ, comme une étape de Stepper ou une valeur de ContentItemDuo. Il garde le terme helper text de MUI, sans le préfixe Form. Pour le nom, cette décision remplace celle du 01/12/26.
-- **1.0.0 - 11/12/26.** En tone=error, l'icône passe de icon/error à icon/dangerous, comme dans l'Alert, pour que les messages d'erreur gardent la même icône.
+- **1.0.0 - 11/12/26.** En tone=error, l'icône passe de icon/error à icon/dangerous, comme dans l'Alert, pour mieux distinguer l'erreur de l'avertissement : les icônes des deux tons étaient trop proches.
 
 ## Points ouverts
 

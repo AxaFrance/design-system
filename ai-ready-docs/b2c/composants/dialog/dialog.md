@@ -200,7 +200,7 @@ Ces noms désignent Dialog. Le seul nom à employer est Dialog.
 - **1.0.0 - 10/12/26.** Le composant s'appelle Dialog, comme l'élément HTML `<dialog>` sur lequel le code le construit, et comme dans MUI et Fluent. Le code l'appelle encore `Modal`.
 - **1.0.0 - 10/12/26.** Chaque élément existe dans les deux types, masqué là où il ne s'affiche pas, comme le veut la règle des calques. Une instance garde ainsi son titre, sa description et son sous-titre quand le designer change de type.
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Pour le _theme, cette décision remplace celle du 27/11/26.
-- **1.0.0 - 11/12/26.** Le titre passe de color/blue/700 à color/gray/900, dans les deux types. Le bleu des titres en heading/h2 ne sert plus qu'au site vitrine. Pour la couleur du titre, cette décision remplace celle du 01/12/26.
+- **1.0.0 - 11/12/26.** Le titre passe de color/blue/700 à color/gray/900, dans les deux types. Le bleu des titres en heading/h2 ne sert plus qu'au site vitrine axa.fr. Pour la couleur du titre, cette décision remplace celle du 01/12/26.
 
 ## Points ouverts
 

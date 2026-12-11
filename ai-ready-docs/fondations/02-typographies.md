@@ -9,13 +9,15 @@ Un style se choisit selon le rôle du texte, jamais parce que sa taille tombe ju
 | Famille | Rôle | Exemple |
 |---|---|---|
 | heading | Titre de page ou de section, qui structure la page | Titre de page |
-| title | Titre d'un composant ou d'une de ses parties, cliquable ou non | Titre d'un ContentItem |
-| subtitle | Texte court sous un title ou un heading, qui le complète | Sous-titre d'un ContentItem |
+| title | Titre d'un composant ou d'une de ses parties, cliquable ou non | Titre de Card |
+| subtitle | Texte court sous un title ou un heading, qui le complète | Sous-titre de Card |
 | body | Texte qui se lit comme un contenu | Paragraphe de texte |
 | label | Texte court qui nomme un élément d'interface ou dit son état | Texte de Button |
 | caption | Annotation d'un champ de formulaire | Message d'erreur |
 
 Ce rôle et cet exemple sont aussi la description de chaque style dans Figma.
+
+Un composant dont le titre structure la page prend un style heading, même si c'est le titre d'un composant. Exemple : le titre du Dialog est en heading/h2, car le code en fait un titre de niveau 2.
 
 Une description prend la famille du rôle qu'elle joue. Elle est en body quand elle porte le message, comme dans Alert, Banner ou Dialog. Elle est en subtitle quand elle complète un titre, comme dans ClickItem ou ContentItem, et en caption quand elle annote un champ, comme dans FormLabel.
 
