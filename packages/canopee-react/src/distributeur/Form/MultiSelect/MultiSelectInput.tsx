@@ -4,9 +4,14 @@ import { type ComponentProps } from "react";
 import { type ConsumerFieldProps, Field } from "../core";
 import { MultiSelect } from "./MultiSelect";
 
-type Props = ConsumerFieldProps & ComponentProps<typeof MultiSelect>;
+export type MultiSelectInputProps = ConsumerFieldProps &
+  ComponentProps<typeof MultiSelect>;
 
-const MultiSelectInput = ({ label, children, ...multiSelectProps }: Props) => {
+const MultiSelectInput = ({
+  label,
+  children,
+  ...multiSelectProps
+}: MultiSelectInputProps) => {
   return (
     <Field
       label={label}

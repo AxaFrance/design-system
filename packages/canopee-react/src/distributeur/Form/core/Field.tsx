@@ -4,7 +4,7 @@ import { FieldError, FormClassManager, HelpMessage, MessageTypes } from ".";
 import { getClassName } from "../../utilities";
 import { useAriaInvalid } from "./useAriaInvalid";
 
-type InputProps = {
+export type FieldProps = {
   /**
    * The label of the input element.
    */
@@ -13,18 +13,61 @@ type InputProps = {
    * The id of the input element. If not provided, a unique id will be generated.
    */
   id?: string;
+  /**
+   * Additional class name(s) to apply to the field group container.
+   */
   className?: string;
+  /**
+   * Class name of the label container.
+   * @default "col-md-2"
+   */
   classNameContainerLabel?: string;
+  /**
+   * Class name of the input container.
+   * @default "col-md-10"
+   */
   classNameContainerInput?: string;
+  /**
+   * ARIA role of the field container. With "group" or "radiogroup", the label is rendered as a `div` and the container gets the ARIA state attributes.
+   */
   roleContainer?: string;
+  /**
+   * Accessible label (`aria-label`) of the field container.
+   */
   ariaLabelContainer?: string;
+  /**
+   * Whether the label is linked to the input with `htmlFor`. Ignored when `roleContainer` is "group" or "radiogroup".
+   * @default true
+   */
   isLabelContainerLinkedToInput?: boolean;
+  /**
+   * Whether to display `message` (styled according to `messageType`) instead of `helpMessage`.
+   */
   forceDisplayMessage?: boolean;
+  /**
+   * Message to display below the input when `forceDisplayMessage` is true.
+   */
   message?: string;
+  /**
+   * Type of the message, used to determine its style. An error message marks the input as invalid.
+   */
   messageType?: MessageTypes;
+  /**
+   * Whether the field is required.
+   */
   required?: boolean;
+  /**
+   * Whether the field is disabled.
+   * @default false
+   */
   disabled?: boolean;
+  /**
+   * Whether the input has an infobulle, which adds a modifier class to the input.
+   */
   hasInfobulle?: boolean;
+  /**
+   * Help message displayed below the input when `forceDisplayMessage` is not true.
+   */
   helpMessage?: ReactNode;
   /**
    * Sets the position of the label relative to the input.
@@ -34,7 +77,14 @@ type InputProps = {
    *
    */
   labelPosition?: "top" | "center";
+  /**
+   * Suffix used to build the field class names (`af-form__<suffix>` and `af-form__input-<suffix>`).
+   * @default "text"
+   */
   fieldClassNameSuffix?: string;
+  /**
+   * Render function of the input, receiving the generated id, class name and accessibility props.
+   */
   renderInput: (
     props: {
       id: string;
@@ -59,7 +109,7 @@ type InputProps = {
 };
 
 export type ConsumerFieldProps = Omit<
-  InputProps,
+  FieldProps,
   "renderInput" | "classNameSuffix" | "children"
 > & {
   /**
@@ -93,7 +143,7 @@ export const Field = ({
   renderInput,
   appendChildren,
   ...otherProps
-}: InputProps) => {
+}: FieldProps) => {
   const inputUseId = useId();
   const inputId = isIdDefined(id) ? id : inputUseId;
   const isInvalid = useAriaInvalid(message, forceDisplayMessage, messageType);

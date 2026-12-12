@@ -1,2 +1,5 @@
-export { MultiSelect } from "./MultiSelect";
-export { MultiSelectInput } from "./MultiSelectInput";
+export { MultiSelect, type MultiSelectProps } from "./MultiSelect";
+export {
+  MultiSelectInput,
+  type MultiSelectInputProps,
+} from "./MultiSelectInput";
