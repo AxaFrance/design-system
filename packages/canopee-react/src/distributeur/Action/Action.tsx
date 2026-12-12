@@ -3,11 +3,14 @@ import classNames from "classnames";
 import { type ComponentPropsWithRef } from "react";
 import { getClassName } from "../utilities/helpers/getClassName";
 
-type ActionCoreProps = ComponentPropsWithRef<"a"> & {
+export type ActionProps = ComponentPropsWithRef<"a"> & {
+  /**
+   * Name of the glyphicon to display, rendered as the `glyphicon-{icon}` class.
+   */
   icon: string;
 };
 
-export const Action = ({ icon, className, ...otherProps }: ActionCoreProps) => {
+export const Action = ({ icon, className, ...otherProps }: ActionProps) => {
   const componentClassName = classNames(
     "btn",
     getClassName({

@@ -8,8 +8,12 @@ import {
 import { cloneAttributes, getAccessibilityProps } from "./Svg.helpers";
 import { svgInjector } from "./svgInjector";
 
-type SvgProps = SVGAttributes<SVGSVGElement> & {
+export type SvgProps = SVGAttributes<SVGSVGElement> & {
+  /** URL of the SVG file to inject inline. */
   src: string;
+  /**
+   * Accessible alternative text. Also displayed as text if the SVG fails to load.
+   */
   alt?: string;
 };
 

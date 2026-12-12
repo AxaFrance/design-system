@@ -3,9 +3,14 @@ import LoaderInverse from "@axa-fr/canopee-css/Item_Loader_Inverse.svg";
 
 export type ItemLoaderVariant = "inline" | "fullscreen" | "content";
 
+export type ItemLoaderProps = {
+  /** Display mode of the loader. The `fullscreen` variant uses the inverse icon. */
+  variant: ItemLoaderVariant;
+};
+
 const DEFAULT_CLASS_NAME = "af-loader";
 
-export const ItemLoader = ({ variant }: { variant: ItemLoaderVariant }) => {
+export const ItemLoader = ({ variant }: ItemLoaderProps) => {
   const isInverse = variant === "fullscreen";
 
   return (

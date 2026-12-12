@@ -3,7 +3,11 @@ import classnames from "classnames";
 import "@axa-fr/canopee-css/distributeur/Divider/Divider.css";
 import type { ComponentProps } from "react";
 
-type DividerProps = ComponentProps<"hr"> & {
+export type DividerProps = ComponentProps<"hr"> & {
+  /**
+   * Orientation of the divider.
+   * @default "horizontal"
+   */
   mode?: "horizontal" | "vertical";
 };
 

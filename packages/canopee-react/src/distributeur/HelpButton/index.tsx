@@ -6,11 +6,19 @@ import { Popover } from "../Popover";
 import { getClassName } from "../utilities/helpers/getClassName";
 import { Svg } from "../Svg";
 
-type HelpProps = Omit<
+export type HelpButtonProps = Omit<
   ComponentPropsWithoutRef<typeof Popover>,
   "popoverElement"
 > & {
+  /**
+   * Content of the help button. Defaults to an "info" icon; when provided,
+   * the default `triggerAriaLabel` ("Aide") is no longer applied.
+   */
   helpButtonContent?: ReactNode;
+  /**
+   * Color variant of the help button. Use `inverse` on dark backgrounds.
+   * @default "default"
+   */
   variant?: "default" | "inverse";
 };
 
@@ -22,7 +30,7 @@ export const HelpButton = ({
   variant = "default",
   helpButtonContent,
   triggerAriaLabel,
-}: HelpProps) => {
+}: HelpButtonProps) => {
   // The default icon is decorative: the trigger is named by its aria-label
   const hasDefaultContent = helpButtonContent === undefined;
   const buttonClassName = classNames(

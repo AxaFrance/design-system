@@ -1,1 +1,1 @@
-export { Svg } from "./Svg";
+export { Svg, type SvgProps } from "./Svg";

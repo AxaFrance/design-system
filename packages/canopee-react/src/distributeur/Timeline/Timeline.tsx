@@ -7,15 +7,19 @@ import { TimelineDetails } from "./TimelineDetails";
 import { TimelineCircle } from "./TimelineCircle";
 
 type TimelineBaseItem = {
+  /** Main content of the timeline item. */
   header: ReactNode;
+  /** Date of the item. An item without date or with a future date is shown as upcoming. */
   date?: Date;
 };
 
 export type TimelineItem = TimelineBaseItem & {
+  /** Additional content displayed below the header. */
   details: ReactNode;
 };
 
 export type TimelineItemWithoutDetails = TimelineBaseItem & {
+  /** Not displayed with the `withoutDetails` variant. */
   details?: ReactNode;
 };
 
@@ -26,12 +30,19 @@ export type TimelineVariants = "default" | "withoutDetails";
 type TimelineBaseProps = Omit<ComponentPropsWithoutRef<"ol">, "children">;
 
 type TimelineDefaultProps = TimelineBaseProps & {
+  /** Items of the timeline, in display order. */
   items: TimelineItem[];
+  /**
+   * Displays the date, header and details of each item.
+   * @default "default"
+   */
   variant?: "default";
 };
 
 type TimelineWithoutDetailsProps = TimelineBaseProps & {
+  /** Items of the timeline, in display order. */
   items: TimelineItemWithoutDetails[];
+  /** Displays only the header of each item, without details nor formatted date. */
   variant: "withoutDetails";
 };
 

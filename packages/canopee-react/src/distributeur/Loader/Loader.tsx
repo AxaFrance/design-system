@@ -7,9 +7,17 @@ import { ItemLoader, type ItemLoaderVariant } from "./ItemLoader";
 const LOADER_CLASS_NAME = "af-loader";
 
 export type LoaderProps = {
+  /** Additional class name(s) to apply to the component. */
   className?: string;
+  /** Text displayed below the loader icon. */
   text: string;
+  /**
+   * Display mode of the loader: `fullscreen` overlays the page, `content`
+   * overlays its container and `inline` is displayed in the flow.
+   * @default "fullscreen"
+   */
   variant?: ItemLoaderVariant;
+  /** Content rendered behind the loader (only with the `fullscreen` variant). */
   children?: ReactNode;
 };
 

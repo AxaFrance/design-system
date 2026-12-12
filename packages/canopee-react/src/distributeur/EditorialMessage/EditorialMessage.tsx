@@ -29,7 +29,16 @@ export type EditorialMessageProps = {
        */
       children?: ReactNode;
     }
-  | { title?: string; children: ReactNode }
+  | {
+      /**
+       * Title of the message. Either title or children must be provided.
+       */
+      title?: string;
+      /**
+       * Content of message
+       */
+      children: ReactNode;
+    }
 );
 
 /**
