@@ -5,6 +5,9 @@ type PaginationButtonProps = {
   active?: boolean;
   children?: ReactNode;
   value: number;
+  /**
+   * Callback called with the number of the selected page.
+   */
   onChange: (e: { value: number }) => void;
   ariaLabel: string;
 };

@@ -1,9 +1,9 @@
 import { type ComponentPropsWithoutRef } from "react";
 import { getClassName } from "../utilities/helpers/getClassName";
 
-type Props = ComponentPropsWithoutRef<"tr"> & {};
+export type TrProps = ComponentPropsWithoutRef<"tr"> & {};
 
-const Tr = ({ children, id, className, ...otherProps }: Props) => {
+const Tr = ({ children, id, className, ...otherProps }: TrProps) => {
   const componentClassName = getClassName({
     baseClassName: "af-table__tr",
     className,

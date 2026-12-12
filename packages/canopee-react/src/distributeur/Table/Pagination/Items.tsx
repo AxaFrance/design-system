@@ -2,29 +2,43 @@ import { useId } from "react";
 import { Select } from "../../Form/Select";
 import { getClassName } from "../../utilities";
 
-export type Props = {
+export type ItemsProps = {
+  /**
+   * Id of the per-page select. Generated if not provided.
+   */
   id?: string;
+  /**
+   * Additional class name(s) to apply to the form.
+   */
   className?: string;
   /**
    * Text displayed before the per-page select
+   * @default "Afficher"
    */
   displayLabel?: string;
   /**
    * Text displayed after the per-page select and used in page selection links label
+   * @default "éléments"
    */
   elementsLabel?: string;
   /**
    * Possible values for the number of items displayed per page
+   * @default [5, 10, 25, 50, 100]
    */
   items?: number[];
   /**
    * Number of items displayed per page
+   * @default 10
    */
   numberItems?: number;
   /**
    * Aria label for the the per-page select
+   * @default "Modifier le nombre d'éléments à afficher dans le tableau"
    */
   selectAriaLabel?: string;
+  /**
+   * Callback called with the new number of items per page when the select changes.
+   */
   onChange: (e: { value: number }) => void;
 };
 
@@ -37,7 +51,7 @@ const Items = ({
   id,
   items = [5, 10, 25, 50, 100],
   numberItems = 10,
-}: Props) => {
+}: ItemsProps) => {
   const defaultIdName = useId();
   const newId = id ?? defaultIdName;
   const componentClassName = getClassName({

@@ -1,5 +1,5 @@
 import React from "react";
-import type { PopoverProps } from "./Popover.types";
+import type { PopoverModeProps } from "./Popover.types";
 import { PopoverBase } from "./PopoverBase";
 
 export const PopoverOver = ({
@@ -8,7 +8,7 @@ export const PopoverOver = ({
   className,
   element: content,
   triggerAriaLabel,
-}: PopoverProps) => {
+}: PopoverModeProps) => {
   const [isOpen, setOpen] = React.useState(false);
   const contentId = React.useId();
 

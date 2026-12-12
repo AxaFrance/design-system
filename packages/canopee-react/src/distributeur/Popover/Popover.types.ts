@@ -2,7 +2,7 @@ import type { Placement } from "@floating-ui/react";
 
 export type PopoverModes = "hover" | "click";
 
-export type PopoverProps = {
+export type PopoverModeProps = {
   className?: string;
   size?: "small";
   placement?: Placement;
