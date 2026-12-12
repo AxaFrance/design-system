@@ -7,7 +7,13 @@ import {
 import { getClassName } from "../../utilities/helpers/getClassName";
 
 export type ExperimentalRestitutionSectionProps = PropsWithChildren<{
+  /**
+   * The title of the section, rendered as a heading that labels the section.
+   */
   title: ReactNode;
+  /**
+   * The content of the section.
+   */
   children: ReactNode;
 }> &
   ComponentProps<"section">;

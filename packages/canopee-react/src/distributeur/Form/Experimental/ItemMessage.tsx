@@ -6,7 +6,10 @@ import type { ReactNode } from "react";
 import { Svg } from "../../Svg";
 import { getClassName } from "../../utilities/helpers/getClassName";
 
-type Props = {
+export type ItemMessageProps = {
+  /**
+   * The content of the message. Nothing is rendered when it is empty.
+   */
   children: ReactNode;
   /**
    * The variant of the message.
@@ -36,7 +39,12 @@ const iconByVariant = {
   error,
 };
 
-export const ItemMessage = ({ variant, children, className, id }: Props) => {
+export const ItemMessage = ({
+  variant,
+  children,
+  className,
+  id,
+}: ItemMessageProps) => {
   const componentClassName = getClassName({
     baseClassName: "af-item-message",
     className,

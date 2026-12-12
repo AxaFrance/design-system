@@ -12,22 +12,49 @@ import { CheckboxGroup } from "./CheckboxGroup";
 import { CheckboxText, type CheckboxTextProps } from "./CheckboxText";
 
 type CheckboxInputBaseProps = InputBaseProps & {
+  /**
+   * The direction in which the options are laid out.
+   * Defaults to `vertical` for the `text` variant, `horizontal` otherwise.
+   * When `vertical` and no `labelPosition` is set, the label is placed on top.
+   */
   orientation?: "horizontal" | "vertical";
+  /**
+   * Additional content rendered in the group, after the options.
+   */
   children?: ReactNode;
 };
 
 export type CheckboxInputPropsButtonVariant = CheckboxInputBaseProps & {
+  /**
+   * The visual variant of the checkboxes, rendered as buttons.
+   * @default "button"
+   */
   variant?: "button";
+  /**
+   * The checkbox options, each rendered as a `CheckboxButton`.
+   */
   options: CheckboxButtonProps[];
 };
 
 export type CheckboxInputPropsTextVariant = CheckboxInputBaseProps & {
+  /**
+   * The visual variant of the checkboxes, rendered as text checkboxes.
+   */
   variant: "text";
+  /**
+   * The checkbox options, each rendered as a `CheckboxText`.
+   */
   options: CheckboxTextProps[];
 };
 
 export type CheckboxInputPropsCardVariant = CheckboxInputBaseProps & {
+  /**
+   * The visual variant of the checkboxes, rendered as cards.
+   */
   variant: "card";
+  /**
+   * The checkbox options, each rendered as a `CheckboxCard`.
+   */
   options: CheckboxCardProps[];
 };
 
