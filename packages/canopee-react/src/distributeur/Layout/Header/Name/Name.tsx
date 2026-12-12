@@ -5,12 +5,31 @@ import { getClassName } from "../../../utilities/helpers/getClassName";
 
 const defaultClassName = "af-header__name";
 
-type Props = {
+export type NameProps = {
+  /**
+   * Alternative text of the logo image.
+   * @default "logo"
+   */
   alt?: string;
+  /**
+   * Additional class name(s) to apply to the component.
+   */
   className?: string;
+  /**
+   * Source of the logo image.
+   */
   img?: string;
+  /**
+   * Callback called when the logo link (pointing to "/") is clicked.
+   */
   onClick?: (action: { event: MouseEvent<HTMLAnchorElement> }) => void;
+  /**
+   * Subtitle of the application, displayed under the title.
+   */
   subtitle?: string;
+  /**
+   * Title of the application.
+   */
   title: string;
 };
 
@@ -21,7 +40,7 @@ const Name = ({
   onClick,
   subtitle,
   title,
-}: Props) => {
+}: NameProps) => {
   const componentClassName = getClassName({
     baseClassName: defaultClassName,
     className,
