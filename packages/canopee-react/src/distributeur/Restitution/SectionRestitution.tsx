@@ -2,6 +2,9 @@ import type { PropsWithChildren } from "react";
 import { getClassName } from "../utilities/helpers/getClassName";
 
 export type SectionRestitutionProps = {
+  /**
+   * Additional class name(s) to apply to the component.
+   */
   className?: string;
 };
 

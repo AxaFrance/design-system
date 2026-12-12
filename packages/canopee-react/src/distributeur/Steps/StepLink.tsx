@@ -4,8 +4,18 @@ import { StepBase, type StepBaseProps } from "./StepBase";
 import type { StepLinkOnClickHandler } from "./types";
 
 export type StepLinkProps = StepBaseProps & {
+  /**
+   * URL of the step link.
+   */
   href: string;
+  /**
+   * Number of the step, displayed before the title.
+   */
   number?: ReactNode;
+  /**
+   * Callback called when the step link is clicked. When set, the default
+   * navigation is prevented.
+   */
   onClick?: StepLinkOnClickHandler;
 };
 

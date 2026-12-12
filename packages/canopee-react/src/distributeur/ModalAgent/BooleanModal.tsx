@@ -2,7 +2,7 @@ import React, { type ReactNode } from "react";
 import { Button, getClassName, Modal } from "../../distributeur";
 import { Body } from "./components/Body";
 import { Footer } from "./components/Footer";
-import { Header, type HeaderProps } from "./components/Header";
+import { Header, type ModalHeaderProps } from "./components/Header";
 import type { ModalProps } from "./Modal";
 
 const defaultClassName = "af-modal";
@@ -11,7 +11,7 @@ export type BooleanModalProps = React.DetailedHTMLProps<
   React.DialogHTMLAttributes<HTMLDialogElement>,
   HTMLDialogElement
 > &
-  Omit<HeaderProps, "children" | "onCancel" | "title" | "titleId"> &
+  Omit<ModalHeaderProps, "children" | "onCancel" | "title" | "titleId"> &
   Pick<ModalProps, "size"> & {
     /**
      * Title of the modal, displayed in the header.
@@ -30,16 +30,27 @@ export type BooleanModalProps = React.DetailedHTMLProps<
      * @returns void
      */
     onCancel: (event: React.MouseEvent | React.KeyboardEvent) => void;
+    /**
+     * Id of the `<dialog>` element.
+     */
     id: string;
+    /**
+     * Content of the modal body.
+     */
     children: ReactNode;
     /**
      * Text content of the submit button.
+     * @default "Valider"
      */
     submitTitle?: string;
     /**
      * Text content of the cancel button.
+     * @default "Annuler"
      */
     cancelTitle?: string;
+    /**
+     * Additional class name(s) to apply to the component.
+     */
     className?: string;
   };
 

@@ -3,7 +3,7 @@ import type { MouseEventHandler, ReactNode } from "react";
 import { Svg } from "../../../distributeur";
 import { getClassName } from "../../utilities/helpers/getClassName";
 
-export type HeaderProps = React.HTMLAttributes<HTMLDivElement> & {
+export type ModalHeaderProps = React.HTMLAttributes<HTMLDivElement> & {
   /**
    * Text displayed in the header, overrides `title` if both are set.
    */
@@ -18,6 +18,7 @@ export type HeaderProps = React.HTMLAttributes<HTMLDivElement> & {
   onCancel: MouseEventHandler<HTMLButtonElement>;
   /**
    * Aria label for the close button, used for accessibility.
+   * @default "Fermer la boite de dialogue"
    */
   closeButtonAriaLabel?: string;
   /**
@@ -33,7 +34,7 @@ const Header = ({
   titleId,
   children,
   ...props
-}: HeaderProps) => {
+}: ModalHeaderProps) => {
   const componentClassName = getClassName({
     baseClassName: "af-modal__header",
     className,

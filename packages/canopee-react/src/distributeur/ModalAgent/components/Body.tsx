@@ -1,8 +1,8 @@
 import { getClassName } from "../../utilities/helpers/getClassName";
 
-export type BodyProps = React.HTMLAttributes<HTMLDivElement> & {};
+export type ModalBodyProps = React.HTMLAttributes<HTMLDivElement> & {};
 
-const Body = ({ children, className, ...otherProps }: BodyProps) => {
+const Body = ({ children, className, ...otherProps }: ModalBodyProps) => {
   const componentClassName = getClassName({
     baseClassName: "af-modal__body",
     className,
