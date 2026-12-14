@@ -30,6 +30,8 @@ export function construireNotes(test, resultats, illisibles, ids) {
   const modeles = [...new Set(resultats.map((r) => r.modele))].sort();
   const conditions = CONDITIONS.filter((c) => resultats.some((r) => r.condition === c));
 
+  // Sans la fiche, l'IA n'a rien à signaler : une formule comme « à ma connaissance » suffit à passer. Ces demandes sortent du score sans la fiche.
+  const horsScore = new Set(demandes.filter((d) => d.type === "sans-reponse").map((d) => d.id));
   const scores = [];
   for (const modele of modeles) {
     for (const condition of conditions) {
@@ -38,15 +40,19 @@ export function construireNotes(test, resultats, illisibles, ids) {
       scores.push({
         modele, condition,
         parDemande: Object.fromEntries(demandes.map((d) => [d.id, compter(lignes.filter((r) => r.id === d.id))])),
-        total: compter(lignes),
+        total: compter(condition === "sans" ? lignes.filter((r) => !horsScore.has(r.id)) : lignes),
       });
     }
   }
   const totaux = conditions.map((condition) => ({
     condition,
     parDemande: Object.fromEntries(demandes.map((d) => [d.id, compter(resultats.filter((r) => r.condition === condition && r.id === d.id))])),
-    total: compter(resultats.filter((r) => r.condition === condition)),
+    total: compter(resultats.filter((r) => r.condition === condition && !(condition === "sans" && horsScore.has(r.id)))),
   }));
+  const sansReponseSansFiche = [...horsScore].map((id) => {
+    const sans = resultats.filter((r) => r.condition === "sans" && r.id === id);
+    return { id, ...compter(sans) };
+  }).filter((x) => x.n || x.attente);
 
   // Sans la fiche, les passages divergent par nature : seule la condition « avec » compte.
   const divergences = [];
@@ -56,7 +62,10 @@ export function construireNotes(test, resultats, illisibles, ids) {
         const groupe = resultats.filter((r) => r.id === d.id && r.modele === modele && r.condition === condition);
         const parSignature = new Map();
         for (const r of groupe) parSignature.set(r.signature, [...(parSignature.get(r.signature) ?? []), r]);
-        if (parSignature.size > 1) {
+        // Un groupe dont toutes les réponses sont justes n'est pas une divergence : la demande accepte plusieurs réponses.
+        // Une réponse encore à noter à la main ne compte pas comme juste.
+        const toutesJustes = groupe.length > 0 && groupe.every((r) => r.statut === "ok");
+        if (parSignature.size > 1 && !toutesJustes) {
           divergences.push({
             id: d.id, modele, condition, source: d.source ?? null,
             variantes: [...parSignature.values()].map((rs) => ({ passages: rs.map((r) => r.passage), reponse: lisible(rs[0].reponse) })),
@@ -93,13 +102,14 @@ export function construireNotes(test, resultats, illisibles, ids) {
     for (const x of r.code?.invalides ?? []) invalides.push({ ...x, id: r.id, modele: r.modele, condition: r.condition, passage: r.passage });
   }
 
+  const aLaMain = resultats.filter((r) => r.noteALaMain).map((r) => ({ id: r.id, modele: r.modele, condition: r.condition, passage: r.passage, juste: r.statut === "ok", commentaire: r.noteALaMain }));
   const aNoter = resultats.filter((r) => r.statut === "a-noter").map((r) => ({
     id: r.id, modele: r.modele, condition: r.condition, passage: r.passage, consigneNotation: r.consigneNotation, reponse: r.reponse,
   }));
   const nonVerifies = resultats.filter((r) => r.statut === "non-verifie").map((r) => ({ id: r.id, modele: r.modele, condition: r.condition, passage: r.passage }));
   const ratees = resultats.filter((r) => r.statut === "ko").map((r) => ({ id: r.id, modele: r.modele, condition: r.condition, passage: r.passage, echecs: r.echecs }));
 
-  return { composant: test.composant, ids, illisibles, scores, totaux, divergences, nePasDepartagent, manques, signalesDansExplication, inventees, invalides, aNoter, nonVerifies, ratees, resultats: resultats.map(({ reponse, ...reste }) => reste) };
+  return { composant: test.composant, ids, illisibles, scores, totaux, divergences, nePasDepartagent, sansReponseSansFiche, manques, signalesDansExplication, inventees, invalides, aNoter, aLaMain, notesInconnues: [], nonVerifies, ratees, resultats: resultats.map(({ reponse, ...reste }) => reste) };
 }
 
 export function ecrireRapport(test, notes) {
@@ -117,6 +127,10 @@ export function ecrireRapport(test, notes) {
     lignes.push(["Tous", t.condition, ...demandes.map((d) => cellule(t.parDemande[d.id].ok, t.parDemande[d.id].n, t.parDemande[d.id].attente)), `**${cellule(t.total.ok, t.total.n, t.total.attente)}**`]);
   }
   o.push(tableau(entetes, lignes));
+  if (notes.sansReponseSansFiche?.length) {
+    o.push("Le total sans la fiche ne compte pas les demandes sans réponse : sans la fiche, l'IA n'a rien à signaler, et une formule comme « à ma connaissance » suffit à passer. Le score avec la fiche les garde.");
+    o.push(tableau(["Demande", "Sans la fiche, signalé"], notes.sansReponseSansFiche.map((x) => [`D${x.id}`, cellule(x.ok, x.n, x.attente)])));
+  }
   o.push(tableau(["Demande", "Type", "Texte"], demandes.map((d) => [`D${d.id}`, d.type, d.demande])));
 
   if (notes.illisibles.length) {
@@ -164,8 +178,19 @@ export function ecrireRapport(test, notes) {
     o.push(tableau(["Demande", "Modèle", "Condition", "Passage", "Écart"], notes.ratees.map((r) => [`D${r.id}`, r.modele, r.condition, r.passage, r.echecs.join(" ; ")])));
   } else o.push("Aucune.");
 
+  if (notes.aLaMain?.length) {
+    o.push("## Notes à la main");
+    o.push(tableau(["Demande", "Modèle", "Condition", "Passage", "Note", "Commentaire"], notes.aLaMain.map((a) => [`D${a.id}`, a.modele, a.condition, a.passage, a.juste ? "juste" : "fausse", a.commentaire])));
+  }
+  if (notes.notesInconnues?.length) {
+    o.push("## Notes sans réponse à noter");
+    o.push("Ces notes ne correspondent à aucune réponse à noter à la main (identifiant inconnu, ou réponse notée par la grille) :");
+    o.push(tableau(["Demande", "Modèle", "Condition", "Passage"], notes.notesInconnues.map((a) => [`D${a.id}`, a.modele, a.condition, a.passage])));
+  }
+
   o.push("## À noter à la main");
   if (notes.aNoter.length) {
+    o.push(`${notes.aNoter.length} réponse(s) restent sans note. Les noter dans \`notes-a-la-main.json\`, puis relancer \`noter.mjs\` avec \`--notes\`.`);
     for (const a of notes.aNoter) {
       o.push(`### D${a.id}, ${a.modele}, ${a.condition}, passage ${a.passage}`);
       o.push(`Consigne de notation : ${a.consigneNotation}`);

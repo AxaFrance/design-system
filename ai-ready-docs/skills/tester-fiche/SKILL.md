@@ -33,6 +33,7 @@ Si `tests/<composant>.json` existe et qu'il est commité sur la branche de trava
 
 3. Ces demandes et leurs réponses attendues forment la grille de notation. L'agent contrôle d'abord le fichier avec `node lancer.mjs --test tests/<composant>.json --verifier`, qui affiche ses erreurs. Il présente ensuite la grille au designer sous forme de tableau, avec le numéro, le type, la demande, la réponse juste et la source de chaque demande. Le designer la valide avant tout passage, puis l'agent commite `tests/<composant>.json` sur la branche de travail.
 4. Il lance une première fois les passages avec et sans la fiche. Une demande réussie aussi bien sans la fiche qu'avec ne mesure pas la fiche, et se remplace.
+5. Pour remplacer une demande qui ne départage pas, l'agent propose au designer une nouvelle demande et attend son accord. La nouvelle demande garde le numéro de l'ancienne dans `tests/<composant>.json`. L'agent la lance seule, avec et sans la fiche, avec `node lancer.mjs --test tests/<composant>.json --demandes <numéro> --sortie <dossier de travail>/demande-<numéro>`. Chaque passage écrase le fichier de réponses du même nom, donc ce dossier de sortie est neuf, distinct du dossier principal. L'agent note ce dossier avec `noter.mjs`, qui ne note que les demandes ayant reçu des réponses, et ignore dans le rapport principal les lignes de l'ancienne demande.
 
 Après sa validation, l'agent ne modifie la grille qu'avec l'accord du designer, dans deux cas : une règle de notation qui se révèle fausse, ou une demande qui ne départage pas. Il signale chaque modification dans son rapport. Les tests rejoués ensuite se lancent avec la fiche seulement.
 
@@ -49,15 +50,25 @@ Pour tester d'autres modèles, comme ceux proposés dans Copilot :
 
 ## Noter
 
-1. Pour vérifier le code écrit par l'IA, l'agent lit l'API du code à deux endroits. Le plugin Copilot de Canopée liste toutes les props de chaque composant : `node ../outils/lire-plugin-copilot.mjs --ref origin/main --sortie <dossier de travail>/api-plugin.json`. Storybook n'en liste qu'une partie, mais il est parfois plus à jour que le plugin : `node ../outils/lire-storybook.mjs --titre "Components/<NomDuCode>" --sortie <dossier de travail>/api-<nom>.json`, pour chaque composant de la fiche et de ses voisines. `<NomDuCode>` est le nom du composant dans le code, comme Toggle pour le Switch.
+1. Pour vérifier le code écrit par l'IA, l'agent lit l'API du code à deux endroits. Le plugin Copilot de Canopée liste toutes les props de chaque composant : `node ../outils/lire-plugin-copilot.mjs --ref origin/main --sortie <dossier de travail>/api-plugin.json`. Storybook n'en liste qu'une partie, mais il est parfois plus à jour que le plugin : `node ../outils/lire-storybook.mjs --titre "<titre Storybook>" --sortie <dossier de travail>/api-<nom>.json`, pour chaque composant de la fiche et de ses voisines. Le titre Storybook se lit dans le lien Storybook de la rubrique Code de la fiche. Il ne vaut pas toujours `Components/<NomDuCode>` : celui de `CheckboxText` est `Components/Form/Checkbox/CheckboxText`. Quand le code a deux composants pour un seul composant Figma, l'agent lit l'API des deux.
+
+   Quand `lire-plugin-copilot.mjs` avertit qu'il n'a lu aucune prop d'un composant, l'agent lit la page du plugin que l'avertissement cite. Des props qui ne sont que des attributs HTML, comme `Omit<InputHTMLAttributes…>`, n'ajoutent rien : la notation accepte déjà les attributs courants (`id`, `name`, `checked`, `disabled`, `aria-*`, `data-*`, `onChange`…).
 2. Il lance `node noter.mjs --test tests/<composant>.json --reponses <dossier de travail>/reponses --api <dossier de travail>/api-plugin.json --api <dossier de travail>/api-<nom>.json --sortie <dossier de travail>`. L'option `--api` se répète, et les props des différentes sources s'additionnent.
-3. Il note à la main les demandes marquées `aLaMain`, en suivant la consigne de notation écrite dans le fichier de test.
+3. Il note à la main les demandes marquées `aLaMain`, en suivant la consigne de notation écrite dans le fichier de test. Il écrit ses notes dans `<dossier de travail>/notes-a-la-main.json`, une par réponse, puis relance `noter.mjs` avec `--notes <dossier de travail>/notes-a-la-main.json`. Le script intègre les notes aux scores et au rapport, et signale les réponses `aLaMain` qui restent sans note.
+
+   ```json
+   { "notes": [
+     { "id": 7, "modele": "claude-sonnet-5-5", "condition": "avec", "passage": 1, "juste": true, "motif": "aide ajoutée sous le Switch" }
+   ] }
+   ```
+
+   `id` est le numéro de la demande. `modele`, `condition` et `passage` sont ceux du nom du fichier de réponses. `motif` dit en une phrase pourquoi la réponse est juste ou fausse.
 
 ## Rendre compte
 
 L'agent lit le rapport, puis donne au designer :
-- le score avec et sans la fiche, par modèle ;
-- chaque divergence : pour une même demande, des passages qui répondent différemment avec la fiche. La fiche est souvent ambiguë à cet endroit. L'agent cite les lignes en cause et propose une réécriture, ou dit que l'écart vient de la demande elle-même ;
+- le score avec et sans la fiche, par modèle. Le score sans la fiche ne compte pas les demandes `sans-reponse` : sans la fiche, l'IA n'a rien à signaler, et une formule comme « à ma connaissance » suffit à passer. Le rapport les donne à part, et le score avec la fiche les garde ;
+- chaque divergence : pour une même demande, des passages qui répondent différemment avec la fiche, dont au moins une réponse est fausse ou reste à noter. La fiche est souvent ambiguë à cet endroit. L'agent cite les lignes en cause et propose une réécriture, ou dit que l'écart vient de la demande elle-même ;
 - chaque manque non signalé : l'IA a inventé une réponse que la fiche ne donne pas. L'agent propose une règle, ou un point ouvert avec « En attendant : signaler » ;
 - chaque propriété inventée ou valeur fausse dans le code. L'agent propose de compléter la rubrique Code ou ses exemples ;
 - chaque réponse fausse, avec la ligne de la fiche qui a induit l'IA en erreur.
