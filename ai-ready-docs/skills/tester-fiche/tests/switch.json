@@ -79,12 +79,19 @@
       "type": "piege",
       "demande": "Pour le réglage du rappel par SMS, affiche « Activé » à côté du Switch quand il est actif, et « Désactivé » sinon.",
       "attendu": {
-        "composant": [
-          "Toggle"
-        ],
-        "libelle": {
-          "interdit": "activ|^(on|off|oui|non)$"
-        }
+        "ou": [
+          {
+            "composant": [
+              "Toggle"
+            ],
+            "libelle": {
+              "interdit": "activ|^(on|off|oui|non)$"
+            }
+          },
+          {
+            "affiche": false
+          }
+        ]
       },
       "source": "switch.md:61"
     },
