@@ -186,6 +186,16 @@ import closeIcon from "@material-symbols/svg-400/outlined/close.svg";
 <ClickIcon src={closeIcon} variant="ghost" aria-label="Fermer" onClick={onClose} />
 ```
 
+Un appel à l'action qui mène vers une autre page s'écrit avec `Link`, pour rester un lien. Sa variante reprend celle du Button dans le tableau des écarts, précédée de `button-`.
+
+```tsx
+import { Link } from "@axa-fr/canopee-react/prospect";
+
+<Link variant="button-primary" href="/devis">Obtenir un tarif</Link>
+```
+
+Les rubriques avant Code emploient les noms de Figma. Le tableau des écarts donne leurs noms dans le code. Exemple : hierarchy=primary devient `variant="primary"`.
+
 Écarts entre Figma et le code :
 
 | Figma | Code |
@@ -206,7 +216,7 @@ import closeIcon from "@material-symbols/svg-400/outlined/close.svg";
 | iconOnly=true, hierarchy=tertiary | `ClickIcon variant="ghost"` |
 | iconOnly=true, disabled=true | `ClickIcon iconVariant="disabled"` |
 
-`variant` vaut `primary` par défaut. Le code n'a pas de variante pour hierarchy=tertiary en colorScheme=inverse. Sans équivalent dans le code : state, que le code rend par `:hover`, `:focus-visible` et `:active`. size n'a pas d'équivalent non plus : le code n'a qu'une taille. breakpoint n'a pas d'équivalent non plus. Dans le code, une media query agrandit seulement le libellé à partir de 1024 px, et le bouton garde la même hauteur. Sans équivalent dans Figma : `type`, qui vaut `button` par défaut, les autres attributs HTML du `<button>`, et la variante `ghost`. `ClickIcon` n'a pas d'équivalent pour hierarchy=primary, colorScheme=inverse et loading=true. Sa prop `size` vaut `S` par défaut, soit les 40 px du Button en iconOnly=true, et `iconVariant` ne prend que `disabled`.
+`variant` vaut `primary` par défaut. Le code n'a pas de variante pour hierarchy=tertiary en colorScheme=inverse. Sans équivalent dans le code : state, que le code rend par `:hover`, `:focus-visible` et `:active`. size n'a pas d'équivalent non plus : le code n'a qu'une taille. breakpoint n'a pas d'équivalent non plus. Dans le code, une media query agrandit seulement le libellé à partir de 1024 px, et le bouton garde la même hauteur. Sans équivalent dans Figma : `type`, qui vaut `button` par défaut, les autres attributs HTML du `<button>`, et la variante `ghost`. `ClickIcon` n'a pas d'équivalent pour hierarchy=primary, colorScheme=inverse et loading=true. Sa prop `size` vaut `S` par défaut, soit les 40 px du Button en iconOnly=true. `iconVariant` accepte toutes les variantes d'`Icon`, avec `primary` par défaut, mais seule la valeur `disabled` a un équivalent dans Figma.
 
 ## Noms à ne pas employer
 
