@@ -16,7 +16,7 @@ et écrit notes.json et rapport.md.
 
   --test      fichier de test (obligatoire)
   --reponses  dossier des réponses (obligatoire)
-  --api       sortie JSON de lire-storybook.mjs, pour contrôler le code (répétable). Sans lui, les demandes "codeValide" restent "non vérifié"
+  --api       sortie JSON de lire-storybook.mjs ou de lire-plugin-copilot.mjs, pour contrôler le code (répétable). Sans lui, les demandes "codeValide" restent "non vérifié"
   --sortie    dossier de notes.json et rapport.md (défaut : le dossier parent de --reponses s'il s'appelle "reponses", sinon --reponses)
   --aide      affiche cette aide
 `;
@@ -40,7 +40,7 @@ export function noterDossier({ test, dossierReponses, api = null }) {
     for (const d of test.demandes.filter((x) => ids.includes(x.id))) {
       const reponse = [...l.reponses].reverse().find((r) => r.id === d.id) ?? null;
       const note = noterReponse(d, reponse, { api });
-      resultats.push({ modele: l.modele, condition: l.condition, passage: l.passage, id: d.id, ...note, signature: signature(reponse), reponse });
+      resultats.push({ modele: l.modele, condition: l.condition, passage: l.passage, id: d.id, ...note, signature: signature(reponse, d.attendu), reponse });
     }
   }
   const notes = construireNotes(test, resultats, illisibles, ids);

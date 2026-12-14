@@ -12,6 +12,7 @@ const opts = lireOptions({
   options: {
     composant: { type: "string", requis: true, valeur: "nom", description: "Nom du composant, comme « Button »." },
     racine: { type: "string", valeur: "dossier", defaut: path.resolve(ici, "../../b2c"), description: "Dossier qui contient les JSON (composants et templates)." },
+    base: { type: "string", valeur: "dossier", defaut: path.resolve(ici, "../.."), description: "Dossier dont partent les chemins affichés (le dossier ai-ready-docs)." },
     json: { type: "boolean", description: "Sortie en JSON au lieu de Markdown." },
   },
   exemple: "node dependances.mjs --composant Button",
@@ -20,7 +21,7 @@ const opts = lireOptions({
 try {
   const fiches = lireJsonDeFiches(opts.racine);
   if (!fiches.length) echec(`aucun JSON de composant sous ${opts.racine}.`);
-  const res = analyserDependances(fiches, opts.composant, opts.racine);
+  const res = analyserDependances(fiches, opts.composant, opts.base);
   if (!res) echec(`composant « ${opts.composant} » introuvable. Composants connus : ${fiches.map((f) => f.nom).sort().join(", ")}.`);
   console.log(opts.json ? JSON.stringify(res, null, 2) : rendreMarkdown(res));
 } catch (e) {

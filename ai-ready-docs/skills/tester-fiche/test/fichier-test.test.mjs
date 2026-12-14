@@ -45,3 +45,13 @@ test("lireTest rend un message clair pour un fichier absent ou qui n'est pas du 
   writeFileSync(path.join(d, "u.json"), JSON.stringify({ composant: "X" }));
   assert.throws(() => lireTest(path.join(d, "u.json")), /Fichier de test invalide[\s\S]*fiches/);
 });
+
+test("codeInterdit : une liste de noms de props est attendue", () => {
+  const t = valide();
+  t.demandes[0].attendu = { composant: ["Toggle"], codeInterdit: ["label", "style"] };
+  assert.deepEqual(validerTest(t), []);
+  t.demandes[0].attendu = { codeInterdit: "label" };
+  assert.match(validerTest(t).join("\n"), /attendu\.codeInterdit : une liste de noms de props est attendue/);
+  t.demandes[0].attendu = { codeInterdit: [] };
+  assert.match(validerTest(t).join("\n"), /attendu\.codeInterdit/);
+});

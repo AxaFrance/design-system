@@ -7,7 +7,7 @@ export const TYPES_DEMANDE = ["choix", "piege", "sans-reponse", "code", "frontie
 export const CLES_ATTENDU = [
   "composant", "props", "affiche", "signale", "libelle", "elements", "codeValide", "aLaMain",
   // Extensions du format, voir le SKILL.md.
-  "ou", "explicationInterdit",
+  "ou", "explicationInterdit", "codeInterdit",
 ];
 const CLES_LIBELLE = ["regex", "interdit", "maxMots", "maxCaracteres"];
 const CLES_ELEMENT = ["composant", "props", "libelle"];
@@ -83,6 +83,9 @@ function validerAttendu(a, chemin, erreurs) {
         v.forEach((alt, i) => validerAttendu(alt, `${ici}[${i}]`, erreurs));
         break;
       case "explicationInterdit": validerRegex(v, ici, erreurs); break;
+      case "codeInterdit":
+        if (!estListeDeTextes(v)) erreurs.push(`${ici} : une liste de noms de props est attendue`);
+        break;
       default:
         erreurs.push(`${ici} : clé inconnue (attendues : ${CLES_ATTENDU.join(", ")})`);
     }

@@ -79,10 +79,18 @@ export function lireReferences(dossier, ref) {
       const nom = section.match(/^##\s+([A-Z][A-Za-z0-9]*)/m)?.[1];
       const argTypes = lireProps(section);
       if (!argTypes || !nom) continue;
-      resultat.push({ titre: nom, source: `plugin Copilot, ${ref ? `${ref}:` : ""}${fichier}`, stories: [{ id: "plugin-copilot", nom: "Props", argTypes, initialArgs: {} }] });
+      resultat.push({ titre: nom, source: `plugin Copilot, ${ref ? `${ref}:` : ""}${fichier}`, fichier, stories: [{ id: "plugin-copilot", nom: "Props", argTypes, initialArgs: {} }] });
     }
   }
   return resultat;
+}
+
+// Avertissements pour les composants dont aucune prop n'a été lue, par exemple quand le type de props est un
+// Omit<InputHTMLAttributes…> : la page du plugin les décrit, mais le script ne peut pas les lire.
+export function avertissementsSansProps(api) {
+  return api
+    .filter((a) => a.stories.every((s) => Object.keys(s.argTypes).length === 0))
+    .map((a) => `Aucune prop lue pour ${a.titre} : ouvrir sa page du plugin Copilot, ${a.fichier}, et lire ses props à la main.`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -98,6 +106,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       if (absents.length) console.error(`Absent du plugin Copilot : ${absents.join(", ")}`);
       api = api.filter((a) => v.composant.includes(a.titre));
     }
+    for (const avertissement of avertissementsSansProps(api)) console.error(avertissement);
     const json = JSON.stringify(api, null, 2) + "\n";
     if (v.sortie) {
       writeFileSync(v.sortie, json);

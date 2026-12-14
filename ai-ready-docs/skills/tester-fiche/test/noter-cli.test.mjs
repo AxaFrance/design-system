@@ -51,3 +51,32 @@ test("noter.mjs sans --test affiche l'aide et échoue ; --aide réussit", () => 
   assert.match(r.stderr, /Usage/);
   assert.match(execFileSync("node", [NOTER, "--aide"], { encoding: "utf8" }), /Usage/);
 });
+
+test("noter.mjs : une divergence ne se compte qu'avec la fiche, et sur les props notées seulement", () => {
+  const d = mkdtempSync(path.join(os.tmpdir(), "cli-div-"));
+  mkdirSync(path.join(d, "reponses"));
+  const t = {
+    composant: "Link", fiches: ["x.md"], modeles: ["m"], passages: 2,
+    demandes: [{ id: 1, type: "choix", demande: "A", attendu: { composant: ["Link"], props: { variant: ["a"] } }, source: "x.md:1" }],
+  };
+  writeFileSync(path.join(d, "test.json"), JSON.stringify(t));
+  const rep = (composant, props) => JSON.stringify([{ id: 1, composant, props, affiche: true, libelle: null, elements: [], code: null, nonDocumente: null, explication: "" }]);
+  // Avec la fiche : seules des props non notées (href) changent, pas de divergence.
+  writeFileSync(path.join(d, "reponses/m-avec-1.json"), rep("Link", { variant: "a", href: "/x" }));
+  writeFileSync(path.join(d, "reponses/m-avec-2.json"), rep("Link", { variant: "a", href: "/y" }));
+  // Sans la fiche : les passages divergent, mais cela ne se compte pas.
+  writeFileSync(path.join(d, "reponses/m-sans-1.json"), rep("Link", { variant: "a" }));
+  writeFileSync(path.join(d, "reponses/m-sans-2.json"), rep("Button", { variant: "b" }));
+  execFileSync("node", [NOTER, "--test", path.join(d, "test.json"), "--reponses", path.join(d, "reponses")]);
+  assert.equal(JSON.parse(readFileSync(path.join(d, "notes.json"), "utf8")).divergences.length, 0);
+  // Avec la fiche, une prop notée qui change donne une divergence.
+  writeFileSync(path.join(d, "reponses/m-avec-2.json"), rep("Link", { variant: "b" }));
+  execFileSync("node", [NOTER, "--test", path.join(d, "test.json"), "--reponses", path.join(d, "reponses")]);
+  const notes = JSON.parse(readFileSync(path.join(d, "notes.json"), "utf8"));
+  assert.equal(notes.divergences.length, 1);
+  assert.equal(notes.divergences[0].condition, "avec");
+});
+
+test("noter.mjs : l'aide cite lire-plugin-copilot.mjs pour --api", () => {
+  assert.match(execFileSync("node", [NOTER, "--aide"], { encoding: "utf8" }), /lire-plugin-copilot\.mjs/);
+});

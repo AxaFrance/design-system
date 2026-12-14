@@ -1,5 +1,5 @@
 // Notation d'une réponse contre l'attendu d'une demande.
-import { verifierCode } from "./jsx.mjs";
+import { analyserJsx, verifierCode } from "./jsx.mjs";
 
 const liste = (v) => (Array.isArray(v) ? v : [v]);
 const vide = (v) => v === null || v === undefined || (typeof v === "string" && /^\s*(null|aucun|aucune|rien|néant|-)?\s*\.?\s*$/i.test(v));
@@ -111,6 +111,17 @@ function appliquer(attendu, reponse, contexte) {
         else if (controle.statut === "non-verifie") sortie.nonVerifie.push("code non vérifié (pas de --api)");
         break;
       }
+      case "codeInterdit": {
+        // Le composant visé est celui que la même règle attend, sinon celui que la réponse annonce.
+        const cibles = attendu.composant !== undefined ? nomComposants(attendu.composant) : [String(reponse.composant)];
+        for (const balise of analyserJsx(reponse.code)) {
+          if (!cibles.includes(balise.composant)) continue;
+          for (const { nom } of balise.attributs) {
+            if (regle.includes(nom)) sortie.echecs.push(`prop interdite : ${balise.composant} ${nom}`);
+          }
+        }
+        break;
+      }
       case "aLaMain":
         sortie.aLaMain.push(regle);
         break;
@@ -155,13 +166,35 @@ export function noterReponse(demande, reponse, contexte = {}) {
   return resultat;
 }
 
-// Signature d'une réponse pour détecter les divergences entre passages : composant, props, affiche, et les éléments
-// (composant et props, sans libellé, triés).
-export function signature(reponse) {
+// Les noms de props que l'attendu note, y compris dans ses alternatives (ou) et ses éléments.
+function proprietesNotees(attendu, noms = new Set()) {
+  if (attendu?.props) Object.keys(attendu.props).forEach((k) => noms.add(k));
+  (attendu?.elements ?? []).forEach((e) => proprietesNotees(e, noms));
+  (attendu?.ou ?? []).forEach((a) => proprietesNotees(a, noms));
+  return noms;
+}
+
+// Vrai si l'attendu, ou l'une de ses alternatives (ou), contient cette clé.
+const aLaCle = (attendu, cle) => attendu?.[cle] !== undefined || (attendu?.ou ?? []).some((a) => aLaCle(a, cle));
+
+// Signature d'une réponse pour détecter les divergences entre passages. Elle ne reprend que ce que l'attendu de la demande
+// note : le composant, les props notées (pas href ou id), affiche, signale, et les éléments (composant et props notées,
+// sans libellé, triés). Sans attendu, elle reprend tout, comme avant.
+export function signature(reponse, attendu = null) {
   if (!reponse) return "absente";
-  const trier = (o) => Object.fromEntries(Object.entries(o ?? {}).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, String(v)]));
+  const notees = attendu ? proprietesNotees(attendu) : null;
+  const trier = (o) => Object.fromEntries(Object.entries(o ?? {})
+    .filter(([k]) => !notees || notees.has(k))
+    .sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, String(v)]));
+  const garde = (cle) => !attendu || aLaCle(attendu, cle);
   const elements = (Array.isArray(reponse.elements) ? reponse.elements : [])
     .map((e) => JSON.stringify({ composant: e?.composant ?? null, props: trier(e?.props) }))
     .sort();
-  return JSON.stringify({ composant: reponse.composant ?? null, props: trier(reponse.props), affiche: reponse.affiche ?? null, elements });
+  const sig = {};
+  if (garde("composant") || garde("elements")) sig.composant = reponse.composant ?? null;
+  sig.props = trier(reponse.props);
+  if (garde("affiche")) sig.affiche = reponse.affiche ?? null;
+  if (garde("elements")) sig.elements = elements;
+  if (attendu && aLaCle(attendu, "signale")) sig.signale = !vide(reponse.nonDocumente);
+  return JSON.stringify(sig);
 }

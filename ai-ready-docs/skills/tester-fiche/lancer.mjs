@@ -6,6 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { environnementEnfant } from "./lib/environnement.mjs";
 import { lireTest, RACINE_PAR_DEFAUT } from "./lib/fichier-test.mjs";
 import { construireConsigne, lireGabarit } from "./lib/consigne.mjs";
 
@@ -31,6 +32,7 @@ Construit les consignes (avec et sans fiche), puis lance chaque passage dans une
                 standard, {modele} étant remplacé par le modèle. Exemple : --commande "mon-outil --model {modele}"
   --preparer    écrit seulement les consignes, pour les coller à la main dans une conversation neuve d'un autre outil
   --paralleles  nombre de passages en parallèle (défaut : 6)
+  --verifier    contrôle seulement le fichier de test (--test) et affiche ses erreurs, sans rien lancer
   --aide        affiche cette aide
 
 Exécuteur claude : \`claude -p\` sans réglages, outils, MCP ni skills, depuis un dossier vide hors de tout repo, pour qu'aucun CLAUDE.md n'entre dans le contexte.
@@ -41,9 +43,9 @@ const listeCsv = (v) => v.split(",").map((x) => x.trim()).filter(Boolean);
 const slug = (modele) => modele.replace(/[\/\\\s:]+/g, "_");
 
 // Lance une commande, lui envoie `entree` sur l'entrée standard, rend { code, stdout, stderr }.
-function executer(commande, args, entree, cwd) {
+function executer(commande, args, entree, cwd, env = process.env) {
   return new Promise((resolve, reject) => {
-    const enfant = spawn(commande, args, { cwd, stdio: ["pipe", "pipe", "pipe"], timeout: DUREE_MAX_MS });
+    const enfant = spawn(commande, args, { cwd, env, stdio: ["pipe", "pipe", "pipe"], timeout: DUREE_MAX_MS });
     let stdout = "", stderr = "";
     enfant.stdout.on("data", (d) => (stdout += d));
     enfant.stderr.on("data", (d) => (stderr += d));
@@ -59,7 +61,7 @@ function lancerClaude(modele, consigne, dossierVide) {
   return executer("claude", [
     "-p", "--model", id, "--setting-sources", "", "--tools", "", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
     "--disable-slash-commands", "--no-session-persistence", "--output-format", "json", "--system-prompt", SYSTEME_NEUTRE,
-  ], consigne, dossierVide).then((r) => {
+  ], consigne, dossierVide, environnementEnfant()).then((r) => {
     let d = null;
     try { d = JSON.parse(r.stdout); } catch { /* sortie illisible, traitée plus bas */ }
     if (!d || typeof d.result !== "string") return { ...r, erreur: `sortie de claude illisible (code ${r.code})` };
@@ -100,10 +102,15 @@ async function main() {
     options: {
       test: { type: "string" }, sortie: { type: "string" }, racine: { type: "string" }, passages: { type: "string" }, modeles: { type: "string" },
       conditions: { type: "string" }, demandes: { type: "string" }, executeur: { type: "string" }, commande: { type: "string" },
-      preparer: { type: "boolean" }, paralleles: { type: "string" }, aide: { type: "boolean" },
+      preparer: { type: "boolean" }, verifier: { type: "boolean" }, paralleles: { type: "string" }, aide: { type: "boolean" },
     },
   });
   if (v.aide) return console.log(AIDE);
+  if (v.verifier) {
+    if (!v.test) { console.error("Il manque --test.\n\n" + AIDE); process.exit(2); }
+    const test = lireTest(v.test);
+    return console.log(`Fichier de test valide : ${test.composant}, ${test.demandes.length} demande(s).`);
+  }
   if (!v.test || !v.sortie) { console.error("Il manque --test ou --sortie.\n\n" + AIDE); process.exit(2); }
 
   const test = lireTest(v.test);

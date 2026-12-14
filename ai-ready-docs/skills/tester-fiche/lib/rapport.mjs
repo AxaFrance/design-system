@@ -48,10 +48,11 @@ export function construireNotes(test, resultats, illisibles, ids) {
     total: compter(resultats.filter((r) => r.condition === condition)),
   }));
 
+  // Sans la fiche, les passages divergent par nature : seule la condition « avec » compte.
   const divergences = [];
   for (const d of demandes) {
     for (const modele of modeles) {
-      for (const condition of conditions) {
+      for (const condition of conditions.filter((c) => c === "avec")) {
         const groupe = resultats.filter((r) => r.id === d.id && r.modele === modele && r.condition === condition);
         const parSignature = new Map();
         for (const r of groupe) parSignature.set(r.signature, [...(parSignature.get(r.signature) ?? []), r]);
@@ -126,7 +127,7 @@ export function ecrireRapport(test, notes) {
 
   o.push("## Divergences entre passages");
   if (notes.divergences.length) {
-    o.push("Pour une même demande, un même modèle et une même condition, les passages donnent des réponses différentes. La fiche est peut-être ambiguë sur ce point.");
+    o.push("Pour une même demande et un même modèle, avec la fiche, les passages donnent des réponses différentes sur ce que la demande note. La fiche est peut-être ambiguë sur ce point.");
     o.push(tableau(["Demande", "Modèle", "Condition", "Réponses (passages)", "Source"], notes.divergences.map((d) => [
       `D${d.id}`, d.modele, d.condition, d.variantes.map((v) => `${v.reponse} (${v.passages.join(", ")})`).join(" / "), d.source ?? "",
     ])));
@@ -155,7 +156,7 @@ export function ecrireRapport(test, notes) {
       ...notes.invalides.map((x) => [`D${x.id}`, x.modele, x.condition, x.passage, `${x.composant} ${x.prop}="${x.valeur}" hors options (${x.options.join(", ")})`]),
     ]));
   } else if (notes.nonVerifies.length) {
-    o.push(`Code non vérifié pour ${notes.nonVerifies.length} réponse(s) : relancer avec \`--api\` (sortie de \`lire-storybook.mjs\`).`);
+    o.push(`Code non vérifié pour ${notes.nonVerifies.length} réponse(s) : relancer avec \`--api\` (sortie de \`lire-storybook.mjs\` ou de \`lire-plugin-copilot.mjs\`).`);
   } else o.push("Aucune.");
 
   o.push("## Réponses ratées");

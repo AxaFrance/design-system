@@ -21,6 +21,24 @@ export function storiesDuTitre(entrees, titre) {
   return entrees.filter((e) => e.type !== "docs" && String(e.title).toLowerCase() === t);
 }
 
+// Titre de l'index qui correspond à celui demandé : exact, sinon une fois retirés les caractères non alphanumériques de fin
+// (« Components/Link 🚧 » pour « Components/Link »). Rend { titre, approche } ou null.
+export function resoudreTitre(entrees, titre) {
+  const t = titre.trim().toLowerCase();
+  const titres = [...new Set(entrees.map((e) => String(e.title)))];
+  const exact = titres.find((x) => x.toLowerCase() === t);
+  if (exact) return { titre: exact, approche: false };
+  const nettoye = (x) => x.trim().toLowerCase().replace(/[^\p{L}\p{N}]+$/u, "");
+  const approche = titres.find((x) => nettoye(x) === nettoye(t));
+  return approche ? { titre: approche, approche: true } : null;
+}
+
+// Identifiant de la page Docs d'un titre, pour le lien ?path=/docs/<id>, ou null.
+export function pageDocsDuTitre(entrees, titre) {
+  const t = titre.trim().toLowerCase();
+  return entrees.find((e) => e.type === "docs" && String(e.title).toLowerCase() === t)?.id ?? null;
+}
+
 export const urlIframe = (base, id, args) =>
   `${base.replace(/\/$/, "")}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story${args ? `&args=${args}` : ""}`;
 

@@ -10,7 +10,7 @@ import { analyserDependances, lireJsonDeFiches, rendreMarkdown } from "../lib/de
 import { FigmaApi, lireNomVariante } from "../lib/figma.mjs";
 import { comparerImages, surFondBlanc } from "../lib/pixels.mjs";
 import { construireRapport, grouperEcarts, libelleVariantes } from "../lib/rapport.mjs";
-import { decrireArgTypes, storiesDuTitre } from "../lib/storybook.mjs";
+import { decrireArgTypes, pageDocsDuTitre, resoudreTitre, storiesDuTitre } from "../lib/storybook.mjs";
 import { fixture } from "./aide.mjs";
 
 const png = (l, h, rgba) => {
@@ -57,6 +57,9 @@ test("dépendances : utilise et utilisé par, avec le chemin de la fiche", () =>
   assert.deepEqual(r.utilisePar.map((d) => d.nom), ["_Cell", "Dialog"]);
   assert.match(rendreMarkdown(r), /_Cell : pas de fiche Markdown, JSON seul/);
   assert.equal(analyserDependances(fiches, "Inconnu", dir), null);
+  // Avec le dossier parent comme base, les chemins gardent le dossier des fiches : « b2c/composants/... » depuis ai-ready-docs.
+  const depuisLeParent = analyserDependances(fiches, "button", path.dirname(dir));
+  assert.equal(depuisLeParent.utilise[0].fiche, path.join(path.basename(dir), "spinner", "spinner.md"));
 });
 
 test("figma : lecture du nom d'une variante", () => {
@@ -110,6 +113,25 @@ test("storybook : titres et description des arguments", () => {
   assert.deepEqual(d.variant.options, ["a", "b"]);
   assert.equal(d.children.defaut, "Label");
   assert.equal(d.children.type, "string");
+});
+
+test("storybook : un titre qui ne diffère que par ses caractères de fin est accepté, la page Docs est donnée", () => {
+  const entrees = [
+    { type: "story", title: "Components/Link 🚧", id: "components-link-🚧--link" },
+    { type: "docs", title: "Components/Link 🚧", id: "components-link-🚧--docs" },
+    { type: "story", title: "Components/Button", id: "components-button--playground" },
+    { type: "story", title: "Components/Button 🚧", id: "autre" },
+  ];
+  assert.deepEqual(resoudreTitre(entrees, "Components/Link"), { titre: "Components/Link 🚧", approche: true });
+  assert.deepEqual(resoudreTitre(entrees, "components/link"), { titre: "Components/Link 🚧", approche: true });
+  assert.deepEqual(resoudreTitre(entrees, "Components/Link 🚧"), { titre: "Components/Link 🚧", approche: false });
+  // Le titre exact l'emporte sur le titre approché.
+  assert.deepEqual(resoudreTitre(entrees, "Components/Button"), { titre: "Components/Button", approche: false });
+  assert.equal(resoudreTitre(entrees, "Components/Lin"), null);
+  assert.equal(pageDocsDuTitre(entrees, "Components/Link 🚧"), "components-link-🚧--docs");
+  assert.equal(pageDocsDuTitre(entrees, "Components/Button"), null);
+  const reel = resoudreTitre(entrees, "Components/Link").titre;
+  assert.deepEqual(storiesDuTitre(entrees, reel).map((e) => e.id), ["components-link-🚧--link"]);
 });
 
 test("rapport : regroupe les écarts identiques et décrit ce qui distingue les variantes", () => {

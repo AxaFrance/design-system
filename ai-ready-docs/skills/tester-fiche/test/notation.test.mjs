@@ -93,3 +93,31 @@ test("lireReponses retire les clôtures et le texte autour, et refuse le reste",
   assert.deepEqual(lireNomDeFichier("claude-haiku-5-5-sans-2.json"), { modele: "claude-haiku-5-5", condition: "sans", passage: 2 });
   assert.equal(lireNomDeFichier("autre.json"), null);
 });
+
+test("codeInterdit : aucune des props listées sur le composant attendu", () => {
+  const attendu = { composant: ["Toggle"], codeInterdit: ["label", "style"] };
+  assert.equal(note(attendu, { composant: "Toggle", code: '<Toggle checked onChange={f} />' }).statut, "ok");
+  const ko = note(attendu, { composant: "Toggle", code: '<Toggle label="Alertes" style={{ x: 1 }} />' });
+  assert.equal(ko.statut, "ko");
+  assert.deepEqual(ko.echecs, ["prop interdite : Toggle label", "prop interdite : Toggle style"]);
+  // Une autre balise du code n'est pas visée : seul le composant attendu compte.
+  assert.equal(note(attendu, { composant: "Toggle", code: '<div><Label label="x" /><Toggle /></div>' }).statut, "ok");
+  // Sans composant dans la règle, le composant de la réponse sert de cible, y compris dans une alternative « ou ».
+  assert.equal(note({ codeInterdit: ["label"] }, { composant: "Toggle", code: '<Toggle label="x" />' }).statut, "ko");
+  assert.equal(note({ ou: [{ composant: ["Toggle"], codeInterdit: ["label"] }, { composant: ["Switch"] }] }, { composant: "Toggle", code: "<Toggle />" }).statut, "ok");
+});
+
+test("signature ne reprend que ce que l'attendu note", () => {
+  const attendu = { composant: ["Link"], props: { variant: ["a"] } };
+  const a = { composant: "Link", props: { variant: "a", href: "/x", id: "1" }, affiche: true };
+  const b = { composant: "Link", props: { variant: "a", href: "/y" }, affiche: false };
+  assert.equal(signature(a, attendu), signature(b, attendu));
+  assert.notEqual(signature(a, attendu), signature({ ...a, props: { variant: "b" } }, attendu));
+  assert.notEqual(signature(a, attendu), signature({ ...a, composant: "Button" }, attendu));
+  // Sans attendu, la signature garde toutes les props.
+  assert.notEqual(signature(a), signature(b));
+  // Une demande qui attend un signalement compare ce signalement, pas les props.
+  const sans = { signale: true };
+  assert.equal(signature({ ...a, nonDocumente: "x" }, sans), signature({ ...b, composant: "Button", nonDocumente: "y" }, sans));
+  assert.notEqual(signature({ ...a, nonDocumente: "x" }, sans), signature({ ...a, nonDocumente: null }, sans));
+});

@@ -15,7 +15,7 @@ Ce skill demande :
 - la description du composant dans Figma, lue avec le serveur MCP Figma Console ou collée par le designer ;
 - Node.js et Chrome, avec `npm ci` lancé une fois dans le dossier [outils](../outils/), et un accès au web.
 
-Les commandes `node` se lancent depuis le dossier de ce skill. Les autres chemins partent du dossier `ai-ready-docs/`, sauf le code, qui est à la racine du clone. Dans les commandes, `<Nom>` est le nom du composant dans Figma, et `<NomDuCode>` son nom dans le code. L'agent écrit le brouillon à sa place définitive, à côté du JSON, pour que les contrôles de la fin le trouvent : `b2c/composants/<nom>/<nom>.md` pour un composant, ou le dossier de son niveau sous `b2c/templates/` pour un template.
+Les commandes `node` se lancent depuis le dossier de ce skill. Les autres chemins partent du dossier `ai-ready-docs/`, sauf le code, qui est à la racine du clone. Dans les commandes, `<Nom>` est le nom du composant dans Figma, et `<NomDuCode>` son nom dans le code. L'agent trouve ce nom dans la rubrique Code des fiches voisines, dans Storybook ou dans le plugin Copilot, sinon il le demande au designer. L'agent écrit le brouillon à sa place définitive, à côté du JSON, pour que les contrôles de la fin le trouvent : `b2c/composants/<nom>/<nom>.md` pour un composant, ou le dossier de son niveau sous `b2c/templates/` pour un template.
 
 ## Préparer
 
@@ -37,16 +37,16 @@ L'agent recopie la trame, avec tous ses titres dans l'ordre, puis remplit ces ru
 | Rubrique | Source |
 |---|---|
 | Titre et ligne des design tokens | `meta.version` et `meta.tokensVersion` du JSON, selon la règle de la trame |
-| Description | La description du composant dans Figma |
+| Description | La description du composant dans Figma. Si le serveur MCP Figma Console ne répond pas, l'agent demande au designer de la coller : le JSON ne la contient pas. |
 | Règles selon les propriétés | Seulement le sous-titre breakpoint=0, pour un composant qui a des breakpoints dans `meta.breakpoints`, écrit comme dans les autres fiches. Les autres sous-titres viennent des questions. |
-| Code | Le lien vers la page Storybook du composant (`?path=/docs/components-<nom>--<nom>`), son dossier sur GitHub, sa page dans le plugin Copilot et la fiche elle-même (`meta.documentationLinks`), l'import, un exemple, et le tableau des écarts entre les noms de Figma et ceux du code |
+| Code | Le lien vers la page Storybook du composant (`?path=/docs/<identifiant>`, où l'identifiant de la page Docs est le champ `docs` de la sortie de `lire-storybook.mjs`), son dossier sur GitHub, sa page dans le plugin Copilot et la fiche elle-même (`meta.documentationLinks`), l'import, un exemple, et le tableau des écarts entre les noms de Figma et ceux du code |
 | Pour l'IA qui lit cette fiche | La consigne de la trame, mot pour mot |
 
 Si le composant n'existe pas encore dans le code, la rubrique Code dit « Non documenté » et le manque va dans les points ouverts. Une règle commune à toutes les fiches, comme celle de breakpoint=0, se reprend sans question.
 
 ## Poser les questions
 
-Pour chaque autre rubrique, dans l'ordre de la trame, l'agent pose une question. Les valeurs d'une même propriété se traitent dans une seule question. Pour Règles selon les propriétés, la question propose aussi les valeurs qui méritent un sous-titre : celles dont les règles diffèrent, comme le dit la trame. Chaque question rappelle la rubrique et ce que la trame y attend, puis propose une réponse avec sa source. L'agent cherche cette réponse dans cet ordre :
+Pour chaque autre rubrique, dans l'ordre de la trame, l'agent pose une question. Décisions a sa question. Points ouverts n'en a pas, car ils découlent des autres réponses. Les valeurs d'une même propriété se traitent dans une seule question. Pour Règles selon les propriétés, la question propose aussi les valeurs qui méritent un sous-titre : celles dont les règles diffèrent, comme le dit la trame. Chaque question rappelle la rubrique et ce que la trame y attend, puis propose une réponse avec sa source. L'agent cherche cette réponse dans cet ordre :
 
 1. Les règles de Canopée et les fiches voisines. Une règle déjà tranchée ne se repose pas : l'agent la cite et passe à la suite.
 2. Pour le comportement et l'accessibilité, le pattern du [guide ARIA du W3C](https://www.w3.org/WAI/ARIA/apg/patterns/) qui correspond au composant : l'élément HTML, le rôle, les attributs, le clavier et le focus. Un composant qui ne réagit pas, comme un texte ou un badge, n'a pas de pattern : l'agent part alors de l'élément HTML et des règles WCAG.
@@ -54,14 +54,15 @@ Pour chaque autre rubrique, dans l'ordre de la trame, l'agent pose une question.
 
 Une réponse venue d'un autre design system se présente comme telle. Elle peut aller contre un choix de Canopée, et le designer tranche. L'agent pose la question suivante seulement quand le designer a répondu.
 
-Les couleurs, pour juger un contraste, se lisent dans Figma.
+Les couleurs, pour juger un contraste, se lisent dans Figma. Sans Figma, l'agent les lit dans `packages/canopee-css/design-tokens-canopee.resolver.json`, sur `origin/main`.
 
 ## Écrire les réponses
 
 - Une réponse validée va dans sa rubrique.
 - Une réponse que le designer ne connaît pas encore devient « Non documenté » à l'endroit concerné, et un point ouvert avec « En attendant : signaler ».
-- Un choix qui pourrait surprendre va dans la rubrique Décisions, avec la version du composant, la date de la décision et la raison donnée par le designer. Pour une décision prise avant le brouillon, l'agent cherche sa date dans le changelog ou l'historique Git, sinon il la demande au designer.
+- Un choix qui pourrait surprendre va dans la rubrique Décisions, avec la version du composant, la date de la décision et la raison donnée par le designer. Pour une décision prise avant le brouillon, l'agent cherche sa date et sa raison dans le changelog ou l'historique Git, et demande au designer ce qu'ils ne donnent pas.
 - Un écart entre Figma et le code qui n'est pas un nom, comme une couleur ou une marge, va dans les points ouverts.
+- Une propriété d'un autre composant s'écrit en toutes lettres, comme « un ContentItem dont l'action est un Switch ». `check-sheet.mjs` refuse une mention propriété=valeur qui n'est pas dans le JSON de la fiche, comme `actions=switch` pour ContentItem.
 - Avant d'ajouter un nom à la rubrique Noms à ne pas employer, l'agent vérifie qu'aucune autre fiche ne l'emploie pour un autre composant.
 
 ## Relire les fiches voisines
@@ -72,7 +73,7 @@ Une fois le brouillon rempli, l'agent le compare aux fiches voisines. Il signale
 
 1. L'agent répond à chaque question de la liste « Avant de terminer une fiche » de la trame, et complète le brouillon ou les points ouverts.
 2. Dans `plugins-figma/plugin-export-components/`, il lance `node scripts/check-sheet.mjs <fiche.md> <fiche.json>`, et corrige jusqu'à zéro erreur.
-3. Il donne au designer le nombre de questions posées, de réponses validées et de points ouverts.
+3. Il donne au designer le nombre de questions posées, de réponses validées et de points ouverts. Il compte à part les écarts relevés avec les fiches voisines.
 4. Il propose de lancer le skill [tester-fiche](../tester-fiche/SKILL.md) : une IA qui ne voit que la fiche doit répondre juste aux demandes typiques des développeurs.
 
 Le designer relit ensuite le brouillon. Un designer de projet l'essaie sur un cas réel de son projet, puis un développeur de Canopée le vérifie.

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { echec, lireOptions } from "./lib/cli.mjs";
 import { lancerNavigateur } from "./lib/navigateur.mjs";
-import { chargerIndex, decrireArgTypes, SessionStorybook, STORYBOOK_DEFAUT, storiesDuTitre } from "./lib/storybook.mjs";
+import { chargerIndex, decrireArgTypes, pageDocsDuTitre, resoudreTitre, SessionStorybook, STORYBOOK_DEFAUT, storiesDuTitre } from "./lib/storybook.mjs";
 
 const opts = lireOptions({
   nom: "lire-storybook.mjs",
@@ -41,7 +41,10 @@ try {
   if (!opts.titre) echec("--titre est obligatoire, sauf avec --html.");
   if (opts.args) echec("--args ne sert qu'avec --html.");
   const entrees = await chargerIndex(opts.storybook);
-  const stories = storiesDuTitre(entrees, opts.titre);
+  const trouve = resoudreTitre(entrees, opts.titre);
+  const titreReel = trouve?.titre ?? opts.titre;
+  if (trouve?.approche) console.error(`Aucun titre exact pour « ${opts.titre} » : utilisation de « ${trouve.titre} ».`);
+  const stories = storiesDuTitre(entrees, titreReel);
   if (!stories.length) {
     const proches = [...new Set(entrees.map((e) => e.title))].filter((t) => t.toLowerCase().includes(opts.titre.split("/").pop().toLowerCase())).slice(0, 8);
     echec(`Aucune story pour le titre « ${opts.titre} ».${proches.length ? ` Titres proches : ${proches.join(", ")}.` : ""}`);
@@ -49,7 +52,7 @@ try {
   navigateur = await lancerNavigateur();
   const session = new SessionStorybook(navigateur, opts.storybook);
   await session.demarrer();
-  const resultat = { storybook: opts.storybook, titre: opts.titre, stories: [] };
+  const resultat = { storybook: opts.storybook, titre: opts.titre, docs: pageDocsDuTitre(entrees, titreReel), stories: [] };
   for (const s of stories) {
     await session.ouvrirStory(s.id, { force: true });
     const rendu = await session.page.evaluate(() => document.querySelector("#storybook-root > *, #root > *")?.outerHTML.slice(0, 300) ?? null);
