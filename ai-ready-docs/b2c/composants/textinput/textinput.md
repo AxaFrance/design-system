@@ -81,9 +81,10 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 ## Contenu
 
 - Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
-- Un placeholder, facultatif, que la valeur saisie remplace.
+- Un placeholder, facultatif, affiché par showPlaceholder, que la valeur saisie remplace.
 - Une icône ou une unité à droite, facultative.
-- Une aide, facultative : un HelperText neutre et sans icône, sous le champ.
+- Un Spinner, seulement en loading=true.
+- Une aide, facultative, affichée par showHelper : un HelperText neutre et sans icône, sous le champ.
 - Un message, obligatoire en tone=warning ou tone=error : un second HelperText, du même ton que le champ, sous l'aide.
 - L'aide et le message d'erreur ou d'avertissement sont deux HelperText. Chacun reçoit son texte dans sa propriété message.
 

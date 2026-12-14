@@ -46,6 +46,10 @@ L'action existe mais n'est pas disponible pour l'instant, par exemple tant qu'un
 
 L'action est lancée et le traitement est en cours, par exemple l'envoi d'un formulaire. Le bouton garde sa couleur et son libellé. Un Spinner s'ajoute à droite du libellé, après l'icône de droite s'il y en a une. Le Spinner prend la couleur du libellé. Il est blanc pour hierarchy=primary en colorScheme=default ou colorScheme=business. Il est aussi blanc pour hierarchy=secondary et hierarchy=tertiary en colorScheme=inverse. Il est bleu dans les autres cas. Dans Figma, loading=true n'existe qu'avec state=default : le focus d'un bouton en chargement n'y est pas représenté.
 
+### colorScheme=default
+
+Sur un fond clair, comme color/white. C'est la valeur par défaut.
+
 ### colorScheme=inverse
 
 Sur un fond foncé ou coloré, par exemple dans un Banner ou un encart promotionnel. Les trois valeurs de hierarchy existent en colorScheme=inverse. Le choix entre primary, secondary et tertiary y suit les mêmes règles qu'en colorScheme=default.
@@ -72,7 +76,7 @@ Le bouton n'affiche qu'une icône, sans libellé visible, quand la place manque 
 
 ### breakpoint=0
 
-Sur un écran de moins de 1024 px de large. size=large et size=medium prennent une hauteur plus petite, et size=small garde la sienne. Le libellé utilise la version mobile de son style de texte.
+Sur un écran de moins de 1024 px de large. size=large et size=medium prennent une hauteur plus petite, sauf en iconOnly=true, et size=small garde la sienne. Le libellé utilise la version mobile de son style de texte.
 
 ## Exemples
 
@@ -101,7 +105,7 @@ Sur un écran de moins de 1024 px de large. size=large et size=medium prennent u
 
 - Un libellé, obligatoire, sur une seule ligne, sauf en iconOnly=true.
 - En iconOnly=true, une icône, obligatoire, et un nom accessible, obligatoire, qui n'est pas affiché.
-- Avec un libellé, une icône au plus, à gauche avec leftIcon ou à droite avec rightIcon. Le composant permet les deux, mais l'usage n'en garde qu'une.
+- Avec un libellé, une icône au plus, à gauche avec showLeftIcon et leftIcon, ou à droite avec showRightIcon et rightIcon. Le composant permet les deux, mais l'usage n'en garde qu'une.
 - L'icône prend toujours la couleur du texte.
 
 ## Rédaction
@@ -261,7 +265,7 @@ Ces noms désignent Button. Le seul nom à employer est Button.
 - **Anneau de focus.** Il est en color/blue/400 et à 2 px du bouton dans Figma, en `--blue-650` et à 3 px dans le code. En attendant : rien ne change à l'usage, l'écart se corrige dans le code.
 - **Focus en inverse.** En colorScheme=inverse, l'anneau de focus color/blue/400 atteint 2,19:1 sur un fond color/blue/700, sous les 3:1 demandés par les principes d'interaction. En attendant : signaler.
 - **Groupe de boutons.** Hors du Dialog, qui fixe son propre ordre, l'ordre des boutons à gauche du primary n'est pas documenté, ni celui des boutons empilés en colonne sur mobile, ni la place du groupe dans la page (aligné à gauche, centré ou aligné à droite). En attendant : signaler.
-- **Autres usages du medium.** En dehors du Header, size=medium peut servir dans des cas précis, qui ne sont pas encore documentés. En attendant : signaler.
+- **Autres usages du medium.** En dehors du Header et des Button en iconOnly=true, size=medium peut servir dans des cas précis, qui ne sont pas encore documentés. En attendant : signaler.
 - **Tailles dans le code.** Le code n'a pas de propriété de taille, et son bouton mesure 56 px sur desktop comme sur mobile. En attendant : signaler.
 - **Deux composants dans le code.** Le code a encore `Button` et `ClickIcon`. En attendant : un Button en iconOnly=true s'écrit avec `ClickIcon`, selon le tableau des écarts, toujours avec un nom accessible. hierarchy=primary et colorScheme=inverse ne s'y utilisent pas.
 - **Chargement de ClickIcon.** `ClickIcon` n'a pas de chargement. En attendant : signaler.

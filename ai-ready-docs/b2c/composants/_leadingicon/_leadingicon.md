@@ -71,7 +71,7 @@ Aucun.
 
 Un élément décoratif, masqué aux lecteurs d'écran avec `aria-hidden="true"`. Le texte du composant qui le contient porte le sens.
 
-- Le WCAG n'impose pas de contraste à une icône décorative. L'icône atteint quand même 17,2:1 sur son rond, et 12,6:1 seule sur fond blanc. En colorScheme=blue, elle atteint 13,4:1 sur son rond.
+- Le WCAG n'impose pas de contraste à une icône décorative. L'icône atteint quand même 17,2:1 sur son rond, et 12,6:1 seule sur fond blanc. En colorScheme=blue, elle atteint 13,4:1 sur son rond, et 15:1 seule sur fond blanc.
 
 ## Code
 

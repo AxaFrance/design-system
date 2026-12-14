@@ -24,7 +24,10 @@ Dans le détail, ces changements donnent une version mineure :
 - une propriété ou une valeur retirée ou renommée ;
 - une valeur par défaut qui change ;
 - un nouvel ordre des propriétés ;
-- un calque ajouté, retiré, renommé ou déplacé dans le composant.
+- un calque ajouté, retiré, renommé ou déplacé dans le composant ;
+- une combinaison de variantes ajoutée ou retirée ;
+- un calque masqué ou affiché par défaut ;
+- un réglage d'un composant imbriqué qui change, comme sa variante ou son texte.
 
 Dans le détail, ces changements donnent un patch :
 
@@ -36,7 +39,9 @@ Ces changements ne modifient pas la version :
 - des variantes déplacées dans la page Figma ;
 - le nom du fichier Figma et les clés internes de Figma, par exemple après un export depuis une autre librairie ;
 - les numéros de version reportés dans le Markdown ;
-- une nouvelle version de Canopée, qui change seulement la version du code et la version requise des design tokens.
+- une nouvelle version de Canopée, qui change seulement la version du code et la version requise des design tokens ;
+- la version du plugin ou du format du JSON ;
+- les défauts signalés dans le JSON.
 
 ## La version de Canopée requise
 

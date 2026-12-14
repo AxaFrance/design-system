@@ -60,7 +60,7 @@ Sur un écran de moins de 1024 px de large.
 - Une description, facultative.
 - Une icône, obligatoire, de la librairie Figma Fondations Canopée.
 - Un Button au plus.
-- Une croix de fermeture, facultative : un Button à icône seule.
+- Une croix de fermeture, facultative, affichée par showCloseButton : un Button à icône seule.
 - « Voir plus » ou « Voir moins » sous la description : un Link.
 
 ## Rédaction

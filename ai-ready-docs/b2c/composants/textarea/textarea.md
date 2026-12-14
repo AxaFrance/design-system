@@ -69,8 +69,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 ## Contenu
 
 - Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
-- Un placeholder, facultatif, que la valeur saisie remplace.
-- Une aide, facultative : un HelperText neutre et sans icône, sous le champ.
+- Un placeholder, facultatif, affiché par showPlaceholder, que la valeur saisie remplace.
+- Une aide, facultative, affichée par showHelper : un HelperText neutre et sans icône, sous le champ.
 - Un message, obligatoire en tone=warning ou tone=error : un second HelperText, du même ton que le champ, sous l'aide.
 - Une poignée de redimensionnement, en bas à droite du champ, affichée par le navigateur.
 

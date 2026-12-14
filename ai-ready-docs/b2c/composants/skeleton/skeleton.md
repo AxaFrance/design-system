@@ -10,7 +10,7 @@ Le Skeleton remplace un contenu par une forme grise animée, le temps de son cha
 
 ### À utiliser pour
 
-- Montrer la place d'un contenu qui charge, quand sa mise en page est connue : un bloc de texte ou d'image, un avatar, un bouton.
+- Montrer la place d'un contenu qui charge, quand sa mise en page est connue : un bloc de texte ou d'image, un champ de formulaire, une carte, un avatar, une icône, un bouton.
 
 ### À ne pas utiliser pour
 
@@ -22,7 +22,7 @@ Le Skeleton remplace un contenu par une forme grise animée, le temps de son cha
 
 ### type=rectangle
 
-Un bloc de texte ou d'image.
+Un bloc de texte ou d'image, un champ de formulaire ou une carte.
 
 ### type=circle
 

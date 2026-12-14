@@ -72,7 +72,7 @@ Le texte lu par les lecteurs d'écran est « Chargement en cours » par défaut.
 
 ## Accessibilité
 
-Un élément `<div>`, avec le rôle ARIA status ou alert selon l'usage.
+Un élément `<div>`, avec le rôle ARIA status ou alert selon l'usage, ou `aria-hidden="true"` quand il est décoratif.
 
 - role="status" pour un chargement qui laisse l'utilisateur continuer : le lecteur d'écran l'annonce après sa lecture en cours.
 - role="alert" pour prévenir l'utilisateur tout de suite : le lecteur d'écran interrompt sa lecture pour l'annoncer.

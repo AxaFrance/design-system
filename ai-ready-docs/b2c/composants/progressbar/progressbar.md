@@ -102,6 +102,7 @@ Exemple :
 | value, de 0 à 100 par pas de 5 | `value` et `max` |
 | Aucun équivalent | `label`, le libellé lu par les lecteurs d'écran |
 | _StepperProgress, le sous-composant de Stepper | `ProgressBarGroup`, une barre par étape |
+| breakpoint | Sans équivalent, le pourcentage garde la même taille sur tous les écrans (`ProgressBarCommon.css:22`) |
 
 Dans le code, `value` prend n'importe quel nombre, et `max` fixe la valeur d'une barre pleine. Sans `max`, `max` vaut 1 : `value={50}` affiche alors une barre pleine.
 

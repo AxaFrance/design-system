@@ -61,6 +61,8 @@ L'identité du composant.
 - `templateLevel` vaut `block`, `section` ou `page` pour un template, selon sa page dans la librairie Figma. Un composant n'a pas ce champ.
 - `type` vaut `atom`, ou `composed` quand le composant expose une autre instance dans le panneau de Figma. `extends` nomme alors la première instance exposée qui porte un texte ou dépasse 48 px, comme un Button, et sinon la première instance exposée. Pour un template, il vaut `template`, et `extends` reste écrit si le template est bâti sur un autre composant.
 - `figmaKey` est la clé du composant dans la librairie. Elle permet de retrouver le vrai composant.
+- `library` vaut `B2C`, la librairie Figma du composant.
+- `documentationLinks` reprend les liens de documentation renseignés sur le composant dans Figma, dont celui de sa fiche.
 - `breakpoints` liste, du plus petit au plus grand, les largeurs d'écran en pixels à partir desquelles le rendu change, d'après la propriété breakpoint de Figma. Exemple : `[0, 1024]`. Un composant qui garde le même rendu sur toutes les largeurs d'écran n'a pas ce champ.
 
 ## api
@@ -78,7 +80,7 @@ Les propriétés, dans l'ordre de la nomenclature.
 ```
 
 - `enum` pour une variante, `boolean` pour un booléen. Les textes, les swaps et les slots sont décrits dans `structure.slots`.
-- `exposed` liste les instances exposées dans le panneau de Figma, dans toutes les variantes, une seule fois chacune, dans l'ordre des calques de la variante par défaut, puis des autres, avec les propriétés que le designer règle depuis le composant. Exemple : le FormLabel et les deux HelperText d'un TextInput. Une icône exposée n'y figure pas. Un petit composant qui a ses propres propriétés, comme un Button, y figure.
+- `exposed` liste les instances exposées dans le panneau de Figma, dans toutes les variantes, une seule fois chacune, dans l'ordre des calques de la variante par défaut, puis des autres, avec les propriétés que le panneau du composant affiche pour chacune. Exemple : le FormLabel et les deux HelperText d'un TextInput. Une icône exposée n'y figure pas. Un petit composant qui a ses propres propriétés, comme un Button, y figure.
 - `controls` dit quel calque la propriété règle, et comment : `visible` règle l'affichage du calque, `text` son texte, `component` le composant placé dans une instance.
 - Les booléens ne figurent pas dans `variants`, qui ne liste que les combinaisons de variantes.
 - La propriété breakpoint ne figure pas dans `props`. Dans le code, c'est la largeur de l'écran qui choisit le rendu, sans prop à régler. Ses valeurs se lisent dans `meta.breakpoints`.
@@ -213,7 +215,7 @@ Chaque collection de variables dont le composant fixe un mode, avec sa biblioth�
 
 ## issues
 
-Les défauts repérés par l'export : une valeur brute, un écart à la nomenclature, un texte non relié à sa propriété.
+Les défauts repérés par l'export : une valeur brute, une image ou un dégradé non repris, un écart à la nomenclature, un texte non relié à sa propriété, un design token ou un style de texte absent des versions publiées de Canopée...
 
 Chaque défaut a un `level` (`error`, `warning` ou `info`), une `rule` qui le nomme, un `where` qui dit où il se trouve, et un `message`. Un défaut de style porte aussi `occurrences`, le nombre de variantes où il apparaît. Il est absent quand le défaut ne se retrouve dans aucune variante.
 

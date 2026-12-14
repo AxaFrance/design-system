@@ -35,6 +35,10 @@ Un composant posé dans le slot de la cellule, comme un Tag, une Checkbox, un Li
 
 Pour une ligne de texte dans un tableau dense.
 
+### size=medium
+
+La taille par défaut, pour la plupart des usages.
+
 ### size=large
 
 Pour un texte avec son texte secondaire, ou pour un champ comme TextInput.
@@ -96,7 +100,7 @@ Le _TableHeaderCell n'affiche pas son libellé. Ce réglage sert seulement pour 
 - Le Table reçoit dans son slot items des _TableColumn ([_tablecolumn.json](_tablecolumn.json)), placées côte à côte.
 - Une _TableColumn porte un _TableHeaderCell ([_tableheadercell.json](_tableheadercell.json)), masquable avec showHeader. Elle reçoit dans son slot items un _TableCell ([_tablecell.json](_tablecell.json)) par ligne.
 - Un _TableHeaderCell porte un libellé, et en option une Checkbox et un bouton de tri.
-- Un _TableCell porte, selon son type, un texte avec un texte secondaire facultatif, un nombre ou un composant.
+- Un _TableCell porte, selon son type, un texte, un nombre ou un composant. Le texte peut avoir un texte secondaire, affiché par showDescription.
 - Le _TableHeaderCell prend la même size que les _TableCell de sa colonne, pour que la hauteur de l'en-tête suive celle des lignes.
 - La largeur des colonnes : Non documenté.
 - Le nombre maximal de colonnes et de lignes : Non documenté.
@@ -181,6 +185,8 @@ Exemple :
 | value de _TableCell | `children` de `Table.Td` |
 | description de _TableCell, affichée par showDescription | Sans équivalent |
 | showHeader=false | Sans équivalent |
+| showDivider de _TableCell et de _TableHeaderCell | Sans équivalent, le code trace un trait sous chaque `Table.Tr` (`TableCommon.css:103`) |
+| showLabel=false de _TableHeaderCell | `Table.Th` sans `children`, avec `onCheck` (`Th.tsx:33`) |
 | colorScheme de _TableHeaderCell | `variant` de `Table.THead` |
 | colorScheme de _TableCell | `variant` de `Table.TBody`, pour tout le corps, ou de `Table.Td`, pour une cellule |
 | Une ligne sur deux en colorScheme=blue | `variant="alternate"` de `Table.TBody` |

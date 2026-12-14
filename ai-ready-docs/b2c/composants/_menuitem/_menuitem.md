@@ -103,6 +103,7 @@ import settings from "@material-symbols/svg-400/rounded/settings-fill.svg";
 | label | `title` |
 | icon, affichée par showIcon | `icon`, l'adresse du fichier SVG |
 | state=hover, state=focus | Sans équivalent, le navigateur gère le survol et le focus |
+| breakpoint | Sans équivalent, le code agrandit le libellé en desktop avec une media query (`ClickItemApollo.css:40`) |
 | Sans équivalent | `state`, qui vaut `default`, `disabled` ou `loading` |
 | Sans équivalent | `ariaLabelForActionIcon`, qui remplace le libellé comme nom accessible |
 

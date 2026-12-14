@@ -141,12 +141,13 @@ Exemple :
 | Figma | Code |
 |---|---|
 | Tabs | `TabBar` |
-| fullWidth | `direction`, avec `center` pour fullWidth=true |
+| fullWidth | `direction`, avec `left` pour fullWidth=false, la valeur par défaut, et `center` pour fullWidth=true (`TabBarCommon.tsx:16`) |
 | items | `items`, une liste d'objets avec `title` et `content` |
 | _Tab | `ItemTabBar`, affiché par TabBar pour chaque élément de `items` |
 | Le libellé d'un _Tab | `title` |
 | _Tab sélectionné | `aria-selected`, réglé au chargement par `preSelectedTabIndex`, l'index du _Tab affiché |
 | Les états d'un _Tab | Sans équivalent, le navigateur applique les états |
+| colorScheme d'un _Tab | Sans équivalent, ItemTabBar n'a qu'un jeu de couleurs (`ItemTabBarCommon.tsx:4`) |
 | breakpoint | Sans équivalent, une media query change la taille à partir de 1024 px |
 | Contenu sous Tabs | `content` de chaque élément de `items`, affiché par TabBar dans un `role="tabpanel"` |
 

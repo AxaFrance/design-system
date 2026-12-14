@@ -40,9 +40,17 @@ Le ContentItem n'affiche rien à gauche, seulement ses textes.
 
 Pour une information liée à celle du dessus.
 
+### size=medium
+
+La taille par défaut, pour la plupart des usages.
+
 ### size=large
 
 Pour la personne principale d'une page, comme le conseiller d'un client.
+
+### actions=none
+
+La valeur par défaut, pour la plupart des usages.
 
 ### actions=buttons
 
@@ -76,6 +84,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 ## Contenu
 
 - Un title, obligatoire, sauf en type=icon et en type=none, où un seul des trois textes suffit.
+- Un subtitle et une description, en plus du title. Chaque texte s'affiche ou se masque avec sa propriété : showTitle, showSubtitle et showDescription.
 - À gauche, selon type, une photo, une icône dans un _LeadingIcon, un trait, ou rien.
 - À droite, aucune action, deux Button ou un Switch. Une seule action : Non documenté.
 
@@ -150,6 +159,7 @@ Exemple :
 | actions=switch | `state="toggle"` et `toggleProps`, les props du `Toggle`, le Switch du code |
 | Le texte alternatif de la photo | `basePictureProps.alt`, vide par défaut |
 | showTitle, showSubtitle, showDescription | Sans équivalent, un texte omis ne s'affiche pas |
+| breakpoint | Sans équivalent. Le code agrandit les textes à partir de 1024 px (`ContentItemMonoApollo.css:47`, `ContentItemMonoCommon.css:56`) |
 
 En `type="picture"`, le code exige `title` et `subtitle`. En `type="stick"`, il exige `title`.
 

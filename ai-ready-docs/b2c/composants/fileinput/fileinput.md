@@ -60,7 +60,7 @@ Sur un écran de moins de 1024 px de large. La zone n'affiche que le Button « I
 
 - Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
 - Une zone de dépôt, avec les textes « Glisser et déposer un fichier » et « ou », puis un Button « Importer fichier », sans action propre : toute la zone réagit au clic.
-- Une aide, facultative : un HelperText neutre et sans icône, sous la zone.
+- Une aide, facultative, affichée par showHelper : un HelperText neutre et sans icône, sous la zone.
 - Un message, obligatoire en tone=error : un second HelperText d'erreur, sous l'aide.
 
 ## Rédaction

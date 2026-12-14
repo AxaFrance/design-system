@@ -18,7 +18,7 @@ Le Tag est un texte court et non cliquable, qui donne le statut ou la catégorie
 ### À ne pas utiliser pour
 
 - Plusieurs statuts ou catégories sur un même élément : Non documenté.
-- Une information longue, de plus de deux mots : écrire un texte à côté de l'élément.
+- Une information longue, de plus de deux mots sans compter la date d'un élément expiré ou résilié : écrire un texte à côté de l'élément.
 - Une action : prendre Button.
 - Un lien : prendre Link.
 - Un filtre : Non documenté.
@@ -130,7 +130,7 @@ Exemple :
 | label | `children` |
 | disabled | Sans équivalent |
 
-Sans équivalent dans Figma : `className` et les autres attributs de `<div>`. Dans le code, d'autres composants affichent un Tag : Accordion et ClickItem le règlent avec `tagLabel` et `tagProps`, Heading et TimelineVertical avec `tag` et `tagProps`. Dans Heading, le Tag vaut `variant="neutral"` par défaut. Dans un ClickItem désactivé, il passe en `neutral`.
+Sans équivalent dans Figma : `className` et les autres attributs de `<div>`. Dans le code, d'autres composants affichent un Tag : Accordion et ClickItem le règlent avec `tagLabel` et `tagProps`, Heading et TimelineVertical avec `tag` et `tagProps`. DropdownMultiSelect affiche les options choisies en Tags, dans un TagList (`DropdownMultiSelectCommon.tsx:194`). Dans Heading, le Tag vaut `variant="neutral"` par défaut. Dans un ClickItem désactivé, il passe en `neutral`.
 
 breakpoint n'a pas d'équivalent dans le code. Une media query agrandit le texte à partir de 1024 px, et les marges ne changent pas.
 

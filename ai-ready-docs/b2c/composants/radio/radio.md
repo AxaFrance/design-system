@@ -72,7 +72,7 @@ Sur un écran de moins de 1024 px de large. Le libellé utilise la version mobil
 ## Rédaction
 
 - Le libellé nomme l'option, sans verbe quand c'est possible. Exemple : « Mensuel ». À éviter : « Je souhaite payer chaque mois ».
-- Les libellés d'un même groupe ont la même forme : tous des noms, ou tous des adjectifs.
+- Les libellés d'un même groupe ont la même forme. Exemple : tous des noms, ou tous des adjectifs.
 - Les options d'un groupe ne se recouvrent pas. Quand elles ne couvrent pas tous les cas, le groupe se termine par une option comme « Autre ».
 - Les options suivent leur ordre naturel quand elles en ont un, comme du plus petit au plus grand. Sinon, elles vont de la plus courante à la plus rare.
 - Une majuscule au début, sans point final.

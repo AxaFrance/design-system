@@ -28,5 +28,5 @@ Ces écarts sont voulus, ou déjà notés dans un point ouvert de la fiche. Les 
 ## Dans la doc
 
 - Des décisions antérieures au 10/12/26 parlent des deux thèmes ou de la propriété _theme. Elles décrivent l'état d'avant cette date, comme le dit la page des propriétés.
-- Des fiches renvoient vers des composants qui n'ont pas encore de fiche : FormCard, le menu du Header, DataAgent et trois templates : Heading, FileUpload et Loader.
+- Des fiches renvoient vers des composants qui n'ont pas encore de fiche : FormCard, le Header et son menu, DataAgent et trois templates : Heading, FileUpload et Loader.
 - Des décisions antérieures au 10/12/26 disent remplacer « celle du » d'une date où la fiche compte plusieurs décisions.

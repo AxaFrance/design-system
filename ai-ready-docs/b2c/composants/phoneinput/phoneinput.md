@@ -75,8 +75,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 - Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
 - Un indicatif à gauche, facultatif. Il montre le drapeau du pays (propriété flag), le code du pays (propriété code) et une flèche qui ouvre la liste des pays.
-- Un champ pour le numéro, avec un placeholder facultatif que la valeur saisie remplace.
-- Une aide, facultative : un HelperText neutre et sans icône, sous le champ.
+- Un champ pour le numéro, avec un placeholder facultatif, affiché par showPlaceholder, que la valeur saisie remplace.
+- Une aide, facultative, affichée par showHelper : un HelperText neutre et sans icône, sous le champ.
 - Un message, obligatoire en tone=warning ou tone=error : un second HelperText, du même ton que le champ, sous l'aide.
 
 ## Rédaction
@@ -90,7 +90,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 - Un clic dans le champ du numéro ou sur son libellé donne le focus au champ du numéro.
 - L'indicatif est prérempli avec la France, +33. Un clic dessus ouvre la liste des pays.
-- Le hover, le focus et le ton du champ du numéro ne changent pas le rendu de l'indicatif. Le rendu de l'indicatif au hover, au focus et liste ouverte : Non documenté.
+- Le hover, le focus, la valeur saisie et le ton du champ du numéro ne changent pas le rendu de l'indicatif. Le rendu de l'indicatif au hover, au focus et liste ouverte : Non documenté.
 - Avec le code « +33 », le champ du numéro ne garde que les chiffres, dix au plus, et les groupe par deux, comme 06 12 34 56 78. Le format des numéros des autres pays : Non documenté.
 - Pendant le focus, le message reste affiché, même en tone=warning ou tone=error.
 - En disabled=true, l'indicatif et le champ ne réagissent ni au clic ni au clavier. L'action « Modifier » du libellé reste cliquable.

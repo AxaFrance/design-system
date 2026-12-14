@@ -147,6 +147,8 @@ import accountBalance from "@material-symbols/svg-400/rounded/account_balance-fi
 | description | `textSecondary` |
 | caption | `textTertiary` |
 | Le Tag, affiché par showTag | `tagLabel` et `tagProps` |
+| type=none | Sans équivalent, `icon` est omis (`ClickItemPrefixCommon.tsx:24`) |
+| showSubtitle, showDescription, showCaption | Sans équivalent, un texte omis ne s'affiche pas (`ClickItemContentCommon.tsx:48`, `ClickItemContentCommon.tsx:53`, `ClickItemContentCommon.tsx:58`) |
 | _LeadingIcon | Sans équivalent, l'icône s'affiche sans rond |
 | L'icône du _LeadingIcon, en type=icon | `icon`, l'adresse du fichier SVG |
 | L'Avatar, en type=picture | `variant="agent"` et `basePictureProps`. Ce format n'affiche que title et subtitle |

@@ -70,8 +70,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent leur taille mob
 ## Contenu
 
 - Une description, obligatoire.
-- Un titre, facultatif, sur une ligne de préférence.
-- Un lien au plus, qui mène vers l'action à faire ou vers plus de détails.
+- Un titre, facultatif, affiché par showTitle, sur une ligne de préférence.
+- Un lien au plus, affiché par showFooter, qui mène vers l'action à faire ou vers plus de détails.
 - Le lien est un Link, à sa taille et à ses couleurs par défaut. Il n'affiche son icône de droite que s'il ouvre un nouvel onglet, comme le prévoit la fiche Link.
 - L'icône vient du ton. Le designer ne la choisit pas.
 - Avec showPagination=true, la pagination s'affiche à gauche du lien. La Pagination de l'Alert reste en breakpoint=0, avec le compteur, même quand l'Alert est en breakpoint=1024. Une Alert avec pagination et sans lien : Non documenté (voir les points ouverts).
@@ -219,7 +219,6 @@ Ces noms désignent Alert. Le seul nom à employer est Alert.
 - **Alert au chargement de la page.** Une Alert affichée après un rechargement, comme un paiement refusé, n'est ni annoncée ni mise au focus. La façon de la signaler n'est pas définie. En attendant : signaler.
 - **Ordre des messages.** L'ordre des messages, et ce que devient un message résolu, ne sont pas définis. En attendant : signaler.
 - **Résultat d'une action sans élément.** Aucun composant n'affiche le résultat d'une action qui ne se rattache à aucun élément, comme une demande envoyée. Un composant qui s'affiche un temps puis disparaît, de type toast, reste à créer. En attendant : signaler.
-- **Neutral ou information.** Aucune source ne dit quand prendre tone=neutral plutôt que tone=information. En attendant : signaler.
 - **Fond de tone=success.** Le fond très pâle de tone=success se distingue mal d'une page blanche, comme pour le Tag. En attendant : signaler.
 - **Action sur place.** Une action qui ne mène pas à une autre page, comme réessayer un envoi, demande un Button, que l'Alert n'accepte pas. Le code et le plugin Copilot en acceptent un (`MessageCommon.tsx:24`, `06-message-feedback.md:51`). En attendant : signaler.
 - **Icône d'erreur dans le code.** En tone=error, le code affiche encore `error-fill.svg`, le fichier de icon/error (`constants.ts:3`), alors que Figma prend icon/dangerous. En attendant : signaler.

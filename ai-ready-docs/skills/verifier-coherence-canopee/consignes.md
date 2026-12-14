@@ -6,7 +6,7 @@ L'agent qui lance la vérification donne chaque consigne telle quelle à un sous
 - `<COMMIT>` par le commit de la vérification précédente, donné en tête de ecarts-connus.md ;
 - `<ECARTS>` par la liste de ecarts-connus.md, recopiée.
 
-Les pages Figma contrôlées sont celles des composants : Actions, Content, Feedback, Forms, Navigation, Progression et Structure. Les composants dont le nom commence par `_archive` ou `_legacy` sont exclus.
+Les pages Figma contrôlées sont Actions, Content, Feedback, Forms, Navigation, Progression et Structure. Les composants dont le nom commence par `_archive` ou `_legacy` sont exclus.
 
 ## 1. Contrôle technique de Figma
 

@@ -63,7 +63,7 @@ Sur un écran de moins de 1024 px de large.
 ## Interdits
 
 - colorScheme=inverse sur un fond clair, ou colorScheme=default sur un fond foncé.
-- Un bouton, un lien ou un champ dans l'en-tête. Tout l'en-tête ouvre et ferme l'Accordion, un autre élément cliquable dans l'en-tête serait inaccessible.
+- Un bouton, un lien ou un champ dans l'en-tête. Tout l'en-tête ouvre et ferme l'Accordion, un autre élément cliquable dans l'en-tête serait inaccessible. Le Button à icône seule de l'en-tête, sans action propre, fait exception.
 - Un Accordion dans le contenu d'un autre Accordion.
 - Désactiver le Button de l'en-tête, le mettre en chargement, changer son niveau, sa taille ou sa flèche. L'Accordion règle lui-même son état.
 - Modifier localement la couleur ou les marges, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system. L'icône de gauche se change par la propriété icon de l'Accordion, et le contenu par le slot children.

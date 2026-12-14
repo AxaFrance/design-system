@@ -88,7 +88,7 @@ Cette fiche fait foi. Si elle ne répond pas à une question, écrit « Non docu
 - Une fiche n'écrit que ce qui est propre à l'assemblage. Les règles d'un composant assemblé restent dans la fiche de ce composant.
 - Une fiche nomme les éléments assemblés par leur nom dans la nomenclature, sans les décrire de nouveau. Ainsi, le template Loader cite Spinner, et ne dit pas à quoi ressemble un Spinner.
 - Dans les règles, les propriétés et leurs valeurs gardent les noms de la nomenclature.
-- Les noms utilisés dans le code n'apparaissent que dans la rubrique Code.
+- Les noms utilisés dans le code n'apparaissent que dans les rubriques Code, Noms à ne pas employer, Décisions et Points ouverts.
 - Chaque règle n'est écrite qu'une fois. Si elle revient à deux endroits, les deux versions finissent par se contredire.
 - La consigne pour l'IA, à la fin de la fiche, est la même partout, mot pour mot, parce qu'une IA peut ne lire qu'une fiche.
 - Le titre de la fiche porte la version du template, celle de `meta.version` dans le JSON. La ligne des design tokens, juste après le titre, reprend `meta.tokensVersion` du JSON. Quand `meta.tokensVersion` vaut `null`, aucune version publiée de Canopée n'a encore les tokens du composant avec leurs valeurs, et la ligne devient : « Utilise des design tokens qui ne sont pas encore dans une version publiée de Canopée. »

@@ -63,8 +63,8 @@ Le Button primary est masqué. Un Dialog sans Button primary : Non documenté. E
 
 ## Contenu
 
-- type=default : un titre, obligatoire, et un sous-titre facultatif.
-- type=default : une icône facultative, un asset de la librairie Figma Fondations Canopée, posée dans un rond, le sous-composant _LeadingIcon.
+- type=default : un titre, obligatoire, et un sous-titre facultatif, affiché par showSubtitle.
+- type=default : une icône facultative, affichée par showIcon, un asset de la librairie Figma Fondations Canopée, posée dans un rond, le sous-composant _LeadingIcon.
 - type=default : une croix, toujours présente, un Button à icône seule.
 - type=default : un slot children, pour n'importe quel contenu, comme un texte, des champs ou une liste.
 - type=default : trois Button au plus, du moins important au plus important de gauche à droite, tertiary, secondary, puis primary.

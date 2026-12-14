@@ -57,7 +57,7 @@ Sur un écran de moins de 1024 px de large. Le texte utilise la version mobile d
 - Numéro de téléphone au mauvais format : tone=error, « Saisissez un numéro français de 10 chiffres. »
 - Adresse e-mail inhabituelle, mais acceptée : tone=warning, « Cette adresse e-mail semble erronée. Si c'est bien la vôtre, vous pouvez continuer. »
 - Coordonnées enregistrées : tone=success, « Modifications enregistrées ».
-- Date de naissance à saisir : tone=neutral, « Format attendu : JJ/MM/AAAA ».
+- Date de naissance à saisir : tone=neutral, showIcon=false, « Format attendu : JJ/MM/AAAA ».
 
 ## Interdits
 

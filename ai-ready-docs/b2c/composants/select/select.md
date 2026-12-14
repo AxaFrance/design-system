@@ -84,7 +84,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - L'option choisie. En multiple=true, le nombre d'options choisies dans le champ, et les options choisies en Tags sous le champ : c'est un _SelectTagList, le groupe de Tags du Select ([_selecttaglist.json](_selecttaglist.json)).
 - Une flèche, à droite, qui ouvre la liste. Elle pointe vers le haut quand la liste est ouverte.
 - La liste des options. En multiple=false, c'est la liste du navigateur. En multiple=true, c'est un _SelectList ([_selectlist.json](_selectlist.json)), dont chaque ligne est un _SelectListItem ([_selectlistitem.json](_selectlistitem.json)) : une option et sa Checkbox.
-- Une aide, facultative : un HelperText neutre et sans icône, sous le champ.
+- Une aide, facultative, affichée par showHelper : un HelperText neutre et sans icône, sous le champ.
 - Un message, obligatoire en tone=warning ou tone=error : un second HelperText, du même ton que le champ, sous l'aide.
 
 ## Rédaction
@@ -187,6 +187,9 @@ Exemple :
 | placeholder | `placeholder`. Dans `DropdownMultiSelect`, il vaut « Sélectionner » par défaut |
 | value | `value` ou `defaultValue` du `<select>` dans `Dropdown`, `defaultValue` dans `DropdownMultiSelect` |
 | Les options | Des `<option>` dans `children` pour `Dropdown`, `items` pour `DropdownMultiSelect` |
+| _SelectList | `MultiSelectList`, la liste de `DropdownMultiSelect` (`DropdownMultiSelectCommon.tsx:181`) |
+| _SelectListItem | `ItemMultiSelect`, une ligne de `MultiSelectList` (`MultiSelectListCommon.tsx:13`) |
+| _SelectTagList | `TagList`, sous le champ de `DropdownMultiSelect` (`DropdownMultiSelectCommon.tsx:187`) |
 | Le résumé dans value et les Tags sous le champ, en multiple=true | Le résumé, calculé par le code (`useDropdownMultiSelect.hook.tsx:37`), et les Tags sous le champ (`DropdownMultiSelectCommon.tsx:187`) |
 | disabled | `disabled` |
 | open | Sans équivalent, le navigateur ouvre la liste de `Dropdown`, et `DropdownMultiSelect` l'ouvre avec l'attribut `popover` |

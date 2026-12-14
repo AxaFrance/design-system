@@ -83,7 +83,7 @@ Une étiquette donne le niveau du changement, du plus élevé au plus bas :
 
 Cette explication s'affiche au survol de l'étiquette. Cette règle est une proposition, à valider avec les développeurs de Canopée. En comparant à une version publiée, le plugin indique aussi la prochaine version attendue.
 
-Le menu **Comparé à**, en pied de carte, permet de comparer avec autre chose : une version publiée de Canopée, ou un export chargé depuis son poste (**un autre fichier…**). Le menu ne propose que les versions qui contiennent le fichier des tokens, à partir de `premiereVersion` (voir « Configurer »). Glisser un export sur la carte fonctionne aussi.
+Le menu **Comparé à**, en pied de carte, permet de comparer avec autre chose : une version publiée de Canopée, ou un export chargé depuis son poste (**un autre fichier…**). Le menu ne propose que les versions qui contiennent le fichier des tokens, à partir de `firstVersion` (voir « Configurer »). Glisser un export sur la carte fonctionne aussi.
 
 Tant que le fichier des tokens n'est pas dans le code, la carte le dit : au premier dépôt, tous les tokens seront ajoutés. Si GitHub ne répond pas, elle le dit aussi, et le menu reste disponible.
 
@@ -115,7 +115,7 @@ Le message suit la convention Conventional Commits, que le repo vérifie dans sa
 
 Quand le fichier n'est pas encore dans le repo, tous les tokens comptent comme ajoutés.
 
-Le dépôt est bloqué dans quatre cas, et l'aide sous le bouton dit lequel : hors de Fondations Canopée, quand le fichier n'a aucun token à déposer, quand des tokens sont écartés, et tant que l'emplacement du fichier n'est pas configuré. Une PR de tokens ouverte le bloque aussi (voir « La PR en cours »). Fondations Canopée se reconnaît à sa clé Figma, ou à défaut à son nom.
+Le dépôt est bloqué dans quatre cas, et l'aide sous le bouton dit lequel : hors de Fondations Canopée, quand le fichier n'a aucun token à déposer, quand des tokens sont écartés, et tant que l'emplacement du fichier n'est pas configuré. Une PR de tokens ouverte le bloque aussi (voir « La PR en cours »), comme des tokens identiques au code. Fondations Canopée se reconnaît à sa clé Figma, ou à défaut à son nom.
 
 **Télécharger le fichier**, en haut à droite, enregistre `design-tokens-canopee.resolver.json` sur le poste, pour l'archiver ou le comparer plus tard. Le nom est fixe, quel que soit le nom du fichier Figma. Le téléchargement reste possible hors de Fondations, pour contrôler un autre fichier.
 
