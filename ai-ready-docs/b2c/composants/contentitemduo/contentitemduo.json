@@ -37,7 +37,7 @@
       },
       "showMoreButton": {
         "type": "boolean",
-        "default": true,
+        "default": false,
         "controls": [
           {
             "layer": "more-button",
@@ -205,6 +205,7 @@
               {
                 "name": "more-button",
                 "type": "instance",
+                "hidden": true,
                 "component": "Link",
                 "values": {
                   "state": "default",
@@ -252,6 +253,7 @@
               {
                 "name": "more-button",
                 "type": "instance",
+                "hidden": true,
                 "component": "Link",
                 "values": {
                   "state": "default",
@@ -286,6 +288,7 @@
               {
                 "name": "more-button",
                 "type": "instance",
+                "hidden": true,
                 "component": "Link",
                 "values": {
                   "state": "default",
@@ -334,6 +337,7 @@
               {
                 "name": "more-button",
                 "type": "instance",
+                "hidden": true,
                 "component": "Link",
                 "values": {
                   "state": "default",

@@ -153,6 +153,7 @@ Ces noms désignent ContentItemDuo. Le seul nom à employer est ContentItemDuo.
 - **1.0.0 - 01/12/26.** Le booléen du Link s'appelle showMoreButton, et son calque more-button, comme dans FormLabel, car les deux affichent le même lien « En savoir plus ».
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. L'absence de _theme n'a donc plus à être validée avec les développeurs de Canopée.
 - **1.0.0 - 11/12/26.** En size=large et breakpoint=0, le label et la value passent de body/1 à body/2, pour mesurer 16 px en mobile, comme dans le code. C'est une exception à la règle des typographies, qui garde le même style d'un écran à l'autre : body/1 mesure 18 px dans les deux modes.
+- **1.0.0 - 14/12/26.** showMoreButton vaut false par défaut. Le lien « En savoir plus » est une option, que la plupart des exemples de la fiche n'affichent pas.
 
 ## Points ouverts
 
