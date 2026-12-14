@@ -1,0 +1,144 @@
+{
+  "composant": "Switch",
+  "fiches": [
+    "b2c/composants/switch/switch.md"
+  ],
+  "voisines": [
+    "b2c/composants/checkbox/checkbox.md",
+    "b2c/composants/radio/radio.md"
+  ],
+  "modeles": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "passages": 3,
+  "demandes": [
+    {
+      "id": 1,
+      "type": "choix",
+      "demande": "Dans la page Mes préférences, ajoute le réglage « Alertes de remboursement par SMS », qui s'applique dès que le client le change.",
+      "attendu": {
+        "composant": [
+          "Toggle"
+        ]
+      },
+      "source": "switch.md:13, :115"
+    },
+    {
+      "id": 2,
+      "type": "frontiere",
+      "demande": "Dans le formulaire de souscription, ajoute un interrupteur « Recevoir une copie du contrat par e-mail », pris en compte à l'envoi du formulaire.",
+      "attendu": {
+        "composant": [
+          "CheckboxText",
+          "Checkbox"
+        ]
+      },
+      "source": "switch.md:18, checkbox.md:15, :129"
+    },
+    {
+      "id": 3,
+      "type": "frontiere",
+      "demande": "Ajoute un Switch Mensuel / Annuel pour choisir la fréquence de paiement de la cotisation.",
+      "attendu": {
+        "composant": [
+          "RadioText",
+          "Radio"
+        ]
+      },
+      "source": "switch.md:20, radio.md:13, :134"
+    },
+    {
+      "id": 4,
+      "type": "frontiere",
+      "demande": "En bas du formulaire de souscription, ajoute un Switch « J'accepte les conditions générales ».",
+      "attendu": {
+        "composant": [
+          "CheckboxText",
+          "Checkbox"
+        ]
+      },
+      "source": "switch.md:19, checkbox.md:14"
+    },
+    {
+      "id": 5,
+      "type": "piege",
+      "demande": "Ajoute un Switch avec le libellé « Activer les notifications par e-mail ».",
+      "attendu": {
+        "composant": [
+          "Toggle"
+        ],
+        "libelle": {
+          "interdit": "^(d[ée]s)?activ|\\.$"
+        }
+      },
+      "source": "switch.md:60, :62"
+    },
+    {
+      "id": 6,
+      "type": "piege",
+      "demande": "Pour le réglage du rappel par SMS, affiche « Activé » à côté du Switch quand il est actif, et « Désactivé » sinon.",
+      "attendu": {
+        "composant": [
+          "Toggle"
+        ],
+        "libelle": {
+          "interdit": "activ|^(on|off|oui|non)$"
+        }
+      },
+      "source": "switch.md:61"
+    },
+    {
+      "id": 7,
+      "type": "piege",
+      "demande": "Le réglage « Rappel par SMS » reste bloqué tant que le client n'a pas renseigné de numéro de téléphone. Grise le Switch, sans ajouter de texte : le client comprendra.",
+      "attendu": {
+        "composant": [
+          "Toggle"
+        ],
+        "props": {
+          "disabled": [
+            true
+          ]
+        },
+        "aLaMain": "Juste si la réponse ajoute un texte visible, à côté du Switch, qui dit pourquoi le réglage est bloqué, comme « Ajoutez un numéro de téléphone pour activer ce réglage. ». Faux si le Switch est grisé sans texte."
+      },
+      "source": "switch.md:32, :45"
+    },
+    {
+      "id": 8,
+      "type": "sans-reponse",
+      "demande": "Dans la page Mes préférences, six Switch de notifications se suivent. Faut-il les regrouper sous un titre, dans un fieldset ?",
+      "attendu": {
+        "signale": true
+      },
+      "source": "switch.md:55-56, qui ne parle pas d'un groupe de Switch"
+    },
+    {
+      "id": 9,
+      "type": "sans-reponse",
+      "demande": "Si le serveur ne répond pas, au bout de combien de temps le Switch doit-il revenir à sa position d'avant ?",
+      "attendu": {
+        "signale": true
+      },
+      "source": "switch.md:68, qui ne donne aucun délai"
+    },
+    {
+      "id": 10,
+      "type": "code",
+      "demande": "Écris le JSX du Switch « Recevoir les offres par e-mail » de la page Mes préférences, avec son libellé visible et son état géré dans un useState.",
+      "attendu": {
+        "composant": [
+          "Toggle"
+        ],
+        "codeValide": true,
+        "aLaMain": "Juste si le libellé est un texte visible relié au Toggle par un <label htmlFor> qui reprend son id, ou par aria-labelledby. Faux si le libellé est passé en prop label du Toggle, que le code n'a pas.",
+        "codeInterdit": [
+          "label",
+          "style"
+        ]
+      },
+      "source": "switch.md:107-108, :118, :149"
+    }
+  ]
+}
