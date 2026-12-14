@@ -1,0 +1,117 @@
+{
+  "composant": "ClickIcon",
+  "story": "components-clickicon--default",
+  "args": {},
+  "largeur": 1280,
+  "props": {
+    "hierarchy": "variant",
+    "disabled": "iconVariant",
+    "icon": "src"
+  },
+  "sansEquivalent": {
+    "state": "Le code rend les états par :hover, :focus-visible et :active.",
+    "size": "ClickIcon garde sa taille S par défaut, soit les 40 px de Figma.",
+    "colorScheme": "ClickIcon n'a pas de colorScheme inverse.",
+    "loading": "ClickIcon n'a pas de chargement.",
+    "iconOnly": "ClickIcon est toujours une icône seule.",
+    "label": "Pas de libellé visible en iconOnly=true.",
+    "showLeftIcon": "Pas d'icône à côté d'un libellé en iconOnly=true.",
+    "leftIcon": "Pas d'icône à côté d'un libellé en iconOnly=true.",
+    "showRightIcon": "Pas d'icône à côté d'un libellé en iconOnly=true.",
+    "rightIcon": "Pas d'icône à côté d'un libellé en iconOnly=true."
+  },
+  "argsIgnores": [
+    "onClick",
+    "className",
+    "iconClassName",
+    "size",
+    "aria-label"
+  ],
+  "regles": [
+    {
+      "quand": {
+        "iconOnly": "false"
+      },
+      "absent": "Contrôlé par button.json, avec Button."
+    },
+    {
+      "quand": {
+        "hierarchy": "primary"
+      },
+      "absent": "ClickIcon n'a pas d'équivalent pour hierarchy=primary."
+    },
+    {
+      "quand": {
+        "hierarchy": "secondary"
+      },
+      "args": {
+        "variant": "default"
+      }
+    },
+    {
+      "quand": {
+        "hierarchy": "tertiary"
+      },
+      "args": {
+        "variant": "ghost"
+      }
+    },
+    {
+      "quand": {
+        "colorScheme": "inverse"
+      },
+      "absent": "ClickIcon n'a pas d'équivalent pour colorScheme=inverse."
+    },
+    {
+      "quand": {
+        "loading": "true"
+      },
+      "absent": "ClickIcon n'a pas de chargement."
+    },
+    {
+      "quand": {
+        "disabled": "true"
+      },
+      "args": {
+        "iconVariant": "disabled"
+      }
+    },
+    {
+      "quand": {
+        "state": "hover"
+      },
+      "etat": "hover"
+    },
+    {
+      "quand": {
+        "state": "focus"
+      },
+      "etat": "focus-visible"
+    },
+    {
+      "quand": {
+        "state": "press"
+      },
+      "etat": "active"
+    },
+    {
+      "quand": {
+        "breakpoint": "0"
+      },
+      "largeur": 375
+    },
+    {
+      "quand": {
+        "breakpoint": "1024"
+      },
+      "largeur": 1280
+    }
+  ],
+  "calques": {
+    "root": "button",
+    "icon": ".af-icon",
+    "icon/vector": ".af-icon svg",
+    "spinner": null,
+    "focus-ring": "button"
+  }
+}

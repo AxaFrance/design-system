@@ -1,0 +1,3 @@
+[{ "nom": "Le bouton reçoit le focus au clavier", "story": "components-button--playground", "args": { "children": "Label" },
+   "etapes": [{ "touche": "Tab" }, { "clic": "button" }, { "survol": "button" }],
+   "attendu": { "focus": "button", "focusVisible": true, "attribut": { "selecteur": "button", "nom": "aria-disabled", "valeur": null }, "aria": "button \"Label\"", "style": { "selecteur": "button", "propriete": "outline-style", "valeur": "solid" } } }]
