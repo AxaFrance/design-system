@@ -58,7 +58,7 @@ Sur un écran de moins de 1024 px de large. Le libellé utilise la version mobil
 ## Rédaction
 
 - Le libellé dit ce qui s'applique quand le Switch est en checked=true. Il ne commence pas par « Activer » ou « Désactiver », car le Switch le dit déjà. À éviter : « Activer les notifications par e-mail ».
-- Le libellé reste le même quelle que soit la position du Switch. À éviter : « Activé » et « Désactivé » à la place du libellé, ou un libellé qui change selon checked.
+- Le libellé reste le même quelle que soit la position du Switch, et aucun texte d'état ne l'accompagne. À éviter : « Activé » et « Désactivé », à la place du libellé ou à côté, ou un libellé qui change selon checked.
 - Un libellé court, sans point final.
 
 ## Comportement
@@ -120,6 +120,8 @@ Exemple :
 
 breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les attributs d'un `<input>`, sauf `type` et `style`, et `className` s'applique au `<label>` qui enveloppe le Switch (`ToggleCommon.tsx:26`). Sans équivalent dans Figma : `id`, `name`, `onChange`, `defaultChecked`.
 
+Le HelperText d'erreur, sous le Switch, s'écrit avec `ItemMessage` en `messageType="error"`.
+
 ## Noms à ne pas employer
 
 Toggle, interrupteur, bouton bascule, commutateur.
@@ -150,6 +152,7 @@ Ces noms désignent Switch. Le seul nom à employer est Switch, sauf dans le cod
 - **Hover dans le code.** Le code n'a pas de hover (`ToggleCommon.css`). En attendant : signaler.
 - **Anneau de focus dans le code.** Le code trace l'anneau autour de la piste seule (`ToggleCommon.css:69`), car le libellé s'écrit à part. En attendant : signaler.
 - **Couleurs dans le code.** Le code diffère de Figma sur trois couleurs. La piste en checked=false est d'un gris plus clair (`ToggleCommon.css:3`). L'anneau de focus est bleu foncé (`ToggleCommon.css:5`). En disabled=true, la piste et l'icône sont en gris moyen (`ToggleCommon.css:22`). Les couleurs de Figma font foi. En attendant : signaler.
+- **Aide sous le Switch dans le code.** `Toggle` n'a pas de prop `helper`, et `ItemMessage` n'a pas de ton neutre (`ItemMessage.tsx:8`). Le code n'a donc aucun composant pour l'aide qui dit pourquoi un Switch est en disabled=true. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 
