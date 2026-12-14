@@ -96,7 +96,11 @@ try {
     // Libellé que la story modifie : le texte de Figma reprend sa place avant les mesures et la capture.
     if (corr.libelle) await remplacerLibelle(session.page, `${racine} ${corr.libelle.selecteur}`, corr.libelle.texte);
     const nodeId = await racineDocument(session);
-    if (ctx.etat) await forcerEtat(session, nodeId, rootSel, ctx.etat);
+    // L'état se force sur la racine, ou sur l'élément intérieur que `cibleEtat` désigne (l'input caché d'un Toggle, par exemple).
+    const cibleSel = corr.cibleEtat ? `${racine} ${corr.cibleEtat}` : rootSel;
+    if (ctx.etat && !(await forcerEtat(session, nodeId, cibleSel, ctx.etat))) {
+      console.warn(`cibleEtat : le sélecteur « ${cibleSel} » ne trouve aucun élément, l'état ${ctx.etat} n'est pas forcé.`);
+    }
     const mesures = {};
     for (const [calque, sel] of Object.entries(corr.calques)) {
       if (sel) mesures[calque] = await mesurerCalque(session, `${racine} ${sel}`, nodeId);
@@ -105,7 +109,7 @@ try {
     if (!opts["sans-captures"] && mesures.root?.existe) {
       image = await capturerElement(session.page, rootSel);
     }
-    if (ctx.etat) await forcerEtat(session, nodeId, rootSel, null);
+    if (ctx.etat) await forcerEtat(session, nodeId, cibleSel, null);
     return { mesures, image };
   }
 

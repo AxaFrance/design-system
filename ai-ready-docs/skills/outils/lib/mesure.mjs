@@ -4,6 +4,20 @@ import { decouper } from "./css.mjs";
 import { lirePx } from "./css.mjs";
 import { PROPS_CSS, PROPS_HERITEES } from "./valeurs.mjs";
 
+// Les tailles de Figma comptent la marge intérieure et la bordure. Avec `box-sizing: content-box`, Chrome calcule width, height,
+// min-* et max-* sans elles : on les ajoute pour mesurer la taille rendue. `cadre` : { boxSizing, horizontal, vertical }.
+const PROPS_TAILLE = { width: "horizontal", "min-width": "horizontal", "max-width": "horizontal", height: "vertical", "min-height": "vertical", "max-height": "vertical" };
+export function tailleRendue(calcule, cadre) {
+  if (!cadre || cadre.boxSizing !== "content-box") return calcule;
+  const sortie = { ...calcule };
+  for (const [prop, axe] of Object.entries(PROPS_TAILLE)) {
+    const v = lirePx(sortie[prop]);
+    // Un minimum de 0 ne contraint rien : il reste à 0.
+    if (v !== null && /px$/.test(String(sortie[prop]).trim()) && !(prop.startsWith("min-") && v === 0)) sortie[prop] = `${v + (cadre[axe] || 0)}px`;
+  }
+  return sortie;
+}
+
 async function lireCalcule(page, selecteur) {
   return page.evaluate(
     ([sel, props]) => {
@@ -13,7 +27,13 @@ async function lireCalcule(page, selecteur) {
       const r = el.getBoundingClientRect();
       const calcule = {};
       for (const p of props) calcule[p] = cs.getPropertyValue(p);
-      return { tag: el.tagName.toLowerCase(), largeur: r.width, hauteur: r.height, calcule };
+      const px = (p) => Number.parseFloat(cs.getPropertyValue(p)) || 0;
+      const cadre = {
+        boxSizing: cs.getPropertyValue("box-sizing"),
+        horizontal: px("padding-left") + px("padding-right") + px("border-left-width") + px("border-right-width"),
+        vertical: px("padding-top") + px("padding-bottom") + px("border-top-width") + px("border-bottom-width"),
+      };
+      return { tag: el.tagName.toLowerCase(), largeur: r.width, hauteur: r.height, calcule, cadre };
     },
     [selecteur, PROPS_CSS],
   );
@@ -40,8 +60,10 @@ function detailOmbre(piece, couches, selecteur) {
 // Mesure un calque : { existe, tag, largeur, hauteur, calcule, decl }.
 export async function mesurerCalque(session, selecteurComplet, nodeIdRacine) {
   const { page, cdp } = session;
-  const info = await lireCalcule(page, selecteurComplet);
-  if (!info) return { existe: false, selecteur: selecteurComplet };
+  const brut = await lireCalcule(page, selecteurComplet);
+  if (!brut) return { existe: false, selecteur: selecteurComplet };
+  const { cadre, ...info } = brut;
+  info.calcule = tailleRendue(info.calcule, cadre);
   const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: nodeIdRacine, selector: selecteurComplet });
   const decl = {};
   if (nodeId) {

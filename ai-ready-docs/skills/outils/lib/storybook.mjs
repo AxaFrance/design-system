@@ -1,7 +1,7 @@
 // Storybook public : index des stories, lecture des argTypes, changement des args dans une page réutilisée.
 import { encoderArgs } from "./correspondance.mjs";
 
-export const STORYBOOK_DEFAUT = "https://axafrance.github.io/design-system/prospect/react/latest";
+export const STORYBOOK_DEFAUT = "https://axafrance.github.io/design-system/prospect/react/next";
 
 export async function chargerIndex(base) {
   const url = `${base.replace(/\/$/, "")}/index.json`;
@@ -41,6 +41,11 @@ export function pageDocsDuTitre(entrees, titre) {
 
 export const urlIframe = (base, id, args) =>
   `${base.replace(/\/$/, "")}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story${args ? `&args=${args}` : ""}`;
+
+export const memesArgs = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+
+// Les args à envoyer à Storybook : ceux qui diffèrent des args initiaux de la story.
+export const argsADifferer = (voulus, initiaux) => Object.fromEntries(Object.entries(voulus).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(initiaux[k])));
 
 // Une page Playwright réutilisée pour toutes les stories et tous les args.
 export class SessionStorybook {
@@ -129,14 +134,12 @@ export class SessionStorybook {
   }
 
   // Pose les args voulus (en plus des args initiaux de la story).
+  // Les args d'une variante précédente ne doivent pas rester : un composant non contrôlé garde son état quand un arg disparaît,
+  // et resetStoryArgs ne le remet pas à zéro. La story est donc rechargée avant de poser de nouveaux args.
   async poserArgs(voulus) {
-    const sameArgs = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
-    if (sameArgs(voulus, this.argsPoses)) return;
-    if (Object.keys(this.argsPoses).length) {
-      await this.emettre("resetStoryArgs", { storyId: this.storyId }, 3000);
-      this.argsPoses = {};
-    }
-    const diff = Object.fromEntries(Object.entries(voulus).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(this.initialArgs[k])));
+    if (memesArgs(voulus, this.argsPoses)) return;
+    if (Object.keys(this.argsPoses).length) await this.ouvrirStory(this.storyId, { force: true });
+    const diff = argsADifferer(voulus, this.initialArgs);
     if (Object.keys(diff).length) {
       const rendu = await this.emettre("updateStoryArgs", { storyId: this.storyId, updatedArgs: diff }, 8000);
       if (!rendu) {

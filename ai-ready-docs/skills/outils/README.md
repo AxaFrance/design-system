@@ -59,12 +59,13 @@ Il dit comment afficher chaque variante de Figma dans Storybook. L'agent l'écri
 | `sansEquivalent` | Les propriétés de Figma que le code n'a pas, avec la raison. |
 | `argsIgnores` | Les arguments du code à ne pas signaler, comme les fonctions. |
 | `regles` | Pour les variantes dont les valeurs correspondent à `quand` : les `args` à poser, l'`etat` à forcer (`hover`, `focus`, `focus-visible`, `active`), la `largeur` de la fenêtre, une autre `story`, ou `absent` avec la raison. Les règles qui correspondent s'additionnent, dans l'ordre. |
+| `cibleEtat` | Facultatif. Le sélecteur CSS de l'élément qui reçoit l'état forcé par `etat`, relatif à la racine de la story. Sans lui, l'état vise la racine. À utiliser quand le CSS réagit à un élément intérieur, comme `.af-toggle:has(:focus-visible)`, où c'est l'`input` caché qui a le focus : `".af-toggle__root"`. |
 | `libelle` | Facultatif. Le texte à afficher dans un élément avant les mesures et les captures, quand la story ajoute du texte au libellé, comme « Label primary ». Sans lui, le diff de pixels compare deux textes différents. |
 | `calques` | Le sélecteur CSS de chaque calque du JSON, à partir de la racine de la story. `root` est obligatoire. `null` marque un calque sans équivalent. `lire-storybook.mjs --html <story>` affiche le HTML de la story, pour trouver ces sélecteurs. |
 
 Une valeur de `quand` s'écrit comme dans Figma, entre guillemets : `"true"`, et non `true`. Une valeur qui est celle par défaut dans Figma n'a pas besoin de règle. Pour une clé qui n'est pas une propriété du JSON, comme breakpoint, la valeur par défaut est celle de la variante par défaut, dans `styles.default.when`. Une propriété de Figma que le code n'a pas encore va dans `sansEquivalent`, avec la raison « Pas encore dans le code ».
 
-`comparer.mjs` compare chaque style de Figma à la même propriété CSS. Un trait que Figma trace par un fond, et le code par une bordure, ressort donc en écart de fond. Avant de conclure sur un écart de fond ou de bordure, mieux vaut lire le CSS de la story.
+`comparer.mjs` compare chaque style de Figma à la même propriété CSS. Un trait que Figma trace par un fond, et le code par une bordure, ressort donc en écart de fond. Avant de conclure sur un écart de fond ou de bordure, mieux vaut lire le CSS de la story. Les tailles (`width`, `height`, `min-*`, `max-*`) comptent la marge intérieure et la bordure, comme dans Figma, même quand le code utilise `box-sizing: content-box`.
 
 ## Les contrôles de comportement
 

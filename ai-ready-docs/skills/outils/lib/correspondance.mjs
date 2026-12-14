@@ -31,6 +31,7 @@ export function validerCorrespondance(c) {
   if (c.sansEquivalent !== undefined && (!estObjet(c.sansEquivalent) || Object.values(c.sansEquivalent).some((v) => typeof v !== "string"))) e.push("`sansEquivalent` doit associer chaque propriété Figma à une phrase qui explique pourquoi le code n'a pas d'équivalent.");
   if (c.argsIgnores !== undefined && (!Array.isArray(c.argsIgnores) || c.argsIgnores.some((v) => typeof v !== "string"))) e.push("`argsIgnores` doit être une liste de noms d'arguments.");
   if (c.libelle !== undefined && (!estObjet(c.libelle) || typeof c.libelle.selecteur !== "string" || !c.libelle.selecteur || typeof c.libelle.texte !== "string")) e.push("`libelle` doit être un objet { selecteur, texte } : le sélecteur CSS de l'élément dont le texte est remplacé (relatif à la racine de la story) et le texte à poser.");
+  if (c.cibleEtat !== undefined && (typeof c.cibleEtat !== "string" || !c.cibleEtat)) e.push("`cibleEtat` doit être un sélecteur CSS (texte), relatif à la racine de la story : l'élément qui reçoit l'état forcé (hover, focus-visible, active) quand ce n'est pas la racine.");
   if (c.regles !== undefined && !Array.isArray(c.regles)) e.push("`regles` doit être une liste.");
   (Array.isArray(c.regles) ? c.regles : []).forEach((r, i) => {
     const o = `regles[${i}]`;

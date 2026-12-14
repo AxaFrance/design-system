@@ -22,20 +22,20 @@ L'agent s'arrête si l'un de ces points manque, et dit au designer lequel.
 
 1. La fiche Markdown et le JSON de `main` sont identiques à ceux de la branche de travail. Après un `git fetch`, l'agent lance `git diff origin/main -- ai-ready-docs/b2c/composants/<nom>/` : la commande ne doit rien afficher. L'issue renvoie aux fichiers de `main`, qui doivent donc dire la même chose.
 2. La librairie Figma est publiée avec cette version du composant. L'agent demande au designer de le confirmer.
-3. Aucune issue ni PR ouverte ne traite déjà ce composant : `gh issue list --repo AxaFrance/design-system --state open --search "<Composant> in:title"`, puis la même recherche avec `gh pr list`. Si l'une existe, l'agent la lit et le dit au designer. L'issue ne reprend pas ce qu'une PR ouverte fait déjà, elle la cite.
+3. Aucune issue ni PR ouverte ne traite déjà ce composant. L'agent cherche avec le nom de Figma, puis avec le nom du code : `gh issue list --repo AxaFrance/design-system --state open --search "<Composant> in:title" --json number,title,labels --jq '.[] | select(any(.labels[]; .name == "theme-distributeur") | not) | "#\(.number) \(.title)"'`. Le `--jq` écarte les issues du B2B, qui portent le label `theme-distributeur`. La même recherche avec `gh pr list` donne les PR. L'agent regarde aussi les fichiers des PR ouvertes, car une PR peut toucher au composant sans le citer dans son titre : `gh pr list --repo AxaFrance/design-system --state open --limit 200 --json number,title,files --jq '.[] | select(any(.files[]; .path | startswith("packages/canopee-react/src/prospect-client/<NomDuCode>/"))) | "#\(.number) \(.title)"'`. Si une issue ou une PR existe, l'agent la lit et le dit au designer. L'issue ne reprend pas ce qu'une PR ouverte fait déjà, elle la cite.
 
 ## Lister ce qui change
 
 Les changements viennent de deux sources : la comparaison entre Figma et Storybook, et la fiche elle-même. Certaines règles ne se voient pas dans une comparaison, comme un attribut d'accessibilité ou un comportement.
 
-1. L'agent lit l'API du composant dans le code. Storybook la donne avec `node ../outils/lire-storybook.mjs --titre "Components/<NomDuCode>" --sortie <dossier de travail>/api.json`. Storybook ne liste souvent qu'une partie des props : l'agent lit aussi le plugin Copilot de Canopée, sur `main`, avec `node ../outils/lire-plugin-copilot.mjs --ref origin/main --sortie <dossier de travail>/api-plugin.json`.
-2. Il écrit le fichier de correspondance entre Figma et Storybook, au format décrit dans le [README des outils](../outils/README.md), d'après la rubrique Code de la fiche et le tableau de ses écarts. Si `../recetter-composant/correspondances/<nom>.json` existe, il le reprend et le met à jour. Une propriété de Figma qui n'existe pas encore dans le code va dans `sansEquivalent`, avec la raison « Pas encore dans le code ».
+1. L'agent lit l'API du composant dans le code. Storybook la donne avec `node ../outils/lire-storybook.mjs --titre "Components/<NomDuCode>" --sortie <dossier de travail>/api.json`. Storybook ne liste souvent qu'une partie des props : l'agent lit aussi le plugin Copilot de Canopée, sur `main`, avec `node ../outils/lire-plugin-copilot.mjs --ref origin/main --sortie <dossier de travail>/api-plugin.json`. Quand le script avertit qu'il n'a lu aucune prop d'un composant, l'agent lit à la main la page du plugin que l'avertissement cite.
+2. Il écrit le fichier de correspondance entre Figma et Storybook, au format décrit dans le [README des outils](../outils/README.md), d'après la rubrique Code de la fiche et le tableau de ses écarts. Si `../recetter-composant/correspondances/<nom>.json` existe, il le reprend et le met à jour. La clé `composant` est obligatoire quand le nom de Figma diffère de celui du code, comme Switch pour Toggle : sans elle, `--api` ne trouve pas le composant. Quand le CSS réagit à un élément intérieur, comme l'`input` caché d'un Toggle qui reçoit le focus, la clé `cibleEtat` donne le sélecteur de cet élément, pour que l'état forcé (hover, focus-visible, active) lui soit appliqué. Une propriété de Figma qui n'existe pas encore dans le code va dans `sansEquivalent`, avec la raison « Pas encore dans le code ».
 3. Il lance la comparaison : `node ../outils/comparer.mjs --fiche <dossier de la fiche> --correspondance <fichier> --api <dossier de travail>/api-plugin.json --sortie <dossier de travail> --sans-captures`.
-4. Il lit dans la fiche les rubriques Règles selon les propriétés, Comportement, Accessibilité, Décisions et Points ouverts. Il compare chaque règle au comportement de la story dans Storybook.
+4. Il lit dans la fiche les rubriques Règles selon les propriétés, Comportement, Accessibilité, Décisions et Points ouverts. Il compare chaque règle au comportement de la story dans Storybook. Pour les règles que le navigateur peut vérifier (clavier, focus, attributs, rôles), il écrit des contrôles au format décrit dans le [README des outils](../outils/README.md) et les rejoue avec `node ../outils/comportement.mjs --controles <fichier> --sortie <dossier de travail>`.
 
 Le Storybook par défaut est celui de `main`. Il ne voit pas le travail des PR encore ouvertes : un écart déjà corrigé dans une PR ouverte n'entre pas dans l'issue.
 
-Un trait peut être un fond dans Figma et une bordure dans le code. Le rapport signale alors un écart de fond. Avant de conclure sur un écart de fond ou de bordure, l'agent lit le CSS de la story.
+Un trait peut être un fond dans Figma et une bordure dans le code. Le rapport signale alors un écart de fond. Une taille peut aussi différer à tort. Avant de conclure sur un écart de fond, de bordure ou de taille, l'agent lit le CSS de la story et vérifie le rendu dans le navigateur.
 
 ## Ranger les changements
 
@@ -54,24 +54,24 @@ L'agent pose les questions au designer une par une, avec une recommandation. Il 
 
 ## Signaler ce qui casse l'existant
 
-Un changement casse l'existant quand un projet qui utilise le composant doit modifier son code : une propriété ou une valeur retirée ou renommée, une valeur par défaut qui change. Une couleur ou une marge alignée sur Figma change le rendu, mais ne demande rien aux projets : elle ne casse pas l'existant. L'issue regroupe les changements qui cassent l'existant dans une partie à part, et reçoit alors le label `breaking-change`. Le guide de migration de la prochaine version majeure de Canopée les reprendra.
+Un changement casse l'existant quand un projet qui utilise le composant doit modifier son code : une propriété ou une valeur retirée ou renommée, une valeur par défaut qui change, un rôle ARIA qui change. Les tests des projets cherchent souvent un composant par son rôle, et un rôle différent les fait échouer. Une couleur ou une marge alignée sur Figma change le rendu, mais ne demande rien aux projets : elle ne casse pas l'existant. L'issue regroupe les changements qui cassent l'existant dans une partie à part, et reçoit alors le label `breaking-change`. Ces changements ne comptent pas dans la liste « Le composant évolue sur N points » : ils figurent seulement dans leur partie. Le guide de migration de la prochaine version majeure de Canopée les reprendra.
 
 ## Lister les dépendances
 
 1. L'agent lance `node ../outils/dependances.mjs --composant <Nom>`. Les noms sont ceux de Figma. Un nom qui commence par `_` désigne un sous-composant. Quand le composant de l'issue utilise un sous-composant, ce n'est pas une dépendance. Quand un sous-composant utilise le composant de l'issue, l'issue cite le composant parent de ce sous-composant.
-2. Il cherche aussi le nom du composant dans le code : `git grep -l "<NomDuCode>" -- packages/canopee-react/src`. Le code peut l'utiliser ailleurs que Figma.
+2. Il cherche aussi le nom du composant dans le code : `git grep -lw "<NomDuCode>" origin/main -- packages/canopee-react/src/prospect-client`. Le code peut l'utiliser ailleurs que Figma. Un asset, comme une icône, n'a ni fiche ni issue : il ne compte pas comme dépendance.
 3. Pour chaque composant que celui-ci utilise, il cherche son issue avec `gh issue list --repo AxaFrance/design-system --state all --search "<Composant> in:title"`. Si cette issue est encore ouverte, l'issue du composant le dit, par exemple « Bloquée par #2101 ».
 4. Il liste les composants qui utilisent celui-ci, avec leur nom dans le code. Les développeurs les vérifient après le changement.
 
 ## Rédiger l'issue
 
-L'agent suit le [modèle d'issue](modele-issue.md) et l'écrit dans `<dossier de travail>/issue.md`, avec ces règles :
+L'agent suit le [modèle d'issue](modele-issue.md) et l'écrit dans `<dossier de travail>/issue.md`. Le fichier commence par le titre, le type, les labels et les assignés, puis donne le corps de l'issue, à copier tel quel. L'agent suit ces règles :
 - le titre est `<Composant> <version>`, par exemple « Divider 1.0.0 », sans autre détail ;
 - l'issue a le type Task ;
 - elle porte les labels `theme-client` et `theme-prospect` tant que le code garde les deux thèmes B2C, et `breaking-change` si un changement casse l'existant ;
 - le designer donne le nom du développeur référent de Canopée, et l'issue est assignée à ce développeur et au designer ;
 - elle renvoie à la fiche et au JSON sur `main`, et à chaque PR ouverte qui traite déjà une partie du composant ;
-- chaque changement tient en une phrase, avec la propriété, la valeur ou le nom CSS du design token, comme `--color-gray-200` ;
+- chaque changement tient en une ou deux phrases, avec la propriété, la valeur ou le nom CSS du design token, comme `--color-gray-200` ;
 - elle reprend tels quels les critères de recette du modèle, puis mentionne le développeur référent.
 
 L'agent présente l'issue au designer. Le designer la relit et l'ouvre lui-même.

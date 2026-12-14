@@ -19,7 +19,7 @@ Ce skill demande :
 - un clone du repo AxaFrance/design-system, sur la branche où l'équipe fait évoluer la documentation, aujourd'hui `ai-ready-docs` ;
 - Node.js et Chrome, avec `npm ci` lancé une fois dans le dossier [outils](../outils/) ;
 - Figma Desktop, avec le fichier de la librairie B2C ouvert, et le serveur MCP Figma Console avec son plugin Desktop Bridge, pour exporter les variantes. Les deux s'installent depuis https://github.com/southleft/figma-console-mcp ;
-- l'adresse du Storybook à recetter : celui de la PR, dont le lien figure dans la PR. À défaut, les scripts prennent `https://axafrance.github.io/design-system/prospect/react/latest`.
+- l'adresse du Storybook à recetter : celui de la PR, dont le lien figure dans la PR. À défaut, les scripts prennent `https://axafrance.github.io/design-system/prospect/react/next`.
 
 Toutes les commandes se lancent depuis le dossier de ce skill. L'agent travaille dans un dossier hors du repo, le dossier de travail. Le dossier de la fiche s'écrit à partir de ce skill, par exemple `../../b2c/composants/button`.
 
