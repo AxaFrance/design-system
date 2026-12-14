@@ -34,7 +34,7 @@ Pour une coordonnée ou une information courte, avec une icône de la librairie 
 
 ### type=none
 
-Le ContentItem n'affiche rien à gauche, seulement ses textes.
+Le ContentItem n'affiche rien à gauche, seulement ses textes. Pour une information qu'aucune photo, icône ou trait n'aide à reconnaître.
 
 ### type=stick
 
@@ -69,9 +69,9 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - Conseiller du client : type=picture, title « Michel Lhote », subtitle « Agent général d'assurance ».
 - Contrat rattaché : type=stick, title « Contrat rattaché », subtitle « Assurance Vie, Auto, Habitation ».
 - Adresse d'une agence : type=icon, title « 6 place du 14 juillet », subtitle « 28240 Ivry-la-Bataille ».
-- Réglage des notifications : type=icon, actions=switch, title « Notifications par e-mail ».
-- Adresse modifiable : type=icon, actions=buttons, title « 6 place du 14 juillet », avec les Button « Modifier » et « Supprimer ».
-- Conseiller en tête de page : type=picture, size=large, title « Michel Lhote ».
+- Réglage des notifications : type=icon, actions=switch, title « Notifications par e-mail », showSubtitle=false.
+- Adresse modifiable : type=icon, actions=buttons, title « 6 place du 14 juillet », showSubtitle=false, avec les Button « Modifier » et « Supprimer ».
+- Conseiller en tête de page : type=picture, size=large, title « Michel Lhote », showSubtitle=false.
 
 ## Interdits
 

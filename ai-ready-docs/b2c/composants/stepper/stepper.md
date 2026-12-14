@@ -29,6 +29,10 @@ Le titre de l'étape est le titre principal de la page.
 
 Le titre de l'étape est un titre de niveau 2, sous le titre de la page.
 
+### showSubtitle=false
+
+Le sous-titre est masqué. La position dans le parcours n'est alors plus écrite, et aucun lecteur d'écran ne la lit. À éviter, sauf quand un autre texte de la page donne cette position.
+
 ### showMessage=true
 
 Un HelperText sous les barres, neutre et sans icône par défaut. Il donne une aide qui vaut pour toute l'étape, comme « Sauf mention du contraire, tous les champs sont obligatoires. » Il peut aussi confirmer l'étape précédente.

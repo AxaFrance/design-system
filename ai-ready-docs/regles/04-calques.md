@@ -20,7 +20,7 @@ Ces calques reprennent les propriétés de contenu, qui remplissent un élément
 | caption | Une mention discrète qui complète un bloc, comme la légende d'une image ou d'un tableau. |
 | helper | Le texte d'aide sous un champ. |
 | message | Le message qui répond à une action : une erreur, une confirmation. |
-| value | Le texte d'un champ. Il affiche le placeholder quand le champ est vide, la valeur saisie quand il est rempli. |
+| value | Le texte d'un champ, ou une donnée affichée, comme la valeur d'un ContentItemDuo. Dans un champ, il affiche le placeholder quand le champ est vide, la valeur saisie quand il est rempli. |
 | icon, left-icon, right-icon | L'icon du composant, avec left ou right seulement s'il y en a deux. |
 | children | La zone libre principale du composant. |
 

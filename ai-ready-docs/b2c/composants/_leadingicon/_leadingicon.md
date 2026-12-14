@@ -29,7 +29,7 @@ L'icône est posée dans un rond color/gray/050. C'est le rendu du ClickItem, du
 
 ### type=icon
 
-L'icône est seule, sans rond, en color/gray/800, comme toute icône qui ne se clique pas.
+L'icône est seule, sans rond, en color/gray/800, comme toute icône qui ne se clique pas. Aucun composant de la librairie ne l'utilise pour l'instant.
 
 ### size=medium
 
@@ -107,6 +107,7 @@ Ces noms désignent _LeadingIcon. Le seul nom à employer est _LeadingIcon.
 
 - **Rond dans le code.** Le code affiche l'icône sans rond, et en bleu (`IconCommon.css:24`). En attendant : signaler.
 - **Pictogramme.** Le ClickItem, le ContentItem et le Dialog ne peuvent pas afficher un pictogramme à la place de l'icône. En attendant : signaler.
+- **Icône sans rond.** Aucun composant ne pose le _LeadingIcon en type=icon, et rien ne dit quand le faire. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

@@ -76,7 +76,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 ## Contenu
 
 - Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
-- Un placeholder « JJ/MM/AAAA », affiché par showPlaceholder, qui donne le format attendu. En showPicker=true, le navigateur affiche lui-même ce format dans le champ vide.
+- Un placeholder « JJ/MM/AAAA », affiché par showPlaceholder, qui donne le format attendu. Il reste affiché en showPicker=false, où l'utilisateur tape la date. En showPicker=true, le navigateur affiche lui-même ce format dans le champ vide.
 - Une icône de calendrier, à droite, qui ouvre le calendrier du navigateur.
 - Une aide, facultative, affichée par showHelper : un HelperText neutre et sans icône, sous le champ.
 - Un message, obligatoire en tone=warning ou tone=error : un second HelperText, du même ton que le champ, sous l'aide.

@@ -48,7 +48,7 @@ Le ClickItem affiche une photo, dans un Avatar, à la place de l'icône. Elle se
 
 ### type=none
 
-Le ClickItem n'affiche rien à gauche.
+Le ClickItem n'affiche rien à gauche. Pour une liste où aucune icône n'aide à distinguer les choix.
 
 ### breakpoint=0
 

@@ -42,6 +42,10 @@ Sur un écran de moins de 1024 px de large. En type=default, la fenêtre prend t
 
 Une troisième action, moins importante que les deux autres, placée à leur gauche. Cette propriété n'existe qu'en type=default.
 
+### showSecondaryButton=false
+
+Le Button secondary est masqué. Pour un Dialog qui ne fait que donner une information : un seul Button primary « Fermer ». En type=confirmation, les deux Button sont toujours affichés.
+
 ### showPrimaryButton=false
 
 Le Button primary est masqué. Un Dialog sans Button primary : Non documenté. En type=confirmation, les deux Button sont toujours affichés.
