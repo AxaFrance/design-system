@@ -4,7 +4,7 @@ Utilise des design tokens qui ne sont pas encore dans une version publiée de Ca
 
 ## Description
 
-Le Button déclenche une action dans la page. Il porte un libellé, ou une icône seule en iconOnly=true. Son importance se règle avec hierarchy, de primary pour l'action que l'utilisateur doit faire en priorité, à tertiary pour une action complémentaire.
+Le Button déclenche une action dans la page. Il porte un libellé, ou une icône seule en iconOnly=true. Son importance se règle avec hierarchy : primary pour l'action que l'utilisateur doit faire en priorité, secondary pour une action qui l'accompagne, tertiary pour une action complémentaire.
 
 ## Quand l'utiliser
 
