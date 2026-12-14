@@ -4,7 +4,7 @@ Utilise des design tokens qui ne sont pas encore dans une version publiée de Ca
 
 ## Description
 
-Le Link est un texte cliquable qui mène vers une autre page, un autre endroit de la page ou un document.
+Le Link est un texte cliquable qui mène vers une autre page, un autre endroit de la page ou un document, ou qui déclenche une action secondaire.
 
 ## Quand l'utiliser
 
