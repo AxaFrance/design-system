@@ -60,6 +60,7 @@ Exemple : un exemple correct, le plus court possible.
 ## Noms à ne pas employer
 Les noms qu'un designer, un dev ou un PO utilise parfois pour ce composant, y compris ses anciens noms. La liste ne cite jamais le nom d'une partie du composant que la fiche emploie, comme « case » pour la Checkbox, ni le nom d'un sous-composant décrit dans la fiche, comme ItemTabBar pour Tabs. Ces noms désignent une partie, pas le composant entier.
 La liste finit par cette phrase : « Ces noms désignent <Composant>. Le seul nom à employer est <Composant>. »
+Quand le composant porte un autre nom dans le code, la seconde phrase devient « Le seul nom à employer est <Composant>, sauf dans le code, où le composant s'appelle `<NomDuCode>`. » Sans cette précision, une IA qui écrit du code évite le seul nom qui existe dans le code.
 
 ## Décisions
 Les choix faits exprès, datés et motivés, pour qu'une IA ne les « corrige » pas. Chaque décision commence par la version du composant qui l'a introduite et sa date, au format **1.2.0 - 04/11/26.**

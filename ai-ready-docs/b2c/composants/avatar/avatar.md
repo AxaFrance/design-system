@@ -110,7 +110,7 @@ Sans équivalent dans Figma : `className` et les autres attributs de `<img>`. Da
 
 _Base_picture, Trombi, Profil, photo de profil, photo conseiller, vignette.
 
-Ces noms désignent Avatar. Le seul nom à employer est Avatar.
+Ces noms désignent Avatar. Le seul nom à employer est Avatar, sauf dans le code, où le composant s'appelle `BasePicture`.
 
 ## Décisions
 

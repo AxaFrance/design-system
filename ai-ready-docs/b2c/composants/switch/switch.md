@@ -124,7 +124,7 @@ breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les att
 
 Toggle, interrupteur, bouton bascule, commutateur.
 
-Ces noms désignent Switch. Le seul nom à employer est Switch.
+Ces noms désignent Switch. Le seul nom à employer est Switch, sauf dans le code, où le composant s'appelle `Toggle`.
 
 ## Décisions
 

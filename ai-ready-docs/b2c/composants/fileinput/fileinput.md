@@ -142,7 +142,7 @@ breakpoint n'a pas d'équivalent dans le code : une media query affiche les text
 
 InputFile, Input File, champ fichier, sélecteur de fichier, upload.
 
-Ces noms désignent FileInput. Le seul nom à employer est FileInput.
+Ces noms désignent FileInput. Le seul nom à employer est FileInput, sauf dans le code, où le composant s'appelle `InputFile`.
 
 ## Décisions
 

@@ -174,7 +174,7 @@ breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les att
 
 InputText, Input Text, champ texte, champ de saisie.
 
-Ces noms désignent TextInput. Le seul nom à employer est TextInput.
+Ces noms désignent TextInput. Le seul nom à employer est TextInput, sauf dans le code, où le composant s'appelle `InputText`.
 
 ## Décisions
 

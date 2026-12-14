@@ -116,7 +116,7 @@ Exemple :
 
 MenuBurger, menu du compte, menu utilisateur, menu déroulant, AccountMenu.
 
-Ces noms désignent DropdownMenu. Le seul nom à employer est DropdownMenu.
+Ces noms désignent DropdownMenu. Le seul nom à employer est DropdownMenu, sauf dans le code, où le composant s'appelle `MenuBurger`.
 
 ## Décisions
 

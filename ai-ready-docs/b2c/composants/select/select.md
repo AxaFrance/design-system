@@ -201,7 +201,7 @@ breakpoint n'a pas d'équivalent dans le code. `Dropdown` accepte les attributs 
 
 Dropdown, DropdownMultiSelect, MultiSelect, sélecteur, picker.
 
-Ces noms désignent Select. Le seul nom à employer est Select.
+Ces noms désignent Select. Le seul nom à employer est Select, sauf dans le code, où le composant s'appelle `Dropdown`, ou `DropdownMultiSelect` en multiple=true.
 
 ## Décisions
 

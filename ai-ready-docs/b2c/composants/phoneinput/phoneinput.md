@@ -179,7 +179,7 @@ breakpoint n'a pas d'équivalent dans le code. Sans `countryCodeOptions`, l'indi
 
 InputPhone, Input Phone, champ téléphone, champ numéro de téléphone.
 
-Ces noms désignent PhoneInput. Le seul nom à employer est PhoneInput.
+Ces noms désignent PhoneInput. Le seul nom à employer est PhoneInput, sauf dans le code, où le composant s'appelle `InputPhone`.
 
 ## Décisions
 

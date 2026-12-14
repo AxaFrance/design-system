@@ -167,7 +167,7 @@ En `type="picture"`, le code exige `title` et `subtitle`. En `type="stick"`, il 
 
 ContentItemMono, ContentItemDuoAction, ContentMonoItem, item de contenu, ligne d'information.
 
-Ces noms désignent ContentItem. Le seul nom à employer est ContentItem.
+Ces noms désignent ContentItem. Le seul nom à employer est ContentItem, sauf dans le code, où le composant s'appelle `ContentItemMono` en actions=none, et `ContentItemDuoAction` avec des actions.
 
 ## Décisions
 

@@ -145,7 +145,7 @@ breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les att
 
 Bouton d'option, radio button.
 
-Ces noms désignent Radio. Le seul nom à employer est Radio.
+Ces noms désignent Radio. Le seul nom à employer est Radio, sauf dans le code, où le composant s'appelle `RadioText`, ou `Radio` en showLabel=false.
 
 ## Décisions
 

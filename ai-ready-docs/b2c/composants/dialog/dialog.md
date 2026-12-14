@@ -175,7 +175,7 @@ Le Dialog s'ouvre avec `showModal()` et se ferme avec `close()`, sur la référe
 
 Modal, modale, popin, pop-up, boîte de dialogue, AlertDialog, ConfirmDialog, popin de confirmation, modale de confirmation, boîte de confirmation.
 
-Ces noms désignent Dialog. Le seul nom à employer est Dialog.
+Ces noms désignent Dialog. Le seul nom à employer est Dialog, sauf dans le code, où le composant s'appelle `Modal`.
 
 ## Décisions
 

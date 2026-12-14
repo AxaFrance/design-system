@@ -157,7 +157,7 @@ TabBar se sert du libellé comme clé : deux `title` identiques entrent en confl
 
 TabBar, onglets, barre d'onglets, tab bar, tab list, menu à onglets.
 
-Ces noms désignent Tabs. Le seul nom à employer est Tabs.
+Ces noms désignent Tabs. Le seul nom à employer est Tabs, sauf dans le code, où le composant s'appelle `TabBar`.
 
 ## Décisions
 

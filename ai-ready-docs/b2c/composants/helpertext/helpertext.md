@@ -142,7 +142,7 @@ breakpoint n'a pas d'équivalent dans le code. Une media query agrandit le texte
 
 FormHelperText, texte d'aide, message d'erreur, message de validation, hint.
 
-Ces noms désignent HelperText. Le seul nom à employer est HelperText.
+Ces noms désignent HelperText. Le seul nom à employer est HelperText, sauf dans le code, où le composant s'appelle `ItemMessage`.
 
 ## Décisions
 

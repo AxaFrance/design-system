@@ -136,7 +136,7 @@ Dans le code, une action s'affiche dès que son texte est renseigné, et le comp
 
 Item Label, Item_Label, intitulé de champ.
 
-Ces noms désignent FormLabel. Le seul nom à employer est FormLabel.
+Ces noms désignent FormLabel. Le seul nom à employer est FormLabel, sauf dans le code, où le composant s'appelle `ItemLabel`.
 
 ## Décisions
 

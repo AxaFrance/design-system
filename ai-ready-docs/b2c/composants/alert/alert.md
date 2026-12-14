@@ -188,7 +188,7 @@ const messages: MultiMessageItem[] = [
 
 Message, MultiMessage, notification, inline notification, callout, encart, message d'alerte.
 
-Ces noms désignent Alert. Le seul nom à employer est Alert.
+Ces noms désignent Alert. Le seul nom à employer est Alert, sauf dans le code, où le composant s'appelle `Message`, ou `MultiMessage` en showPagination=true.
 
 ## Décisions
 

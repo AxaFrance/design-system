@@ -212,7 +212,7 @@ import closeIcon from "@material-symbols/svg-400/outlined/close.svg";
 
 Bouton, CTA, call to action, bouton d'action, bouton principal, bouton secondaire, Button Primary, Button Secondary, Button Tertiary, Ghost Button, IconButton, ClickIcon, Click Icon, bouton icône, bouton d'icône, icône cliquable, icon button.
 
-Ces noms désignent Button. Le seul nom à employer est Button.
+Ces noms désignent Button. Le seul nom à employer est Button, sauf dans le code, où un Button en iconOnly=true s'écrit avec `ClickIcon`.
 
 ## Décisions
 

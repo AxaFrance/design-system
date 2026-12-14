@@ -169,7 +169,7 @@ breakpoint n'a pas d'équivalent dans le code. `min` et `max` bornent les dates 
 
 InputDate, Input Date, sélecteur de date, champ date.
 
-Ces noms désignent DateInput. Le seul nom à employer est DateInput.
+Ces noms désignent DateInput. Le seul nom à employer est DateInput, sauf dans le code, où le composant s'appelle `InputDate`.
 
 ## Décisions
 

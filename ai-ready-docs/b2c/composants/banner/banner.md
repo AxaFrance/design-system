@@ -153,7 +153,7 @@ Le `<section>` est nommé par le titre avec `aria-labelledby` (`MessageBarCommon
 
 MessageBar, Message_Bar, bandeau, barre de message, system banner, notification bar.
 
-Ces noms désignent Banner. Le seul nom à employer est Banner.
+Ces noms désignent Banner. Le seul nom à employer est Banner, sauf dans le code, où le composant s'appelle `MessageBar`.
 
 ## Décisions
 

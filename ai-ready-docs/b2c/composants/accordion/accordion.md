@@ -169,7 +169,7 @@ L'Accordion est un `<details>` (`AccordionCoreCommon.tsx:57`), dont l'en-tête e
 
 AccordionContextual, AccordionCore, accordéon, accordéon contextuel, expansion panel, collapse, disclosure, dépliant.
 
-Ces noms désignent Accordion. Le seul nom à employer est Accordion.
+Ces noms désignent Accordion. Le seul nom à employer est Accordion, sauf dans le code, où le composant s'appelle `AccordionContextual`.
 
 ## Décisions
 

@@ -140,7 +140,7 @@ breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les att
 
 Case à cocher, checkbox button.
 
-Ces noms désignent Checkbox. Le seul nom à employer est Checkbox.
+Ces noms désignent Checkbox. Le seul nom à employer est Checkbox, sauf dans le code, où le composant s'appelle `CheckboxText`, ou `Checkbox` en showLabel=false.
 
 ## Décisions
 
