@@ -22,7 +22,7 @@ Le FileItem présente un fichier importé par l'utilisateur, avec son nom, sa ta
 
 ### status=completed
 
-L'import du fichier est terminé.
+L'import du fichier est terminé, qu'il ait réussi ou échoué.
 
 ### status=processing
 
@@ -30,7 +30,7 @@ L'import du fichier est en cours.
 
 ### tone=error
 
-L'import du fichier a échoué. Dans Figma, tone=error se règle avec status=completed.
+L'import du fichier a échoué. Le FileItem garde status=completed, car l'import est terminé.
 
 ## Exemples
 
@@ -140,6 +140,7 @@ Ces noms désignent FileItem. Le seul nom à employer est FileItem, sauf dans le
 - **1.0.0 - 15/12/26.** Les deux actions sont des Button secondary à icône seule, comme dans ClickItem et Alert. Ils remplacent l'ancien ClickIcon, archivé.
 - **1.0.0 - 15/12/26.** Les icônes viennent de la librairie Figma Fondations Canopée : icon/check-circle en color/green/700, icon/error en color/red/600, icon/visibility et icon/delete. icon/error reprend l'icône du code, plutôt que icon/dangerous du HelperText.
 - **1.0.0 - 15/12/26.** Le Button « Prévisualiser » n'apparaît qu'une fois l'import terminé, comme dans le code (`ItemFileCommon.tsx:136`). Un fichier en cours d'import ou en erreur n'a rien à montrer.
+- **1.0.0 - 15/12/26.** Un import échoué se règle avec status=completed et tone=error, et non avec une valeur error ajoutée à status. status dit l'étape de l'import, et tone ce que cette étape signifie, comme le prévoit la nomenclature des propriétés.
 - **1.0.0 - 15/12/26.** FileItem n'a pas de propriété _theme : Canopée ne garde que le thème prospect.
 
 ## Points ouverts
