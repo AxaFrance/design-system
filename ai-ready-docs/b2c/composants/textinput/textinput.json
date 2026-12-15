@@ -1198,7 +1198,7 @@
               {
                 "name": "spinner",
                 "type": "instance",
-                "component": "Spinner",
+                "component": "_Spinner",
                 "values": {
                   "colorScheme": "default",
                   "size": "small",
@@ -1272,7 +1272,7 @@
               {
                 "name": "spinner",
                 "type": "instance",
-                "component": "Spinner",
+                "component": "_Spinner",
                 "values": {
                   "colorScheme": "default",
                   "size": "small",
@@ -2165,7 +2165,7 @@
     "uses": [
       "FormLabel",
       "HelperText",
-      "Spinner",
+      "_Spinner",
       "icon/currency-euro",
       "native/Cursor"
     ]
@@ -2662,7 +2662,7 @@
       "library": "B2C",
       "key": "ff44f9fe2270f928a96a8ca2b509b56c7d45cc74"
     },
-    "Spinner": {
+    "_Spinner": {
       "library": "B2C",
       "key": "f5b2f8759e53f2fe2ae4163ae5a9b6ab1bdc5810"
     },

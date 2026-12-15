@@ -14,7 +14,7 @@ La ProgressBar montre l'avancement mesurable d'une tâche. Son remplissage se r�
 
 ### À ne pas utiliser pour
 
-- Un chargement dont l'avancement ne se mesure pas : prendre Spinner.
+- Un chargement dont l'avancement ne se mesure pas : prendre le template Loader.
 - Les étapes d'un parcours, comme un formulaire en plusieurs pages : prendre Stepper.
 - Une mesure qui n'est pas un avancement, comme un taux de remplissage ou un score : Non documenté.
 

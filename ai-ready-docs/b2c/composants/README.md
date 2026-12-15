@@ -20,7 +20,7 @@ Le Markdown suit la [trame de la fiche d'un composant](trame-fiche-composant.md)
 | Link | [link.md](link/link.md) | [link.json](link/link.json) | [link-changelog.md](link/link-changelog.md) |
 | ClickItem | [clickitem.md](clickitem/clickitem.md) | [clickitem.json](clickitem/clickitem.json) | [clickitem-changelog.md](clickitem/clickitem-changelog.md) |
 | Divider | [divider.md](divider/divider.md) | [divider.json](divider/divider.json) | [divider-changelog.md](divider/divider-changelog.md) |
-| Spinner | [spinner.md](spinner/spinner.md) | [spinner.json](spinner/spinner.json) | [spinner-changelog.md](spinner/spinner-changelog.md) |
+| _Spinner | [_spinner.md](_spinner/_spinner.md) | [_spinner.json](_spinner/_spinner.json) | [_spinner-changelog.md](_spinner/_spinner-changelog.md) |
 | Avatar | [avatar.md](avatar/avatar.md) | [avatar.json](avatar/avatar.json) | [avatar-changelog.md](avatar/avatar-changelog.md) |
 | ProgressBar | [progressbar.md](progressbar/progressbar.md) | [progressbar.json](progressbar/progressbar.json) | [progressbar-changelog.md](progressbar/progressbar-changelog.md) |
 | Tag | [tag.md](tag/tag.md) | [tag.json](tag/tag.json) | [tag-changelog.md](tag/tag-changelog.md) |

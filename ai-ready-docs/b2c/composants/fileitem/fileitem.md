@@ -51,7 +51,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Contenu
 
-- Une icône de statut : icon/check-circle en status=completed et tone=neutral, icon/emergency-home en tone=error. Elle mesure 32 px en breakpoint=1024 et 24 px en breakpoint=0. En status=processing, un Spinner de 24 px prend sa place.
+- Une icône de statut : icon/check-circle en status=completed et tone=neutral, icon/emergency-home en tone=error. Elle mesure 32 px en breakpoint=1024 et 24 px en breakpoint=0. En status=processing, un _Spinner de 24 px prend sa place.
 - Le nom du fichier, dans title, en color/gray/900, et sa taille, dans description, en color/gray/600.
 - Un Button à icône seule « Prévisualiser », seulement en status=completed et tone=neutral.
 - Un Button à icône seule « Supprimer », toujours affiché.
@@ -76,7 +76,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 Chaque FileItem est un élément `<section>`, posé dans un `<li>` de la liste des fichiers (`ItemFileCommon.tsx:119`, `FileUploadCommon.tsx:47`).
 
 - La `<section>` porte `aria-live="polite"`, et `aria-busy="true"` pendant l'import (`ItemFileCommon.tsx:125`).
-- Le Spinner a le rôle `status`, car l'import laisse l'utilisateur continuer. Le lecteur d'écran annonce son nom, « Chargement en cours », sans interrompre sa lecture.
+- Le _Spinner a le rôle `status`, car l'import laisse l'utilisateur continuer. Le lecteur d'écran annonce son nom, « Chargement en cours », sans interrompre sa lecture.
 - icon/check-circle et icon/emergency-home sont décoratives, et masquées aux lecteurs d'écran.
 - Le message d'erreur a le rôle `alert`, et le lecteur d'écran l'annonce dès qu'il apparaît.
 - Chaque Button à icône seule porte un nom accessible qui cite le fichier : « Prévisualiser le fichier <nom> » ou « Supprimer le fichier <nom> ».
@@ -140,19 +140,19 @@ Ces noms désignent FileItem. Le seul nom à employer est FileItem, sauf dans le
 - **1.0.0 - 15/12/26.** FileItem devient un composant publié, rangé dans Forms à côté de FileInput. Avant, _FileUploadItem était un sous-composant, utilisé seulement par le template FileUpload : un designer qui posait un FileInput ne pouvait pas afficher la liste des fichiers. Le code exporte lui aussi ce composant à part, sous le nom `ItemFile` (`prospect.ts:68`).
 - **1.0.0 - 15/12/26.** Le nom FileItem suit celui de FileInput. Le code dit `ItemFile`, comme il dit `InputFile` pour FileInput.
 - **1.0.0 - 15/12/26.** Le nom et la taille sont deux textes du FileItem, title et description, qui remplacent l'ancien ContentItemMono. Le nom est en color/gray/900, et la taille en color/gray/600. Un ContentItem de type none aurait mis le nom en color/gray/700, la couleur de son subtitle.
-- **1.0.0 - 15/12/26.** L'icône de statut et le Spinner de l'import prennent la même place, à gauche du nom.
+- **1.0.0 - 15/12/26.** L'icône de statut et le _Spinner de l'import prennent la même place, à gauche du nom.
 - **1.0.0 - 15/12/26.** Les deux actions sont des Button secondary à icône seule, comme dans ClickItem et Alert. Ils remplacent l'ancien ClickIcon, archivé.
-- **1.0.0 - 15/12/26.** Le Spinner de l'import garde sa couleur par défaut, bleue, comme dans le code.
+- **1.0.0 - 15/12/26.** Le _Spinner de l'import garde sa couleur par défaut, bleue, comme dans le code.
 - **1.0.0 - 15/12/26.** Les icônes viennent de la librairie Figma Fondations Canopée : icon/check-circle en color/green/700, icon/emergency-home en color/red/600, icon/visibility et icon/delete. L'erreur prend icon/emergency-home, comme le HelperText et l'Alert, pour qu'une erreur n'ait qu'une icône dans Canopée.
 - **1.0.0 - 15/12/26.** Le Button « Prévisualiser » n'apparaît qu'une fois l'import terminé, comme dans le code (`ItemFileCommon.tsx:136`). Un fichier en cours d'import ou en erreur n'a rien à montrer.
 - **1.0.0 - 15/12/26.** Un import échoué se règle avec status=completed et tone=error, et non avec une valeur error ajoutée à status. status dit l'étape de l'import, et tone ce que cette étape signifie, comme le prévoit la nomenclature des propriétés.
 - **1.0.0 - 15/12/26.** FileItem n'a pas de propriété _theme : Canopée ne garde que le thème prospect.
-- **1.0.0 - 15/12/26.** En breakpoint=1024, l'icône de statut passe de 24 à 32 px, avec icon/size/large, comme dans l'Alert. Le Spinner de l'import garde 24 px, sa taille small, centré dans un cadre status de 32 px : le nom du fichier ne bouge pas à la fin de l'import. En breakpoint=0, tout reste à 24 px.
+- **1.0.0 - 15/12/26.** En breakpoint=1024, l'icône de statut passe de 24 à 32 px, avec icon/size/large, comme dans l'Alert. Le _Spinner de l'import garde 24 px, sa taille small, centré dans un cadre status de 32 px : le nom du fichier ne bouge pas à la fin de l'import. En breakpoint=0, tout reste à 24 px.
 
 ## Points ouverts
 
 - **Couleurs et espacements dans le code.** Le code met le contour en bleu foncé (`ItemFileApollo.css:6`), alors que Figma le met en color/gray/500. Le code espace aussi les deux actions de 16 px (`ItemFileApollo.css:11`), contre 24 px dans Figma. En attendant : signaler.
-- **Rôle du Spinner dans le code.** Le code laisse au Spinner son rôle `alert` par défaut, au lieu de `status` (`ItemFileCommon.tsx:108`). En attendant : signaler.
+- **Rôle du _Spinner dans le code.** Le code laisse au _Spinner son rôle `alert` par défaut, au lieu de `status` (`ItemFileCommon.tsx:108`). En attendant : signaler.
 - **Noms des actions dans le code.** Le code nomme les actions « Previsualiser le fichier », sans accent, et « Suppression du fichier » (`ItemFileCommon.tsx:140` et `147`). En attendant : passer les noms de cette fiche par `previewProps` et `removeProps`.
 - **Icône d'erreur dans le code.** Le code affiche `error-fill.svg` (`ItemFileCommon.tsx:2`), et non icon/emergency-home. En attendant : icon/emergency-home.
 - **Taille de l'icône dans le code.** Le code affiche l'icône de statut en taille small, sur tous les écrans (`ItemFileCommon.tsx:111`), contre 32 px en breakpoint=1024 dans Figma. En attendant : signaler.

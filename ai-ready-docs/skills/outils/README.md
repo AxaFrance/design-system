@@ -93,7 +93,7 @@ Une étape est une `touche` du clavier, comme `Tab` ou `Enter`, un `clic` ou un 
 | `aria` | Un texte de l'arbre d'accessibilité, comme `button "Label"`. |
 | `style` | La valeur calculée d'une propriété CSS, comme `rgb(51, 51, 255)`, ou un design token de Figma, comme `token:color/blue/400`. |
 | `action` | Une action de Storybook, comme `onClick`, a été appelée (`"appelee": true`) ou non (`false`) pendant les étapes. Un bouton désactivé ne doit pas appeler `onClick`. |
-| `present`, `absent` | Un élément existe, ou n'existe pas, dans la story. Exemple : pas de Spinner dans un bouton désactivé. |
+| `present`, `absent` | Un élément existe, ou n'existe pas, dans la story. Exemple : pas de `Spinner` dans un bouton désactivé. |
 
 ## Les écarts connus
 

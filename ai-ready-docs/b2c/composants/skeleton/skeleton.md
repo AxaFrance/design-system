@@ -15,7 +15,7 @@ Le Skeleton remplace un contenu par une forme grise animée, le temps de son cha
 ### À ne pas utiliser pour
 
 - Une action en cours, comme l'envoi d'un formulaire : prendre un Button en chargement.
-- Un contenu dont la mise en page n'est pas connue à l'avance : prendre Spinner.
+- Un contenu dont la mise en page n'est pas connue à l'avance : prendre le template Loader.
 - Une tâche dont l'avancement est connu en pourcentage, comme l'envoi d'un fichier : prendre ProgressBar.
 
 ## Règles selon les propriétés

@@ -49,7 +49,7 @@ Le champ ne peut pas être modifié. disabled=true sert aussi à montrer une val
 
 ### loading=true
 
-Une vérification est en cours sur la valeur saisie, comme la recherche d'une adresse. Un Spinner s'affiche dans le champ, à droite de la valeur.
+Une vérification est en cours sur la valeur saisie, comme la recherche d'une adresse. Un _Spinner s'affiche dans le champ, à droite de la valeur.
 
 ### showLabel=false
 
@@ -74,7 +74,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 - disabled=true avec un autre état que state=default, ou avec tone=warning ou tone=error.
 - loading=true sans filled=true, avec disabled=true, ou avec state=hover, state=focus, tone=warning ou tone=error.
-- showIcon=true avec loading=true : le Spinner prend la place de l'icône.
+- showIcon=true avec loading=true : le _Spinner prend la place de l'icône.
 - Remplacer le libellé par le placeholder.
 - Modifier localement la taille, l'espacement ou les couleurs du TextInput, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 - Un message de succès sous le champ : une saisie correcte n'a pas besoin de confirmation.
@@ -84,7 +84,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 - Un libellé, un FormLabel, obligatoire sauf dans le cas de showLabel=false.
 - Un placeholder, facultatif, affiché par showPlaceholder, que la valeur saisie remplace.
 - Une icône ou une unité à droite, facultative.
-- Un Spinner, seulement en loading=true.
+- Un _Spinner, seulement en loading=true.
 - Une aide, facultative, affichée par showHelper : un HelperText neutre et sans icône, sous le champ.
 - Un message, obligatoire en tone=warning ou tone=error : un second HelperText, du même ton que le champ, sous l'aide.
 - L'aide et le message d'erreur ou d'avertissement sont deux HelperText. Chacun reçoit son texte dans sa propriété message.
@@ -185,7 +185,7 @@ Ces noms désignent TextInput. Le seul nom à employer est TextInput, sauf dans 
 - **1.0.0 - 18/11/26.** L'aide et le message sont deux HelperText inclus dans le TextInput et réglables depuis lui, comme `helper` et `message` dans le code. Une consigne et une erreur peuvent ainsi s'afficher ensemble.
 - **1.0.0 - 18/11/26.** En disabled=true, seul le champ passe en gris. Le libellé et l'aide restent lisibles, car un champ désactivé montre aussi une valeur bloquée.
 - **1.0.0 - 18/11/26.** L'icône est un asset de Fondations Canopée, masquée par défaut. Elle correspond à l'emplacement `unit` du code.
-- **1.0.0 - 18/11/26.** loading=true affiche un Spinner small à droite de la valeur, à la place de l'icône.
+- **1.0.0 - 18/11/26.** loading=true affiche un _Spinner small à droite de la valeur, à la place de l'icône.
 - **1.0.0 - 18/11/26.** Le TextInput a 42 variantes : toutes les combinaisons de state, filled et tone, deux variantes en disabled=true et une en loading=true, pour chaque breakpoint.
 - **1.0.0 - 18/11/26.** Dans Figma, les thèmes prospect et client partagent un seul TextInput, celui du thème prospect, avec un arrondi de 8 px. Avant cette version, la librairie Figma n'avait déjà qu'un TextInput pour les deux thèmes.
 - **1.0.0 - 02/12/26.** Le champ n'affiche pas de message de succès : une saisie correcte n'a pas besoin de confirmation.
@@ -193,7 +193,7 @@ Ces noms désignent TextInput. Le seul nom à employer est TextInput, sauf dans 
 ## Points ouverts
 
 - **Couleurs et épaisseurs dans le code.** Le code met une bordure bleu foncé au hover et au focus (`InputTextAtomApollo.css:13`), et en filled=true (`InputTextAtomApollo.css:46`). En erreur et en avertissement, sa bordure fait 2 px au repos et 3 px au hover (`InputTextAtomCommon.css:83`), et garde la couleur du ton au focus. En attendant : signaler.
-- **Chargement dans le code.** Le code n'a pas d'état de chargement. Sa story Loading vide le champ et le désactive, alors que loading=true garde la valeur saisie. En attendant : passer un Spinner dans `unit`, en gardant la valeur saisie.
+- **Chargement dans le code.** Le code n'a pas d'état de chargement. Sa story Loading vide le champ et le désactive, alors que loading=true garde la valeur saisie. En attendant : passer un `Spinner` dans `unit`, en gardant la valeur saisie.
 - **Message de succès dans le code.** Le code accepte `messageType="success"`, que la fiche exclut. En attendant : ne pas l'utiliser.
 - **Lien des messages dans le code.** Le code relie le message d'erreur avec `aria-errormessage`, au lieu de `aria-describedby`. Le code ne met pas le message d'avertissement dans `aria-describedby` (`InputTextCommon.tsx:64`). Il le relie par `aria-errormessage`, mais ce lien reste sans effet sans `aria-invalid="true"` (`InputTextAtomCommon.tsx:46`). Le lecteur d'écran annonce le message quand il apparaît, mais ne le relit pas quand le champ reprend le focus. En attendant : signaler.
 - **Focus après « Modifier ».** La place du focus après un clic sur « Modifier » n'est pas définie. En attendant : signaler.

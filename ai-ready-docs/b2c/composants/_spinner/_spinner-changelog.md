@@ -1,4 +1,4 @@
-# Changelog de Spinner
+# Changelog de _Spinner
 
 ## 1.0.0 - 10/11/26
 

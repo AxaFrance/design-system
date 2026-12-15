@@ -68,7 +68,7 @@ Le script range aussi les surcharges de toutes les instances du fichier.
 
 ## Les pièges connus
 
-Ces pièges ont été relevés en retravaillant Spinner et Link. Plusieurs produisent une erreur qui ne se voit pas sur le composant, seulement sur ses instances ou ses autres variantes.
+Ces pièges ont été relevés en retravaillant _Spinner et Link. Plusieurs produisent une erreur qui ne se voit pas sur le composant, seulement sur ses instances ou ses autres variantes.
 
 - **Une variante copiée par `clone()` perd ses liens aux propriétés.** Il faut les réécrire, puis contrôler les instances.
 - **Une opacité posée sur une couleur de token ne passe pas aux instances.** Elle va sur le calque, et la couleur reste à 100 %.

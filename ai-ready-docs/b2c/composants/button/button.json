@@ -5519,7 +5519,7 @@
           {
             "name": "spinner",
             "type": "instance",
-            "component": "Spinner",
+            "component": "_Spinner",
             "values": {
               "colorScheme": "inverse",
               "size": "x-small",
@@ -5718,7 +5718,7 @@
           {
             "name": "spinner",
             "type": "instance",
-            "component": "Spinner",
+            "component": "_Spinner",
             "values": {
               "colorScheme": "inverse",
               "size": "small",
@@ -5761,7 +5761,7 @@
           {
             "name": "spinner",
             "type": "instance",
-            "component": "Spinner",
+            "component": "_Spinner",
             "values": {
               "colorScheme": "inverse",
               "size": "small",
@@ -5819,7 +5819,7 @@
           {
             "name": "spinner",
             "type": "instance",
-            "component": "Spinner",
+            "component": "_Spinner",
             "values": {
               "colorScheme": "default",
               "size": "x-small",
@@ -5869,7 +5869,7 @@
           {
             "name": "spinner",
             "type": "instance",
-            "component": "Spinner",
+            "component": "_Spinner",
             "values": {
               "colorScheme": "default",
               "size": "small",
@@ -5964,7 +5964,7 @@
           {
             "name": "spinner",
             "type": "instance",
-            "component": "Spinner",
+            "component": "_Spinner",
             "values": {
               "colorScheme": "default",
               "size": "small",
@@ -6069,7 +6069,7 @@
       }
     ],
     "uses": [
-      "Spinner",
+      "_Spinner",
       "icon/account-balance"
     ]
   },
@@ -7454,7 +7454,7 @@
     }
   },
   "components": {
-    "Spinner": {
+    "_Spinner": {
       "library": "B2C",
       "key": "f5b2f8759e53f2fe2ae4163ae5a9b6ab1bdc5810"
     },

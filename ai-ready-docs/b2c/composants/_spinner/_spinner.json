@@ -1,7 +1,7 @@
 {
   "formatVersion": "0.9",
   "meta": {
-    "name": "Spinner",
+    "name": "_Spinner",
     "version": "1.0.0",
     "tokensVersion": "2.0.0",
     "codeVersion": "2.0.0",
@@ -9,7 +9,7 @@
     "figmaKey": "f5b2f8759e53f2fe2ae4163ae5a9b6ab1bdc5810",
     "library": "B2C",
     "documentationLinks": [
-      "https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/spinner/spinner.md"
+      "https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/_spinner/_spinner.md"
     ]
   },
   "api": {
