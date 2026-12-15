@@ -107,7 +107,7 @@ import settings from "@material-symbols/svg-400/rounded/settings-fill.svg";
 | Sans équivalent | `state`, qui vaut `default`, `disabled` ou `loading` |
 | Sans équivalent | `ariaLabelForActionIcon`, qui remplace le libellé comme nom accessible |
 
-En `variant="small"`, le code masque le sous-titre, les textes secondaires et le Tag (`ClickItemCommon.css:63`).
+En `variant="small"`, le code masque le sous-titre, les textes secondaires et le Tag (`ClickItemCommon.css:68`).
 
 ## Noms à ne pas employer
 
@@ -129,8 +129,8 @@ Ces noms désignent _MenuItem. Le seul nom à employer est _MenuItem.
 
 ## Points ouverts
 
-- **Survol et focus dans le code.** Au survol et au focus, le code souligne le libellé, sans fond gris (`ClickItemCommon.css:70`). Au focus clavier, la ligne garde en plus le contour par défaut du navigateur. En attendant : signaler.
-- **Entrée désactivée dans le code.** Avec `state="disabled"` ou `state="loading"`, le code désactive le bouton sans changer son rendu, car son style désactivé ne vise que les grands formats (`ClickItemCommon.tsx:42`, `ClickItemCommon.css:98`). En attendant : signaler.
+- **Survol et focus dans le code.** Au survol et au focus, le code souligne le libellé, sans fond gris (`ClickItemCommon.css:75`). Au focus clavier, la ligne garde en plus le contour par défaut du navigateur. En attendant : signaler.
+- **Entrée désactivée dans le code.** Avec `state="disabled"` ou `state="loading"`, le code désactive le bouton sans changer son rendu, car son style désactivé ne vise que les grands formats (`ClickItemCommon.tsx:86`, `ClickItemCommon.css:103`). En attendant : signaler.
 - **Composant dans le code.** Le code n'a pas de composant à part : il passe le ClickItem en `variant="small"`. En attendant : signaler.
 - **Navigation.** Une entrée qui mène vers une autre page est rendue en `<button>`, et non en lien (`ClickItemWrapper.tsx:14`). En attendant : signaler.
 - **Contenus non définis.** Quand afficher l'icône, ce que devient un libellé trop long et la façon de montrer une entrée indisponible ne sont pas définis. En attendant : signaler.
