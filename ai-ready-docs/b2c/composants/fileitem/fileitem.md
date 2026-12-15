@@ -147,7 +147,7 @@ Ces noms désignent FileItem. Le seul nom à employer est FileItem, sauf dans le
 - **1.0.0 - 15/12/26.** Le Button « Prévisualiser » n'apparaît qu'une fois l'import terminé, comme dans le code (`ItemFileCommon.tsx:136`). Un fichier en cours d'import ou en erreur n'a rien à montrer.
 - **1.0.0 - 15/12/26.** Un import échoué se règle avec status=completed et tone=error, et non avec une valeur error ajoutée à status. status dit l'étape de l'import, et tone ce que cette étape signifie, comme le prévoit la nomenclature des propriétés.
 - **1.0.0 - 15/12/26.** FileItem n'a pas de propriété _theme : Canopée ne garde que le thème prospect.
-- **1.0.0 - 15/12/26.** En breakpoint=1024, l'icône de statut passe de 24 à 32 px, avec icon/size/large, comme dans l'Alert. Le Spinner de l'import garde 24 px, en size=small, centré dans un cadre status de 32 px : le nom du fichier ne bouge pas à la fin de l'import. En breakpoint=0, tout reste à 24 px.
+- **1.0.0 - 15/12/26.** En breakpoint=1024, l'icône de statut passe de 24 à 32 px, avec icon/size/large, comme dans l'Alert. Le Spinner de l'import garde 24 px, sa taille small, centré dans un cadre status de 32 px : le nom du fichier ne bouge pas à la fin de l'import. En breakpoint=0, tout reste à 24 px.
 
 ## Points ouverts
 
