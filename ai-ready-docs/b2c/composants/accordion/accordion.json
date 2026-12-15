@@ -901,6 +901,20 @@
             ]
           },
           {
+            "name": "separator",
+            "type": "frame",
+            "children": [
+              {
+                "name": "divider",
+                "type": "instance",
+                "component": "Divider",
+                "values": {
+                  "orientation": "horizontal"
+                }
+              }
+            ]
+          },
+          {
             "name": "children",
             "type": "slot"
           }
@@ -954,6 +968,20 @@
             ]
           },
           {
+            "name": "separator",
+            "type": "frame",
+            "children": [
+              {
+                "name": "divider",
+                "type": "instance",
+                "component": "Divider",
+                "values": {
+                  "orientation": "horizontal"
+                }
+              }
+            ]
+          },
+          {
             "name": "children",
             "type": "slot"
           }
@@ -962,6 +990,7 @@
     ],
     "uses": [
       "Button",
+      "Divider",
       "icon/account-balance"
     ]
   },
@@ -1187,6 +1216,42 @@
             "layout": {
               "direction": "column",
               "sizingH": "fill"
+            }
+          },
+          "separator": {
+            "padding": {
+              "top": {
+                "raw": 0
+              },
+              "right": {
+                "token": "spacing/16"
+              },
+              "bottom": {
+                "raw": 0
+              },
+              "left": {
+                "token": "spacing/16"
+              }
+            },
+            "layout": {
+              "direction": "row",
+              "sizingH": "fill"
+            }
+          },
+          "divider": {
+            "background": {
+              "token": "color/gray/200"
+            },
+            "layout": {
+              "direction": "row",
+              "maxHeight": {
+                "raw": 1
+              },
+              "sizingH": "fill",
+              "sizingV": "fixed",
+              "height": {
+                "token": "border/width/1"
+              }
             }
           }
         }
@@ -1418,6 +1483,10 @@
     "Button": {
       "library": "B2C",
       "key": "cbe527a60bc95af0ec43a05d55103c699fa75f2d"
+    },
+    "Divider": {
+      "library": "B2C",
+      "key": "0841d322d140783b9b43fc5aed99d67a34ccf0a6"
     },
     "icon/account-balance": {
       "library": null,

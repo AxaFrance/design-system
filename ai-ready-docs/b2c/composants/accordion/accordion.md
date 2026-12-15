@@ -74,6 +74,7 @@ Sur un écran de moins de 1024 px de large.
 - Une icône, facultative, de la librairie Figma Fondations Canopée.
 - Un Button à icône seule à droite de l'en-tête, toujours présent, qui montre si l'Accordion est ouvert ou fermé.
 - Un contenu libre dans le slot children : du texte, une liste, des composants.
+- En open=true, un Divider entre l'en-tête et le contenu, avec 16 px de marge à gauche et à droite.
 
 ## Rédaction
 
@@ -192,9 +193,12 @@ Ces noms désignent Accordion. Le seul nom à employer est Accordion, sauf dans 
 - **1.0.0 - 26/11/26.** L'en-tête entier est un contrôle : son titre, son icône et son Button à icône seule gardent color/blue/700. La règle des couleurs le prévoit pour un composant cliquable en entier qui n'est qu'un contrôle, comme un _MenuItem.
 - **1.0.0 - 09/12/26.** Le Button à icône seule n'a plus de propriété _theme, et le designer n'a plus de thème à régler dans le panneau de l'Accordion. Pour le _theme du Button à icône seule, cette décision remplace celle du 25/11/26.
 - **1.0.0 - 10/12/26.** L'en-tête et le contenu ouvert ont des marges de 16 px sur tous les écrans, comme le contenu ouvert du code (`AccordionContextualCommon.css:46`). Cette décision remplace celle du 25/11/26 sur les marges.
+- **1.0.0 - 15/12/26.** En open=true, un Divider sépare l'en-tête du contenu, avec 16 px de marge à gauche et à droite (spacing/16). Il n'existe que dans les variantes ouvertes. Cette décision remplace celle du 26/11/26 sur le trait de séparation.
 
 ## Points ouverts
 
+- **Séparation dans le code.** Le code n'a pas de trait entre l'en-tête ouvert et le contenu (`AccordionContextualCommon.css:40`). En attendant : signaler.
+- **Divider en colorScheme=inverse.** Le Divider n'a pas de version inverse, et garde sa couleur claire sur le fond bleu. En attendant : signaler.
 - **Rendu dans le code.** Le code a des marges latérales de 12 px (`AccordionContextualCommon.css:6`), et ses couleurs viennent de l'ancienne palette. Figma suit les décisions. En attendant : Figma fait foi, et signaler l'écart.
 - **Composant Accordion du code.** Le code a aussi un composant `Accordion`, le résumé de contrat (`prospect.ts:7`), que le plugin Copilot appelle aussi Accordion (`02-accordion.md:7`). Ce n'est pas cet Accordion. En attendant : importer `AccordionContextual`, et signaler.
 - **Bordure dans le code.** `AccordionContextual` n'a pas de bordure. Seul le composant `Accordion` du code en a une, avec `isPlain` (`AccordionCoreCommon.css:22`). En attendant : signaler.
