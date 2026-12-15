@@ -79,7 +79,7 @@ Le libellé se construit d'une de ces façons :
 
 - Un verbe d'action et le sujet de la destination. Exemple : « Consulter la FAQ ».
 - Le nom complet d'un document, puis son sigle entre parenthèses.
-- Un verbe à l'infinitif seul, quand le Link mène vers la page où l'utilisateur modifie un élément. Exemple : « Modifier ». Une modification sur place passe par un Button, sauf une action secondaire posée à côté du texte qu'elle complète, comme « Modifier » dans un FormLabel, qui reste un Link.
+- Un verbe à l'infinitif seul, quand le Link mène vers la page où l'utilisateur modifie un élément, hors de l'action d'une ligne de liste, qui prend un Button tertiary. Exemple : « Modifier ». Une modification sur place passe par un Button, sauf une action secondaire posée à côté du texte qu'elle complète, comme « Modifier » dans un FormLabel, qui reste un Link.
 - « En savoir plus » seul, quand sa place dans l'interface dit le sujet.
 - Une adresse e-mail seule, dans une phrase ou sous un titre qui dit l'action.
 
@@ -124,6 +124,23 @@ Exemple :
 <Link href="/faq">Consulter la FAQ</Link>
 ```
 
+Une icône se passe dans `leftIcon` ou `rightIcon`, sous la forme d'un élément React. Le code utilise lui-même `Svg` pour l'icône d'un nouvel onglet (`LinkCommon.tsx:72`). Exemple, un « Voir plus » qui déplie un texte :
+
+```tsx
+import keyboardArrowDown from "@material-symbols/svg-400/outlined/keyboard_arrow_down.svg";
+import keyboardArrowUp from "@material-symbols/svg-400/outlined/keyboard_arrow_up.svg";
+import { Link, Svg } from "@axa-fr/canopee-react/prospect";
+
+<Link
+  as="button"
+  aria-expanded={open}
+  onClick={() => setOpen(!open)}
+  rightIcon={<Svg src={open ? keyboardArrowUp : keyboardArrowDown} />}
+>
+  {open ? "Voir moins" : "Voir plus"}
+</Link>
+```
+
 Écarts entre Figma et le code :
 
 | Figma | Code |
@@ -134,7 +151,7 @@ Exemple :
 | showLeftIcon=true et leftIcon | `leftIcon` |
 | showRightIcon=true et rightIcon | `rightIcon`, ou `openInNewTab`, qui affiche open_in_new à droite et ouvre la destination dans un nouvel onglet |
 | Aucun équivalent | `variant="button-primary"` et six autres variantes `button-*`, pour un lien à l'apparence d'un Button |
-| Aucun équivalent | `as`, pour rendre le composant de navigation d'un routeur, comme celui de React Router |
+| Aucun équivalent | `as`, pour rendre un `<button>` quand le Link porte une action secondaire (`as="button"`), ou le composant de navigation d'un routeur, comme celui de React Router |
 
 Sans équivalent dans Figma : `className`. size n'a pas d'équivalent dans le code, qui n'a qu'une taille.
 
