@@ -66,7 +66,7 @@ Sur un _PaginationItem : c'est le numéro de la page affichée. Il n'a pas de ho
 
 ## Contenu
 
-- items contient les _PaginationItem ([_paginationitem.json](_paginationitem.json)). Chacun porte un numéro de page, ou des « ... » qui remplacent les numéros masqués. Les « ... » s'écrivent dans la propriété texte page du _PaginationItem.
+- items contient les _PaginationItem ([_paginationitem.json](_paginationitem.json)). Chacun porte un numéro de page, dans sa propriété texte page. Les « ... », qui remplacent les numéros masqués, sont un _PaginationItem de type ellipsis.
 - items affiche 8 _PaginationItem au plus. Jusqu'à 8 pages, chaque page a son numéro.
 - Au-delà de 8 pages, items montre toujours la première et la dernière page. Des « ... » remplacent les pages masquées.
   - Quand la page en cours est une des 5 premières, items montre les pages 1 à 6, des « ... », puis la dernière page.
@@ -79,7 +79,6 @@ Sur un _PaginationItem : c'est le numéro de la page affichée. Il n'a pas de ho
 ## Rédaction
 
 - Les numéros de page s'écrivent en chiffres.
-- Les points de suspension s'écrivent avec trois points, « ... ».
 - counter suit le format « Page X sur Y », avec une majuscule au début et sans point final.
 
 ## Comportement
@@ -107,7 +106,8 @@ Un élément `<nav>` qui porte un nom accessible et contient une liste `<ol>`. Q
 - Sur le fond du press, en color/gray/200, un numéro atteint 9,4:1.
 - Le numéro de la page en cours, en blanc sur color/blue/700, atteint 15:1.
 - L'anneau de focus atteint 6,9:1 sur fond blanc.
-- Le compteur, en color/gray/600 sur fond blanc, atteint 5,7:1.
+- Le compteur, en color/gray/700 sur fond blanc, atteint 8,5:1.
+- Les « ... », en color/gray/700 sur fond blanc, atteignent aussi 8,5:1.
 - La zone cliquable d'un numéro fait 40 px de côté, au-delà des 24 px que demande le WCAG 2.2.
 
 Références : [Carbon, accessibilité de la Pagination](https://carbondesignsystem.com/components/pagination/accessibility/) et [MUI, Pagination](https://mui.com/material-ui/react-pagination/).
@@ -152,7 +152,8 @@ Avec ce code, un clic sur un numéro recharge aussi la page, à l'adresse `/` su
 | Pagination | `Pagination` |
 | items | Sans équivalent, le code calcule les numéros à partir de `numberPages` et `currentPage` |
 | _PaginationItem | `ItemPagination`, affiché par Pagination pour chaque numéro |
-| page, la propriété texte du _PaginationItem | `page`, un numéro ou `"..."` |
+| page, la propriété texte du _PaginationItem | `page`, un numéro |
+| Le _PaginationItem de type ellipsis | `page` qui vaut `"..."` |
 | La page en cours | `isCurrentPage`, réglé par `currentPage` |
 | Les états d'un _PaginationItem | Sans équivalent, le navigateur applique les états |
 | showPrevNext | `hidePrevNext`, de sens inverse |
@@ -186,6 +187,9 @@ Ces noms désignent Pagination. Le seul nom à employer est Pagination.
 - **1.0.0 - 30/11/26.** Les flèches sont exposées dans le panneau de la Pagination, pour que le designer désactive la flèche de la première ou de la dernière page.
 - **1.0.0 - 30/11/26.** Des « ... » ne remplacent jamais une seule page, comme chez MUI. Le numéro prend la même place que les « ... », et dit quelle page se trouve là.
 - **1.0.0 - 30/11/26.** Les numéros et les flèches sont du même type d'élément : tous des liens quand chaque page a son adresse, tous des boutons sinon. Un lecteur d'écran annonce ainsi la même chose pour toute la Pagination.
+- **1.0.0 - 15/12/26.** Le compteur passe en label/1/regular et color/gray/700, au lieu de label/1/semibold et color/gray/600.
+- **1.0.0 - 15/12/26.** La Pagination perd sa bordure color/gray/200. Elle garde son fond color/white et son arrondi, qui la détachent du fond coloré d'une Alert.
+- **1.0.0 - 15/12/26.** Les « ... » deviennent une variante du _PaginationItem, le type ellipsis, en color/gray/700. Ils ne se cliquent pas, et le bleu reste réservé à ce qui se clique. Cette décision remplace celles du 20/11/26 et du 26/11/26 sur les « ... ».
 
 ## Points ouverts
 
@@ -194,7 +198,7 @@ Ces noms désignent Pagination. Le seul nom à employer est Pagination.
 - **Page en cours dans le code.** `aria-current="page"` n'est posé que sur le lien par défaut (`ItemPaginationCommon.tsx:28`). Un numéro rendu par `asItem` le perd, même si ce composant affiche un lien. En attendant : signaler.
 - **Nom des numéros dans le code.** Le code ne donne à chaque numéro que son chiffre comme nom accessible (`ItemPaginationCommon.tsx:36`). Le lecteur d'écran annonce « 3, lien », sans dire qu'il s'agit d'une page. Le code ne permet pas de nommer un numéro autrement (`Pagination.helper.ts:25`). En attendant : signaler.
 - **Attributs de la Pagination dans le code.** Seuls `aria-label` et `className` sont transmis à l'élément `<nav>` (`PaginationCommon.tsx:50`, `PaginationCommon.tsx:55`). Un `aria-labelledby` ou un `id` passé à Pagination est ignoré. En attendant : nommer la Pagination par `aria-label`.
-- **Rendu dans le code.** Le code n'a ni hover ni press sur les numéros (`ItemPaginationCommon.css:2`). Son contour de focus touche le numéro, sans écart (`ItemPaginationCommon.css:16`). Les numéros ont la couleur de Figma, sous un autre nom de token : `--blue-1000` dans le code, color/blue/700 dans Figma (`ItemPaginationApollo.css:5`). La couleur du contour de la Pagination vient de l'ancienne palette (`PaginationApollo.css:5`). Les flèches restent des ClickIcon (`PaginationCommon.tsx:59`). Leur fond est bleu clair (`ClickIconApollo.css:5`). Aucune règle CSS ne donne de couleur au compteur, qui prend celle du texte qui l'entoure (`PaginationCommon.tsx:68`). En attendant : signaler.
+- **Rendu dans le code.** Le code n'a ni hover ni press sur les numéros (`ItemPaginationCommon.css:2`). Son contour de focus touche le numéro, sans écart (`ItemPaginationCommon.css:16`). Les numéros ont la couleur de Figma, sous un autre nom de token : `--blue-1000` dans le code, color/blue/700 dans Figma (`ItemPaginationApollo.css:5`). Les flèches restent des ClickIcon (`PaginationCommon.tsx:59`). Leur fond est bleu clair (`ClickIconApollo.css:5`). Aucune règle CSS ne donne de couleur au compteur, qui prend celle du texte qui l'entoure (`PaginationCommon.tsx:68`). Il garde une bordure autour de la Pagination, que Figma a retirée (`PaginationCommon.css:5`). En attendant : signaler.
 - **Plugin Copilot.** Le plugin décrit `asItem` comme une fonction qui reçoit le numéro (`10-navigation.md:179`). Le code attend un composant, posé à la place du lien (`Pagination.helper.ts:9`). Le plugin donne aussi `numberPages` et `currentPage` comme facultatifs (`10-navigation.md:174`). Le code les rend obligatoires (`Pagination.helper.ts:6`). En attendant : le code fait foi.
 - **Flèches masquées.** Le cas où masquer les flèches n'est pas défini. En attendant : signaler.
 - **Focus d'une flèche désactivée.** La flèche se désactive alors qu'elle a le focus, quand l'utilisateur atteint la première ou la dernière page (`PaginationCommon.tsx:62`, `PaginationCommon.tsx:79`). La place du focus n'est pas définie. En attendant : signaler.
@@ -203,6 +207,7 @@ Ces noms désignent Pagination. Le seul nom à employer est Pagination.
 - **Clic sur la page en cours.** L'effet d'un clic sur la page en cours n'est pas défini. En attendant : signaler.
 - **Chargement de la page choisie.** Ce qui s'affiche pendant le chargement de la page choisie n'est pas défini. En attendant : signaler.
 - **Liens et boutons dans le code.** Le code rend les numéros en liens et les flèches en `<button>`, quel que soit le cas. En attendant : signaler.
+- **Couleur des « ... » dans le code.** Le code les affiche en bleu, comme les numéros (`ItemPaginationApollo.css:5`). En attendant : signaler.
 - **« ... » dans le code.** Avec 8 pages et la page 1 en cours, le code affiche 1 à 6, des « ... », puis 8 : les « ... » ne cachent que la page 7 (`Pagination.helper.ts:37`). En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche

@@ -104,7 +104,7 @@ Un élément `<section>`. Il porte `role="alert"` en tone=error et en tone=warni
 - Le WCAG demande un contraste de 4,5:1 au moins pour un texte.
 - Sur le fond des cinq tons, le titre atteint 16,6:1 au moins, et la description 7,3:1 au moins.
 - Le lien atteint 12,9:1 au moins, sur tous les fonds.
-- Avec showPagination=true, le compteur, en color/gray/600 sur le fond color/white de la pagination, atteint 5,7:1.
+- Avec showPagination=true, le compteur, en color/gray/700 sur le fond color/white de la pagination, atteint 8,5:1.
 
 Références : [ARIA Authoring Practices Guide, Alert Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alert/), [MUI, Alert](https://mui.com/material-ui/react-alert/) et [Carbon, Notification](https://carbondesignsystem.com/components/notification/usage/).
 

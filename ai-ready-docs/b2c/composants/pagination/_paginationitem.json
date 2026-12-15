@@ -31,6 +31,14 @@
           "true"
         ],
         "default": "false"
+      },
+      "type": {
+        "type": "enum",
+        "enum": [
+          "page",
+          "ellipsis"
+        ],
+        "default": "page"
       }
     }
   },
@@ -38,7 +46,8 @@
     {
       "values": {
         "state": "default",
-        "current": "false"
+        "current": "false",
+        "type": "page"
       },
       "position": [
         48,
@@ -48,7 +57,19 @@
     {
       "values": {
         "state": "default",
-        "current": "true"
+        "current": "false",
+        "type": "ellipsis"
+      },
+      "position": [
+        48,
+        224
+      ]
+    },
+    {
+      "values": {
+        "state": "default",
+        "current": "true",
+        "type": "page"
       },
       "position": [
         48,
@@ -58,7 +79,8 @@
     {
       "values": {
         "state": "hover",
-        "current": "false"
+        "current": "false",
+        "type": "page"
       },
       "position": [
         136,
@@ -68,7 +90,8 @@
     {
       "values": {
         "state": "focus",
-        "current": "false"
+        "current": "false",
+        "type": "page"
       },
       "position": [
         312,
@@ -78,7 +101,8 @@
     {
       "values": {
         "state": "focus",
-        "current": "true"
+        "current": "true",
+        "type": "page"
       },
       "position": [
         136,
@@ -88,7 +112,8 @@
     {
       "values": {
         "state": "press",
-        "current": "false"
+        "current": "false",
+        "type": "page"
       },
       "position": [
         224,
@@ -123,7 +148,26 @@
       },
       {
         "when": {
-          "state": "focus"
+          "state": "default",
+          "current": "false",
+          "type": "ellipsis"
+        },
+        "tree": [
+          {
+            "name": "page",
+            "type": "text",
+            "hidden": true
+          },
+          {
+            "name": "ellipsis",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "when": {
+          "state": "focus",
+          "type": "page"
         },
         "tree": [
           {
@@ -143,7 +187,8 @@
     "default": {
       "when": {
         "state": "default",
-        "current": "false"
+        "current": "false",
+        "type": "page"
       },
       "root": {
         "radius": {
@@ -193,6 +238,23 @@
       }
     },
     "overrides": [
+      {
+        "when": {
+          "type": "ellipsis"
+        },
+        "styles": {
+          "ellipsis": {
+            "textColor": {
+              "token": "color/gray/700"
+            },
+            "textStyle": "label/1/semibold",
+            "textAlign": "center",
+            "layout": {
+              "textAlignVertical": "center"
+            }
+          }
+        }
+      },
       {
         "when": {
           "current": "true"
@@ -316,6 +378,11 @@
       "collection": "Primitive",
       "key": "a221368bce559430e99d794dd8575360a84e91a2"
     },
+    "color/gray/700": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "6831a991c0cce7ca390e5e11b802ec1ae51cab06"
+    },
     "color/white": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -336,6 +403,12 @@
   "components": {},
   "modeCollections": {},
   "issues": [
+    {
+      "level": "info",
+      "rule": "text-not-linked",
+      "where": "layer ellipsis",
+      "message": "Ce texte n'est relié à aucune propriété de texte."
+    },
     {
       "level": "info",
       "rule": "token-value-unpublished",

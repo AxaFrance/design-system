@@ -157,6 +157,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "true"
                 }
@@ -166,6 +167,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "false"
                 },
@@ -180,6 +182,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "false"
                 },
@@ -194,6 +197,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "false"
                 },
@@ -208,6 +212,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "false"
                 },
@@ -222,6 +227,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "false"
                 },
@@ -236,6 +242,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "false"
                 },
@@ -308,6 +315,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "true"
                 }
@@ -317,6 +325,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "false"
                 },
@@ -331,6 +340,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "false"
                 },
@@ -345,6 +355,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "false"
                 },
@@ -359,6 +370,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "false"
                 },
@@ -373,6 +385,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "false"
                 },
@@ -387,6 +400,7 @@
                 "type": "instance",
                 "component": "_PaginationItem",
                 "values": {
+                  "type": "page",
                   "state": "default",
                   "current": "false"
                 },
@@ -438,13 +452,6 @@
         "background": {
           "token": "color/white"
         },
-        "stroke": {
-          "token": "color/gray/200"
-        },
-        "strokeWeight": {
-          "token": "border/width/1"
-        },
-        "strokeAlign": "inside",
         "radius": {
           "token": "border/radius/full"
         },
@@ -511,9 +518,9 @@
       },
       "counter": {
         "textColor": {
-          "token": "color/gray/600"
+          "token": "color/gray/700"
         },
-        "textStyle": "label/1/semibold",
+        "textStyle": "label/1/regular",
         "textAlign": "center",
         "layout": {
           "textAlignVertical": "center"
@@ -712,11 +719,6 @@
       "collection": "Primitive",
       "key": "1fcf11522d356a0d693232bf2ced5fbcc75d781a"
     },
-    "border/width/1": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "a3fa5d8b91d34001a5c85064ef0d8a63bb5dafd2"
-    },
     "color/blue/050": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -732,15 +734,10 @@
       "collection": "Primitive",
       "key": "9a7161bb3eb2c89a2754cb33f96c5a8387652a88"
     },
-    "color/gray/200": {
+    "color/gray/700": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
-      "key": "a221368bce559430e99d794dd8575360a84e91a2"
-    },
-    "color/gray/600": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "d12a13846395d779ce6239438a435137917d7841"
+      "key": "6831a991c0cce7ca390e5e11b802ec1ae51cab06"
     },
     "color/white": {
       "library": "Fondations Canopée",
@@ -764,9 +761,9 @@
     }
   },
   "textStyles": {
-    "label/1/semibold": {
+    "label/1/regular": {
       "library": null,
-      "key": "93f55f2c2de90c39788c6b9212105e0463dd959d"
+      "key": "25d5f460b082ed62adea298eec870f2fdb097ee7"
     }
   },
   "components": {
@@ -804,13 +801,19 @@
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold/line-height, dans un composant inclus."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "textStyles.label/1/semibold",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold."
+      "where": "textStyles.label/1/regular",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular."
     }
   ],
   "_tool": "canopee-export-components 0.9.0"

@@ -653,13 +653,6 @@
         "background": {
           "token": "color/white"
         },
-        "stroke": {
-          "token": "color/gray/200"
-        },
-        "strokeWeight": {
-          "token": "border/width/1"
-        },
-        "strokeAlign": "inside",
         "radius": {
           "token": "border/radius/full"
         },
@@ -819,11 +812,6 @@
       "collection": "Primitive",
       "key": "1fcf11522d356a0d693232bf2ced5fbcc75d781a"
     },
-    "border/width/1": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "a3fa5d8b91d34001a5c85064ef0d8a63bb5dafd2"
-    },
     "color/azure/050": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -838,11 +826,6 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "9a7161bb3eb2c89a2754cb33f96c5a8387652a88"
-    },
-    "color/gray/200": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "a221368bce559430e99d794dd8575360a84e91a2"
     },
     "color/gray/700": {
       "library": "Fondations Canopée",
@@ -973,6 +956,18 @@
       "rule": "token-unpublished",
       "where": "tokens.icon/size/medium",
       "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular/line-height, dans un composant inclus."
     },
     {
       "level": "info",
