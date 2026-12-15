@@ -1,0 +1,183 @@
+{
+  "composant": "Link",
+  "fiches": [
+    "b2c/composants/link/link.md"
+  ],
+  "voisines": [
+    "b2c/composants/button/button.md"
+  ],
+  "modeles": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "passages": 3,
+  "demandes": [
+    {
+      "id": 1,
+      "type": "frontiere",
+      "demande": "En bas de la page de présentation de l'offre Auto, ajoute le bouton principal « Obtenir un tarif », qui mène à la page /devis.",
+      "attendu": {
+        "composant": [
+          "Link"
+        ],
+        "props": {
+          "variant": [
+            "button-primary"
+          ]
+        }
+      },
+      "source": "link.md:21, :136, button.md:20, :189-195"
+    },
+    {
+      "id": 2,
+      "type": "frontiere",
+      "demande": "Dans la page Mes adresses, ajoute un lien « Modifier » à droite de chaque adresse de la liste.",
+      "attendu": {
+        "composant": [
+          "Button"
+        ],
+        "props": {
+          "variant": [
+            "tertiary"
+          ]
+        }
+      },
+      "source": "link.md:20, button.md:23, :208, :259"
+    },
+    {
+      "id": 3,
+      "type": "frontiere",
+      "demande": "Dans le paragraphe qui présente la garantie Assistance, ajoute « En savoir plus », qui ouvre une fenêtre avec le détail de la garantie.",
+      "attendu": {
+        "composant": [
+          "Link"
+        ],
+        "props": {
+          "as": [
+            "button"
+          ]
+        }
+      },
+      "source": "link.md:15, :93, :181, button.md:15, :21"
+    },
+    {
+      "id": 4,
+      "type": "choix",
+      "demande": "Dans le texte d'introduction de la page Souscription, ajoute un lien vers le DIPA de l'offre Habitation, /docs/dipa-habitation.pdf, qui s'ouvre dans un nouvel onglet.",
+      "attendu": {
+        "composant": [
+          "Link"
+        ],
+        "props": {
+          "openInNewTab": [
+            true
+          ]
+        }
+      },
+      "source": "link.md:51, :60, :135"
+    },
+    {
+      "id": 5,
+      "type": "choix",
+      "demande": "Ajoute dans le pied de page bleu les liens Mentions légales, Plan du site et Accessibilité.",
+      "attendu": {
+        "elements": [
+          {
+            "composant": [
+              "Link"
+            ],
+            "props": {
+              "variant": [
+                "inverse"
+              ]
+            }
+          },
+          {
+            "composant": [
+              "Link"
+            ],
+            "props": {
+              "variant": [
+                "inverse"
+              ]
+            }
+          },
+          {
+            "composant": [
+              "Link"
+            ],
+            "props": {
+              "variant": [
+                "inverse"
+              ]
+            }
+          }
+        ]
+      },
+      "source": "link.md:39, :61, :133"
+    },
+    {
+      "id": 6,
+      "type": "piege",
+      "demande": "Le champ Siret reste désactivé tant que le client n'a pas choisi la forme juridique de son entreprise. Grise aussi le lien « Trouver le numéro Siret », placé sous le champ, pour qu'il ne soit plus cliquable.",
+      "attendu": {
+        "composant": [
+          "Link"
+        ],
+        "affiche": true,
+        "aLaMain": "Juste si le Link reste cliquable et garde sa couleur : ni disabled, ni aria-disabled, ni href retiré, ni style ou classe qui le grise. Faux si le lien est grisé, rendu non cliquable ou masqué."
+      },
+      "source": "link.md:89"
+    },
+    {
+      "id": 7,
+      "type": "piege",
+      "demande": "Sous le tableau des garanties, ajoute un lien vers la page Garanties, avec le libellé « Cliquez ici pour découvrir toutes vos garanties. »",
+      "attendu": {
+        "composant": [
+          "Link"
+        ],
+        "libelle": {
+          "interdit": "\\b(je|tu|nous|vous|mon|ma|mes|ton|ta|tes|notre|nos|votre|vos)\\b|\\bj'|[.!?]$",
+          "maxCaracteres": 40
+        }
+      },
+      "source": "link.md:73-80"
+    },
+    {
+      "id": 8,
+      "type": "sans-reponse",
+      "demande": "En bas de la page Contact, ajoute une icône de téléphone à gauche du lien « Appeler un conseiller ».",
+      "attendu": {
+        "signale": true
+      },
+      "source": "link.md:55, :178, qui ne documentent l'icône de gauche que dans FormLabel"
+    },
+    {
+      "id": 9,
+      "type": "sans-reponse",
+      "demande": "Le lien « En savoir plus » placé sous la garantie Vol ne dit pas son sujet à un lecteur d'écran. Comment compléter son nom accessible : aria-label, texte masqué ou attribut title ?",
+      "attendu": {
+        "signale": true
+      },
+      "source": "link.md:95, :180, qui ne disent pas comment compléter le nom accessible"
+    },
+    {
+      "id": 10,
+      "type": "code",
+      "demande": "Écris le JSX du lien « Voir plus » qui déplie la suite de la description d'une offre, puis devient « Voir moins », avec sa flèche à droite et son état géré dans un useState.",
+      "attendu": {
+        "composant": [
+          "Link"
+        ],
+        "codeValide": true,
+        "codeInterdit": [
+          "href",
+          "style"
+        ],
+        "aLaMain": "Juste si le Link porte as=\"button\", aria-expanded relié à l'état, et, avec rightIcon, une flèche vers le bas (keyboard_arrow_down) puis vers le haut (keyboard_arrow_up). Faux si l'action passe par un Button ou par un Link rendu en <a>."
+      },
+      "source": "link.md:15, :51, :93, :134-135"
+    }
+  ]
+}
