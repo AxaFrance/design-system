@@ -38,8 +38,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Exemples
 
-- Justificatif importé : status=completed, nom « justificatif-domicile.pdf ».
-- Photo en cours d'import : status=processing, nom « photo-sinistre.jpg ».
+- Justificatif importé : status=completed, title « justificatif-domicile.pdf ».
+- Photo en cours d'import : status=processing, title « photo-sinistre.jpg ».
 - Import échoué : status=completed, tone=error, message « L'import a échoué. Supprimez le fichier, puis importez-le à nouveau. »
 
 ## Interdits
@@ -51,8 +51,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Contenu
 
-- Une icône de statut : icon/check-circle en status=completed et tone=neutral, icon/emergency-home en tone=error. En status=processing, un Spinner prend sa place.
-- Un ContentItem de type none, avec le nom du fichier dans subtitle et sa taille dans description. Il se règle dans le panneau des propriétés du FileItem, dans Figma.
+- Une icône de statut : icon/check-circle en status=completed et tone=neutral, icon/emergency-home en tone=error. Elle mesure 32 px en breakpoint=1024 et 24 px en breakpoint=0. En status=processing, un Spinner de 24 px prend sa place.
+- Le nom du fichier, dans title, en color/gray/900, et sa taille, dans description, en color/gray/600.
 - Un Button à icône seule « Prévisualiser », seulement en status=completed et tone=neutral.
 - Un Button à icône seule « Supprimer », toujours affiché.
 - Un message en tone=error : un HelperText d'erreur, sous le contour du FileItem. Il se règle lui aussi dans le panneau des propriétés du FileItem.
@@ -123,7 +123,7 @@ Exemple :
 | status=processing | `isLoading` |
 | tone=error et le message | `errorMessage`, dont la présence suffit à passer en erreur |
 | Le nom et la taille | Calculés depuis `file`, l'objet `File` choisi par l'utilisateur |
-| Le ContentItem de type none | `ContentItemMonoCore`, avec l'icône de statut dans `leftComponent` |
+| Le cadre file, avec title et description | `ContentItemMonoCore`, avec l'icône de statut dans `leftComponent` |
 | Le Button à icône seule « Prévisualiser » | Un `ClickIcon`, avec `onPreview` et `previewProps` |
 | Le Button à icône seule « Supprimer » | Un `ClickIcon`, avec `onRemove` et `removeProps` |
 
@@ -139,14 +139,15 @@ Ces noms désignent FileItem. Le seul nom à employer est FileItem, sauf dans le
 
 - **1.0.0 - 15/12/26.** FileItem devient un composant publié, rangé dans Forms à côté de FileInput. Avant, _FileUploadItem était un sous-composant, utilisé seulement par le template FileUpload : un designer qui posait un FileInput ne pouvait pas afficher la liste des fichiers. Le code exporte lui aussi ce composant à part, sous le nom `ItemFile` (`prospect.ts:68`).
 - **1.0.0 - 15/12/26.** Le nom FileItem suit celui de FileInput. Le code dit `ItemFile`, comme il dit `InputFile` pour FileInput.
-- **1.0.0 - 15/12/26.** Le nom et la taille passent par un ContentItem de type none, qui remplace l'ancien ContentItemMono. Le nom prend la couleur du subtitle de ContentItem, color/gray/700, au lieu de color/gray/900.
-- **1.0.0 - 15/12/26.** L'icône de statut se pose à côté du ContentItem, et non dans son _LeadingIcon, pour que le Spinner de l'import prenne la même place.
+- **1.0.0 - 15/12/26.** Le nom et la taille sont deux textes du FileItem, title et description, qui remplacent l'ancien ContentItemMono. Le nom est en color/gray/900, et la taille en color/gray/600. Un ContentItem de type none aurait mis le nom en color/gray/700, la couleur de son subtitle.
+- **1.0.0 - 15/12/26.** L'icône de statut et le Spinner de l'import prennent la même place, à gauche du nom.
 - **1.0.0 - 15/12/26.** Les deux actions sont des Button secondary à icône seule, comme dans ClickItem et Alert. Ils remplacent l'ancien ClickIcon, archivé.
 - **1.0.0 - 15/12/26.** Le Spinner de l'import garde sa couleur par défaut, bleue, comme dans le code.
 - **1.0.0 - 15/12/26.** Les icônes viennent de la librairie Figma Fondations Canopée : icon/check-circle en color/green/700, icon/emergency-home en color/red/600, icon/visibility et icon/delete. L'erreur prend icon/emergency-home, comme le HelperText et l'Alert, pour qu'une erreur n'ait qu'une icône dans Canopée.
 - **1.0.0 - 15/12/26.** Le Button « Prévisualiser » n'apparaît qu'une fois l'import terminé, comme dans le code (`ItemFileCommon.tsx:136`). Un fichier en cours d'import ou en erreur n'a rien à montrer.
 - **1.0.0 - 15/12/26.** Un import échoué se règle avec status=completed et tone=error, et non avec une valeur error ajoutée à status. status dit l'étape de l'import, et tone ce que cette étape signifie, comme le prévoit la nomenclature des propriétés.
 - **1.0.0 - 15/12/26.** FileItem n'a pas de propriété _theme : Canopée ne garde que le thème prospect.
+- **1.0.0 - 15/12/26.** En breakpoint=1024, l'icône de statut passe de 24 à 32 px, avec icon/size/large, comme dans l'Alert. Le Spinner de l'import garde 24 px, en size=small, centré dans un cadre status de 32 px : le nom du fichier ne bouge pas à la fin de l'import. En breakpoint=0, tout reste à 24 px.
 
 ## Points ouverts
 
@@ -154,6 +155,7 @@ Ces noms désignent FileItem. Le seul nom à employer est FileItem, sauf dans le
 - **Rôle du Spinner dans le code.** Le code laisse au Spinner son rôle `alert` par défaut, au lieu de `status` (`ItemFileCommon.tsx:108`). En attendant : signaler.
 - **Noms des actions dans le code.** Le code nomme les actions « Previsualiser le fichier », sans accent, et « Suppression du fichier » (`ItemFileCommon.tsx:140` et `147`). En attendant : passer les noms de cette fiche par `previewProps` et `removeProps`.
 - **Icône d'erreur dans le code.** Le code affiche `error-fill.svg` (`ItemFileCommon.tsx:2`), et non icon/emergency-home. En attendant : icon/emergency-home.
+- **Taille de l'icône dans le code.** Le code affiche l'icône de statut en taille small, sur tous les écrans (`ItemFileCommon.tsx:111`), contre 32 px en breakpoint=1024 dans Figma. En attendant : signaler.
 - **Format de la taille.** Figma écrit « 0.12Mo », et le code « 0.1 Mo », avec un seul chiffre après le point (`ItemFileCommon.tsx:77`). En attendant : signaler.
 - **Fichier importé sans annonce.** Le lecteur d'écran annonce l'import en cours et l'erreur, mais rien ne dit que l'import est terminé : l'icône de statut est masquée. En attendant : signaler.
 - **Ouverture de l'aperçu.** La façon d'ouvrir le fichier, dans un nouvel onglet ou dans la page, n'est pas définie. En attendant : signaler.

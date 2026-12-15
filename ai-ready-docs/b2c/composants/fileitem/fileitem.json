@@ -6,7 +6,7 @@
     "tokensVersion": null,
     "codeVersion": "2.0.0",
     "type": "composed",
-    "extends": "ContentItem",
+    "extends": "Button",
     "figmaKey": "6d75c9e0eec797c91efbbc86d78ff81c7ae9ca8d",
     "library": "B2C",
     "breakpoints": [
@@ -37,21 +37,6 @@
       }
     },
     "exposed": [
-      {
-        "from": "ContentItem",
-        "props": [
-          "subtitle",
-          "showSubtitle",
-          "showDescription",
-          "showTitle",
-          "description",
-          "title",
-          "type",
-          "size",
-          "actions",
-          "breakpoint"
-        ]
-      },
       {
         "from": "Button",
         "props": [
@@ -170,7 +155,32 @@
     }
   ],
   "structure": {
-    "slots": {},
+    "slots": {
+      "title": {
+        "as": "children",
+        "default": {
+          "text": "Title"
+        },
+        "controls": [
+          {
+            "layer": "title",
+            "attribute": "text"
+          }
+        ]
+      },
+      "description": {
+        "as": "children",
+        "default": {
+          "text": "0.12Mo"
+        },
+        "controls": [
+          {
+            "layer": "description",
+            "attribute": "text"
+          }
+        ]
+      }
+    },
     "trees": [
       {
         "when": {},
@@ -186,24 +196,17 @@
               },
               {
                 "name": "file",
-                "type": "instance",
-                "component": "ContentItem",
-                "values": {
-                  "type": "none",
-                  "size": "medium",
-                  "actions": "none",
-                  "breakpoint": "0"
-                },
-                "properties": {
-                  "description": {
-                    "text": "0.12Mo"
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "title",
+                    "type": "text"
                   },
-                  "showDescription": true,
-                  "showTitle": false,
-                  "subtitle": {
-                    "text": "IMG_6786786.jpg"
+                  {
+                    "name": "description",
+                    "type": "text"
                   }
-                }
+                ]
               },
               {
                 "name": "actions",
@@ -283,24 +286,17 @@
               },
               {
                 "name": "file",
-                "type": "instance",
-                "component": "ContentItem",
-                "values": {
-                  "type": "none",
-                  "size": "medium",
-                  "actions": "none",
-                  "breakpoint": "1024"
-                },
-                "properties": {
-                  "description": {
-                    "text": "0.12Mo"
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "title",
+                    "type": "text"
                   },
-                  "showDescription": true,
-                  "showTitle": false,
-                  "subtitle": {
-                    "text": "IMG_6786786.jpg"
+                  {
+                    "name": "description",
+                    "type": "text"
                   }
-                }
+                ]
               },
               {
                 "name": "actions",
@@ -380,24 +376,17 @@
               },
               {
                 "name": "file",
-                "type": "instance",
-                "component": "ContentItem",
-                "values": {
-                  "type": "none",
-                  "size": "medium",
-                  "actions": "none",
-                  "breakpoint": "1024"
-                },
-                "properties": {
-                  "description": {
-                    "text": "0.12Mo"
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "title",
+                    "type": "text"
                   },
-                  "showDescription": true,
-                  "showTitle": false,
-                  "subtitle": {
-                    "text": "IMG_6786786.jpg"
+                  {
+                    "name": "description",
+                    "type": "text"
                   }
-                }
+                ]
               },
               {
                 "name": "remove",
@@ -450,24 +439,17 @@
               },
               {
                 "name": "file",
-                "type": "instance",
-                "component": "ContentItem",
-                "values": {
-                  "type": "none",
-                  "size": "medium",
-                  "actions": "none",
-                  "breakpoint": "0"
-                },
-                "properties": {
-                  "description": {
-                    "text": "0.12Mo"
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "title",
+                    "type": "text"
                   },
-                  "showDescription": true,
-                  "showTitle": false,
-                  "subtitle": {
-                    "text": "IMG_6786786.jpg"
+                  {
+                    "name": "description",
+                    "type": "text"
                   }
-                }
+                ]
               },
               {
                 "name": "remove",
@@ -515,34 +497,33 @@
             "children": [
               {
                 "name": "status",
-                "type": "instance",
-                "component": "Spinner",
-                "values": {
-                  "colorScheme": "default",
-                  "size": "small",
-                  "_animation": "1"
-                }
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "spinner",
+                    "type": "instance",
+                    "component": "Spinner",
+                    "values": {
+                      "colorScheme": "default",
+                      "size": "small",
+                      "_animation": "1"
+                    }
+                  }
+                ]
               },
               {
                 "name": "file",
-                "type": "instance",
-                "component": "ContentItem",
-                "values": {
-                  "type": "none",
-                  "size": "medium",
-                  "actions": "none",
-                  "breakpoint": "1024"
-                },
-                "properties": {
-                  "description": {
-                    "text": "0.12Mo"
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "title",
+                    "type": "text"
                   },
-                  "showDescription": true,
-                  "showTitle": false,
-                  "subtitle": {
-                    "text": "IMG_6786786.jpg"
+                  {
+                    "name": "description",
+                    "type": "text"
                   }
-                }
+                ]
               },
               {
                 "name": "remove",
@@ -591,34 +572,33 @@
             "children": [
               {
                 "name": "status",
-                "type": "instance",
-                "component": "Spinner",
-                "values": {
-                  "colorScheme": "default",
-                  "size": "small",
-                  "_animation": "1"
-                }
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "spinner",
+                    "type": "instance",
+                    "component": "Spinner",
+                    "values": {
+                      "colorScheme": "default",
+                      "size": "small",
+                      "_animation": "1"
+                    }
+                  }
+                ]
               },
               {
                 "name": "file",
-                "type": "instance",
-                "component": "ContentItem",
-                "values": {
-                  "type": "none",
-                  "size": "medium",
-                  "actions": "none",
-                  "breakpoint": "0"
-                },
-                "properties": {
-                  "description": {
-                    "text": "0.12Mo"
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "title",
+                    "type": "text"
                   },
-                  "showDescription": true,
-                  "showTitle": false,
-                  "subtitle": {
-                    "text": "IMG_6786786.jpg"
+                  {
+                    "name": "description",
+                    "type": "text"
                   }
-                }
+                ]
               },
               {
                 "name": "remove",
@@ -657,7 +637,6 @@
     ],
     "uses": [
       "Button",
-      "ContentItem",
       "HelperText",
       "Spinner",
       "icon/check-circle",
@@ -761,11 +740,28 @@
       },
       "file": {
         "gap": {
-          "token": "spacing/12"
+          "token": "spacing/2"
         },
         "layout": {
-          "direction": "row",
-          "crossAlign": "center",
+          "direction": "column",
+          "sizingH": "fill"
+        }
+      },
+      "title": {
+        "textColor": {
+          "token": "color/gray/900"
+        },
+        "textStyle": "subtitle/1/regular",
+        "layout": {
+          "sizingH": "fill"
+        }
+      },
+      "description": {
+        "textColor": {
+          "token": "color/gray/600"
+        },
+        "textStyle": "subtitle/2/regular",
+        "layout": {
           "sizingH": "fill"
         }
       },
@@ -901,18 +897,6 @@
           "status": "processing"
         },
         "styles": {
-          "status": {
-            "layout": {
-              "sizingH": "fixed",
-              "width": {
-                "token": "size/24"
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "size/24"
-              }
-            }
-          },
           "status/vector": {
             "background": null
           },
@@ -925,6 +909,84 @@
             "radius": null,
             "padding": null,
             "layout": null
+          },
+          "spinner": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "token": "size/24"
+              },
+              "sizingV": "fixed",
+              "height": {
+                "token": "size/24"
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "status": "completed",
+          "breakpoint": "1024"
+        },
+        "styles": {
+          "status": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "token": "icon/size/large"
+              },
+              "sizingV": "fixed",
+              "height": {
+                "token": "icon/size/large"
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "status": "processing",
+          "breakpoint": "1024"
+        },
+        "styles": {
+          "status": {
+            "layout": {
+              "direction": "row",
+              "mainAlign": "center",
+              "crossAlign": "center",
+              "sizingH": "fixed",
+              "width": {
+                "token": "size/32"
+              },
+              "sizingV": "fixed",
+              "height": {
+                "token": "size/32"
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "status": "processing",
+          "breakpoint": "0"
+        },
+        "styles": {
+          "status": {
+            "layout": {
+              "direction": "row",
+              "mainAlign": "center",
+              "crossAlign": "center",
+              "sizingH": "fixed",
+              "width": {
+                "token": "size/24"
+              },
+              "sizingV": "fixed",
+              "height": {
+                "token": "size/24"
+              }
+            }
           }
         }
       }
@@ -956,6 +1018,16 @@
       "collection": "Primitive",
       "key": "b70dd74bd6ce12b6892e6bf6f0bcaca0e74ffe5a"
     },
+    "color/gray/600": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "d12a13846395d779ce6239438a435137917d7841"
+    },
+    "color/gray/900": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "d79e9ad46847476669d7028a19c83d08c1bdfa1c"
+    },
     "color/green/700": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -971,6 +1043,11 @@
       "collection": "Primitive",
       "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
     },
+    "icon/size/large": {
+      "library": "Fondations Canopée",
+      "collection": "Size",
+      "key": "ebb4b656e42b227b6d082b8a9ef0951f75bdc872"
+    },
     "icon/size/medium": {
       "library": "Fondations Canopée",
       "collection": "Size",
@@ -980,6 +1057,11 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "5e38d21160185c1068f481ef9380b4cfb8321532"
+    },
+    "size/32": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "67485646e52a2a7bdb6ab6eeca9154deb920a387"
     },
     "size/40": {
       "library": "Fondations Canopée",
@@ -995,6 +1077,11 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "c671d8ceb08a490376605ccd3862b43109626d25"
+    },
+    "spacing/2": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "e87f2294ffcf1cc7e76196ee612ceffc9fb4b2aa"
     },
     "spacing/24": {
       "library": "Fondations Canopée",
@@ -1012,15 +1099,20 @@
       "key": "f79c6b1de93d24589305065ca591b49ab3a32d6b"
     }
   },
-  "textStyles": {},
+  "textStyles": {
+    "subtitle/1/regular": {
+      "library": null,
+      "key": "0737ef809688475d8b0a7a8d2bab9fcded3b9ed6"
+    },
+    "subtitle/2/regular": {
+      "library": null,
+      "key": "dc0c6152357550bf57eeab29115eea75dc5c7c66"
+    }
+  },
   "components": {
     "Button": {
       "library": "B2C",
       "key": "cbe527a60bc95af0ec43a05d55103c699fa75f2d"
-    },
-    "ContentItem": {
-      "library": "B2C",
-      "key": "ea7d34df2703fee6796f6b530f43bdba4689387b"
     },
     "HelperText": {
       "library": "B2C",
@@ -1063,6 +1155,12 @@
     {
       "level": "info",
       "rule": "token-unpublished",
+      "where": "tokens.icon/size/large",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/large."
+    },
+    {
+      "level": "info",
+      "rule": "token-unpublished",
       "where": "tokens.icon/size/medium",
       "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium."
     },
@@ -1088,18 +1186,6 @@
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular, dans un composant inclus."
-    },
-    {
-      "level": "info",
-      "rule": "token-value-unpublished",
-      "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular/line-height, dans un composant inclus."
-    },
-    {
-      "level": "info",
-      "rule": "token-value-unpublished",
-      "where": "structure.uses",
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold, dans un composant inclus."
     },
     {
@@ -1111,56 +1197,14 @@
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold, dans un composant inclus."
+      "where": "textStyles.subtitle/1/regular",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/1/regular."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
-    },
-    {
-      "level": "info",
-      "rule": "token-value-unpublished",
-      "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/1/regular, dans un composant inclus."
-    },
-    {
-      "level": "info",
-      "rule": "token-value-unpublished",
-      "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/1/regular/line-height, dans un composant inclus."
-    },
-    {
-      "level": "info",
-      "rule": "token-value-unpublished",
-      "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/2/regular, dans un composant inclus."
-    },
-    {
-      "level": "info",
-      "rule": "token-value-unpublished",
-      "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/2/regular/line-height, dans un composant inclus."
-    },
-    {
-      "level": "info",
-      "rule": "token-value-unpublished",
-      "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold, dans un composant inclus."
-    },
-    {
-      "level": "info",
-      "rule": "token-value-unpublished",
-      "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold/font-size, dans un composant inclus."
-    },
-    {
-      "level": "info",
-      "rule": "token-value-unpublished",
-      "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold/line-height, dans un composant inclus."
+      "where": "textStyles.subtitle/2/regular",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/2/regular."
     },
     {
       "level": "info",
