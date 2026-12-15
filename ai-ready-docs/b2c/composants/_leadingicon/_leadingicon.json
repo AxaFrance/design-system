@@ -227,6 +227,9 @@
         "styles": {
           "root": {
             "background": null,
+            "radius": {
+              "raw": 0
+            },
             "padding": {
               "top": {
                 "raw": 0

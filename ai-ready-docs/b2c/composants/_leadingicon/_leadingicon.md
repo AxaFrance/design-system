@@ -102,6 +102,7 @@ Ces noms désignent _LeadingIcon. Le seul nom à employer est _LeadingIcon.
 - **1.0.0 - 02/12/26.** Le ClickItem pose aussi un _LeadingIcon pour son icône, comme le ContentItem.
 - **1.0.0 - 10/12/26.** Le rond passe de color/azure/050 à color/gray/050, la couleur de tout rond de décor. Dans le ClickItem, il ne ressemble plus au rond bleuté de la flèche, qui se clique. Pour la couleur du rond, cette décision remplace celle du 01/12/26.
 - **1.0.0 - 10/12/26.** Le _IconCircle devient le _LeadingIcon, car il peut maintenant s'afficher sans rond. Il gagne type, circle ou icon, et colorScheme, default ou blue, pour que le designer choisisse le rendu de l'icône. Le _LeadingIcon n'accepte pas de pictogramme : quand un designer remplace l'icône par un pictogramme, Figma ne lui applique ni la taille ni la couleur du _LeadingIcon.
+- **1.0.0 - 15/12/26.** En type=icon, le cadre n'a plus d'arrondi. Sans fond ni bordure, l'arrondi repris du type=circle n'avait aucun effet, et laissait croire à un rond dans le code.
 
 ## Points ouverts
 
