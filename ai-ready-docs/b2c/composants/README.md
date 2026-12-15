@@ -24,6 +24,7 @@ Le Markdown suit la [trame de la fiche d'un composant](trame-fiche-composant.md)
 | Avatar | [avatar.md](avatar/avatar.md) | [avatar.json](avatar/avatar.json) | [avatar-changelog.md](avatar/avatar-changelog.md) |
 | ProgressBar | [progressbar.md](progressbar/progressbar.md) | [progressbar.json](progressbar/progressbar.json) | [progressbar-changelog.md](progressbar/progressbar-changelog.md) |
 | Tag | [tag.md](tag/tag.md) | [tag.json](tag/tag.json) | [tag-changelog.md](tag/tag-changelog.md) |
+| Heading | [heading.md](heading/heading.md) | [heading.json](heading/heading.json) | [heading-changelog.md](heading/heading-changelog.md) |
 | FormLabel | [formlabel.md](formlabel/formlabel.md) | [formlabel.json](formlabel/formlabel.json) | [formlabel-changelog.md](formlabel/formlabel-changelog.md) |
 | HelperText | [helpertext.md](helpertext/helpertext.md) | [helpertext.json](helpertext/helpertext.json) | [helpertext-changelog.md](helpertext/helpertext-changelog.md) |
 | Stepper | [stepper.md](stepper/stepper.md) | [stepper.json](stepper/stepper.json) | [stepper-changelog.md](stepper/stepper-changelog.md) |
