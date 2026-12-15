@@ -39,7 +39,7 @@ Les éléments assemblés, dans leur ordre d'affichage, avec leur présence et l
 
 | Élément | Présence | Nombre maximal |
 |---|---|---|
-| Spinner | Requis | 1 |
+| _Spinner | Requis | 1 |
 | title | Facultatif | 1 |
 
 ## Rédaction

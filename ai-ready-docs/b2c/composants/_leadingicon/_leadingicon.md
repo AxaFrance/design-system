@@ -10,7 +10,7 @@ Le _LeadingIcon pose une icône, seule ou dans un rond, en tête d'un composant.
 
 ### À utiliser pour
 
-- Construire l'icône d'en-tête d'un Dialog.
+- Construire l'icône d'un Heading, y compris dans l'en-tête d'un Dialog.
 - Construire l'icône d'un ContentItem de type icon.
 - Construire l'icône d'un ClickItem de type icon.
 
@@ -18,7 +18,7 @@ Le _LeadingIcon pose une icône, seule ou dans un rond, en tête d'un composant.
 
 - Une personne, avec sa photo ou sa silhouette : prendre Avatar.
 - Une icône qui déclenche une action : prendre Button à icône seule.
-- Une icône seule à côté d'un texte, hors du Dialog, du ContentItem et du ClickItem : poser l'icône de la librairie Figma Fondations Canopée.
+- Une icône seule à côté d'un texte, hors du Heading, du ContentItem et du ClickItem : poser l'icône de la librairie Figma Fondations Canopée.
 - Un pictogramme : poser un pictogramme de la librairie Figma Fondations Canopée.
 
 ## Règles selon les propriétés
@@ -37,11 +37,11 @@ Une icône de 16 px, dans un rond de 32 px en type=circle. Exemple : le Heading 
 
 ### size=small
 
-Une icône de 24 px, dans un rond de 40 px en type=circle. Exemple : le Heading de niveau 3 ou 4 en desktop, et de niveau 1 à 3 en mobile.
+Une icône de 24 px, dans un rond de 40 px en type=circle. Exemple : le Heading de niveau 3 ou 4 en desktop, et de niveau 1 à 3 en mobile, comme dans l'en-tête du Dialog.
 
 ### size=medium
 
-La taille par défaut : une icône de 24 px, dans un rond de 48 px en type=circle. Exemple : le ContentItem, le ClickItem, et le Dialog en mobile.
+La taille par défaut : une icône de 24 px, dans un rond de 48 px en type=circle. Exemple : le ContentItem et le ClickItem.
 
 ### size=large
 
@@ -62,7 +62,7 @@ L'icône passe en color/blue/700. Ce jeu de couleurs ne sert que dans un composa
 
 ## Interdits
 
-- Poser le _LeadingIcon seul dans une maquette : il ne sert qu'à construire le Dialog, le ContentItem et le ClickItem.
+- Poser le _LeadingIcon seul dans une maquette : il ne sert qu'à construire le Heading, le ContentItem et le ClickItem.
 - colorScheme=blue dans un composant qui ne se clique pas en entier, comme le ContentItem ou le Dialog.
 - Une icône prise ailleurs que dans la librairie Figma Fondations Canopée.
 - Modifier localement la taille ou les couleurs du rond ou de l'icône, dans Figma comme en CSS. Seule exception, dans un ClickItem désactivé, l'icône passe en color/gray/400 et le rond garde color/gray/050. Un autre besoin se traite avec l'équipe design system.
@@ -87,7 +87,7 @@ Un élément décoratif, masqué aux lecteurs d'écran avec `aria-hidden="true"`
 
 ## Code
 
-Le code de Canopée n'a pas de composant _LeadingIcon : le Dialog, le ContentItem et le ClickItem affichent l'icône seule, sans rond (`IconCommon.css:24`).
+Le code de Canopée n'a pas de composant _LeadingIcon : le ContentItem et le ClickItem affichent l'icône seule, sans rond (`IconCommon.css:24`). Le Heading, y compris dans le Dialog, la pose dans un rond bleu clair (`HeadingCommon.tsx:62`).
 
 Cette fiche sur GitHub : [_leadingicon.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/_leadingicon/_leadingicon.md).
 
@@ -115,11 +115,11 @@ Ces noms désignent _LeadingIcon. Le seul nom à employer est _LeadingIcon.
 - **1.0.0 - 10/12/26.** Le rond passe de color/azure/050 à color/gray/050, la couleur de tout rond de décor. Dans le ClickItem, il ne ressemble plus au rond bleuté de la flèche, qui se clique. Pour la couleur du rond, cette décision remplace celle du 01/12/26.
 - **1.0.0 - 10/12/26.** Le _IconCircle devient le _LeadingIcon, car il peut maintenant s'afficher sans rond. Il gagne type, circle ou icon, et colorScheme, default ou blue, pour que le designer choisisse le rendu de l'icône. Le _LeadingIcon n'accepte pas de pictogramme : quand un designer remplace l'icône par un pictogramme, Figma ne lui applique ni la taille ni la couleur du _LeadingIcon.
 - **1.0.0 - 15/12/26.** En type=icon, le cadre n'a plus d'arrondi. Sans fond ni bordure, l'arrondi repris du type=circle n'avait aucun effet, et laissait croire à un rond dans le code.
-- **1.0.0 - 15/12/26.** Le _LeadingIcon gagne trois tailles, x-small, small et x-large, pour l'icône du Heading, qui change de taille selon son niveau et l'écran, comme dans le code. Les ronds mesurent 32, 40 et 64 px, avec une icône de 16, 24 et 40 px. medium reste la taille par défaut.
+- **1.0.0 - 15/12/26.** Le _LeadingIcon gagne trois tailles, x-small, small et x-large, pour l'icône du Heading, qui change de taille selon son niveau et l'écran, comme dans le code (`types.ts:6`). Les ronds mesurent 32, 40 et 64 px, avec une icône de 16, 24 et 40 px. medium reste la taille par défaut. Cette décision remplace celle du 01/12/26 sur les tailles.
 
 ## Points ouverts
 
-- **Rond dans le code.** Le code affiche l'icône sans rond, et en bleu (`IconCommon.css:24`). En attendant : signaler.
+- **Rond dans le code.** Le code affiche l'icône en bleu : sans rond dans le ContentItem et le ClickItem (`IconCommon.css:24`), et dans un rond bleu clair dans le Heading (`HeadingCommon.tsx:62`). En attendant : signaler.
 - **Pictogramme.** Le ClickItem, le ContentItem et le Dialog ne peuvent pas afficher un pictogramme à la place de l'icône. En attendant : signaler.
 - **Icône sans rond.** Aucun composant ne pose le _LeadingIcon en type=icon, et rien ne dit quand le faire. En attendant : signaler.
 

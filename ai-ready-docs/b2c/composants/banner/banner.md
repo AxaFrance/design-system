@@ -114,7 +114,7 @@ Exemple :
 
 ```tsx
 import { MessageBar } from "@axa-fr/canopee-react/prospect";
-import errorIcon from "@material-symbols/svg-400/outlined/dangerous-fill.svg";
+import errorIcon from "@material-symbols/svg-400/outlined/emergency_home-fill.svg";
 
 <MessageBar
   variant="error"
@@ -185,12 +185,12 @@ Ces noms désignent Banner. Le seul nom à employer est Banner, sauf dans le cod
 - **1.0.0 - 10/12/26.** La description passe en body/2/regular.
 - **1.0.0 - 10/12/26.** En desktop, la croix passe dans le coin du Banner, comme en mobile : c'est là que l'utilisateur cherche une croix. Elle est à 20 px du haut et de la droite, ce qui la garde centrée sur le titre. Le groupe du contenu perd sa marge droite de 48 px, qui empêchait le Button de passer sous la croix. Cette décision remplace celles du 25/11/26 sur la position de la croix et sur cette marge.
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Pour le _theme, cette décision remplace celle du 27/11/26.
-- **1.0.0 - 15/12/26.** En desktop, l'icône passe de 32 à 40 px, avec icon/size/extra-large, et la marge haute du contenu de 4 à 8 px, pour garder le titre centré sur l'icône. La croix descend à 24 px du haut, pour rester centrée sur le titre. En mobile, l'icône passe de 32 à 24 px, avec icon/size/medium, et le contenu perd sa marge haute : le titre a la hauteur de l'icône. Cette décision remplace celle du 10/12/26 sur la taille de l'icône, et la position de la croix en desktop.
+- **1.0.0 - 15/12/26.** En desktop, l'icône passe de 32 à 40 px, avec icon/size/extra-large, et la marge haute du contenu de 4 à 8 px, pour garder le titre centré sur l'icône. La croix descend à 24 px du haut, pour rester centrée sur le titre. En mobile, l'icône passe de 32 à 24 px, avec icon/size/medium, et le contenu perd sa marge haute : le titre a la hauteur de l'icône. Cette décision remplace celles du 10/12/26 sur la taille de l'icône et sur la position de la croix en desktop.
 - **1.0.0 - 15/12/26.** En desktop, l'icône est à 24 px du texte, avec spacing/24, contre 8 px avant. En mobile, elle reste à 8 px.
 
 ## Points ouverts
 
-- **Rendu dans le code.** Le code a des fonds clairs (`MessageBarAll.css:11`, `MessageBarAll.css:17`), avec un titre de la couleur du ton (`MessageBarAll.css:48`). Ses couleurs viennent de l'ancienne palette. Son icône mesure 24 px, la taille par défaut d'Icon (`IconCommon.css:7`). En desktop, le titre est à 8 px de l'icône (`MessageBarAll.css:119`), contre 24 px dans Figma. En mobile, il replie la description et le Button dans un `AccordionCore` (`MessageBarCommon.tsx:88`, `MessageBarCommon.tsx:102`). Figma suit les décisions. En attendant : Figma fait foi, et signaler l'écart.
+- **Rendu dans le code.** Le code a des fonds clairs (`MessageBarAll.css:11`, `MessageBarAll.css:17`), avec un titre de la couleur du ton (`MessageBarAll.css:48`). Ses couleurs viennent de l'ancienne palette. Son icône mesure 24 px, la taille par défaut d'Icon (`IconCommon.css:7`). En desktop, le titre est à 8 px de l'icône (`MessageBarAll.css:119`), contre 24 px dans Figma. En mobile, le code replie la description et le Button dans un `AccordionCore` (`MessageBarCommon.tsx:88`, `MessageBarCommon.tsx:102`). Figma suit les décisions. En attendant : Figma fait foi, et signaler l'écart.
 - **Marges latérales.** En desktop, les marges de 120 px, déjà dans le code (`MessageBarAll.css:97`), n'ont pas de design token. Le contenu du Banner devrait s'aligner sur celui de la page à chaque breakpoint, mais Canopée n'a encore ni grille, ni marge de page, ni largeur de conteneur en design token. En attendant : 120 px.
 - **Titre.** Le titre est un paragraphe, et non un titre HTML (`MessageBarSummary.tsx:26`). En attendant : signaler.
 - **Région en mobile.** Le plugin Copilot annonce une `region` en mobile dans tous les cas (`06-message-feedback.md:144`). Le code ne la rend qu'avec une description (`MessageBarCommon.tsx:88`). En attendant : le code fait foi.

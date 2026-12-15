@@ -32,7 +32,7 @@ La fenêtre à contenu libre, et la valeur par défaut. L'en-tête porte le titr
 
 ### type=confirmation
 
-Une question courte, avec deux réponses. La fenêtre n'a ni croix, ni icône, ni sous-titre, ni slot : un titre, une description et deux Button. Ses marges sont plus serrées qu'en type=default, et elle reste centrée en mobile.
+Une question courte, avec deux réponses. La fenêtre n'a ni croix, ni icône, ni sous-titre, ni slot : un titre, une description et deux Button. En desktop, ses marges sont plus serrées qu'en type=default. Elle reste centrée en mobile.
 
 ### breakpoint=0
 
@@ -198,9 +198,9 @@ Ces noms désignent Dialog. Le seul nom à employer est Dialog, sauf dans le cod
 - **1.0.0 - 01/12/26.** Le rond de l'icône et son icône sont un sous-composant, _LeadingIcon, partagé par le Dialog et ContentItem. Il ne se modifie qu'à un seul endroit. Le designer choisit l'icône dans le panneau du _LeadingIcon, exposé dans celui du composant.
 - **1.0.0 - 01/12/26.** Le titre prend le style heading/h2, car le code donne à la fenêtre un titre de niveau 2 (`ModalCoreHeaderCommon.tsx:37`), qui devient un `<h2>` (`HeadingCommon.tsx:73`).
 - **1.0.0 - 01/12/26.** Le titre est en color/blue/700, comme tout titre en heading/h2, par exception à la règle des couleurs. Le code le met aussi en bleu (`HeadingApollo.css:19`).
-- **1.0.0 - 02/12/26.** La description passe en color/gray/600, comme les autres descriptions du B2C.
+- **1.0.0 - 02/12/26.** La description passe en color/gray/600, comme celles du ContentItem et du Heading.
 - **1.0.0 - 10/12/26.** L'icône est en color/gray/900, sur un rond color/gray/050, comme tout rond de décor. Elle y atteint 17,2:1.
-- **1.0.0 - 10/12/26.** Modal et Dialog deviennent un seul composant, Dialog, avec une propriété type : default pour un contenu libre, confirmation pour une question courte. Le code n'a qu'un composant, et Fluent, Carbon, MUI ou Atlassian font de même. Cette décision remplace la séparation en deux composants, Modal et Dialog, décidée le 24/11/26 et confirmée le 01/12/26, quand Modal avait encore sa propre fiche.
+- **1.0.0 - 10/12/26.** Modal et Dialog deviennent un seul composant, Dialog, avec une propriété type : default pour un contenu libre, confirmation pour une question courte. Le code n'a qu'un composant, et Fluent, Carbon, MUI ou Atlassian font de même. Cette décision remplace la séparation en deux composants, Modal et Dialog, quand Modal avait encore sa propre fiche.
 - **1.0.0 - 10/12/26.** Le composant s'appelle Dialog, comme l'élément HTML `<dialog>` sur lequel le code le construit, et comme dans MUI et Fluent. Le code l'appelle encore `Modal`.
 - **1.0.0 - 10/12/26.** Chaque élément existe dans les deux types, masqué là où il ne s'affiche pas, comme le veut la règle des calques. Une instance garde ainsi son titre, sa description et son sous-titre quand le designer change de type.
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Pour le _theme, cette décision remplace celle du 27/11/26.

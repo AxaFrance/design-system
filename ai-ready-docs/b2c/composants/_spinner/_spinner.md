@@ -10,7 +10,7 @@ Le _Spinner indique qu'un contenu est en cours de chargement, ou qu'une action e
 
 ### À utiliser pour
 
-- Construire l'état de chargement d'un autre composant : Button, TextInput, FileItem ou le template Loader. Le _Spinner n'est jamais posé seul.
+- Construire l'état de chargement d'un autre composant : Button, TextInput, FileItem ou le template Loader.
 
 ### À ne pas utiliser pour
 
@@ -18,7 +18,7 @@ Le _Spinner indique qu'un contenu est en cours de chargement, ou qu'une action e
 - Des chargements répétés tout au long d'un parcours : le système paraîtrait lent.
 - Un chargement posé seul dans une page, avec ou sans titre, ou qui s'affiche par-dessus la page : prendre le template Loader, qui assemble un _Spinner, un titre et un sous-titre. Le titre et le sous-titre peuvent être masqués.
 - Montrer la place d'un contenu qui charge, quand sa mise en page est connue : prendre Skeleton.
-- Une tâche dont l'avancement est connu en pourcentage, comme l'envoi d'un fichier : prendre ProgressBar.
+- Une tâche dont l'avancement s'affiche en pourcentage : prendre ProgressBar.
 
 ## Règles selon les propriétés
 
@@ -54,7 +54,6 @@ Dans le template Loader.
 
 ## Interdits
 
-- Poser le _Spinner seul dans une maquette : prendre le template Loader.
 - Modifier localement la couleur ou la taille du _Spinner, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 
 ## Contenu

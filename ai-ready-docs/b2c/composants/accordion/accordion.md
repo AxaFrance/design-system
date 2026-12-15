@@ -74,7 +74,7 @@ Sur un écran de moins de 1024 px de large.
 - Une icône, facultative, de la librairie Figma Fondations Canopée.
 - Un Button à icône seule à droite de l'en-tête, toujours présent, qui montre si l'Accordion est ouvert ou fermé.
 - Un contenu libre dans le slot children : du texte, une liste, des composants.
-- En open=true, un Divider entre l'en-tête et le contenu, avec 16 px de marge à gauche et à droite.
+- En open=true, un Divider entre l'en-tête et le contenu.
 
 ## Rédaction
 
@@ -175,7 +175,7 @@ Ces noms désignent Accordion. Le seul nom à employer est Accordion, sauf dans 
 ## Décisions
 
 - **1.0.0 - 25/11/26.** Le composant s'appelle Accordion, le nom standard du marché, comme dans Carbon. Le code l'appelle AccordionContextual.
-- **1.0.0 - 25/11/26.** L'Accordion est reconstruit de zéro, d'après la maquette de référence posée sur la page Structure du fichier Figma : une icône, un titre et un Button à icône seule. Les anciens composants de Figma sont rangés dans la page Legacy.
+- **1.0.0 - 25/11/26.** L'Accordion est reconstruit de zéro, d'après la maquette de référence posée sur la page Structure du fichier Figma : une icône, un titre et un Button à icône seule. Les anciens composants de Figma sont rangés dans la page Archives.
 - **1.0.0 - 25/11/26.** Le titre est en color/blue/700, comme le titre bleu de `variant="info"` dans le code (`AccordionContextualApollo.css:9`, `AccordionContextualLF.css:12`).
 - **1.0.0 - 25/11/26.** La bordure passe par la variante bordered, et non par un booléen. Une bordure change le rendu du composant, elle n'ajoute pas un élément. bordered=true est la valeur par défaut, comme dans la maquette de référence. Le code suivra.
 - **1.0.0 - 25/11/26.** En colorScheme=inverse, le focus garde color/blue/400, comme Button et Link.

@@ -114,7 +114,7 @@ En `variant="small"`, le code masque le sous-titre, les textes secondaires et le
 
 ClickItem small, petit ClickItem, item de menu.
 
-Ces noms désignent _MenuItem. Le seul nom à employer est _MenuItem.
+Ces noms désignent _MenuItem. Le seul nom à employer est _MenuItem, sauf dans le code, où l'entrée est un `ClickItem` en `variant="small"`.
 
 ## Décisions
 

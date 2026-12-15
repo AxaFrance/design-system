@@ -69,7 +69,7 @@ Sur un écran de moins de 1024 px de large. Le texte utilise la version mobile d
 ## Contenu
 
 - Un texte, obligatoire, qui se remplit par la propriété message.
-- Sous un champ comme TextInput, l'aide et le message d'erreur ou d'avertissement sont deux HelperText. Chacun reçoit son texte dans sa propriété message.
+- Sous un champ comme TextInput, l'aide et le message en tone=error ou tone=warning sont deux HelperText. Chacun reçoit son texte dans sa propriété message.
 - Une icône, qui dépend de tone et ne se remplace pas. Seul tone=neutral permet de la masquer.
 
 ## Rédaction

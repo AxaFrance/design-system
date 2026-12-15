@@ -158,9 +158,9 @@ Ces noms désignent Radio. Le seul nom à employer est Radio, sauf dans le code,
 - **1.0.0 - 25/11/26.** En checked=true, le contour et le point reprennent color/blue/700, la couleur de la marque, comme tous les éléments interactifs. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 01/12/26.** Aucune option n'est sélectionnée au départ, sauf pour un choix qui n'engage à rien. Un utilisateur pressé garderait sinon le choix fait pour lui, sans voir la question. Le GOV.UK Design System le déconseille pour la même raison.
 - **1.0.0 - 10/12/26.** L'anneau de focus est arrondi à 16 px, l'arrondi du bouton radio plus 4 px, pour rester parallèle à son contour. Il était à angles droits.
-- **1.0.0 - 15/12/26.** Le halo du hover et du focus est retiré, comme dans le code. Au hover, le contour passe seulement à 2 px. Au focus, l'anneau de focus suffit. Cette décision remplace celle du 17/11/26 sur le halo.
+- **1.0.0 - 15/12/26.** Le halo du hover et du focus est retiré, comme dans le code (`RadioApollo.css:8`). Au hover, le contour passe seulement à 2 px. Au focus, l'anneau de focus suffit. Cette décision remplace celle du 17/11/26 sur le halo.
 - **1.0.0 - 15/12/26.** En tone=error et tone=warning, le contour passe à 1 px au repos, comme en tone=neutral et dans TextInput. Le hover et le focus le passent à 2 px. Sans le halo, le repos et le hover de ces tons avaient le même rendu.
-- **1.0.0 - 15/12/26.** En checked=true, au hover et au focus, le contour et le point passe de color/blue/700 à color/blue/800, comme le Switch et le Button primary. Le hover d'une option cochée n'avait aucun rendu.
+- **1.0.0 - 15/12/26.** En checked=true, au hover et au focus, le contour et le point passent de color/blue/700 à color/blue/800, comme le Switch et le Button primary. Le hover d'une option cochée n'avait aucun rendu.
 
 ## Points ouverts
 

@@ -80,7 +80,7 @@ Sur un écran de moins de 1024 px de large. Le titre, les textes et l'icône pre
 
 ## Accessibilité
 
-Un élément `<div>`, qui contient un `<hgroup>`. Le titre y est un titre HTML, de `<h1>` à `<h4>` selon level. Le sous-titre et la description sont des `<p>`.
+Un élément `<div>`, qui contient un `<hgroup>` (`HeadingCommon.tsx:44`, `HeadingWithSubheadings.tsx:17`). Le titre y est un titre HTML, de `<h1>` à `<h4>` selon level. Le sous-titre et la description sont des `<p>`.
 
 - Les lecteurs d'écran listent les titres de la page, et permettent de passer de l'un à l'autre.
 - Le Tag est lu avant le titre, car il le précède dans la page.
@@ -133,23 +133,23 @@ import home from "@material-symbols/svg-400/rounded/home.svg";
 | showIcon et l'icône | `icon`, qui reçoit l'adresse du fichier SVG, avec `iconProps` pour régler l'icône |
 | iconPlacement | `iconPosition` : `start` pour iconPlacement=left, `top` pour iconPlacement=top |
 | showSubtitle, showDescription | Sans équivalent : pour masquer le texte, le développeur ne passe pas `firstSubtitle` ou `secondSubtitle` |
-| breakpoint | Sans équivalent, une media query change les tailles à partir de 1024 px |
+| breakpoint | Sans équivalent. Une media query passe le titre et les sous-titres en taille desktop à partir de 1024 px (`HeadingApollo.css:45`), et l'icône passe en taille desktop au-delà de 667 px (`HeadingCommon.tsx:42`) |
 
 Le code n'affiche le Tag qu'en level=1 et level=2 (`HeadingCommon.tsx:52`), et la description qu'en level=1 (`HeadingWithSubheadings.tsx:22`), comme Figma. Il choisit seul la taille de l'icône selon le niveau et l'écran (`types.ts:6`).
 
 ## Noms à ne pas employer
 
-Titre de page, PageTitle, H1.
+PageTitle.
 
 Ces noms désignent Heading. Le seul nom à employer est Heading.
 
 ## Décisions
 
-- **1.0.0 - 15/12/26.** Le Heading devient un composant du design system, rangé dans la page Content de Figma. Il n'était qu'un bloc des templates, alors que le code l'exporte comme un composant.
+- **1.0.0 - 15/12/26.** Le Heading devient un composant du design system, rangé dans la page Content de Figma. Il n'était qu'un bloc des templates, alors que le code l'exporte comme un composant (`prospect.ts:98`).
 - **1.0.0 - 15/12/26.** Le Heading n'a pas de propriété _theme : Canopée ne garde que le thème prospect.
-- **1.0.0 - 15/12/26.** Le titre est en color/gray/900 à tous les niveaux, comme le prévoient les principes d'interaction. Seul le site vitrine axa.fr garde des titres bleus. Le titre du Heading était en color/blue/700 du level=1 au level=3.
+- **1.0.0 - 15/12/26.** Le titre est en color/gray/900 à tous les niveaux, comme le prévoient les principes d'interaction. Seuls les titres en heading/h2 du site vitrine axa.fr restent bleus. Le titre du Heading était en color/blue/700 du level=1 au level=3.
 - **1.0.0 - 15/12/26.** Le level=1 est en Publico Headline Light, et le level=2 en Publico Headline Bold. Les graisses étaient inversées. Le changement vient des styles heading/h1 et heading/h2 de Fondations.
-- **1.0.0 - 15/12/26.** L'icône passe par un _LeadingIcon de type circle, avec un rond color/gray/050, comme dans le Dialog et le ContentItem. Ses tailles reprennent celles du code, du rond de 64 px en level=1 desktop au rond de 32 px en level=4 mobile.
+- **1.0.0 - 15/12/26.** L'icône passe par un _LeadingIcon de type circle, avec un rond color/gray/050, comme dans le Dialog et le ContentItem. Ses tailles reprennent celles du code (`types.ts:6`), du rond de 64 px en level=1 desktop au rond de 32 px en level=4 mobile.
 - **1.0.0 - 15/12/26.** Le Tag n'existe qu'en level=1 et level=2, et la description qu'en level=1, comme dans le code.
 - **1.0.0 - 15/12/26.** Les textes par défaut sont « Title », « Subtitle » et « Description », le nom de leur propriété, comme dans tout composant.
 
@@ -160,6 +160,7 @@ Ces noms désignent Heading. Le seul nom à employer est Heading.
 - **Icône dans le code.** Le code pose l'icône en bleu dans un rond bleu clair (`HeadingCommon.tsx:62`), alors que Figma prend un rond gris et une icône color/gray/900. En attendant : signaler.
 - **Couleur du sous-titre dans le code.** Le code met le sous-titre et la description en `--gray-1000` (`HeadingApollo.css:7`), alors que Figma les met en color/gray/600. En attendant : signaler.
 - **Sous-titre ou description.** Rien ne dit quel texte va dans le sous-titre, et lequel dans la description. En attendant : signaler.
+- **Seuil de l'icône dans le code.** Entre 668 et 1023 px de large, le code affiche l'icône en taille desktop (`HeadingCommon.tsx:42`), alors que Figma l'affiche en taille mobile sous 1024 px. En attendant : signaler.
 - **Icône au-dessus du titre.** Rien ne dit quand placer l'icône au-dessus du titre plutôt qu'à sa gauche. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche

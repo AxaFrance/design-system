@@ -195,7 +195,7 @@ Ces noms désignent Link. Le seul nom à employer est Link.
 - **Icônes.** Aucune source ne dit quand utiliser l'icône de gauche hors d'un FormLabel, ni une icône de droite autre que icon/open-in-new et les flèches d'un texte qui se déplie. En attendant : signaler.
 - **Nouvel onglet.** L'icône open_in_new du code n'a pas de texte alternatif (`LinkCommon.tsx:72`, `Svg.helpers.ts:28`) : un lecteur d'écran n'annonce pas l'ouverture dans un nouvel onglet. En attendant : signaler.
 - **Libellé peu explicite.** L'ancienne documentation propose l'attribut `title` pour le compléter, alors que `title` n'est pas lu de façon fiable. En attendant : signaler.
-- **Dialog dans le plugin Copilot.** Le plugin Copilot réserve Button à l'ouverture d'un Dialog (`01-button.md:189`). En attendant : suivre cette fiche.
+- **Dialog dans le plugin Copilot.** Le plugin Copilot réserve Button à l'ouverture d'un Dialog (`01-button.md:190`). En attendant : suivre cette fiche.
 
 ## Pour l'IA qui lit cette fiche
 

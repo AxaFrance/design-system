@@ -51,8 +51,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Contenu
 
-- Une icône de statut : icon/check-circle en status=completed et tone=neutral, icon/emergency-home en tone=error. Elle mesure 32 px en breakpoint=1024 et 24 px en breakpoint=0. En status=processing, un _Spinner de 24 px prend sa place.
-- Le nom du fichier, dans title, en color/gray/900, et sa taille, dans description, en color/gray/600.
+- Une icône de statut : icon/check-circle en status=completed et tone=neutral, icon/emergency-home en tone=error. En status=processing, un _Spinner prend sa place.
+- Le nom du fichier, dans title, et sa taille, dans description.
 - Un Button à icône seule « Prévisualiser », seulement en status=completed et tone=neutral.
 - Un Button à icône seule « Supprimer », toujours affiché.
 - Un message en tone=error : un HelperText d'erreur, sous le contour du FileItem. Il se règle lui aussi dans le panneau des propriétés du FileItem.
@@ -141,8 +141,8 @@ Ces noms désignent FileItem. Le seul nom à employer est FileItem, sauf dans le
 - **1.0.0 - 15/12/26.** Le nom FileItem suit celui de FileInput. Le code dit `ItemFile`, comme il dit `InputFile` pour FileInput.
 - **1.0.0 - 15/12/26.** Le nom et la taille sont deux textes du FileItem, title et description, qui remplacent l'ancien ContentItemMono. Le nom est en color/gray/900, et la taille en color/gray/600. Un ContentItem de type none aurait mis le nom en color/gray/700, la couleur de son subtitle.
 - **1.0.0 - 15/12/26.** L'icône de statut et le _Spinner de l'import prennent la même place, à gauche du nom.
-- **1.0.0 - 15/12/26.** Les deux actions sont des Button secondary à icône seule, comme dans ClickItem et Alert. Ils remplacent l'ancien ClickIcon, archivé.
-- **1.0.0 - 15/12/26.** Le _Spinner de l'import garde sa couleur par défaut, bleue, comme dans le code.
+- **1.0.0 - 15/12/26.** Les deux actions sont des Button secondary à icône seule, comme dans ClickItem. Ils remplacent l'ancien ClickIcon, archivé.
+- **1.0.0 - 15/12/26.** Le _Spinner de l'import garde sa couleur par défaut, bleue, comme dans le code (`ItemFileCommon.tsx:108`).
 - **1.0.0 - 15/12/26.** Les icônes viennent de la librairie Figma Fondations Canopée : icon/check-circle en color/green/700, icon/emergency-home en color/red/600, icon/visibility et icon/delete. L'erreur prend icon/emergency-home, comme le HelperText et l'Alert, pour qu'une erreur n'ait qu'une icône dans Canopée.
 - **1.0.0 - 15/12/26.** Le Button « Prévisualiser » n'apparaît qu'une fois l'import terminé, comme dans le code (`ItemFileCommon.tsx:136`). Un fichier en cours d'import ou en erreur n'a rien à montrer.
 - **1.0.0 - 15/12/26.** Un import échoué se règle avec status=completed et tone=error, et non avec une valeur error ajoutée à status. status dit l'étape de l'import, et tone ce que cette étape signifie, comme le prévoit la nomenclature des propriétés.

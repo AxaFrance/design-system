@@ -155,7 +155,7 @@ Ces noms désignent Checkbox. Le seul nom à employer est Checkbox, sauf dans le
 - **1.0.0 - 25/11/26.** En checked=true, la case reprend color/blue/700, la couleur de la marque, comme tous les éléments interactifs. Cette décision remplace la couleur choisie le 18/11/26.
 - **1.0.0 - 01/12/26.** La coche est l'icône icon/check-small, en icon/size/medium, qui remplit la case de 24 px avec un trait plus fin que icon/check. Cette décision remplace la coche choisie le 18/11/26.
 - **1.0.0 - 10/12/26.** L'anneau de focus est arrondi à 10 px, l'arrondi de la case plus 4 px, pour rester parallèle à son contour. Il était à angles droits. Le token border/radius/10 a été créé pour lui.
-- **1.0.0 - 15/12/26.** Le halo du hover et du focus est retiré, comme dans le code. Au hover, le contour passe seulement à 2 px. Au focus, l'anneau de focus suffit. Cette décision remplace celle du 18/11/26 sur le halo.
+- **1.0.0 - 15/12/26.** Le halo du hover et du focus est retiré, comme dans le code (`CheckboxApollo.css:10`). Au hover, le contour passe seulement à 2 px. Au focus, l'anneau de focus suffit. Cette décision remplace celle du 18/11/26 sur le halo.
 - **1.0.0 - 15/12/26.** En tone=error et tone=warning, le contour passe à 1 px au repos, comme en tone=neutral et dans TextInput. Le hover et le focus le passent à 2 px. Sans le halo, le repos et le hover de ces tons avaient le même rendu.
 - **1.0.0 - 15/12/26.** En checked=true, au hover et au focus, le fond de la case passe de color/blue/700 à color/blue/800, comme le Switch et le Button primary. Le hover d'une option cochée n'avait aucun rendu.
 
