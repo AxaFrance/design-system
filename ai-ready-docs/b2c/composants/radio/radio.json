@@ -461,60 +461,14 @@
       },
       {
         "when": {
-          "state": "default",
+          "state": [
+            "default",
+            "hover"
+          ],
           "checked": "true",
           "tone": "neutral"
         },
         "tree": [
-          {
-            "name": "input",
-            "type": "frame",
-            "children": [
-              {
-                "name": "dot",
-                "type": "ellipse"
-              }
-            ]
-          },
-          {
-            "name": "label",
-            "type": "text"
-          }
-        ]
-      },
-      {
-        "when": {
-          "state": "hover",
-          "disabled": "false",
-          "checked": "false"
-        },
-        "tree": [
-          {
-            "name": "halo",
-            "type": "ellipse"
-          },
-          {
-            "name": "input",
-            "type": "frame"
-          },
-          {
-            "name": "label",
-            "type": "text"
-          }
-        ]
-      },
-      {
-        "when": {
-          "state": "hover",
-          "disabled": "false",
-          "checked": "true",
-          "tone": "neutral"
-        },
-        "tree": [
-          {
-            "name": "halo",
-            "type": "ellipse"
-          },
           {
             "name": "input",
             "type": "frame",
@@ -538,10 +492,6 @@
           "checked": "false"
         },
         "tree": [
-          {
-            "name": "halo",
-            "type": "ellipse"
-          },
           {
             "name": "input",
             "type": "frame"
@@ -564,10 +514,6 @@
           "tone": "neutral"
         },
         "tree": [
-          {
-            "name": "halo",
-            "type": "ellipse"
-          },
           {
             "name": "input",
             "type": "frame",
@@ -681,9 +627,6 @@
             },
             "stroke": {
               "token": "color/orange/600"
-            },
-            "strokeWeight": {
-              "token": "border/width/2"
             }
           }
         }
@@ -699,9 +642,6 @@
             },
             "stroke": {
               "token": "color/red/600"
-            },
-            "strokeWeight": {
-              "token": "border/width/2"
             }
           }
         }
@@ -749,28 +689,6 @@
             "strokeWeight": {
               "token": "border/width/2"
             }
-          },
-          "halo": {
-            "background": {
-              "token": "color/blue/100"
-            },
-            "layout": {
-              "absolute": true,
-              "x": -8,
-              "y": -8,
-              "constraints": {
-                "horizontal": "min",
-                "vertical": "min"
-              },
-              "sizingH": "fixed",
-              "width": {
-                "token": "size/40"
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "size/40"
-              }
-            }
           }
         }
       },
@@ -782,28 +700,6 @@
           "input": {
             "strokeWeight": {
               "token": "border/width/2"
-            }
-          },
-          "halo": {
-            "background": {
-              "token": "color/blue/100"
-            },
-            "layout": {
-              "absolute": true,
-              "x": -8,
-              "y": -8,
-              "constraints": {
-                "horizontal": "min",
-                "vertical": "min"
-              },
-              "sizingH": "fixed",
-              "width": {
-                "token": "size/40"
-              },
-              "sizingV": "fixed",
-              "height": {
-                "token": "size/40"
-              }
             }
           },
           "focus-ring": {
@@ -896,18 +792,36 @@
       },
       {
         "when": {
-          "disabled": "false",
+          "state": "hover",
           "checked": "true"
         },
         "styles": {
           "input": {
             "stroke": {
-              "token": "color/blue/700"
+              "token": "color/blue/800"
             }
           },
           "dot": {
             "background": {
-              "token": "color/blue/700"
+              "token": "color/blue/800"
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "state": "focus",
+          "checked": "true"
+        },
+        "styles": {
+          "input": {
+            "stroke": {
+              "token": "color/blue/800"
+            }
+          },
+          "dot": {
+            "background": {
+              "token": "color/blue/800"
             }
           }
         }
@@ -921,6 +835,25 @@
           "dot": {
             "background": {
               "token": "color/gray/300"
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "state": "default",
+          "disabled": "false",
+          "checked": "true"
+        },
+        "styles": {
+          "input": {
+            "stroke": {
+              "token": "color/blue/700"
+            }
+          },
+          "dot": {
+            "background": {
+              "token": "color/blue/700"
             }
           }
         }
@@ -948,11 +881,6 @@
       "collection": "Primitive",
       "key": "d6066603f0a6830a87efc9e782c85822c718d4ec"
     },
-    "color/blue/100": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "d50dea590d73aa97ad3e735e4f164f5ebb473e24"
-    },
     "color/blue/400": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -962,6 +890,11 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
+    },
+    "color/blue/800": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "2e36040c543e5f01f1a2280e47800237d7196ddb"
     },
     "color/gray/050": {
       "library": "Fondations Canopée",
@@ -1022,11 +955,6 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "5e38d21160185c1068f481ef9380b4cfb8321532"
-    },
-    "size/40": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "aecbeec91b0b99619019ff470811099ddb5a6ac9"
     },
     "spacing/8": {
       "library": "Fondations Canopée",

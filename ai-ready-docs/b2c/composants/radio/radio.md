@@ -158,17 +158,20 @@ Ces noms désignent Radio. Le seul nom à employer est Radio, sauf dans le code,
 - **1.0.0 - 25/11/26.** En checked=true, le contour et le point reprennent color/blue/700, la couleur de la marque, comme tous les éléments interactifs. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 01/12/26.** Aucune option n'est sélectionnée au départ, sauf pour un choix qui n'engage à rien. Un utilisateur pressé garderait sinon le choix fait pour lui, sans voir la question. Le GOV.UK Design System le déconseille pour la même raison.
 - **1.0.0 - 10/12/26.** L'anneau de focus est arrondi à 16 px, l'arrondi du bouton radio plus 4 px, pour rester parallèle à son contour. Il était à angles droits.
+- **1.0.0 - 15/12/26.** Le halo du hover et du focus est retiré, comme dans le code. Au hover, le contour passe seulement à 2 px. Au focus, l'anneau de focus suffit. Cette décision remplace celle du 17/11/26 sur le halo.
+- **1.0.0 - 15/12/26.** En tone=error et tone=warning, le contour passe à 1 px au repos, comme en tone=neutral et dans TextInput. Le hover et le focus le passent à 2 px. Sans le halo, le repos et le hover de ces tons avaient le même rendu.
+- **1.0.0 - 15/12/26.** En checked=true, au hover et au focus, le contour et le point passe de color/blue/700 à color/blue/800, comme le Switch et le Button primary. Le hover d'une option cochée n'avait aucun rendu.
 
 ## Points ouverts
 
 - **Nom dans le code.** Le Radio de Figma, avec son libellé, s'appelle `RadioText` dans le code. `Radio`, dans le code, est le bouton radio seul. En attendant : utiliser `RadioText`, ou `Radio` en showLabel=false.
 - **disabled dans le code.** Le code n'a pas de disabled (`RadioCommon.tsx:5`). En attendant : signaler.
-- **Hover et focus dans le code.** Le code n'a pas de halo. Son focus reprend le rendu du hover, sans anneau (`RadioCommon.css:33`). En attendant : signaler.
-- **Couleurs dans le code.** Au repos, le contour est bleu (`RadioApollo.css:5`). En checked=true, au hover et au focus, il passe à un bleu plus foncé qu'au repos (`RadioApollo.css:11`). En tone=error et tone=warning, le fond reste blanc (`RadioCommon.css:6`). Les couleurs de Figma font foi. En attendant : signaler.
+- **Épaisseur du contour dans le code.** En tone=error et tone=warning, le code met le contour à 2 px au repos, et à 3 px au hover et au focus (`RadioCommon.css:45`, `RadioCommon.css:49`), contre 1 et 2 px dans Figma. En attendant : signaler.
+- **Focus dans le code.** Le focus du code reprend le rendu du hover, sans anneau (`RadioCommon.css:33`). En attendant : signaler.
+- **Couleurs dans le code.** Au repos, le contour est bleu (`RadioApollo.css:5`). Au hover, au focus et en checked=true, il passe à un bleu plus foncé (`RadioApollo.css:11`). Une option cochée garde donc la même couleur au hover, alors que Figma passe en color/blue/800. En tone=error et tone=warning, le fond reste blanc (`RadioCommon.css:6`). Les couleurs de Figma font foi. En attendant : signaler.
 - **Point en tone=error et tone=warning dans le code.** Le code masque le point d'un Radio sélectionné en tone=error ou tone=warning (`RadioCommon.css:40`, `RadioCommon.css:56`). Un Radio sélectionné y paraît donc non sélectionné. En attendant : passer le groupe en tone=neutral dès qu'une option est sélectionnée.
 - **Usage de tone=warning.** Ni Figma ni le code ne disent quand un groupe de Radio prend tone=warning. En attendant : signaler.
 - **Titre du groupe dans le code.** Dans Figma, le titre d'un groupe est un FormLabel. Aucun composant du code ne rend ce FormLabel en `<legend>`. En attendant : écrire le `<fieldset>` et sa `<legend>` à la main, comme dans l'exemple.
-- **Contraste au hover.** Au hover, le contour color/gray/500 atteint 2,57:1 sur le halo color/blue/100, sous les 3:1 du WCAG. En attendant : signaler.
 - **Plugin Copilot.** Le plugin Copilot décrit le bouton radio seul, pas `RadioText`. En attendant : suivre l'exemple de cette fiche.
 - **Option payante.** L'interdiction de présélectionner une option payante reste à faire confirmer par le service juridique. En attendant : aucune option payante sélectionnée au départ.
 

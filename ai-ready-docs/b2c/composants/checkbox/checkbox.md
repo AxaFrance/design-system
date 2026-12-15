@@ -155,20 +155,23 @@ Ces noms désignent Checkbox. Le seul nom à employer est Checkbox, sauf dans le
 - **1.0.0 - 25/11/26.** En checked=true, la case reprend color/blue/700, la couleur de la marque, comme tous les éléments interactifs. Cette décision remplace la couleur choisie le 18/11/26.
 - **1.0.0 - 01/12/26.** La coche est l'icône icon/check-small, en icon/size/medium, qui remplit la case de 24 px avec un trait plus fin que icon/check. Cette décision remplace la coche choisie le 18/11/26.
 - **1.0.0 - 10/12/26.** L'anneau de focus est arrondi à 10 px, l'arrondi de la case plus 4 px, pour rester parallèle à son contour. Il était à angles droits. Le token border/radius/10 a été créé pour lui.
+- **1.0.0 - 15/12/26.** Le halo du hover et du focus est retiré, comme dans le code. Au hover, le contour passe seulement à 2 px. Au focus, l'anneau de focus suffit. Cette décision remplace celle du 18/11/26 sur le halo.
+- **1.0.0 - 15/12/26.** En tone=error et tone=warning, le contour passe à 1 px au repos, comme en tone=neutral et dans TextInput. Le hover et le focus le passent à 2 px. Sans le halo, le repos et le hover de ces tons avaient le même rendu.
+- **1.0.0 - 15/12/26.** En checked=true, au hover et au focus, le fond de la case passe de color/blue/700 à color/blue/800, comme le Switch et le Button primary. Le hover d'une option cochée n'avait aucun rendu.
 
 ## Points ouverts
 
 - **Nom dans le code.** La Checkbox de Figma, avec son libellé, s'appelle `CheckboxText` dans le code. `Checkbox`, dans le code, est la case seule. En attendant : utiliser `CheckboxText`, ou `Checkbox` en showLabel=false.
 - **Message dans le code.** `CheckboxText` affiche son propre message avec `message` et `messageType` (`CheckboxTextCommon.tsx:44`). Il le relie avec `aria-errormessage`, pas `aria-describedby` (`CheckboxTextCommon.tsx:39`). Il ne pose `aria-invalid` que si `message` est renseigné : avec `variant="error"` seul, l'erreur se voit mais le lecteur d'écran ne l'annonce pas. En attendant : pour une Checkbox seule, passer le message par `message` et `messageType`. Pour un groupe, signaler.
 - **disabled dans le code.** Le code n'a pas de disabled (`CheckboxCommon.tsx:7`). En attendant : signaler.
-- **Hover et focus dans le code.** Le code n'a pas de halo. Son focus reprend le rendu du hover, sans anneau (`CheckboxApollo.css:13`). En attendant : signaler.
-- **Couleurs dans le code.** Au repos, le contour est bleu (`CheckboxApollo.css:8`). En checked=false, le contour passe en bleu foncé au hover et au focus (`CheckboxApollo.css:13`), alors que Figma le garde en color/gray/500. Figma fait foi. En attendant : signaler.
+- **Épaisseur du contour dans le code.** En tone=error et tone=warning, le code met le contour à 2 px au repos, et à 3 px au hover et au focus (`CheckboxCommon.css:31`, `CheckboxCommon.css:35`), contre 1 et 2 px dans Figma. En attendant : signaler.
+- **Focus dans le code.** Le focus du code reprend le rendu du hover, sans anneau (`CheckboxApollo.css:13`). En attendant : signaler.
+- **Couleurs dans le code.** Au repos, le contour est bleu (`CheckboxApollo.css:8`). En checked=false, le contour passe en bleu foncé au hover et au focus (`CheckboxApollo.css:13`), alors que Figma le garde en color/gray/500. En checked=true, le code garde au hover la couleur du repos (`CheckboxApollo.css:18`), alors que Figma passe en color/blue/800. Figma fait foi. En attendant : signaler.
 - **Coche en tone=error et tone=warning dans le code.** Le code masque la coche d'une Checkbox cochée en tone=error ou tone=warning (`CheckboxCommon.css:25`, `CheckboxCommon.css:45`). Elle y paraît donc non cochée. En attendant : passer la Checkbox en tone=neutral dès qu'elle est cochée.
 - **Usage de tone=warning.** Ni Figma ni le code ne disent quand une Checkbox prend tone=warning. En attendant : signaler.
 - **État mixte.** Une Checkbox qui coche tout un groupe, comme « Tout sélectionner », a un troisième état quand une partie seulement du groupe est cochée (ARIA Authoring Practices Guide). La nomenclature prévoit la valeur mixed pour checked, mais ni Figma ni le code ne l'ont. En attendant : signaler.
 - **Titre du groupe dans le code.** Dans Figma, le titre d'un groupe est un FormLabel. Aucun composant du code ne rend ce FormLabel en `<legend>`. En attendant : écrire le `<fieldset>` et sa `<legend>` à la main.
 - **Nombre d'options imposé.** Quand un groupe demande un nombre minimal ou maximal d'options, la fiche ne dit pas comment signaler l'erreur, car une Checkbox cochée ne peut pas passer en tone=error. En attendant : signaler.
-- **Contraste au hover.** Au hover, le contour color/gray/500 atteint 2,57:1 sur le halo color/blue/100, sous les 3:1 du WCAG. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 
