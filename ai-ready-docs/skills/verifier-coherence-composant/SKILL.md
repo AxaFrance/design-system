@@ -26,11 +26,11 @@ Les chemins partent du dossier `ai-ready-docs/`. L'agent lance `grep` depuis `ai
 
 ### 1. Figma face à la fiche
 
-L'agent lit le composant dans Figma, avec des scripts courts en lecture seule, et ne modifie rien dans Figma pendant ce contrôle. Il passe toujours à `figma_execute` la clé du fichier de la librairie B2C, la suite de caractères qui suit `/design/` dans l'URL du fichier. Le `meta.figmaKey` du JSON est une autre clé, celle de l'ensemble de variantes.
+L'agent lit le composant dans Figma, avec des scripts courts en lecture seule, et ne modifie rien dans Figma pendant ce contrôle. Il passe toujours à `figma_execute` la clé du fichier ouvert, que donne `figma_get_status`. Pour une branche de la librairie, c'est la clé qui suit `/branch/` dans l'URL, et non celle de la librairie principale. Il cherche ensuite l'ensemble de variantes dont la clé vaut `meta.figmaKey` dans le JSON.
 - Chaque `propriété=valeur` et chaque nom de propriété cité dans la fiche existe dans Figma.
 - Les valeurs citées dans la fiche correspondent à ce que Figma porte dans les variantes concernées : tailles, couleurs, icônes, styles de texte, arrondis, marges et contrastes. L'agent recalcule un contraste cité en cas de doute.
 - Le JSON est à jour : les propriétés, les icônes et les couleurs de Figma sont celles du JSON.
-- La description du composant est la même dans Figma, dans le champ Description de son en-tête « Header Composants » et dans la première phrase de la rubrique Description de la fiche.
+- La description du composant est la même dans Figma, dans la propriété Description de son en-tête, une instance nommée « Header Composants » posée dans le même cadre que l'ensemble de variantes, et dans la première phrase de la rubrique Description de la fiche.
 - Le lien de documentation du composant dans Figma mène à sa fiche sur `main`.
 
 ### 2. Le Markdown face au JSON
@@ -39,13 +39,13 @@ Depuis `plugins-figma/plugin-export-components/`, l'agent lance `node scripts/ch
 
 ### 3. La fiche face aux règles
 
-L'agent compare la fiche aux pages de `regles/` et de `fondations/` : l'ordre et les valeurs des propriétés, les noms à éviter, les calques, la version et les décisions, le pattern d'interaction, l'anneau de focus, les couleurs des titres et des icônes, les styles de texte. Il vérifie aussi que la fiche suit sa trame : toutes les rubriques, dans l'ordre, et la consigne « Pour l'IA qui lit cette fiche » mot pour mot.
+L'agent compare la fiche aux pages de `regles/` et de `fondations/` : l'ordre des propriétés dans le panneau de Figma, que le JSON reprend, leurs valeurs, les noms à éviter, les calques, la version et les décisions, le pattern d'interaction, l'anneau de focus, les couleurs des titres et des icônes, les styles de texte. Il vérifie aussi que la fiche suit sa trame : toutes les rubriques, dans l'ordre, et la consigne « Pour l'IA qui lit cette fiche » mot pour mot.
 
 ### 4. La fiche face à toutes les autres
 
 Une modification peut contredire n'importe quelle fiche, pas seulement les voisines. L'agent passe donc en revue toutes les fiches de `b2c/composants/` et toutes les pages de `regles/` et de `fondations/`, de quatre façons.
-- Les lignes qui citent le composant : `grep -rn -w --include='*.md' -e "<Nom>" -e "<NomDuCode>" b2c regles fondations | grep -v '^b2c/composants/<nom>/'`, avec un `-e` de plus pour chaque nom de sa rubrique Noms à ne pas employer. Chaque ligne trouvée dit la même chose que la fiche du composant.
-- Les usages : l'agent lit en entier les rubriques « À utiliser pour » et « À ne pas utiliser pour » de chaque fiche. Deux fiches ne revendiquent pas le même cas. Quand la fiche du composant renvoie un cas vers une autre fiche, comme « prendre Checkbox », la fiche Checkbox compte ce cas dans « À utiliser pour ». À l'inverse, un cas qu'une autre fiche renvoie vers le composant figure dans « À utiliser pour » de sa fiche.
+- Les lignes qui citent le composant : `grep -rn -w --include='*.md' -e "<Nom>" -e "<NomDuCode>" b2c regles fondations | grep -v '^b2c/composants/<nom>/'`, avec un `-e` de plus pour chaque nom de sa rubrique Noms à ne pas employer. Chaque ligne trouvée dit la même chose que la fiche du composant. L'agent vérifie aussi que la fiche du composant n'emploie aucun nom que la rubrique Noms à ne pas employer d'une autre fiche écarte, comme « Button tertiary » au lieu de « Button en hierarchy=tertiary ».
+- Les usages : l'agent lit en entier les rubriques « À utiliser pour » et « À ne pas utiliser pour » de chaque fiche. Deux fiches ne revendiquent pas le même cas. Chaque puce compte pour son cas principal, pas pour un exemple qu'elle cite. Quand la fiche du composant renvoie un cas vers une autre fiche, comme « prendre Checkbox », la fiche Checkbox compte ce cas dans « À utiliser pour ». À l'inverse, un cas qu'une autre fiche renvoie vers le composant figure dans « À utiliser pour » de sa fiche.
 - Les décisions et les points ouverts des autres fiches qui parlent du composant. Ils ne contredisent pas une décision plus récente de sa fiche.
 - L'index `b2c/composants/README.md` liste le composant, et ses liens mènent à des fichiers qui existent.
 
@@ -55,19 +55,19 @@ L'agent lit le code sur `main`, jamais dans la branche de travail. Depuis la rac
 - Le chemin d'import et chaque prop citée existent, avec les valeurs que donne le tableau des écarts.
 - Les exemples de code n'emploient que des props qui existent.
 - Chaque référence `fichier:ligne`, dans toute la fiche, montre bien ce que dit la phrase. Une ligne décalée se corrige sans choix. Une phrase qui n'est plus vraie revient au designer.
-- Chaque point ouvert qui décrit un écart du code existe encore. Si le code l'a corrigé, l'agent propose au designer de retirer le point ouvert.
+- Chaque point ouvert qui décrit un écart du code existe encore. Si le code l'a corrigé, l'agent propose au designer de retirer le point ouvert. À l'inverse, un écart entre Figma et le code qu'aucun point ouvert ne décrit revient au designer, avec la proposition d'un point ouvert.
 
 ### 6. Les liens et la rédaction
 
-- Chaque lien de la fiche répond. Un lien Storybook répond même quand la story n'existe pas : l'agent cherche donc l'identifiant qui suit `path=/docs/` dans le fichier `index.json` de ce Storybook. Un lien vers `main` qui ne répond pas se signale à part, sans compter comme une erreur, si `git cat-file -e origin/main:<chemin>` confirme que la fiche n'y est pas encore.
-- L'agent relit la fiche du composant, et les lignes qu'il a changées ailleurs, avec la rubrique « Les règles d'écriture » de la trame. S'y ajoutent ces règles : chaque phrase se comprend sans le reste de la page, un mot garde un seul sens, aucun pronom n'a d'antécédent ambigu, et chaque affirmation sur le code cite sa source.
+- Chaque lien de la fiche répond. Un lien Storybook répond même quand la story n'existe pas : l'agent cherche donc l'identifiant qui suit `path=/docs/` dans le fichier `index.json` de ce Storybook. Un lien vers `main` qui ne répond pas se signale à part, sans compter comme une erreur, si `git cat-file -e origin/main:<chemin>` confirme que la fiche n'y est pas encore. De même, une story qui existe dans le Storybook `next` mais pas encore dans `latest` se signale à part.
+- L'agent relit la fiche du composant, et les lignes qu'il a changées ailleurs, avec la rubrique « Les règles d'écriture » de la trame. S'y ajoutent ces règles : chaque phrase se comprend sans le reste de la page, un mot garde un seul sens, aucun pronom n'a d'antécédent ambigu, et chaque affirmation sur le comportement du code, dans les décisions et les points ouverts, cite sa source.
 
 ## Trier les résultats
 
 L'agent range chaque point signalé dans une de ces trois catégories, comme le fait [verifier-coherence-canopee](../verifier-coherence-canopee/SKILL.md).
-- Une correction sans choix de conception, comme une faute de frappe, un lien cassé, une ligne de code décalée ou un nom cité qui n'existe plus. L'agent la fait, puis la signale en une ligne.
+- Une correction sans choix de conception, comme une faute de frappe, un lien cassé, une ligne de code décalée, un nom cité qui n'existe plus ou une source ajoutée à un point ouvert. L'agent la fait, puis la signale en une ligne.
 - Un écart que le designer confirme comme voulu. L'agent l'ajoute aux écarts connus de verifier-coherence-canopee, avec la raison donnée par le designer.
-- Un choix de conception, comme une couleur, une icône, un usage disputé entre deux fiches ou une règle. L'agent le présente au designer, un point à la fois, avec une recommandation, et attend son accord pour l'appliquer.
+- Un choix de conception, comme une couleur, une icône, un usage disputé entre deux fiches, une règle écrite à deux endroits ou une affirmation dont l'agent ne trouve pas la source. L'agent le présente au designer, un point à la fois, avec une recommandation, et attend son accord pour l'appliquer.
 
 L'agent ne modifie une autre fiche qu'avec l'accord du designer, sauf pour une correction sans choix.
 
