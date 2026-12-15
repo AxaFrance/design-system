@@ -1,0 +1,1133 @@
+{
+  "formatVersion": "0.9",
+  "meta": {
+    "name": "FileItem",
+    "version": "1.0.0",
+    "tokensVersion": null,
+    "codeVersion": "2.0.0",
+    "type": "composed",
+    "extends": "ContentItem",
+    "figmaKey": "6d75c9e0eec797c91efbbc86d78ff81c7ae9ca8d",
+    "library": "B2C",
+    "breakpoints": [
+      0,
+      1024
+    ],
+    "documentationLinks": [
+      "https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/fileitem/fileitem.md"
+    ]
+  },
+  "api": {
+    "props": {
+      "status": {
+        "type": "enum",
+        "enum": [
+          "completed",
+          "processing"
+        ],
+        "default": "completed"
+      },
+      "tone": {
+        "type": "enum",
+        "enum": [
+          "neutral",
+          "error"
+        ],
+        "default": "neutral"
+      }
+    },
+    "exposed": [
+      {
+        "from": "ContentItem",
+        "props": [
+          "subtitle",
+          "showSubtitle",
+          "showDescription",
+          "showTitle",
+          "description",
+          "title",
+          "type",
+          "size",
+          "actions",
+          "breakpoint"
+        ]
+      },
+      {
+        "from": "Button",
+        "props": [
+          "rightIcon",
+          "icon",
+          "showLeftIcon",
+          "showRightIcon",
+          "label",
+          "leftIcon",
+          "state",
+          "disabled",
+          "loading",
+          "hierarchy",
+          "colorScheme",
+          "size",
+          "iconOnly",
+          "breakpoint"
+        ]
+      },
+      {
+        "from": "Button",
+        "props": [
+          "rightIcon",
+          "icon",
+          "showLeftIcon",
+          "showRightIcon",
+          "label",
+          "leftIcon",
+          "state",
+          "disabled",
+          "loading",
+          "hierarchy",
+          "colorScheme",
+          "size",
+          "iconOnly",
+          "breakpoint"
+        ]
+      },
+      {
+        "from": "HelperText",
+        "props": [
+          "showIcon",
+          "message",
+          "tone",
+          "breakpoint"
+        ]
+      }
+    ]
+  },
+  "variants": [
+    {
+      "values": {
+        "status": "completed",
+        "tone": "neutral",
+        "breakpoint": "1024"
+      },
+      "position": [
+        60,
+        60
+      ]
+    },
+    {
+      "values": {
+        "status": "completed",
+        "tone": "neutral",
+        "breakpoint": "0"
+      },
+      "position": [
+        60,
+        413
+      ]
+    },
+    {
+      "values": {
+        "status": "completed",
+        "tone": "error",
+        "breakpoint": "1024"
+      },
+      "position": [
+        60,
+        258
+      ]
+    },
+    {
+      "values": {
+        "status": "completed",
+        "tone": "error",
+        "breakpoint": "0"
+      },
+      "position": [
+        60,
+        605
+      ]
+    },
+    {
+      "values": {
+        "status": "processing",
+        "tone": "neutral",
+        "breakpoint": "1024"
+      },
+      "position": [
+        60,
+        159
+      ]
+    },
+    {
+      "values": {
+        "status": "processing",
+        "tone": "neutral",
+        "breakpoint": "0"
+      },
+      "position": [
+        60,
+        509
+      ]
+    }
+  ],
+  "structure": {
+    "slots": {},
+    "trees": [
+      {
+        "when": {},
+        "tree": [
+          {
+            "name": "status",
+            "type": "instance",
+            "component": "icon/check-circle"
+          },
+          {
+            "name": "file",
+            "type": "instance",
+            "component": "ContentItem",
+            "values": {
+              "type": "none",
+              "size": "medium",
+              "actions": "none",
+              "breakpoint": "0"
+            },
+            "properties": {
+              "description": {
+                "text": "0.12Mo"
+              },
+              "showDescription": true,
+              "showTitle": false,
+              "subtitle": {
+                "text": "IMG_6786786.jpg"
+              }
+            }
+          },
+          {
+            "name": "actions",
+            "type": "frame",
+            "children": [
+              {
+                "name": "preview",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "secondary",
+                  "colorScheme": "default",
+                  "size": "medium",
+                  "iconOnly": "true",
+                  "breakpoint": "1024"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/visibility"
+                  }
+                }
+              },
+              {
+                "name": "remove",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "secondary",
+                  "colorScheme": "default",
+                  "size": "medium",
+                  "iconOnly": "true",
+                  "breakpoint": "1024"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/delete"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "status": "completed",
+          "tone": "neutral",
+          "breakpoint": "1024"
+        },
+        "tree": [
+          {
+            "name": "status",
+            "type": "instance",
+            "component": "icon/check-circle"
+          },
+          {
+            "name": "file",
+            "type": "instance",
+            "component": "ContentItem",
+            "values": {
+              "type": "none",
+              "size": "medium",
+              "actions": "none",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "description": {
+                "text": "0.12Mo"
+              },
+              "showDescription": true,
+              "showTitle": false,
+              "subtitle": {
+                "text": "IMG_6786786.jpg"
+              }
+            }
+          },
+          {
+            "name": "actions",
+            "type": "frame",
+            "children": [
+              {
+                "name": "preview",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "secondary",
+                  "colorScheme": "default",
+                  "size": "medium",
+                  "iconOnly": "true",
+                  "breakpoint": "1024"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/visibility"
+                  }
+                }
+              },
+              {
+                "name": "remove",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "secondary",
+                  "colorScheme": "default",
+                  "size": "medium",
+                  "iconOnly": "true",
+                  "breakpoint": "1024"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/delete"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "status": "completed",
+          "tone": "error",
+          "breakpoint": "1024"
+        },
+        "tree": [
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "status",
+                "type": "instance",
+                "component": "icon/error"
+              },
+              {
+                "name": "file",
+                "type": "instance",
+                "component": "ContentItem",
+                "values": {
+                  "type": "none",
+                  "size": "medium",
+                  "actions": "none",
+                  "breakpoint": "1024"
+                },
+                "properties": {
+                  "description": {
+                    "text": "0.12Mo"
+                  },
+                  "showDescription": true,
+                  "showTitle": false,
+                  "subtitle": {
+                    "text": "IMG_6786786.jpg"
+                  }
+                }
+              },
+              {
+                "name": "remove",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "secondary",
+                  "colorScheme": "default",
+                  "size": "medium",
+                  "iconOnly": "true",
+                  "breakpoint": "1024"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/delete"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "message",
+            "type": "instance",
+            "component": "HelperText",
+            "values": {
+              "tone": "error",
+              "breakpoint": "1024"
+            }
+          }
+        ]
+      },
+      {
+        "when": {
+          "status": "completed",
+          "tone": "error",
+          "breakpoint": "0"
+        },
+        "tree": [
+          {
+            "name": "content",
+            "type": "frame",
+            "children": [
+              {
+                "name": "status",
+                "type": "instance",
+                "component": "icon/error"
+              },
+              {
+                "name": "file",
+                "type": "instance",
+                "component": "ContentItem",
+                "values": {
+                  "type": "none",
+                  "size": "medium",
+                  "actions": "none",
+                  "breakpoint": "0"
+                },
+                "properties": {
+                  "description": {
+                    "text": "0.12Mo"
+                  },
+                  "showDescription": true,
+                  "showTitle": false,
+                  "subtitle": {
+                    "text": "IMG_6786786.jpg"
+                  }
+                }
+              },
+              {
+                "name": "remove",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "secondary",
+                  "colorScheme": "default",
+                  "size": "medium",
+                  "iconOnly": "true",
+                  "breakpoint": "1024"
+                },
+                "properties": {
+                  "icon": {
+                    "swap": "icon/delete"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "message",
+            "type": "instance",
+            "component": "HelperText",
+            "values": {
+              "tone": "error",
+              "breakpoint": "0"
+            }
+          }
+        ]
+      },
+      {
+        "when": {
+          "status": "processing",
+          "tone": "neutral",
+          "breakpoint": "1024"
+        },
+        "tree": [
+          {
+            "name": "status",
+            "type": "instance",
+            "component": "Spinner",
+            "values": {
+              "colorScheme": "default",
+              "size": "small",
+              "_animation": "1"
+            }
+          },
+          {
+            "name": "file",
+            "type": "instance",
+            "component": "ContentItem",
+            "values": {
+              "type": "none",
+              "size": "medium",
+              "actions": "none",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "description": {
+                "text": "0.12Mo"
+              },
+              "showDescription": true,
+              "showTitle": false,
+              "subtitle": {
+                "text": "IMG_6786786.jpg"
+              }
+            }
+          },
+          {
+            "name": "remove",
+            "type": "instance",
+            "component": "Button",
+            "values": {
+              "state": "default",
+              "disabled": "false",
+              "loading": "false",
+              "hierarchy": "secondary",
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "icon": {
+                "swap": "icon/delete"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "when": {
+          "status": "processing",
+          "tone": "neutral",
+          "breakpoint": "0"
+        },
+        "tree": [
+          {
+            "name": "status",
+            "type": "instance",
+            "component": "Spinner",
+            "values": {
+              "colorScheme": "default",
+              "size": "small",
+              "_animation": "1"
+            }
+          },
+          {
+            "name": "file",
+            "type": "instance",
+            "component": "ContentItem",
+            "values": {
+              "type": "none",
+              "size": "medium",
+              "actions": "none",
+              "breakpoint": "0"
+            },
+            "properties": {
+              "description": {
+                "text": "0.12Mo"
+              },
+              "showDescription": true,
+              "showTitle": false,
+              "subtitle": {
+                "text": "IMG_6786786.jpg"
+              }
+            }
+          },
+          {
+            "name": "remove",
+            "type": "instance",
+            "component": "Button",
+            "values": {
+              "state": "default",
+              "disabled": "false",
+              "loading": "false",
+              "hierarchy": "secondary",
+              "colorScheme": "default",
+              "size": "medium",
+              "iconOnly": "true",
+              "breakpoint": "1024"
+            },
+            "properties": {
+              "icon": {
+                "swap": "icon/delete"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "uses": [
+      "Button",
+      "ContentItem",
+      "HelperText",
+      "Spinner",
+      "icon/check-circle",
+      "icon/error"
+    ]
+  },
+  "styles": {
+    "default": {
+      "when": {
+        "status": "completed",
+        "tone": "neutral",
+        "breakpoint": "0"
+      },
+      "modes": {
+        "Typography": "prospect-mobile"
+      },
+      "root": {
+        "background": {
+          "token": "color/white"
+        },
+        "stroke": {
+          "token": "color/gray/500"
+        },
+        "strokeWeight": {
+          "token": "border/width/1"
+        },
+        "strokeAlign": "inside",
+        "radius": {
+          "token": "border/radius/8"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/16"
+          },
+          "right": {
+            "token": "spacing/16"
+          },
+          "bottom": {
+            "token": "spacing/16"
+          },
+          "left": {
+            "token": "spacing/16"
+          }
+        },
+        "gap": {
+          "token": "spacing/12"
+        },
+        "layout": {
+          "direction": "row",
+          "crossAlign": "center",
+          "clip": false,
+          "sizingH": "fixed",
+          "width": {
+            "raw": 545
+          },
+          "sizingV": "hug"
+        }
+      },
+      "status": {
+        "layout": {
+          "sizingH": "fixed",
+          "width": {
+            "token": "size/24"
+          },
+          "sizingV": "fixed",
+          "height": {
+            "token": "size/24"
+          }
+        }
+      },
+      "status/vector": {
+        "background": {
+          "token": "color/green/700"
+        }
+      },
+      "file": {
+        "gap": {
+          "token": "spacing/12"
+        },
+        "layout": {
+          "direction": "row",
+          "crossAlign": "center",
+          "sizingH": "fill"
+        }
+      },
+      "actions": {
+        "gap": {
+          "token": "spacing/24"
+        },
+        "layout": {
+          "direction": "row",
+          "crossAlign": "center"
+        }
+      },
+      "preview": {
+        "background": {
+          "token": "color/blue/050"
+        },
+        "radius": {
+          "token": "border/radius/full"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/8"
+          },
+          "right": {
+            "token": "spacing/8"
+          },
+          "bottom": {
+            "token": "spacing/8"
+          },
+          "left": {
+            "token": "spacing/8"
+          }
+        },
+        "layout": {
+          "direction": "row",
+          "mainAlign": "center",
+          "crossAlign": "center",
+          "sizingH": "fixed",
+          "width": {
+            "token": "size/40"
+          },
+          "sizingV": "fixed",
+          "height": {
+            "token": "size/40"
+          }
+        }
+      },
+      "remove": {
+        "background": {
+          "token": "color/blue/050"
+        },
+        "radius": {
+          "token": "border/radius/full"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/8"
+          },
+          "right": {
+            "token": "spacing/8"
+          },
+          "bottom": {
+            "token": "spacing/8"
+          },
+          "left": {
+            "token": "spacing/8"
+          }
+        },
+        "layout": {
+          "direction": "row",
+          "mainAlign": "center",
+          "crossAlign": "center",
+          "sizingH": "fixed",
+          "width": {
+            "token": "size/40"
+          },
+          "sizingV": "fixed",
+          "height": {
+            "token": "size/40"
+          }
+        }
+      }
+    },
+    "overrides": [
+      {
+        "when": {
+          "tone": "error"
+        },
+        "styles": {
+          "root": {
+            "background": null,
+            "stroke": null,
+            "strokeWeight": null,
+            "strokeAlign": null,
+            "radius": {
+              "raw": 0
+            },
+            "padding": {
+              "top": {
+                "raw": 0
+              },
+              "right": {
+                "raw": 0
+              },
+              "bottom": {
+                "raw": 0
+              },
+              "left": {
+                "raw": 0
+              }
+            },
+            "gap": {
+              "token": "spacing/8"
+            },
+            "layout": {
+              "direction": "column",
+              "clip": false,
+              "sizingH": "fixed",
+              "width": {
+                "raw": 545
+              },
+              "sizingV": "hug"
+            }
+          },
+          "status/vector": {
+            "background": {
+              "token": "color/red/600"
+            }
+          },
+          "actions": {
+            "gap": null,
+            "layout": null
+          },
+          "preview": {
+            "background": null,
+            "radius": null,
+            "padding": null,
+            "layout": null
+          },
+          "content": {
+            "background": {
+              "token": "color/white"
+            },
+            "stroke": {
+              "token": "color/red/600"
+            },
+            "strokeWeight": {
+              "token": "border/width/1"
+            },
+            "strokeAlign": "inside",
+            "radius": {
+              "token": "border/radius/8"
+            },
+            "padding": {
+              "top": {
+                "token": "spacing/16"
+              },
+              "right": {
+                "token": "spacing/16"
+              },
+              "bottom": {
+                "token": "spacing/16"
+              },
+              "left": {
+                "token": "spacing/16"
+              }
+            },
+            "gap": {
+              "token": "spacing/12"
+            },
+            "layout": {
+              "direction": "row",
+              "crossAlign": "center",
+              "sizingH": "fill"
+            }
+          },
+          "message": {
+            "gap": {
+              "token": "spacing/4"
+            },
+            "layout": {
+              "direction": "row",
+              "crossAlign": "center"
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "breakpoint": "1024"
+        },
+        "styles": {
+          "modes": {
+            "Typography": "prospect-desktop"
+          }
+        }
+      },
+      {
+        "when": {
+          "status": "processing"
+        },
+        "styles": {
+          "status/vector": {
+            "background": null
+          },
+          "actions": {
+            "gap": null,
+            "layout": null
+          },
+          "preview": {
+            "background": null,
+            "radius": null,
+            "padding": null,
+            "layout": null
+          }
+        }
+      }
+    ]
+  },
+  "tokens": {
+    "border/radius/8": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "a1de4b2e8994f5a0b6465f03861f2c845d0c7fe4"
+    },
+    "border/radius/full": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "1fcf11522d356a0d693232bf2ced5fbcc75d781a"
+    },
+    "border/width/1": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "a3fa5d8b91d34001a5c85064ef0d8a63bb5dafd2"
+    },
+    "color/blue/050": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "3fb21c8df55ccf7a7df6229f6fb763554f92899b"
+    },
+    "color/gray/500": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "b70dd74bd6ce12b6892e6bf6f0bcaca0e74ffe5a"
+    },
+    "color/green/700": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "4f3937bbac6af27537ef6ed88b048f7ab6e37608"
+    },
+    "color/red/600": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "1a03a11408b1f1093ad838cea571b34a5664465f"
+    },
+    "color/white": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
+    },
+    "size/24": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "5e38d21160185c1068f481ef9380b4cfb8321532"
+    },
+    "size/40": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "aecbeec91b0b99619019ff470811099ddb5a6ac9"
+    },
+    "spacing/12": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "6cfd5a3c3e9c964463b4b26cce753ba1aec30649"
+    },
+    "spacing/16": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "c671d8ceb08a490376605ccd3862b43109626d25"
+    },
+    "spacing/24": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "4344572ea5671cb93751381dd4d4db2d8ee60144"
+    },
+    "spacing/4": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "ece7a179702a367a2194768137236fd4d4231725"
+    },
+    "spacing/8": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "f79c6b1de93d24589305065ca591b49ab3a32d6b"
+    }
+  },
+  "textStyles": {},
+  "components": {
+    "Button": {
+      "library": "B2C",
+      "key": "cbe527a60bc95af0ec43a05d55103c699fa75f2d"
+    },
+    "ContentItem": {
+      "library": "B2C",
+      "key": "ea7d34df2703fee6796f6b530f43bdba4689387b"
+    },
+    "HelperText": {
+      "library": "B2C",
+      "key": "ff44f9fe2270f928a96a8ca2b509b56c7d45cc74"
+    },
+    "Spinner": {
+      "library": "B2C",
+      "key": "f5b2f8759e53f2fe2ae4163ae5a9b6ab1bdc5810"
+    },
+    "icon/check-circle": {
+      "library": null,
+      "key": "12141d35ab2b89f95abdfa1b2dd818df4e8f0abe"
+    },
+    "icon/delete": {
+      "library": null,
+      "key": "89b929f76de6beb0cd63086d0c223428b8179d43"
+    },
+    "icon/error": {
+      "library": null,
+      "key": "cbaded91f196061dc22e81952c92e816ffabe937"
+    },
+    "icon/visibility": {
+      "library": null,
+      "key": "0f480b24cab9abf8af4a2361e7fbc9aaede13c80"
+    }
+  },
+  "modeCollections": {
+    "Typography": {
+      "library": "Fondations Canopée",
+      "key": "be959715ddac77dedafba55e157014b702551c02"
+    }
+  },
+  "issues": [
+    {
+      "level": "info",
+      "rule": "token-unpublished",
+      "where": "structure.uses",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/extra-small, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-unpublished",
+      "where": "structure.uses",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : caption/2/regular, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : caption/2/regular/font-size, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : caption/2/regular/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/1/regular, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/1/regular/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/2/regular, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/2/regular/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold/font-size, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : title/1/semibold/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "tokens.color/green/700",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : color/green/700."
+    }
+  ],
+  "_tool": "canopee-export-components 0.9.0"
+}

@@ -10,11 +10,11 @@ Le FileInput permet à l'utilisateur d'importer un fichier, en le déposant ou e
 
 ### À utiliser pour
 
-- Joindre un fichier à une demande, comme un justificatif de domicile ou la photo d'un sinistre. Le plus souvent dans FileUpload, qui affiche ensuite les fichiers importés.
+- Joindre un fichier à une demande, comme un justificatif de domicile ou la photo d'un sinistre. Chaque fichier importé s'affiche ensuite dans un FileItem, sous la zone de dépôt.
 
 ### À ne pas utiliser pour
 
-- Montrer les fichiers déjà importés, avec leur chargement ou leur erreur : prendre le template FileUpload, qui contient le FileInput et la liste des fichiers.
+- Montrer les fichiers déjà importés, avec leur chargement ou leur erreur : prendre FileItem, un par fichier, sous le FileInput.
 - Saisir un texte : prendre TextInput ou TextArea.
 
 ## Règles selon les propriétés
@@ -74,10 +74,9 @@ Sur un écran de moins de 1024 px de large. La zone n'affiche que le Button « I
 
 - Un clic n'importe où dans la zone de dépôt ouvre la fenêtre de choix de fichier de l'appareil.
 - Un fichier glissé et déposé dans la zone est importé, quelle que soit la largeur de l'écran.
-- Après le choix d'un fichier, le FileInput garde le même aspect. Le fichier choisi s'affiche dans la liste de FileUpload, que la page remplit.
+- Après le choix d'un fichier, le FileInput garde le même aspect. Le fichier choisi s'affiche dans un FileItem, sous la zone de dépôt, que la page ajoute.
 - Plusieurs fichiers dans un même FileInput : Non documenté.
 - La page vérifie le fichier choisi, son format et sa taille, et passe le champ en tone=error s'il est refusé.
-- La liste des fichiers importés n'appartient pas au FileInput : FileUpload l'affiche.
 - En disabled=true, le champ ne réagit ni au clic, ni au glisser-déposer, ni au clavier.
 - Le message d'erreur apparaît quand l'utilisateur choisit un fichier refusé, ou quand il envoie le formulaire sans avoir importé de fichier dans un champ obligatoire. Il disparaît quand un fichier accepté est importé.
 
@@ -169,7 +168,7 @@ Ces noms désignent FileInput. Le seul nom à employer est FileInput, sauf dans 
 - **Messages de succès et d'avertissement dans le code.** Le code accepte `messageType="success"` et `messageType="warning"`, que FileInput n'a pas dans Figma. Un champ n'affiche pas de message de succès. En attendant : ne pas utiliser `success`. Pour un avertissement, signaler le besoin à l'équipe design system.
 - **Formats dans le plugin Copilot.** Sa page FileUpload met les formats acceptés dans `description`, alors que cette fiche les met dans l'aide. En attendant : l'aide.
 - **Textes de la zone.** Le code permet de changer les textes de la zone avec `dropzoneLabels`, mais aucun usage ne le demande. En attendant : garder les textes par défaut.
-- **FileInput sans FileUpload.** Utilisé seul, le FileInput ne montre pas le fichier choisi. Les cas où l'employer seul ne sont pas définis. En attendant : signaler.
+- **FileInput sans FileItem.** Sans FileItem, le FileInput ne montre pas le fichier choisi. Les cas où l'employer ainsi ne sont pas définis. En attendant : signaler.
 - **Plusieurs fichiers.** Le code accepte `multiple`, mais la fiche ne dit pas quand permettre plusieurs fichiers, ni ce que devient un second choix. En attendant : signaler.
 - **Texte du bouton et nom accessible.** Le nom accessible du champ, son libellé, ne contient pas le texte visible « Importer fichier ». Une personne qui pilote à la voix risque de ne rien déclencher en le prononçant (WCAG 2.5.3). En attendant : signaler.
 - **Cas de désactivation.** Les cas où désactiver le FileInput ne sont pas définis. En attendant : signaler.
