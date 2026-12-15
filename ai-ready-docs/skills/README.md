@@ -1,6 +1,6 @@
 # Skills
 
-Un skill est une consigne qu'un agent IA suit pour faire une tâche de l'équipe design system. Chaque dossier contient un fichier `SKILL.md`, que Claude Code et GitHub Copilot savent lire, et les fichiers dont il a besoin. Les skills sont listés dans l'ordre où un composant passe par eux.
+Un skill est une consigne qu'un agent IA suit pour faire une tâche de l'équipe design system. Chaque dossier contient un fichier `SKILL.md`, que Claude Code et GitHub Copilot savent lire, et les fichiers dont il a besoin. Les skills sont listés dans l'ordre où un composant passe par eux. Pour lancer un skill, la personne donne à l'agent le chemin de son fichier `SKILL.md`, par exemple « Suis ai-ready-docs/skills/tester-fiche/SKILL.md sur la fiche Button ».
 
 | Skill | Ce que fait l'agent | Quand le lancer |
 |---|---|---|
