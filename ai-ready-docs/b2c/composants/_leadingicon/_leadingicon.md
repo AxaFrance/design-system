@@ -25,11 +25,19 @@ Le _LeadingIcon pose une icône, seule ou dans un rond, en tête d'un composant.
 
 ### type=circle
 
-L'icône est posée dans un rond color/gray/050. C'est le rendu du ClickItem, du ContentItem et du Dialog.
+L'icône est posée dans un rond color/gray/050. C'est le rendu du ClickItem, du ContentItem, du Dialog et du Heading.
 
 ### type=icon
 
 L'icône est seule, sans rond, en color/gray/800, comme toute icône qui ne se clique pas. Aucun composant de la librairie ne l'utilise pour l'instant.
+
+### size=x-small
+
+Une icône de 16 px, dans un rond de 32 px en type=circle. Exemple : le Heading de niveau 4 en mobile.
+
+### size=small
+
+Une icône de 24 px, dans un rond de 40 px en type=circle. Exemple : le Heading de niveau 3 ou 4 en desktop, et de niveau 1 à 3 en mobile.
 
 ### size=medium
 
@@ -37,7 +45,11 @@ La taille par défaut : une icône de 24 px, dans un rond de 48 px en type=circl
 
 ### size=large
 
-Une icône de 32 px, dans un rond de 56 px en type=circle. Exemple : l'en-tête du Dialog en desktop.
+Une icône de 32 px, dans un rond de 56 px en type=circle. Exemple : l'en-tête du Dialog en desktop, et le Heading de niveau 2 en desktop.
+
+### size=x-large
+
+Une icône de 40 px, dans un rond de 64 px en type=circle. Exemple : le Heading de niveau 1 en desktop.
 
 ### colorScheme=blue
 
@@ -103,6 +115,7 @@ Ces noms désignent _LeadingIcon. Le seul nom à employer est _LeadingIcon.
 - **1.0.0 - 10/12/26.** Le rond passe de color/azure/050 à color/gray/050, la couleur de tout rond de décor. Dans le ClickItem, il ne ressemble plus au rond bleuté de la flèche, qui se clique. Pour la couleur du rond, cette décision remplace celle du 01/12/26.
 - **1.0.0 - 10/12/26.** Le _IconCircle devient le _LeadingIcon, car il peut maintenant s'afficher sans rond. Il gagne type, circle ou icon, et colorScheme, default ou blue, pour que le designer choisisse le rendu de l'icône. Le _LeadingIcon n'accepte pas de pictogramme : quand un designer remplace l'icône par un pictogramme, Figma ne lui applique ni la taille ni la couleur du _LeadingIcon.
 - **1.0.0 - 15/12/26.** En type=icon, le cadre n'a plus d'arrondi. Sans fond ni bordure, l'arrondi repris du type=circle n'avait aucun effet, et laissait croire à un rond dans le code.
+- **1.0.0 - 15/12/26.** Le _LeadingIcon gagne trois tailles, x-small, small et x-large, pour l'icône du Heading, qui change de taille selon son niveau et l'écran, comme dans le code. Les ronds mesurent 32, 40 et 64 px, avec une icône de 16, 24 et 40 px. medium reste la taille par défaut.
 
 ## Points ouverts
 
