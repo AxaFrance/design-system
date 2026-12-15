@@ -28,7 +28,7 @@ Le pattern d'un composant dit ce qui change au survol, et le rendu des autres é
 
 | Pattern | Au survol | Composants |
 |---|---|---|
-| Fond | Le fond change. | Button, _PaginationItem, FormCard, _LevelSelectorStep, Switch, _SelectListItem, ClickItem, _MenuItem, Accordion |
+| Fond | Le fond change. | Button, _PaginationItem, FormCard, Switch, _SelectListItem, ClickItem, _MenuItem, Accordion |
 | Contour | La border s'épaissit, ou l'underline pour Link. | TextInput, TextArea, PhoneInput, DateInput, FileInput, Select, Link, Checkbox, Radio |
 | Hybride | Le fond change et la border-bottom s'épaissit. | _Tab |
 
@@ -44,7 +44,7 @@ Un pattern peut préciser ces règles. Quand il s'en écarte, sa colonne Excepti
 |---|---|---|---|
 | default | Le rendu au repos, quand personne n'agit sur le composant. Tous les autres états partent de lui. | Button primary : fond color/blue/700, texte color/white. | Aucune. |
 | hover | Le survol change ce que le pattern définit : le fond, la border, la border-bottom ou l'underline, parfois deux à la fois. Une couleur qui change passe à la nuance suivante. Depuis du blanc ou du transparent, elle passe en color/gray/100. Le hover ne prend jamais une nuance 050. | Button primary : fond color/blue/700 → color/blue/800. _PaginationItem, sans fond : → fond color/gray/100. TextInput : border color/gray/500, 1 px → 2 px. | Voir le tableau de chaque pattern. |
-| focus | Un indicateur color/blue/400 de 2 px s'ajoute au rendu du hover. Un champ ou une surface (carte, ligne de liste, étape) le prend sur sa border, et une surface sans border en prend une. Tout autre composant prend une outline, avec un outline-offset de 2 px. L'arrondi de l'outline vaut celui du composant plus 4 px, pour qu'elle reste parallèle à son contour. | Button primary : fond color/blue/800, comme au hover, et une outline color/blue/400, 2 px. Link, sans arrondi : une outline arrondie à 4 px. TextInput : border color/gray/500, 1 px → color/blue/400, 2 px. | Voir le tableau de chaque pattern et les composants imbriqués. |
+| focus | Un indicateur color/blue/400 de 2 px s'ajoute au rendu du hover. Un champ ou une surface (carte, ligne de liste) le prend sur sa border, et une surface sans border en prend une. Tout autre composant prend une outline, avec un outline-offset de 2 px. L'arrondi de l'outline vaut celui du composant plus 4 px, pour qu'elle reste parallèle à son contour. | Button primary : fond color/blue/800, comme au hover, et une outline color/blue/400, 2 px. Link, sans arrondi : une outline arrondie à 4 px. TextInput : border color/gray/500, 1 px → color/blue/400, 2 px. | Voir le tableau de chaque pattern et les composants imbriqués. |
 | press | Une nuance de plus que le hover. | Button primary : fond color/blue/700 → color/blue/900. _PaginationItem, sans fond : → fond color/gray/200. | Voir le tableau de chaque pattern. |
 
 Le contraste du focus est d'au moins 3:1 avec les couleurs qui le touchent, comme le demande le niveau AA du WCAG.
@@ -55,7 +55,7 @@ Le contraste du focus est d'au moins 3:1 avec les couleurs qui le touchent, comm
 |---|---|---|---|
 | default | Le fond est coloré, color/white ou absent. | Button primary : fond color/blue/700. _PaginationItem : sans fond, texte color/blue/700. FormCard : fond color/white, border color/gray/500, 1 px. | Aucune. |
 | hover | Le fond passe à la nuance suivante de sa couleur. Un fond blanc ou transparent passe en color/gray/100. | Button primary : color/blue/700 → color/blue/800. _PaginationItem, sans fond : → color/gray/100. Switch : son fond est la piste, color/gray/500 → color/gray/600. | Button en hierarchy=tertiary : fond color/blue/100. En hierarchy=primary et colorScheme=inverse, son fond color/white passe aussi en color/blue/100. En hierarchy=tertiary et colorScheme=inverse, son fond passe en color/blue/800, la nuance qui suit un fond color/blue/700. ClickItem : son fond ne change pas, seul son Button en iconOnly=true passe en state=hover. Accordion en colorScheme=inverse : son fond transparent passe en color/blue/800, la nuance qui suit un fond color/blue/700. |
-| focus | Un composant compact, de type bouton (Button, _PaginationItem, Switch), prend une outline color/blue/400, 2 px, avec un outline-offset de 2 px, même s'il a une border. Une surface (FormCard, _LevelSelectorStep, _SelectListItem, _MenuItem, Accordion) prend le focus sur sa border, qui passe en color/blue/400, 2 px, sans outline. | Button secondary : fond color/blue/100, comme au hover, et une outline color/blue/400, 2 px. FormCard : border color/gray/500, 1 px → color/blue/400, 2 px. | Switch : l'outline entoure la piste et son label, comme celle de Checkbox et Radio. Elle est arrondie à 16 px, l'arrondi de la piste plus 4 px. _LevelSelectorStep en filled=true : un liseré color/white de 2 px sépare le fond color/blue/700 de la border color/blue/400, pour que le focus contraste à 3:1. ClickItem : une outline color/blue/400, 2 px, avec un outline-offset de 2 px, car il n'a ni fond ni border. |
+| focus | Un composant compact, de type bouton (Button, _PaginationItem, Switch), prend une outline color/blue/400, 2 px, avec un outline-offset de 2 px, même s'il a une border. Une surface (FormCard, _SelectListItem, _MenuItem, Accordion) prend le focus sur sa border, qui passe en color/blue/400, 2 px, sans outline. | Button secondary : fond color/blue/100, comme au hover, et une outline color/blue/400, 2 px. FormCard : border color/gray/500, 1 px → color/blue/400, 2 px. | Switch : l'outline entoure la piste et son label, comme celle de Checkbox et Radio. Elle est arrondie à 16 px, l'arrondi de la piste plus 4 px. ClickItem : une outline color/blue/400, 2 px, avec un outline-offset de 2 px, car il n'a ni fond ni border. |
 | press | Une nuance de plus que le hover. Une surface, comme une carte, une ligne de liste ou l'en-tête d'un Accordion, n'a pas de press. | Button primary : fond color/blue/700 → color/blue/900. Button secondary : fond color/blue/050 → color/blue/200. | Switch : pas de press, car sa poignée bouge dès l'appui. Button en hierarchy=secondary et colorScheme=inverse : le fond garde le color/blue/900 du hover, car c'est la nuance la plus foncée de la palette. |
 
 ### Contour
@@ -89,7 +89,7 @@ La propriété loading a son propre rendu, avec un spinner, et n'est pas traité
 | État | Règle | Exemple | Exception |
 |---|---|---|---|
 | checked, selected, current | L'état dure, et le hover s'y ajoute. L'élément prend la couleur d'accent color/blue/700, en fond, en border ou en border-bottom selon le pattern. | _PaginationItem en current=true : fond color/blue/700, texte color/white. | Voir le tableau de chaque pattern. |
-| filled | La valeur saisie s'affiche, ou la barre d'un _LevelSelectorStep est pleine. Seuls les champs et _LevelSelectorStep ont cet état. | DateInput qui contient « 12/09/2000 » : filled=true. | Aucune. |
+| filled | La valeur saisie s'affiche. Seuls les champs ont cet état. | DateInput qui contient « 12/09/2000 » : filled=true. | Aucune. |
 | open | Le contenu s'affiche : une liste, un calendrier, le contenu d'un Accordion. Le composant garde son rendu, et le hover ou le focus s'y ajoutent quand ils ont lieu. Une flèche d'ouverture pointe vers le bas, puis vers le haut une fois le contenu ouvert. | Accordion en open=true : le contenu s'affiche sous l'en-tête, et le hover et le focus s'y ajoutent comme en open=false. | Aucune. |
 | disabled | Chaque élément présent passe en gris : fond color/gray/050, border et couleur d'accent color/gray/300, texte et icône color/gray/400. Un composant sans fond ou sans border n'en gagne pas. | Checkbox en checked=true et disabled=true : case color/gray/300, coche color/white. TextInput en disabled=true : placeholder ou valeur en color/gray/400. | Link dans un champ, comme « En savoir plus » : reste color/blue/700, car il reste cliquable quand le champ est désactivé. Button : fond color/gray/050 sans border, quelle que soit sa hierarchy, même sans fond ni border en default. Switch : piste color/gray/300 en checked=false comme en checked=true, et poignée color/gray/100. Champs : le libellé et les textes d'aide gardent leur couleur, pour rester lisibles quand la valeur est bloquée. _LeadingIcon dans un ClickItem en disabled=true : seule l'icône passe en color/gray/400, et le rond garde color/gray/050, comme la photo d'un Avatar garde ses couleurs. |
 
@@ -103,8 +103,8 @@ Pendant un chargement, le lecteur d'écran annonce « Chargement en cours ». Qu
 
 | État | Règle | Exemple | Exception |
 |---|---|---|---|
-| checked, filled, current | Fond plein color/blue/700. Le texte et l'icône posés dessus passent en color/white. | _LevelSelectorStep en filled=true : fond color/blue/700. | FormCard : border color/blue/700, 2 px, sans fond. _SelectListItem : c'est sa Checkbox qui prend l'état checked. |
-| checked, filled, current + hover | Le fond plein passe à la nuance suivante, color/blue/700 → color/blue/800, et l'état reste visible. | Switch en checked=true et state=hover : piste et icône color/blue/700 → color/blue/800. | FormCard, sans fond plein : fond color/gray/100, border color/blue/700, 2 px. _PaginationItem en current=true et _LevelSelectorStep en filled=true : pas de hover, l'élément garde son rendu. |
+| checked, current | Fond plein color/blue/700. Le texte et l'icône posés dessus passent en color/white. | _PaginationItem en current=true : fond color/blue/700, texte color/white. | FormCard : border color/blue/700, 2 px, sans fond. _SelectListItem : c'est sa Checkbox qui prend l'état checked. |
+| checked, current + hover | Le fond plein passe à la nuance suivante, color/blue/700 → color/blue/800, et l'état reste visible. | Switch en checked=true et state=hover : piste et icône color/blue/700 → color/blue/800. | FormCard, sans fond plein : fond color/gray/100, border color/blue/700, 2 px. _PaginationItem en current=true : pas de hover, l'élément garde son rendu. |
 
 ### Contour
 
@@ -126,7 +126,7 @@ Pendant un chargement, le lecteur d'écran annonce « Chargement en cours ». Qu
 
 ### Choisir le pattern d'un nouveau composant
 
-- Un bouton, un interrupteur, une carte, une étape ou une ligne de liste suit le pattern Fond. Exemple : une nouvelle carte cliquable.
+- Un bouton, un interrupteur, une carte ou une ligne de liste suit le pattern Fond. Exemple : une nouvelle carte cliquable.
 - Un champ de saisie, un lien, une case à cocher, un bouton radio, ou un composant dont la border est l'élément principal, suit le pattern Contour. Exemple : un nouveau champ de recherche.
 - Un item d'une barre de navigation, collé à ses voisins, suit le pattern Hybride. Exemple : un nouvel item de barre d'onglets.
 

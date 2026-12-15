@@ -14,14 +14,13 @@ Ces écarts sont voulus, ou déjà notés dans un point ouvert de la fiche. Les 
   - le calque `value` des champs, qui affiche le placeholder ou la valeur selon filled.
 - Un élément qui porte un texte, une icône ou une photo réglés par le designer existe dans toutes les variantes, masqué là où il ne s'affiche pas, comme le veut la règle des calques. Le panneau de Figma montre donc des champs sans effet, comme la description du Dialog en type=default ou le label du Button en iconOnly=true.
 - Dans le Button en iconOnly=true et loading=true, l'icône reste dans un cadre `content` masqué. Ce cadre la garde cachée pendant le chargement, même quand le designer choisit une autre icône.
-- Le cadre `heading` du Banner en desktop et le cadre `list` du LevelSelector en stepsCount=1 n'enveloppent qu'un calque. Ils gardent la même structure que les autres variantes.
+- Le cadre `heading` du Banner en desktop n'enveloppe qu'un calque. Il garde la même structure que les autres variantes.
 - Les éléments natifs de DateInput et de Select changent d'un breakpoint à l'autre, car chaque système les dessine à sa façon.
 - Le contrôle technique signale l'anneau de focus de _SelectListItem et de _MenuItem, posé sur leur bordure au lieu d'être à 2 px autour. Ce placement suit la règle du focus des surfaces, dans les principes d'interaction.
-- En focus et filled=true, le liseré blanc de _LevelSelectorStep est posé à l'intérieur de la bordure, comme le prévoient les principes d'interaction : il sépare le fond de la bordure, pour que le focus contraste à 3:1.
 - Les anneaux de focus de Button et de _PaginationItem prennent l'arrondi border/radius/full de leur bouton, au lieu de l'arrondi du bouton plus 4 px que demande la règle. Un arrondi full donne le même rendu.
 - Les marges de 120 px du Banner en desktop n'ont pas de token. C'est un point ouvert de sa fiche.
 - Au press, le trait du _Tab non sélectionné a la couleur de son fond. C'est un point ouvert de la fiche Tabs.
-- Les en-têtes Header Composants de DropdownMenu, Table, TableMobileCard, _LevelSelectorStep, _TableMobileCardRow, _TableHeaderCell, _TableCell et _TableColumn n'ont pas de lien Storybook. L'équipe design system ne les juge pas nécessaires pour l'instant.
+- Les en-têtes Header Composants de DropdownMenu, Table, TableMobileCard, _TableMobileCardRow, _TableHeaderCell, _TableCell et _TableColumn n'ont pas de lien Storybook. L'équipe design system ne les juge pas nécessaires pour l'instant.
 - Les Button à icône seule posés dans un composant restent en breakpoint=1024 dans ses variantes mobiles : leur rendu est le même sur tous les écrans.
 - ContentItemDuo aligne son HelperText à droite par une surcharge de mise en page. C'est un point ouvert de sa fiche.
 

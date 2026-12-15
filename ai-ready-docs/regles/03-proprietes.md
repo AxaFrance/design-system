@@ -14,7 +14,7 @@ Dans la colonne Valeurs, une liste de valeurs séparées par des virgules est un
 | disabled | Variante | true, false | Le composant est désactivé. | Oui |
 | open, selected, current | Variante | true, false | L'état de l'élément : ouvert, sélectionné, en cours. Le nom est celui de l'attribut HTML ou ARIA, sans préfixe. Exemple : selected, jamais isSelected. | Oui, parfois sous un autre nom |
 | required | Booléen | true, false | Le champ est obligatoire. Il affiche la marque des champs obligatoires sans changer le reste du rendu. | Oui |
-| filled | Variante | true, false | Le champ contient une valeur, ou la barre d'un _LevelSelectorStep est pleine. | Non, Figma seulement. Le code lit la valeur saisie, ou le niveau choisi. |
+| filled | Variante | true, false | Le champ contient une valeur. | Non, Figma seulement. Le code lit la valeur saisie. |
 | scrollable | Variante | true, false | Le contenu dépasse la hauteur du composant et défile. | Non, Figma seulement. Le code détecte le défilement. |
 | checked | Variante | true, false, mixed | La case, le bouton radio ou l'interrupteur est coché. mixed pour une case qui regroupe des cases cochées et d'autres non. | Oui, parfois sous un autre nom |
 | loading | Variante | true, false | Le composant est en train de charger. Seulement si le chargement est sa seule étape, sinon c'est status. Jamais une valeur de state, qui est réservé aux interactions. | Oui, parfois sous un autre nom |
@@ -79,7 +79,7 @@ Une propriété texte a pour valeur par défaut son propre nom, avec une majuscu
 - Depuis le panneau du parent, le designer règle les contenus d'une instance exposée (textes, icônes, booléens d'affichage) et les choix que sa fiche autorise. Il ne règle pas ce que le parent règle déjà, comme l'état, le ton, le breakpoint ou la taille de l'instance.
 - Une propriété qui ne règle qu'un élément porte le nom de cet élément en préfixe. Exemple : iconPlacement pour placer l'icon d'un titre.
 - Une liste d'éléments répétés devient un slot nommé items, quel que soit le nom du code, même quand Figma l'affiche aujourd'hui avec des booléens numérotés. Exemple : items pour les _Tab de Tabs, comme dans le code, et items pour les colonnes de Table, que le code passe par `children`.
-- Quand le code ne reçoit qu'un nombre et construit lui-même les éléments, ce nombre devient une variante, avec le nom du code. Exemple : stepsCount pour les barres de LevelSelector. Quand Figma ne sait pas calculer les éléments affichés, ils passent quand même par un slot. Exemple : items de Pagination, que le code calcule à partir de `numberPages` et `currentPage`.
+- Quand le code ne reçoit qu'un nombre et construit lui-même les éléments, ce nombre devient une variante, avec le nom du code. Exemple : stepsCount, pour un composant qui affiche une barre par étape. Quand Figma ne sait pas calculer les éléments affichés, ils passent quand même par un slot. Exemple : items de Pagination, que le code calcule à partir de `numberPages` et `currentPage`.
 - Un texte reste une propriété texte, nommée selon son rôle, même quand le code le reçoit dans children. Exemple : description pour le texte d'un message.
 
 ### Les propriétés hors nomenclature
