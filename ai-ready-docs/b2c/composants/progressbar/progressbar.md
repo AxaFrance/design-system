@@ -127,11 +127,12 @@ Ces noms désignent ProgressBar. Le seul nom à employer est ProgressBar.
 - **1.0.0 - 16/11/26.** À la fin de la tâche, la barre atteint 100 %. Quand la tâche échoue, elle s'arrête à sa valeur, sans état d'erreur, et la page affiche un message. Aucune source ne le disait : la règle reprend les pratiques courantes.
 - **1.0.0 - 24/11/26.** La description parle d'un avancement mesurable, et non plus d'une durée connue : un envoi de fichier a un pourcentage connu, mais rarement une durée.
 - **1.0.0 - 01/12/26.** La ProgressBar a une propriété breakpoint, comme la plupart des composants qui ont du texte : le pourcentage prend la taille mobile en breakpoint=0. Le pourcentage s'affiche par défaut, et les instances déjà posées gardent leur réglage.
+- **1.0.0 - 15/12/26.** Le pourcentage a une largeur fixe, celle de « 100 % » : 42 px en desktop et 37 px en mobile. Il est aligné à gauche, comme dans le code, qui lui réserve 41 px (`ProgressBarCommon.css:19`). La barre garde ainsi la même longueur, quelle que soit la valeur. Pour la largeur, cette décision remplace celle du 16/11/26.
 
 ## Points ouverts
 
+- **Largeur du pourcentage sans design token.** Les largeurs de 42 et 37 px ne sont reliées à aucun design token. En attendant : ces largeurs.
 - **Hauteur sans token.** Aucun token de Fondations Canopée ne porte la hauteur de la barre. En attendant : la valeur du JSON s'applique.
-- **Largeur du pourcentage.** Le code réserve au pourcentage une largeur fixe de 41 px, et la barre garde sa longueur. Dans Figma, la barre raccourcit un peu quand le pourcentage s'allonge. En attendant : rien ne change à l'usage.
 - **Pourcentage et max.** Dans le code, le pourcentage affiché reprend `value` tel quel, sans tenir compte de `max`. Il n'est juste que si `max` vaut 100. En attendant : avec showPercentage, `max` vaut 100.
 - **Annonce de l'avancement.** Le code n'annonce pas l'avancement aux lecteurs d'écran, et aucune source ne dit à quel rythme l'annoncer. En attendant : la page l'ajoute, comme le décrit la rubrique Accessibilité.
 - **Mesure qui n'est pas un avancement.** Aucune source ne dit quel composant prendre pour un taux de remplissage ou un score. En attendant : signaler.
