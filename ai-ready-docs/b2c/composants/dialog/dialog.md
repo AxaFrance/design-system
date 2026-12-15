@@ -52,11 +52,11 @@ Le Button primary est masqué. Un Dialog sans Button primary : Non documenté. E
 
 ## Exemples
 
-- Détail d'une garantie : type=default, title « Assistance 0 km », subtitle « Incluse dans votre formule », une icône de Fondations, un texte dans children, showSecondaryButton=false, Button primary « Fermer ».
-- Modification d'une adresse : type=default, title « Modifier votre adresse », showSubtitle=false, showIcon=false, un TextInput dans children, Button secondary « Annuler » et Button primary « Enregistrer ».
-- Conditions à lire : type=default, title « Conditions générales », showSubtitle=false, showIcon=false, scrollable=true, le texte des conditions dans children, showSecondaryButton=false, Button primary « Fermer ». L'utilisateur accepte ensuite les conditions en cochant une Checkbox posée dans la page.
-- Suppression d'un document : type=confirmation, title « Supprimer ce document ? », description « Le document sera supprimé de votre espace, sans retour possible. », Button secondary « Annuler » et Button primary « Supprimer le document ».
-- Sortie d'un parcours : type=confirmation, title « Quitter la souscription ? », description « Les informations saisies ne seront pas enregistrées. », Button secondary « Rester » et Button primary « Quitter la souscription ».
+- Détail d'une garantie : type=default, un Heading avec le titre « Assistance 0 km », le sous-titre « Incluse dans votre formule » et une icône de Fondations, un texte dans children, showSecondaryButton=false, Button primary « Fermer ».
+- Modification d'une adresse : type=default, un Heading avec le titre « Modifier votre adresse », sans sous-titre ni icône, un TextInput dans children, Button secondary « Annuler » et Button primary « Enregistrer ».
+- Conditions à lire : type=default, un Heading avec le titre « Conditions générales », sans sous-titre ni icône, scrollable=true, le texte des conditions dans children, showSecondaryButton=false, Button primary « Fermer ». L'utilisateur accepte ensuite les conditions en cochant une Checkbox posée dans la page.
+- Suppression d'un document : type=confirmation, le titre « Supprimer ce document ? », description « Le document sera supprimé de votre espace, sans retour possible. », Button secondary « Annuler » et Button primary « Supprimer le document ».
+- Sortie d'un parcours : type=confirmation, le titre « Quitter la souscription ? », description « Les informations saisies ne seront pas enregistrées. », Button secondary « Rester » et Button primary « Quitter la souscription ».
 
 ## Interdits
 
@@ -67,13 +67,12 @@ Le Button primary est masqué. Un Dialog sans Button primary : Non documenté. E
 
 ## Contenu
 
-- type=default : un titre, obligatoire, et un sous-titre facultatif, affiché par showSubtitle.
-- type=default : une icône facultative, affichée par showIcon, un asset de la librairie Figma Fondations Canopée, posée dans un rond, le sous-composant _LeadingIcon.
+- type=default : un Heading de niveau 2, qui porte le titre, obligatoire, et au besoin un sous-titre et une icône de Fondations. Le designer les règle dans le panneau des propriétés du Dialog, où le Heading est exposé. Son Tag et sa description restent masqués.
 - type=default : une croix, toujours présente, un Button à icône seule.
 - type=default : un Divider entre l'en-tête et le corps.
 - type=default : un slot children, pour n'importe quel contenu, comme un texte, des champs ou une liste.
 - type=default : trois Button au plus, du moins important au plus important de gauche à droite, tertiary, secondary, puis primary.
-- type=confirmation : un titre et une description d'une ou deux phrases, obligatoires.
+- type=confirmation : un titre, dans le Heading, et une description d'une ou deux phrases, obligatoires. Le Heading n'y affiche ni sous-titre ni icône.
 - type=confirmation : deux Button, obligatoires. À gauche, le Button secondary renonce. À droite, le Button primary confirme.
 
 ## Rédaction
@@ -160,9 +159,9 @@ const modalRef = useRef<HTMLDialogElement>(null);
 | Dialog | `Modal` |
 | type=default | `Modal` |
 | type=confirmation | Sans équivalent |
-| title | `title`, qui sert aussi de nom accessible |
-| subtitle, affiché par showSubtitle | `headingProps.firstSubtitle` |
-| L'icône du _LeadingIcon, affiché par showIcon | `headingProps.icon`, avec `headingProps.iconProps` |
+| Le titre du Heading | `title`, qui sert aussi de nom accessible |
+| Le sous-titre du Heading | `headingProps.firstSubtitle` |
+| L'icône du Heading | `headingProps.icon`, avec `headingProps.iconProps` |
 | children | `children` |
 | description | Sans équivalent |
 | Les Button primary, secondary et tertiary | `primaryButtonProps`, `secondaryButtonProps` et `tertiaryButtonProps` |
@@ -209,6 +208,7 @@ Ces noms désignent Dialog. Le seul nom à employer est Dialog, sauf dans le cod
 - **1.0.0 - 15/12/26.** En type=default, la croix s'aligne en haut de l'en-tête, dans le coin de la fenêtre, et non plus au centre. Avec une icône et un sous-titre, elle restait loin du coin. Cette décision remplace celle du 27/11/26 sur l'alignement de la croix.
 - **1.0.0 - 15/12/26.** En type=default, un Divider sépare l'en-tête du corps, avec 32 px de marge à gauche et à droite en desktop, et 16 px en mobile. Le type=confirmation n'en a pas, car sa fenêtre est courte.
 - **1.0.0 - 15/12/26.** En breakpoint=0, les marges intérieures de l'en-tête, du corps et des actions passent de 24 à 16 px, dans les deux types. En type=confirmation, la fenêtre reste à 24 px des bords de l'écran, et garde 24 px de marge intérieure en desktop. Pour le mobile, cette décision remplace celle du 24/11/26 sur les marges du type=confirmation.
+- **1.0.0 - 15/12/26.** Le titre, le sous-titre et l'icône passent par un Heading de niveau 2, exposé dans le panneau du Dialog, comme dans le code (`ModalCoreHeaderCommon.tsx:37`). Le Heading est devenu un composant du design system. En mobile, le rond de l'icône passe ainsi de 48 à 40 px. Cette décision remplace celles du 24/11/26 sur l'origine du titre, et du 01/12/26 sur le _LeadingIcon.
 
 ## Points ouverts
 

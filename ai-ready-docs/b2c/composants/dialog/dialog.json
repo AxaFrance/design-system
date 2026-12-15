@@ -6,7 +6,7 @@
     "tokensVersion": null,
     "codeVersion": "2.0.0",
     "type": "composed",
-    "extends": "_LeadingIcon",
+    "extends": "Heading",
     "figmaKey": "ade937be6f0a1c369b9a9a49da040b4ec9cebdb1",
     "library": "B2C",
     "breakpoints": [
@@ -34,26 +34,6 @@
           "confirmation"
         ],
         "default": "default"
-      },
-      "showIcon": {
-        "type": "boolean",
-        "default": true,
-        "controls": [
-          {
-            "layer": "icon",
-            "attribute": "visible"
-          }
-        ]
-      },
-      "showSubtitle": {
-        "type": "boolean",
-        "default": true,
-        "controls": [
-          {
-            "layer": "subtitle",
-            "attribute": "visible"
-          }
-        ]
       },
       "showTertiaryButton": {
         "type": "boolean",
@@ -88,12 +68,18 @@
     },
     "exposed": [
       {
-        "from": "_LeadingIcon",
+        "from": "Heading",
         "props": [
-          "icon",
-          "type",
-          "size",
-          "colorScheme"
+          "showTag",
+          "showDescription",
+          "title",
+          "subtitle",
+          "showSubtitle",
+          "description",
+          "showIcon",
+          "level",
+          "breakpoint",
+          "iconPlacement"
         ]
       },
       {
@@ -244,30 +230,6 @@
   ],
   "structure": {
     "slots": {
-      "title": {
-        "as": "children",
-        "default": {
-          "text": "Title"
-        },
-        "controls": [
-          {
-            "layer": "title",
-            "attribute": "text"
-          }
-        ]
-      },
-      "subtitle": {
-        "as": "children",
-        "default": {
-          "text": "Subtitle"
-        },
-        "controls": [
-          {
-            "layer": "subtitle",
-            "attribute": "text"
-          }
-        ]
-      },
       "description": {
         "as": "children",
         "default": {
@@ -307,34 +269,18 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "content",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "icon",
-                        "type": "instance",
-                        "component": "_LeadingIcon",
-                        "values": {
-                          "type": "circle",
-                          "size": "medium",
-                          "colorScheme": "default"
-                        }
-                      },
-                      {
-                        "name": "content",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "title",
-                            "type": "text"
-                          },
-                          {
-                            "name": "subtitle",
-                            "type": "text"
-                          }
-                        ]
-                      }
-                    ]
+                    "name": "heading",
+                    "type": "instance",
+                    "component": "Heading",
+                    "values": {
+                      "level": "2",
+                      "breakpoint": "0",
+                      "iconPlacement": "left"
+                    },
+                    "properties": {
+                      "showDescription": false,
+                      "showTag": false
+                    }
                   },
                   {
                     "name": "close-button",
@@ -463,34 +409,18 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "content",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "icon",
-                        "type": "instance",
-                        "component": "_LeadingIcon",
-                        "values": {
-                          "type": "circle",
-                          "size": "large",
-                          "colorScheme": "default"
-                        }
-                      },
-                      {
-                        "name": "content",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "title",
-                            "type": "text"
-                          },
-                          {
-                            "name": "subtitle",
-                            "type": "text"
-                          }
-                        ]
-                      }
-                    ]
+                    "name": "heading",
+                    "type": "instance",
+                    "component": "Heading",
+                    "values": {
+                      "level": "2",
+                      "breakpoint": "1024",
+                      "iconPlacement": "left"
+                    },
+                    "properties": {
+                      "showDescription": false,
+                      "showTag": false
+                    }
                   },
                   {
                     "name": "close-button",
@@ -619,36 +549,20 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "content",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "icon",
-                        "type": "instance",
-                        "hidden": true,
-                        "component": "_LeadingIcon",
-                        "values": {
-                          "type": "circle",
-                          "size": "large",
-                          "colorScheme": "default"
-                        }
-                      },
-                      {
-                        "name": "content",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "title",
-                            "type": "text"
-                          },
-                          {
-                            "name": "subtitle",
-                            "type": "text",
-                            "hidden": true
-                          }
-                        ]
-                      }
-                    ]
+                    "name": "heading",
+                    "type": "instance",
+                    "component": "Heading",
+                    "values": {
+                      "level": "2",
+                      "breakpoint": "1024",
+                      "iconPlacement": "left"
+                    },
+                    "properties": {
+                      "showDescription": false,
+                      "showIcon": false,
+                      "showSubtitle": false,
+                      "showTag": false
+                    }
                   },
                   {
                     "name": "close-button",
@@ -764,36 +678,20 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "content",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "icon",
-                        "type": "instance",
-                        "hidden": true,
-                        "component": "_LeadingIcon",
-                        "values": {
-                          "type": "circle",
-                          "size": "medium",
-                          "colorScheme": "default"
-                        }
-                      },
-                      {
-                        "name": "content",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "title",
-                            "type": "text"
-                          },
-                          {
-                            "name": "subtitle",
-                            "type": "text",
-                            "hidden": true
-                          }
-                        ]
-                      }
-                    ]
+                    "name": "heading",
+                    "type": "instance",
+                    "component": "Heading",
+                    "values": {
+                      "level": "2",
+                      "breakpoint": "0",
+                      "iconPlacement": "left"
+                    },
+                    "properties": {
+                      "showDescription": false,
+                      "showIcon": false,
+                      "showSubtitle": false,
+                      "showTag": false
+                    }
                   },
                   {
                     "name": "close-button",
@@ -909,34 +807,18 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "content",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "icon",
-                        "type": "instance",
-                        "component": "_LeadingIcon",
-                        "values": {
-                          "type": "circle",
-                          "size": "large",
-                          "colorScheme": "default"
-                        }
-                      },
-                      {
-                        "name": "content",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "title",
-                            "type": "text"
-                          },
-                          {
-                            "name": "subtitle",
-                            "type": "text"
-                          }
-                        ]
-                      }
-                    ]
+                    "name": "heading",
+                    "type": "instance",
+                    "component": "Heading",
+                    "values": {
+                      "level": "2",
+                      "breakpoint": "1024",
+                      "iconPlacement": "left"
+                    },
+                    "properties": {
+                      "showDescription": false,
+                      "showTag": false
+                    }
                   },
                   {
                     "name": "close-button",
@@ -1081,34 +963,18 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "content",
-                    "type": "frame",
-                    "children": [
-                      {
-                        "name": "icon",
-                        "type": "instance",
-                        "component": "_LeadingIcon",
-                        "values": {
-                          "type": "circle",
-                          "size": "medium",
-                          "colorScheme": "default"
-                        }
-                      },
-                      {
-                        "name": "content",
-                        "type": "frame",
-                        "children": [
-                          {
-                            "name": "title",
-                            "type": "text"
-                          },
-                          {
-                            "name": "subtitle",
-                            "type": "text"
-                          }
-                        ]
-                      }
-                    ]
+                    "name": "heading",
+                    "type": "instance",
+                    "component": "Heading",
+                    "values": {
+                      "level": "2",
+                      "breakpoint": "0",
+                      "iconPlacement": "left"
+                    },
+                    "properties": {
+                      "showDescription": false,
+                      "showTag": false
+                    }
                   },
                   {
                     "name": "close-button",
@@ -1237,7 +1103,7 @@
     "uses": [
       "Button",
       "Divider",
-      "_LeadingIcon",
+      "Heading",
       "native/Scrollbar"
     ]
   },
@@ -1355,71 +1221,13 @@
           "sizingH": "fill"
         }
       },
-      "content-1": {
-        "gap": {
-          "token": "spacing/8"
-        },
-        "layout": {
-          "direction": "row",
-          "crossAlign": "center",
-          "sizingH": "fill",
-          "sizingV": "fill"
-        }
-      },
-      "icon": {
-        "background": {
-          "token": "color/gray/050"
-        },
-        "radius": {
-          "token": "border/radius/full"
-        },
-        "padding": {
-          "top": {
-            "token": "spacing/12"
-          },
-          "right": {
-            "token": "spacing/12"
-          },
-          "bottom": {
-            "token": "spacing/12"
-          },
-          "left": {
-            "token": "spacing/12"
-          }
-        },
-        "layout": {
-          "direction": "row",
-          "mainAlign": "center",
-          "crossAlign": "center"
-        }
-      },
-      "content-2": {
+      "heading": {
         "gap": {
           "token": "spacing/4"
         },
         "layout": {
           "direction": "column",
           "sizingH": "fill"
-        }
-      },
-      "title": {
-        "textColor": {
-          "token": "color/gray/900"
-        },
-        "textStyle": "heading/h2",
-        "layout": {
-          "sizingH": "fill",
-          "textAlignVertical": "center"
-        }
-      },
-      "subtitle": {
-        "textColor": {
-          "token": "color/gray/600"
-        },
-        "textStyle": "subtitle/1/regular",
-        "layout": {
-          "sizingH": "fill",
-          "textAlignVertical": "center"
         }
       },
       "close-button": {
@@ -1745,9 +1553,9 @@
               "token": "spacing/24"
             }
           },
-          "content-1": {
+          "heading": {
             "gap": {
-              "token": "spacing/12"
+              "token": "spacing/8"
             }
           },
           "tertiary-button": {
@@ -1951,15 +1759,6 @@
               }
             }
           },
-          "subtitle": {
-            "layout": {
-              "sizingH": "fixed",
-              "width": {
-                "raw": 368
-              },
-              "textAlignVertical": "center"
-            }
-          },
           "body": {
             "padding": {
               "top": {
@@ -2055,15 +1854,6 @@
               "left": {
                 "token": "spacing/16"
               }
-            }
-          },
-          "subtitle": {
-            "layout": {
-              "sizingH": "fixed",
-              "width": {
-                "raw": 223
-              },
-              "textAlignVertical": "center"
             }
           },
           "body": {
@@ -2252,11 +2042,6 @@
       "collection": "Primitive",
       "key": "504df5da9d2859b9c7727e6b6be8150159cf9e22"
     },
-    "color/gray/050": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "9a7161bb3eb2c89a2754cb33f96c5a8387652a88"
-    },
     "color/gray/200": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -2271,11 +2056,6 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "fe28dbe1aed177067927c271ad02e997ffda2c24"
-    },
-    "color/gray/900": {
-      "library": "Fondations Canopée",
-      "collection": "Primitive",
-      "key": "d79e9ad46847476669d7028a19c83d08c1bdfa1c"
     },
     "color/white": {
       "library": "Fondations Canopée",
@@ -2332,14 +2112,6 @@
     "body/1/regular": {
       "library": null,
       "key": "4f1ce1e577bd77712c8f60a2fd9d0510e72fcbe2"
-    },
-    "heading/h2": {
-      "library": null,
-      "key": "0e59ec74f1d2a06e0184b6f1db44267d1c5c872b"
-    },
-    "subtitle/1/regular": {
-      "library": null,
-      "key": "0737ef809688475d8b0a7a8d2bab9fcded3b9ed6"
     }
   },
   "components": {
@@ -2351,9 +2123,9 @@
       "library": "B2C",
       "key": "0841d322d140783b9b43fc5aed99d67a34ccf0a6"
     },
-    "_LeadingIcon": {
+    "Heading": {
       "library": "B2C",
-      "key": "66f2f2b091244d7763a8ffed628a6005853fd719"
+      "key": "8078bc36f348aafdff7ff7f50655641a51114b73"
     },
     "icon/cross": {
       "library": null,
@@ -2401,6 +2173,24 @@
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : heading/h2, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : heading/h2/font-weight, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : heading/h2/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
       "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold, dans un composant inclus."
     },
     {
@@ -2412,20 +2202,32 @@
     {
       "level": "info",
       "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/1/regular, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/1/regular/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
       "where": "textStyles.body/1/regular",
       "message": "Valeur absente de toutes les versions publiées de Canopée : body/1/regular."
-    },
-    {
-      "level": "info",
-      "rule": "token-value-unpublished",
-      "where": "textStyles.heading/h2",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : heading/h2."
-    },
-    {
-      "level": "info",
-      "rule": "token-value-unpublished",
-      "where": "textStyles.subtitle/1/regular",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/1/regular."
     }
   ],
   "_tool": "canopee-export-components 0.9.0"
