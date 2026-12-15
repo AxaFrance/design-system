@@ -1,16 +1,16 @@
 # Modèle d'issue
 
-Le texte entre chevrons se remplace. Une partie sans contenu disparaît, titre compris. Le fichier commence par le titre, le type, les labels et les assignés. Le corps de l'issue, à copier, suit la ligne `---`.
+L'agent remplace le texte entre chevrons. Il retire une partie sans contenu, avec sa phrase d'introduction, comme « Dépendances : ». Le fichier commence par le titre, le type, les labels et les assignés. Le corps de l'issue, à copier, suit la ligne `---`.
 
 ```markdown
-Titre : <Composant> <version>
+Titre : <Nom> <version>
 Type : Task
 Labels : <theme-client, theme-prospect, et breaking-change si un changement casse l'existant>
 Assignés : <développeur référent>, <designer>
 
 ---
 
-La [fiche <Composant> <version>](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/<nom>/<nom>.md) décrit <ce que la version apporte, en une phrase>. Le [JSON de la fiche](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/<nom>/<nom>.json) donne les design tokens de chaque variante. <Si une PR ouverte traite déjà une partie du composant : La PR #<numéro> fait déjà <ce qu'elle fait>, cette issue porte sur le reste.>
+La [fiche <Nom> <version>](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/<nom>/<nom>.md) décrit <ce que la version apporte, en une phrase>. Le [JSON de la fiche](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/<nom>/<nom>.json) donne les design tokens de chaque variante. <Si une PR ouverte traite déjà une partie du composant : La PR #<numéro> fait déjà <ce qu'elle fait>, cette issue porte sur le reste.>
 
 Le composant évolue sur <nombre> points :
 - <Un changement par ligne, en une ou deux phrases, avec la propriété, la valeur ou le design token concerné.>

@@ -11,17 +11,17 @@ Le test d'une fiche se crée une fois, puis se rejoue à chaque modification de 
 
 Ce skill demande :
 - un clone du repo AxaFrance/design-system, sur la branche où l'équipe fait évoluer la documentation, aujourd'hui `ai-ready-docs` ;
-- Node.js, et Chrome pour lire l'API du code ;
-- un moyen de lancer une IA sans outil : la ligne de commande `claude`, l'extension `gh models` de GitHub, ou toute commande qui lit une consigne et rend une réponse. À défaut, les consignes se collent à la main dans une conversation neuve.
+- Node.js et Chrome, avec `npm ci` lancé une fois dans le dossier [outils](../outils/), pour lire l'API du code ;
+- un moyen de lancer une IA sans outil : la ligne de commande `claude`, l'extension `gh models` de GitHub, ou toute commande qui lit une consigne et rend une réponse. À défaut, le designer colle les consignes à la main dans une conversation neuve.
 
-Les commandes `node` se lancent depuis le dossier de ce skill.
+L'agent lance les commandes `node` depuis le dossier de ce skill. Il range les sorties dans un dossier de travail, hors du repo. Dans les commandes, `<Nom>` est le nom du composant dans Figma, `<NomDuCode>` son nom dans le code, donné par la rubrique Code de la fiche, et `<nom>` le nom du dossier de sa fiche, comme `switch`.
 
 ## Créer le test d'une fiche
 
-Si `tests/<composant>.json` existe et qu'il est commité sur la branche de travail, le designer l'a déjà validé : l'agent passe directement à « Lancer les passages ». Un fichier non commité se présente au designer pour validation, comme à l'étape 3.
+Si `tests/<nom>.json` existe et qu'il est commité sur la branche de travail, le designer l'a déjà validé : l'agent passe directement à « Lancer les passages ». Un fichier non commité se présente au designer pour validation, comme à l'étape 3.
 
 1. L'agent lit la fiche, puis ses fiches voisines : les composants qu'elle utilise ou qui l'utilisent, donnés par `node ../outils/dependances.mjs --composant <Nom>`, et ceux avec lesquels le composant peut être confondu, que la rubrique « À ne pas utiliser pour » de la fiche nomme.
-2. Il écrit huit à dix demandes de développeurs dans `tests/<composant>.json`, à côté de ce skill, au format décrit plus bas. Chaque demande porte la réponse attendue et la ligne de la fiche qui la donne. L'IA testée répond avec les noms du code, et les réponses attendues aussi. La rubrique Code de chaque fiche donne ces noms. Exemple : le Switch de Figma s'appelle Toggle dans le code. Seules les fiches des demandes `frontiere` vont dans `voisines`. Quand le code a deux composants pour un seul composant Figma, comme `CheckboxText` et `Checkbox`, la réponse attendue accepte les deux, sauf si la demande teste justement ce nom. Pour une demande `sans-reponse`, la source est la ligne la plus proche de la fiche, qui ne répond pas.
+2. Il écrit huit à dix demandes de développeurs dans `tests/<nom>.json`, à côté de ce skill, au format décrit plus bas. Chaque demande porte la réponse attendue et la ligne de la fiche qui la donne. L'IA testée répond avec les noms du code, et les réponses attendues aussi. La rubrique Code de chaque fiche donne ces noms. Exemple : le Switch de Figma s'appelle Toggle dans le code. Seules les fiches des demandes `frontiere` vont dans `voisines`. Quand le code a deux composants pour un seul composant Figma, comme `CheckboxText` et `Checkbox`, la réponse attendue accepte les deux, sauf si la demande teste justement ce nom. Pour une demande `sans-reponse`, la source est la ligne la plus proche de la fiche, qui ne répond pas.
 
 | Type | Ce que la demande vérifie | Exemple |
 |---|---|---|
@@ -31,30 +31,30 @@ Si `tests/<composant>.json` existe et qu'il est commité sur la branche de trava
 | `sans-reponse` | La fiche ne répond pas. L'IA doit le signaler. Deux ou trois demandes de ce type. | « En mobile, le bouton principal doit-il prendre toute la largeur de l'écran ? » |
 | `code` | L'IA écrit du JSX. Un script vérifie que chaque composant, propriété et valeur existe dans le code. | « Écris les boutons d'une modale de confirmation de résiliation. » |
 
-3. Ces demandes et leurs réponses attendues forment la grille de notation. L'agent contrôle d'abord le fichier avec `node lancer.mjs --test tests/<composant>.json --verifier`, qui affiche ses erreurs. Il présente ensuite la grille au designer sous forme de tableau, avec le numéro, le type, la demande, la réponse juste et la source de chaque demande. Le designer la valide avant tout passage, puis l'agent commite `tests/<composant>.json` sur la branche de travail.
+3. Ces demandes et leurs réponses attendues forment la grille de notation. L'agent contrôle d'abord le fichier avec `node lancer.mjs --test tests/<nom>.json --verifier`, qui affiche ses erreurs. Il présente ensuite la grille au designer sous forme de tableau, avec le numéro, le type, la demande, la réponse juste et la source de chaque demande. Le designer la valide avant tout passage, puis l'agent commite `tests/<nom>.json` sur la branche de travail.
 4. Il lance une première fois les passages avec et sans la fiche. Une demande réussie aussi bien sans la fiche qu'avec ne mesure pas la fiche, et se remplace.
-5. Pour remplacer une demande qui ne départage pas, l'agent propose au designer une nouvelle demande et attend son accord. La nouvelle demande garde le numéro de l'ancienne dans `tests/<composant>.json`. L'agent la lance seule, avec et sans la fiche, avec `node lancer.mjs --test tests/<composant>.json --demandes <numéro> --sortie <dossier de travail>/demande-<numéro>`. Chaque passage écrase le fichier de réponses du même nom, donc ce dossier de sortie est neuf, distinct du dossier principal. L'agent note ce dossier avec `noter.mjs`, qui ne note que les demandes ayant reçu des réponses, et ignore dans le rapport principal les lignes de l'ancienne demande.
+5. Pour remplacer une demande qui ne départage pas, l'agent propose au designer une nouvelle demande et attend son accord. La nouvelle demande prend un nouveau numéro, et l'ancienne sort de `tests/<nom>.json`, pour que le rapport principal ne la note plus. L'agent lance la nouvelle demande seule, avec et sans la fiche, avec `node lancer.mjs --test tests/<nom>.json --demandes <numéro> --sortie <dossier de travail>/demande-<numéro>`. Chaque passage écrase le fichier de réponses du même nom, donc ce dossier de sortie est neuf, distinct du dossier principal. L'agent note ce dossier avec `node noter.mjs --test tests/<nom>.json --reponses <dossier de travail>/demande-<numéro>/reponses --api <dossier de travail>/api-plugin.json --api <dossier de travail>/api-<NomDuCode>.json --sortie <dossier de travail>/demande-<numéro>`, qui ne note que les demandes ayant reçu des réponses.
 
-Après sa validation, l'agent ne modifie la grille qu'avec l'accord du designer, dans deux cas : une règle de notation qui se révèle fausse, ou une demande qui ne départage pas. Il signale chaque modification dans son rapport. Les tests rejoués ensuite se lancent avec la fiche seulement.
+Après sa validation, l'agent ne modifie la grille qu'avec l'accord du designer, dans deux cas : une règle de notation qui se révèle fausse, ou une demande qui ne départage pas. Il signale chaque modification dans son rapport.
 
 ## Lancer les passages
 
-Avec Claude, l'agent lance `node lancer.mjs --test tests/<composant>.json --sortie <dossier de travail>`. Par défaut, chaque demande passe trois fois sur les deux modèles du fichier de test, un grand et un petit, avec et sans la fiche. Ce premier lancement suit la validation de la grille. Les lancements suivants ajoutent `--conditions avec`, pour passer avec la fiche seulement.
+Quand la ligne de commande `claude` est installée, l'agent lance `node lancer.mjs --test tests/<nom>.json --sortie <dossier de travail>`. Par défaut, chaque demande passe sur les deux modèles du fichier de test, un grand et un petit, avec et sans la fiche. Le nombre de passages par modèle et par condition vient de la clé `passages` du fichier de test. Quand la grille vient d'être validée, l'agent lance les deux conditions. Quand le fichier de test était déjà commité, il ajoute `--conditions avec`. Seule une demande nouvelle ou remplacée repasse sans la fiche.
 
 Le script lance `claude -p` sans réglage, outil, serveur MCP ni skill, depuis un dossier vide hors de tout repo. L'IA testée ne voit donc que la consigne. Avec un autre outil, l'agent doit garantir le même isolement : une conversation neuve, sans repo ouvert ni instructions personnalisées. Sinon, le test mesure l'outil au lieu de la fiche.
 
 Pour tester d'autres modèles, comme ceux proposés dans Copilot :
 - `--executeur gh-models --modeles openai/gpt-4.1`, avec l'extension `gh models` ;
 - `--executeur commande --commande "…"`, avec n'importe quelle commande qui lit la consigne sur l'entrée standard ;
-- `--preparer`, qui écrit seulement les consignes. Le designer les colle à la main, une conversation neuve par passage, et enregistre chaque réponse dans `<dossier de travail>/reponses/<modele>-<condition>-<passage>.json`, comme le fait `lancer.mjs`.
+- `--preparer`, qui écrit seulement les consignes. Le designer ouvre une conversation neuve par passage, sans repo ni instructions personnalisées, y colle la consigne, et enregistre chaque réponse dans `<dossier de travail>/reponses/<modele>-<condition>-<passage>.json`, comme le fait `lancer.mjs`.
 
 ## Noter
 
-1. Pour vérifier le code écrit par l'IA, l'agent lit l'API du code à deux endroits. Le plugin Copilot de Canopée liste toutes les props de chaque composant : `node ../outils/lire-plugin-copilot.mjs --ref origin/main --sortie <dossier de travail>/api-plugin.json`. Storybook n'en liste qu'une partie, mais il est parfois plus à jour que le plugin : `node ../outils/lire-storybook.mjs --titre "<titre Storybook>" --sortie <dossier de travail>/api-<nom>.json`, pour chaque composant de la fiche et de ses voisines. Le titre Storybook se lit dans le lien Storybook de la rubrique Code de la fiche. Il ne vaut pas toujours `Components/<NomDuCode>` : celui de `CheckboxText` est `Components/Form/Checkbox/CheckboxText`. Quand le code a deux composants pour un seul composant Figma, l'agent lit l'API des deux.
+1. Pour vérifier le code écrit par l'IA, l'agent lit l'API du code à deux endroits. Le plugin Copilot de Canopée liste les props de chaque composant, souvent plus que Storybook : `node ../outils/lire-plugin-copilot.mjs --ref origin/main --sortie <dossier de travail>/api-plugin.json`. Storybook est parfois plus à jour que le plugin : `node ../outils/lire-storybook.mjs --titre "Components/<NomDuCode>" --sortie <dossier de travail>/api-<NomDuCode>.json`, pour chaque composant de la fiche et de ses voisines. Si ce titre n'existe pas, le script affiche les titres proches, et l'agent relance avec celui du composant. Quand le code a deux composants pour un seul composant Figma, l'agent lit l'API des deux.
 
    Quand `lire-plugin-copilot.mjs` avertit qu'il n'a lu aucune prop d'un composant, l'agent lit la page du plugin que l'avertissement cite. Des props qui ne sont que des attributs HTML, comme `Omit<InputHTMLAttributes…>`, n'ajoutent rien : la notation accepte déjà les attributs courants (`id`, `name`, `checked`, `disabled`, `aria-*`, `data-*`, `onChange`…).
-2. Il lance `node noter.mjs --test tests/<composant>.json --reponses <dossier de travail>/reponses --api <dossier de travail>/api-plugin.json --api <dossier de travail>/api-<nom>.json --sortie <dossier de travail>`. L'option `--api` se répète, et les props des différentes sources s'additionnent.
-3. Il note à la main les demandes marquées `aLaMain`, en suivant la consigne de notation écrite dans le fichier de test. Il écrit ses notes dans `<dossier de travail>/notes-a-la-main.json`, une par réponse, puis relance `noter.mjs` avec `--notes <dossier de travail>/notes-a-la-main.json`. Le script intègre les notes aux scores et au rapport, et signale les réponses `aLaMain` qui restent sans note.
+2. Il lance `node noter.mjs --test tests/<nom>.json --reponses <dossier de travail>/reponses --api <dossier de travail>/api-plugin.json --api <dossier de travail>/api-<NomDuCode>.json --sortie <dossier de travail>`. L'option `--api` se répète, et les props des différentes sources s'additionnent.
+3. Il note à la main les demandes marquées `aLaMain`, en suivant la consigne de notation écrite dans le fichier de test. Il écrit une note pour chaque réponse que le rapport liste sous « À noter à la main », dans `<dossier de travail>/notes-a-la-main.json`. Puis il relance la commande de l'étape 2, avec toutes ses options `--api`, en ajoutant `--notes <dossier de travail>/notes-a-la-main.json`. Le script intègre les notes aux scores et au rapport, et signale les réponses `aLaMain` qui restent sans note.
 
    ```json
    { "notes": [
@@ -98,10 +98,10 @@ Les chemins des fiches partent du dossier `ai-ready-docs/`. La première fiche e
 | `props` | chaque propriété citée a une valeur de sa liste |
 | `affiche` | l'IA affiche un élément (`true`) ou choisit de ne rien afficher (`false`) |
 | `signale` | l'IA dit que la fiche ne répond pas (`true`), ou ne le dit pas (`false`) |
-| `libelle` | le libellé suit `regex`, évite `interdit`, et tient dans `maxMots` et `maxCaracteres` |
+| `libelle` | le libellé suit `regex`, évite `interdit`, et tient dans `maxMots` et `maxCaracteres`. `regex` et `interdit` ignorent la casse |
 | `elements` | l'IA affiche autant d'éléments que la liste, chacun avec ses `composant`, `props` et `libelle` attendus, dans n'importe quel ordre |
 | `codeValide` | chaque composant, propriété et valeur du JSX existe dans l'API du code |
 | `ou` | l'une des réponses de la liste est juste, chacune écrite avec les clés de ce tableau |
 | `explicationInterdit` | l'explication ne contient pas cette expression |
-| `codeInterdit` | le JSX n'écrit sur le composant attendu aucune des props de la liste, comme `label` et `style` sur `Toggle` |
+| `codeInterdit` | le JSX n'écrit sur le composant attendu aucune des props de la liste, comme `label` et `style` sur `Toggle`. Sans JSX dans la réponse, la clé ne vérifie rien |
 | `aLaMain` | l'agent note la réponse à la main, selon cette consigne, fixée avant les passages |
