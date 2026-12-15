@@ -626,13 +626,13 @@
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold, dans un composant inclus."
     },
     {
       "level": "info",
       "rule": "token-value-unpublished",
       "where": "structure.uses",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold/line-height, dans un composant inclus."
     }
   ],
   "_tool": "canopee-export-components 0.9.0"

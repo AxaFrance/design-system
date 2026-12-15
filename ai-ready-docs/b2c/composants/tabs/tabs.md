@@ -174,9 +174,11 @@ Ces noms désignent Tabs. Le seul nom à employer est Tabs, sauf dans le code, o
 - **1.0.0 - 23/11/26.** La propriété qui étire les _Tab s'appelle fullWidth, comme dans MUI. Elle s'appelait placement, mais center veut dire « centré » dans la nomenclature, alors que les _Tab s'étirent. Le code l'écrit `direction="center"`.
 - **1.0.0 - 10/12/26.** Hors sélection, le libellé du _Tab passe de color/gray/900 à color/gray/700, dans tous les états. En color/gray/900, les _Tab non sélectionnés ressortaient presque autant que le _Tab sélectionné. Sur le fond gris du hover et du press, le libellé garde un contraste suffisant. Le jeu de couleurs du menu du Header ne change pas.
 - **1.0.0 - 10/12/26.** L'anneau de focus du _Tab est arrondi à 4 px, comme celui de tout composant sans arrondi. Il était à angles droits.
+- **1.0.0 - 15/12/26.** Le libellé du _Tab passe en label/1/semibold : 18 px en desktop et 16 px en mobile, au lieu de 16 et 14 px.
 
 ## Points ouverts
 
+- **Taille du libellé dans le code.** Le code écrit le libellé à 14 px en mobile et à 16 px en desktop (`ItemTabBarCommon.css:3`, `ItemTabBarCommon.css:42`), contre 16 et 18 px dans Figma. En attendant : signaler.
 - **Nom de la liste dans le code.** TabBar ne donne pas de nom accessible à sa liste `role="tablist"`, et ne permet pas d'en passer un (`TabBarCommon.tsx:109`). En attendant : signaler.
 - **Focus du contenu dans le code.** TabBar ne met pas `tabindex="0"` sur le contenu affiché (`TabBarCommon.tsx:128`). En attendant : la rubrique Accessibilité de cette fiche s'applique.
 - **Rendu de la liste dans le code.** Le trait sous la liste prend une couleur de l'ancienne palette, `--blue-200`, au lieu de color/gray/200 (`TabBarApollo.css:5`). En attendant : signaler.
