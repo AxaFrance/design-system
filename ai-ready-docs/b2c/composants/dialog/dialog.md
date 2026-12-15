@@ -70,6 +70,7 @@ Le Button primary est masqué. Un Dialog sans Button primary : Non documenté. E
 - type=default : un titre, obligatoire, et un sous-titre facultatif, affiché par showSubtitle.
 - type=default : une icône facultative, affichée par showIcon, un asset de la librairie Figma Fondations Canopée, posée dans un rond, le sous-composant _LeadingIcon.
 - type=default : une croix, toujours présente, un Button à icône seule.
+- type=default : un Divider entre l'en-tête et le corps.
 - type=default : un slot children, pour n'importe quel contenu, comme un texte, des champs ou une liste.
 - type=default : trois Button au plus, du moins important au plus important de gauche à droite, tertiary, secondary, puis primary.
 - type=confirmation : un titre et une description d'une ou deux phrases, obligatoires.
@@ -205,9 +206,13 @@ Ces noms désignent Dialog. Le seul nom à employer est Dialog, sauf dans le cod
 - **1.0.0 - 10/12/26.** Chaque élément existe dans les deux types, masqué là où il ne s'affiche pas, comme le veut la règle des calques. Une instance garde ainsi son titre, sa description et son sous-titre quand le designer change de type.
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Pour le _theme, cette décision remplace celle du 27/11/26.
 - **1.0.0 - 11/12/26.** Le titre passe de color/blue/700 à color/gray/900, dans les deux types. color/blue/700 est réservé aux éléments qui se cliquent, et seul le site vitrine axa.fr le garde pour ses titres en heading/h2. Pour la couleur du titre, cette décision remplace celle du 01/12/26.
+- **1.0.0 - 15/12/26.** En type=default, la croix s'aligne en haut de l'en-tête, dans le coin de la fenêtre, et non plus au centre. Avec une icône et un sous-titre, elle restait loin du coin. Cette décision remplace celle du 27/11/26 sur l'alignement de la croix.
+- **1.0.0 - 15/12/26.** En type=default, un Divider sépare l'en-tête du corps, avec 32 px de marge à gauche et à droite en desktop, et 16 px en mobile. Le type=confirmation n'en a pas, car sa fenêtre est courte.
+- **1.0.0 - 15/12/26.** En breakpoint=0, les marges intérieures de l'en-tête, du corps et des actions passent de 24 à 16 px, dans les deux types. En type=confirmation, la fenêtre reste à 24 px des bords de l'écran, et garde 24 px de marge intérieure en desktop. Pour le mobile, cette décision remplace celle du 24/11/26 sur les marges du type=confirmation.
 
 ## Points ouverts
 
+- **Marges mobiles dans le code.** Le code garde 24 px de marge intérieure sur tous les écrans (`ModalApollo.css:10`), contre 16 px en mobile dans Figma. En attendant : signaler.
 - **Confirmation dans le code.** Le code n'a pas de type=confirmation : son composant `Modal` se ferme par la croix et par un clic hors de la fenêtre, et n'a ni description ni `role="alertdialog"`. En attendant : signaler.
 - **Un Dialog sans Button primary.** Aucune règle ne dit si un Dialog en type=default peut s'afficher sans Button primary. En attendant : signaler.
 - **Trait en desktop.** Le code ne pose le trait au-dessus des Button que sur mobile (`ModalApollo.css:34`), alors que Figma l'affiche aussi en desktop. En attendant : signaler.

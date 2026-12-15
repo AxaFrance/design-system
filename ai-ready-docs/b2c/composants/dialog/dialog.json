@@ -359,6 +359,20 @@
                 ]
               },
               {
+                "name": "separator",
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "divider",
+                    "type": "instance",
+                    "component": "Divider",
+                    "values": {
+                      "orientation": "horizontal"
+                    }
+                  }
+                ]
+              },
+              {
                 "name": "body",
                 "type": "frame",
                 "children": [
@@ -496,6 +510,20 @@
                       "icon": {
                         "swap": "icon/cross"
                       }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "separator",
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "divider",
+                    "type": "instance",
+                    "component": "Divider",
+                    "values": {
+                      "orientation": "horizontal"
                     }
                   }
                 ]
@@ -928,6 +956,20 @@
                       "icon": {
                         "swap": "icon/cross"
                       }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "separator",
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "divider",
+                    "type": "instance",
+                    "component": "Divider",
+                    "values": {
+                      "orientation": "horizontal"
                     }
                   }
                 ]
@@ -1086,6 +1128,20 @@
                       "icon": {
                         "swap": "icon/cross"
                       }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "separator",
+                "type": "frame",
+                "children": [
+                  {
+                    "name": "divider",
+                    "type": "instance",
+                    "component": "Divider",
+                    "values": {
+                      "orientation": "horizontal"
                     }
                   }
                 ]
@@ -1279,16 +1335,16 @@
       "header": {
         "padding": {
           "top": {
-            "token": "spacing/24"
+            "token": "spacing/16"
           },
           "right": {
-            "token": "spacing/24"
+            "token": "spacing/16"
           },
           "bottom": {
-            "token": "spacing/24"
+            "token": "spacing/16"
           },
           "left": {
-            "token": "spacing/24"
+            "token": "spacing/16"
           }
         },
         "gap": {
@@ -1296,7 +1352,6 @@
         },
         "layout": {
           "direction": "row",
-          "crossAlign": "center",
           "sizingH": "fill"
         }
       },
@@ -1399,19 +1454,55 @@
           }
         }
       },
+      "separator": {
+        "padding": {
+          "top": {
+            "raw": 0
+          },
+          "right": {
+            "token": "spacing/16"
+          },
+          "bottom": {
+            "raw": 0
+          },
+          "left": {
+            "token": "spacing/16"
+          }
+        },
+        "layout": {
+          "direction": "row",
+          "sizingH": "fill"
+        }
+      },
+      "divider-1": {
+        "background": {
+          "token": "color/gray/200"
+        },
+        "layout": {
+          "direction": "row",
+          "maxHeight": {
+            "raw": 1
+          },
+          "sizingH": "fill",
+          "sizingV": "fixed",
+          "height": {
+            "token": "border/width/1"
+          }
+        }
+      },
       "body": {
         "padding": {
           "top": {
-            "token": "spacing/24"
+            "token": "spacing/16"
           },
           "right": {
-            "token": "spacing/24"
+            "token": "spacing/16"
           },
           "bottom": {
-            "token": "spacing/24"
+            "token": "spacing/16"
           },
           "left": {
-            "token": "spacing/24"
+            "token": "spacing/16"
           }
         },
         "layout": {
@@ -1443,16 +1534,16 @@
       "actions": {
         "padding": {
           "top": {
-            "token": "spacing/24"
+            "token": "spacing/16"
           },
           "right": {
-            "token": "spacing/24"
+            "token": "spacing/16"
           },
           "bottom": {
-            "token": "spacing/24"
+            "token": "spacing/16"
           },
           "left": {
-            "token": "spacing/24"
+            "token": "spacing/16"
           }
         },
         "gap": {
@@ -1580,36 +1671,19 @@
             }
           },
           "header": {
-            "padding": {
-              "top": {
-                "token": "spacing/24"
-              },
-              "right": {
-                "token": "spacing/24"
-              },
-              "bottom": {
-                "token": "spacing/8"
-              },
-              "left": {
-                "token": "spacing/24"
-              }
+            "layout": {
+              "direction": "row",
+              "crossAlign": "center",
+              "sizingH": "fill"
             }
           },
-          "body": {
-            "padding": {
-              "top": {
-                "raw": 0
-              },
-              "right": {
-                "token": "spacing/24"
-              },
-              "bottom": {
-                "raw": 0
-              },
-              "left": {
-                "token": "spacing/24"
-              }
-            }
+          "separator": {
+            "padding": null,
+            "layout": null
+          },
+          "divider-1": {
+            "background": null,
+            "layout": null
           },
           "description": {
             "layout": {
@@ -1755,17 +1829,7 @@
           "scrollable": "true"
         },
         "styles": {
-          "body": {
-            "layout": {
-              "direction": "column",
-              "sizingH": "fill",
-              "sizingV": "fixed",
-              "height": {
-                "raw": 240
-              }
-            }
-          },
-          "divider": {
+          "divider-2": {
             "background": {
               "token": "color/gray/200"
             },
@@ -1814,6 +1878,22 @@
               }
             }
           },
+          "separator": {
+            "padding": {
+              "top": {
+                "raw": 0
+              },
+              "right": {
+                "token": "spacing/32"
+              },
+              "bottom": {
+                "raw": 0
+              },
+              "left": {
+                "token": "spacing/32"
+              }
+            }
+          },
           "body": {
             "padding": {
               "top": {
@@ -1855,6 +1935,22 @@
               }
             }
           },
+          "header": {
+            "padding": {
+              "top": {
+                "token": "spacing/24"
+              },
+              "right": {
+                "token": "spacing/24"
+              },
+              "bottom": {
+                "token": "spacing/8"
+              },
+              "left": {
+                "token": "spacing/24"
+              }
+            }
+          },
           "subtitle": {
             "layout": {
               "sizingH": "fixed",
@@ -1862,6 +1958,22 @@
                 "raw": 368
               },
               "textAlignVertical": "center"
+            }
+          },
+          "body": {
+            "padding": {
+              "top": {
+                "raw": 0
+              },
+              "right": {
+                "token": "spacing/24"
+              },
+              "bottom": {
+                "raw": 0
+              },
+              "left": {
+                "token": "spacing/24"
+              }
             }
           },
           "children": {
@@ -1873,6 +1985,22 @@
               "sizingH": "fixed",
               "width": {
                 "raw": 432
+              }
+            }
+          },
+          "actions": {
+            "padding": {
+              "top": {
+                "token": "spacing/24"
+              },
+              "right": {
+                "token": "spacing/24"
+              },
+              "bottom": {
+                "token": "spacing/24"
+              },
+              "left": {
+                "token": "spacing/24"
               }
             }
           }
@@ -1913,6 +2041,22 @@
               }
             }
           },
+          "header": {
+            "padding": {
+              "top": {
+                "token": "spacing/16"
+              },
+              "right": {
+                "token": "spacing/16"
+              },
+              "bottom": {
+                "token": "spacing/8"
+              },
+              "left": {
+                "token": "spacing/16"
+              }
+            }
+          },
           "subtitle": {
             "layout": {
               "sizingH": "fixed",
@@ -1920,6 +2064,22 @@
                 "raw": 223
               },
               "textAlignVertical": "center"
+            }
+          },
+          "body": {
+            "padding": {
+              "top": {
+                "raw": 0
+              },
+              "right": {
+                "token": "spacing/16"
+              },
+              "bottom": {
+                "raw": 0
+              },
+              "left": {
+                "token": "spacing/16"
+              }
             }
           },
           "children": {
@@ -1976,7 +2136,7 @@
               },
               "sizingV": "fixed",
               "height": {
-                "raw": 232
+                "raw": 140
               }
             }
           }
@@ -2033,7 +2193,7 @@
               },
               "sizingV": "fixed",
               "height": {
-                "raw": 232
+                "raw": 124
               }
             }
           }
@@ -2217,13 +2377,6 @@
       "where": "styles.container.layout.width",
       "message": "Valeur brute (480) : la relier à une variable.",
       "occurrences": 1
-    },
-    {
-      "level": "info",
-      "rule": "raw-value",
-      "where": "styles.body.layout.height",
-      "message": "Valeur brute (240) : la relier à une variable. Accepté dans Figma.",
-      "occurrences": 2
     },
     {
       "level": "info",
