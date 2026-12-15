@@ -5,7 +5,7 @@ description: Vérifier que Canopée est cohérent d'un bout à l'autre, dans la 
 
 # Vérifier la cohérence de Canopée
 
-Une modification de Canopée touche souvent plusieurs endroits à la fois : un composant dans Figma, ses instances, sa fiche, son JSON, les règles communes et les fiches qui le citent. Ce skill vérifie que tous ces endroits disent la même chose. L'agent IA qui le suit lance quatre agents en parallèle, qui lisent sans rien modifier. Il trie ensuite ce qu'ils signalent, et le corrige avec le designer qui a demandé la vérification.
+Une modification de Canopée touche souvent plusieurs endroits à la fois : un composant dans Figma, ses instances, sa fiche, son JSON, les règles communes et les fiches qui le citent. Ce skill vérifie que tous ces endroits disent la même chose. L'agent IA qui le suit lance quatre agents en parallèle, qui lisent sans rien modifier. Il trie ensuite ce qu'ils signalent, et le corrige avec le designer qui a demandé la vérification. Après la modification d'un seul composant, le skill [verifier-coherence-composant](../verifier-coherence-composant/SKILL.md) vérifie ce composant et tout ce qui le cite, plus vite.
 
 Ce skill demande :
 - Figma Desktop, avec le fichier de la librairie B2C au premier plan ;
