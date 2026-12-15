@@ -25,7 +25,7 @@ Un calque nommé caption n'annote pas forcément un champ. Dans ClickItem, il po
 
 Un même composant garde la même famille en B2C et en B2B. Le niveau peut changer pour garder la taille d'origine du B2C ou du B2B.
 
-Tous les styles sont en Source Sans Pro, sauf heading/h1 et heading/h2, en Publico Headline dans le B2C. Le heading/h2 est en Publico Headline Light.
+Tous les styles sont en Source Sans Pro, sauf heading/h1 et heading/h2, en Publico Headline dans le B2C. Le heading/h1 est en Publico Headline Light, et le heading/h2 en Publico Headline Bold.
 
 ## Un style s'adapte au B2C ou au B2B, et à l'écran
 
