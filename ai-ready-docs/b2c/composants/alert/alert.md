@@ -102,11 +102,7 @@ Un élément `<section>`. Il porte `role="alert"` en tone=error et en tone=warni
 - Avec showPagination=true, la pagination s'appelle « Pagination des messages ». Ses flèches s'appellent « Message précédent » et « Message suivant ».
 - La touche Tab atteint la pagination puis le lien, dans l'ordre.
 - Le WCAG demande un contraste de 4,5:1 au moins pour un texte.
-- Sur leur fond, les textes atteignent 7,6:1 en tone=neutral.
-- Ils atteignent 7,8:1 en tone=information.
-- Ils atteignent 7,3:1 en tone=success.
-- Ils atteignent 7,3:1 en tone=warning.
-- Ils atteignent 7,8:1 en tone=error.
+- Sur le fond des cinq tons, le titre atteint 16,6:1 au moins, et la description 7,3:1 au moins.
 - Le lien atteint 12,9:1 au moins, sur tous les fonds.
 - Avec showPagination=true, le compteur, en color/gray/600 sur le fond color/white de la pagination, atteint 5,7:1.
 
@@ -179,7 +175,7 @@ const messages: MultiMessageItem[] = [
 | showFooter et le lien | `action`, qui accepte un Link ou un Button |
 | showPagination | Sans équivalent, MultiMessage affiche la pagination dès que `items` contient plus d'un message |
 | L'icône | Sans équivalent, le code la choisit selon `variant` |
-| La taille de l'icône, 24 px | `iconSize`, 24 par défaut, à ne pas changer |
+| La taille de l'icône | `iconSize`, 24 par défaut |
 | breakpoint | Sans équivalent, une media query change la taille du titre à partir de 1024 px |
 
 `heading` règle le niveau du titre, `h4` par défaut. MultiMessage accepte aussi `defaultActiveIndex`, le premier message affiché, et `activeIndex` avec `onChangeActive`, pour que la page choisisse le message affiché. `prevLabel` et `nextLabel` renomment les flèches, et `prevButtonProps` et `nextButtonProps` leur passent d'autres attributs. Une liste `items` vide n'affiche rien. Un `activeIndex` hors de la liste affiche le premier ou le dernier message.
@@ -206,6 +202,8 @@ Ces noms désignent Alert. Le seul nom à employer est Alert, sauf dans le code,
 - **1.0.0 - 10/12/26.** La description passe en body/2/regular, comme celle du Banner. En body/1, elle aurait la même taille que le titre en mobile.
 - **1.0.0 - 11/12/26.** En tone=error, l'icône passe de icon/error à icon/dangerous, pour mieux distinguer l'erreur de l'avertissement : les icônes des deux tons étaient trop proches. Pour tone=error, cette décision remplace celle du 23/11/26 sur les icônes.
 - **1.0.0 - 15/12/26.** En tone=error, l'icône passe de icon/dangerous à icon/emergency-home. HelperText et FileItem prennent la même, pour qu'une erreur n'ait qu'une icône dans Canopée. Pour tone=error, cette décision remplace celle du 11/12/26 sur les icônes.
+- **1.0.0 - 15/12/26.** Dans les cinq tons, le titre passe en color/gray/900 et la description en color/gray/700. Seule l'icône garde le palier 700 de son ton. Pour les textes, cette décision remplace celle du 23/11/26 sur les couleurs.
+- **1.0.0 - 15/12/26.** En breakpoint=1024, l'icône passe de 24 à 32 px, avec icon/size/large. En breakpoint=0, elle reste à 24 px, avec icon/size/medium.
 
 ## Points ouverts
 
@@ -222,6 +220,8 @@ Ces noms désignent Alert. Le seul nom à employer est Alert, sauf dans le code,
 - **Résultat d'une action sans élément.** Aucun composant n'affiche le résultat d'une action qui ne se rattache à aucun élément, comme une demande envoyée. Un composant qui s'affiche un temps puis disparaît, de type toast, reste à créer. En attendant : signaler.
 - **Fond de tone=success.** Le fond très pâle de tone=success se distingue mal d'une page blanche, comme pour le Tag. En attendant : signaler.
 - **Action sur place.** Une action qui ne mène pas à une autre page, comme réessayer un envoi, demande un Button, que l'Alert n'accepte pas. Le code et le plugin Copilot en acceptent un (`MessageCommon.tsx:24`, `06-message-feedback.md:51`). En attendant : signaler.
+- **Couleur des textes dans le code.** Le code donne au titre et à la description la couleur du ton (`MessageApollo.css:8`), alors que Figma les met en gris. En attendant : signaler.
+- **Taille de l'icône dans le code.** Le code affiche l'icône à 24 px sur tous les écrans (`MessageCommon.tsx:43`), contre 32 px en breakpoint=1024 dans Figma. En attendant : signaler.
 - **Icône d'erreur dans le code.** En tone=error, le code affiche encore `error-fill.svg`, le fichier de icon/error (`constants.ts:3`), alors que Figma prend icon/emergency-home. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche

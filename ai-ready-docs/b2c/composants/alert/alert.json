@@ -621,7 +621,7 @@
       },
       "title": {
         "textColor": {
-          "token": "color/azure/700"
+          "token": "color/gray/900"
         },
         "textStyle": "title/1/semibold",
         "layout": {
@@ -631,7 +631,7 @@
       },
       "description": {
         "textColor": {
-          "token": "color/azure/700"
+          "token": "color/gray/700"
         },
         "textStyle": "body/2/regular",
         "layout": {
@@ -723,16 +723,6 @@
             "background": {
               "token": "color/green/700"
             }
-          },
-          "title": {
-            "textColor": {
-              "token": "color/green/700"
-            }
-          },
-          "description": {
-            "textColor": {
-              "token": "color/green/700"
-            }
           }
         }
       },
@@ -748,16 +738,6 @@
           },
           "icon/vector": {
             "background": {
-              "token": "color/orange/700"
-            }
-          },
-          "title": {
-            "textColor": {
-              "token": "color/orange/700"
-            }
-          },
-          "description": {
-            "textColor": {
               "token": "color/orange/700"
             }
           }
@@ -777,16 +757,6 @@
             "background": {
               "token": "color/red/700"
             }
-          },
-          "title": {
-            "textColor": {
-              "token": "color/red/700"
-            }
-          },
-          "description": {
-            "textColor": {
-              "token": "color/red/700"
-            }
           }
         }
       },
@@ -804,16 +774,6 @@
             "background": {
               "token": "color/gray/700"
             }
-          },
-          "title": {
-            "textColor": {
-              "token": "color/gray/700"
-            }
-          },
-          "description": {
-            "textColor": {
-              "token": "color/gray/700"
-            }
           }
         }
       },
@@ -824,6 +784,18 @@
         "styles": {
           "modes": {
             "Typography": "prospect-desktop"
+          },
+          "icon": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "token": "icon/size/large"
+              },
+              "sizingV": "fixed",
+              "height": {
+                "token": "icon/size/large"
+              }
+            }
           },
           "action": {
             "layout": {
@@ -877,6 +849,11 @@
       "collection": "Primitive",
       "key": "6831a991c0cce7ca390e5e11b802ec1ae51cab06"
     },
+    "color/gray/900": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "d79e9ad46847476669d7028a19c83d08c1bdfa1c"
+    },
     "color/green/050": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -911,6 +888,11 @@
       "library": "Fondations Canopée",
       "collection": "Primitive",
       "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
+    },
+    "icon/size/large": {
+      "library": "Fondations Canopée",
+      "collection": "Size",
+      "key": "ebb4b656e42b227b6d082b8a9ef0951f75bdc872"
     },
     "icon/size/medium": {
       "library": "Fondations Canopée",
@@ -980,6 +962,12 @@
     }
   },
   "issues": [
+    {
+      "level": "info",
+      "rule": "token-unpublished",
+      "where": "tokens.icon/size/large",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/large."
+    },
     {
       "level": "info",
       "rule": "token-unpublished",

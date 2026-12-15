@@ -765,11 +765,11 @@
         "layout": {
           "sizingH": "fixed",
           "width": {
-            "token": "icon/size/large"
+            "token": "icon/size/medium"
           },
           "sizingV": "fixed",
           "height": {
-            "token": "icon/size/large"
+            "token": "icon/size/medium"
           }
         }
       },
@@ -779,20 +779,6 @@
         }
       },
       "content-2": {
-        "padding": {
-          "top": {
-            "token": "spacing/4"
-          },
-          "right": {
-            "raw": 0
-          },
-          "bottom": {
-            "raw": 0
-          },
-          "left": {
-            "raw": 0
-          }
-        },
         "gap": {
           "token": "spacing/8"
         },
@@ -952,7 +938,7 @@
               "crossAlign": "center",
               "absolute": true,
               "x": 1100,
-              "y": -4,
+              "y": 0,
               "constraints": {
                 "horizontal": "max",
                 "vertical": "min"
@@ -968,10 +954,41 @@
             }
           },
           "body": {
+            "gap": {
+              "token": "spacing/24"
+            },
             "layout": {
               "direction": "row",
               "sizingH": "fill",
               "sizingV": "fill"
+            }
+          },
+          "icon": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "token": "icon/size/extra-large"
+              },
+              "sizingV": "fixed",
+              "height": {
+                "token": "icon/size/extra-large"
+              }
+            }
+          },
+          "content-2": {
+            "padding": {
+              "top": {
+                "token": "spacing/8"
+              },
+              "right": {
+                "raw": 0
+              },
+              "bottom": {
+                "raw": 0
+              },
+              "left": {
+                "raw": 0
+              }
             }
           },
           "heading": {
@@ -1026,10 +1043,15 @@
       "collection": "Primitive",
       "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
     },
-    "icon/size/large": {
+    "icon/size/extra-large": {
       "library": "Fondations Canopée",
       "collection": "Size",
-      "key": "ebb4b656e42b227b6d082b8a9ef0951f75bdc872"
+      "key": "d6308e6163c9a86ee9e4758e29d0ea0292cff404"
+    },
+    "icon/size/medium": {
+      "library": "Fondations Canopée",
+      "collection": "Size",
+      "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
     },
     "size/40": {
       "library": "Fondations Canopée",
@@ -1138,19 +1160,19 @@
       "level": "info",
       "rule": "token-unpublished",
       "where": "structure.uses",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium, dans un composant inclus."
-    },
-    {
-      "level": "info",
-      "rule": "token-unpublished",
-      "where": "structure.uses",
       "message": "Token absent de toutes les versions publiées de Canopée : icon/size/small, dans un composant inclus."
     },
     {
       "level": "info",
       "rule": "token-unpublished",
-      "where": "tokens.icon/size/large",
-      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/large."
+      "where": "tokens.icon/size/extra-large",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/extra-large."
+    },
+    {
+      "level": "info",
+      "rule": "token-unpublished",
+      "where": "tokens.icon/size/medium",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium."
     },
     {
       "level": "info",
