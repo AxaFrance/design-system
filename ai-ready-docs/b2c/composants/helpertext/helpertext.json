@@ -144,7 +144,7 @@
           {
             "name": "icon",
             "type": "instance",
-            "component": "icon/dangerous"
+            "component": "icon/emergency-home"
           },
           {
             "name": "message",
@@ -203,7 +203,7 @@
     ],
     "uses": [
       "icon/check-circle",
-      "icon/dangerous",
+      "icon/emergency-home",
       "icon/info",
       "icon/warning"
     ]
@@ -380,9 +380,9 @@
       "library": null,
       "key": "12141d35ab2b89f95abdfa1b2dd818df4e8f0abe"
     },
-    "icon/dangerous": {
+    "icon/emergency-home": {
       "library": null,
-      "key": "0fee4e606e815f0e78420a6b9bb4b72324ab3d4c"
+      "key": "79c124e5c47887e533a552d3444b56bf2bf58065"
     },
     "icon/info": {
       "library": null,

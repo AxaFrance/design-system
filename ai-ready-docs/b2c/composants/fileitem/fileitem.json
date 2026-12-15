@@ -376,7 +376,7 @@
               {
                 "name": "status",
                 "type": "instance",
-                "component": "icon/dangerous"
+                "component": "icon/emergency-home"
               },
               {
                 "name": "file",
@@ -446,7 +446,7 @@
               {
                 "name": "status",
                 "type": "instance",
-                "component": "icon/dangerous"
+                "component": "icon/emergency-home"
               },
               {
                 "name": "file",
@@ -661,7 +661,7 @@
       "HelperText",
       "Spinner",
       "icon/check-circle",
-      "icon/dangerous"
+      "icon/emergency-home"
     ]
   },
   "styles": {
@@ -1034,13 +1034,13 @@
       "library": null,
       "key": "12141d35ab2b89f95abdfa1b2dd818df4e8f0abe"
     },
-    "icon/dangerous": {
-      "library": null,
-      "key": "0fee4e606e815f0e78420a6b9bb4b72324ab3d4c"
-    },
     "icon/delete": {
       "library": null,
       "key": "89b929f76de6beb0cd63086d0c223428b8179d43"
+    },
+    "icon/emergency-home": {
+      "library": null,
+      "key": "79c124e5c47887e533a552d3444b56bf2bf58065"
     },
     "icon/visibility": {
       "library": null,

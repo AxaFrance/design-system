@@ -205,6 +205,7 @@ Ces noms désignent Alert. Le seul nom à employer est Alert, sauf dans le code,
 - **1.0.0 - 01/12/26.** showFooter affiche ou masque tout le pied de l'Alert, avec le lien et la pagination. Il remplace showActions, dont le nom laissait croire qu'il ne masquait que le lien. Le pied reste un seul calque, car Figma ne replie pas un cadre dont tout le contenu est masqué.
 - **1.0.0 - 10/12/26.** La description passe en body/2/regular, comme celle du Banner. En body/1, elle aurait la même taille que le titre en mobile.
 - **1.0.0 - 11/12/26.** En tone=error, l'icône passe de icon/error à icon/dangerous, pour mieux distinguer l'erreur de l'avertissement : les icônes des deux tons étaient trop proches. Pour tone=error, cette décision remplace celle du 23/11/26 sur les icônes.
+- **1.0.0 - 15/12/26.** En tone=error, l'icône passe de icon/dangerous à icon/emergency-home. HelperText et FileItem prennent la même, pour qu'une erreur n'ait qu'une icône dans Canopée. Pour tone=error, cette décision remplace celle du 11/12/26 sur les icônes.
 
 ## Points ouverts
 
@@ -221,7 +222,7 @@ Ces noms désignent Alert. Le seul nom à employer est Alert, sauf dans le code,
 - **Résultat d'une action sans élément.** Aucun composant n'affiche le résultat d'une action qui ne se rattache à aucun élément, comme une demande envoyée. Un composant qui s'affiche un temps puis disparaît, de type toast, reste à créer. En attendant : signaler.
 - **Fond de tone=success.** Le fond très pâle de tone=success se distingue mal d'une page blanche, comme pour le Tag. En attendant : signaler.
 - **Action sur place.** Une action qui ne mène pas à une autre page, comme réessayer un envoi, demande un Button, que l'Alert n'accepte pas. Le code et le plugin Copilot en acceptent un (`MessageCommon.tsx:24`, `06-message-feedback.md:51`). En attendant : signaler.
-- **Icône d'erreur dans le code.** En tone=error, le code affiche encore `error-fill.svg`, le fichier de icon/error (`constants.ts:3`), alors que Figma prend icon/dangerous. En attendant : signaler.
+- **Icône d'erreur dans le code.** En tone=error, le code affiche encore `error-fill.svg`, le fichier de icon/error (`constants.ts:3`), alors que Figma prend icon/emergency-home. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 
