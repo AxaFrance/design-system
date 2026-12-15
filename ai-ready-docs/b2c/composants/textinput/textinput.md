@@ -74,6 +74,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 - disabled=true avec un autre état que state=default, ou avec tone=warning ou tone=error.
 - loading=true sans filled=true, avec disabled=true, ou avec state=hover, state=focus, tone=warning ou tone=error.
+- showIcon=true avec loading=true : le Spinner prend la place de l'icône.
 - Remplacer le libellé par le placeholder.
 - Modifier localement la taille, l'espacement ou les couleurs du TextInput, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 - Un message de succès sous le champ : une saisie correcte n'a pas besoin de confirmation.

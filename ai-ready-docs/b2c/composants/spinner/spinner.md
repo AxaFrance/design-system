@@ -130,7 +130,7 @@ Ces noms désignent Spinner. Le seul nom à employer est Spinner.
 ## Décisions
 
 - **1.0.0 - 10/11/26.** Dans Figma, les thèmes prospect et client partagent un seul Spinner, celui du thème prospect. Il est construit avec des traits, comme le code des deux thèmes, alors que celui du thème client était fait de formes pleines.
-- **1.0.0 - 10/11/26.** L'anneau fixe prend la couleur de l'arc qui tourne, à 20 % d'opacité, comme dans le code, sauf pour le gris du thème prospect : l'anneau y est en `--gray-500-20` et l'arc en `--gray-1000` (`SpinnerApollo.css:15`). En colorScheme=inverse, l'arc blanc reste ainsi visible sur l'anneau.
+- **1.0.0 - 10/11/26.** L'anneau fixe prend la couleur de l'arc qui tourne, à 20 % d'opacité, comme dans le code. En colorScheme=inverse, l'arc blanc reste ainsi visible sur l'anneau. Figma applique cette règle au gris aussi : l'arc est en color/gray/800, et l'anneau en color/gray/800 à 20 %.
 - **1.0.0 - 10/11/26.** L'anneau laisse 4 px de marge dans son cadre, pour suivre une grille de 4 px, comme le code du thème prospect. size=x-small, ajoutée ensuite, fait exception.
 - **1.0.0 - 10/11/26.** size=large et colorScheme=default sont les valeurs par défaut, comme dans le code.
 - **1.0.0 - 10/11/26.** La taille moyenne est retirée de Figma : elle ne servait que dans un ancien composant de liste, qui n'est plus publié.
@@ -143,6 +143,7 @@ Ces noms désignent Spinner. Le seul nom à employer est Spinner.
 
 - **Taille moyenne du code.** Le code propose encore `size={32}`, que Figma n'a plus. En attendant : ne pas l'utiliser.
 - **Rôle ARIA du code.** Le code pose role="alert" par défaut, et toujours `aria-live="assertive"`, même pour un chargement qui laisse l'utilisateur continuer. En attendant : signaler.
+- **Gris dans le code.** Le code met l'anneau du Spinner gris en `--gray-500-20` et l'arc en `--gray-1000` (`SpinnerApollo.css:15`), au lieu d'une seule couleur. En attendant : signaler.
 - **Mouvement réduit.** Le CSS du Spinner ne tient pas compte de `prefers-reduced-motion`. En attendant : signaler.
 - **Spinner du Button dans le code.** Le code met toujours un Spinner de 24 px dans un Button (`ButtonCommon.tsx:56`), même dans un petit bouton. En attendant : signaler.
 
