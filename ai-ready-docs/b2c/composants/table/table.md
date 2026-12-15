@@ -29,7 +29,7 @@ Un nombre ou un montant, aligné à droite, pour que les chiffres se lisent en c
 
 ### type=children
 
-Un composant posé dans le slot de la cellule, comme un Tag, une Checkbox, un Link ou un Button.
+Un composant posé dans le slot de la cellule, comme un Tag, une Checkbox, un Link ou un Button. Le contenu se centre verticalement dans la cellule, ou se cale en haut en placement=top. Un contenu plus haut que la cellule est coupé : prendre une taille de cellule plus grande.
 
 ### size=small
 
@@ -228,6 +228,7 @@ Ces noms désignent Table. Le seul nom à employer est Table.
 - **1.0.0 - 10/12/26.** Le texte de _TableHeaderCell passe en title/2/semibold. En title/1, qui mesure maintenant 20 px en desktop, le texte de l'en-tête aurait été 4 px plus grand que celui des cellules. En title/2, il n'est que 2 px plus grand, comme avant, et prend le même niveau que dans le B2B.
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. L'absence de _theme n'a donc plus à être validée avec les développeurs de Canopée, et les composants posés dans les cellules n'en ont plus non plus. Pour le _theme, cette décision remplace celle du 25/11/26.
 - **1.0.0 - 11/12/26.** La dernière ligne du Table garde son trait, car le Table n'a pas de bord : ce trait ferme le tableau. La TableMobileCard, qui a une bordure, masque le sien.
+- **1.0.0 - 15/12/26.** En type=children, le slot du _TableCell prend la hauteur disponible dans la cellule et ne coupe plus son contenu. Il gardait la hauteur d'un slot vide, 100 px : il débordait de la cellule, et la cellule coupait le contenu. La cellule garde sa hauteur fixe, pour que les lignes restent alignées d'une colonne à l'autre.
 
 ## Points ouverts
 

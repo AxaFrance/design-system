@@ -756,13 +756,6 @@
               }
             },
             "textAlign": "right"
-          },
-          "children": {
-            "layout": {
-              "direction": "row",
-              "crossAlign": "center",
-              "sizingH": "fill"
-            }
           }
         }
       },
@@ -887,12 +880,35 @@
       {
         "when": {
           "type": "children",
+          "placement": "center"
+        },
+        "styles": {
+          "children": {
+            "layout": {
+              "direction": "row",
+              "crossAlign": "center",
+              "sizingH": "fill",
+              "sizingV": "fill"
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "type": "children",
           "placement": "top"
         },
         "styles": {
           "content": {
             "layout": {
               "direction": "column",
+              "sizingH": "fill",
+              "sizingV": "fill"
+            }
+          },
+          "children": {
+            "layout": {
+              "direction": "row",
               "sizingH": "fill",
               "sizingV": "fill"
             }
