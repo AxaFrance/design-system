@@ -89,8 +89,8 @@ Exemple :
 <MenuBurger
   buttonLabel="Mon espace"
   clickItems={[
-    { title: "Mon profil", onClick: goToProfile },
-    { title: "Mes contrats", onClick: goToContracts },
+    { title: "Mon profil", href: "/profil" },
+    { title: "Mes contrats", href: "/contrats" },
   ]}
 >
   <Button variant="tertiary" onClick={logOut}>

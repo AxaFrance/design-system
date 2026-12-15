@@ -92,7 +92,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 Un élément `<a href>` qui contient tout le ClickItem quand il mène vers une page, un `<button type="button">` quand il lance une action. Sans action, le code rend un `<div>`, qui n'est pas interactif. Plusieurs ClickItem se posent dans une liste, `<ul>`, avec un `<li>` par ClickItem.
 
-- Le nom accessible du ClickItem reprend son titre, puis le détail utile. Exemple : « Assurance Auto, échéance le 01/03/2027 ».
+- Le nom accessible du ClickItem est son titre. Le lecteur d'écran lit ensuite, en description, les autres textes et le Tag affichés. Exemple : « Assurance Auto », puis « Volkswagen Golf, AB-123-CD » et la suite du détail.
 - La flèche et l'icône sont décoratives et ne sont pas annoncées. La photo n'a pas de texte alternatif, car le nom accessible présente déjà la personne.
 - La touche Tab atteint le ClickItem. Entrée ouvre la page d'un lien, et Entrée ou Espace déclenche l'action d'un bouton.
 - Le focus clavier reste toujours visible.
@@ -131,8 +131,8 @@ import accountBalance from "@material-symbols/svg-400/rounded/account_balance-fi
     textTertiary="45 € par mois"
     tagLabel="Actif"
     tagProps={{ variant: "success" }}
-    ariaLabelForActionIcon="Assurance Auto, échéance le 01/03/2027"
-    onClick={() => ouvrirContrat("auto")}
+    ariaLabelForActionIcon="Voir le détail du contrat"
+    href="/contrats/auto"
   />
 </List>
 ```
@@ -154,8 +154,10 @@ import accountBalance from "@material-symbols/svg-400/rounded/account_balance-fi
 | L'Avatar, en type=picture | `variant="agent"` et `basePictureProps`. Ce format n'affiche que title et subtitle |
 | disabled=true | `state="disabled"` |
 | loading=true | `state="loading"` |
-| L'action | `onClick` |
-| Le nom accessible | `ariaLabelForActionIcon`, posé sur tout le bouton |
+| L'action, vers une page | `href`, avec `target` et `rel` si besoin |
+| L'action, dans la page | `onClick` |
+| Le nom accessible | Sans équivalent, le code le prend dans `title` (`ClickItemCommon.tsx:80`) |
+| Sans équivalent | `ariaLabelForActionIcon`, une description de l'action, lue après le titre et les autres textes (`ClickItemCommon.tsx:131`) |
 
 `state` vaut `default` par défaut, et `variant` vaut `large`. Le code n'a pas de propriété pour le survol ni le focus. Une media query change la taille des textes à partir de 1024 px. `List` rend un `<ul>`, avec un `<li>` par ClickItem. Sans équivalent dans Figma : `variant="medium"`. `variant="small"` correspond au _MenuItem du DropdownMenu dans Figma.
 
@@ -169,7 +171,7 @@ Ces noms désignent ClickItem. Le seul nom à employer est ClickItem.
 
 - **1.0.0 - 25/11/26.** Le ClickItem ne garde que le grand format. Le petit format, une entrée de menu avec un chevron et un titre souligné au survol, est devenu _MenuItem, qui sert au DropdownMenu, car son rendu et son comportement sont trop différents.
 - **1.0.0 - 25/11/26.** L'ancien type agent disparaît. Une photo s'affiche en type=picture, à la place de l'icône, dans le même ClickItem.
-- **1.0.0 - 25/11/26.** La flèche est un Button secondary à icône seule, avec l'icône icon/arrow-forward. Il remplace l'ancien ClickIcon de Figma, archivé. Dans le code, ce rond n'est qu'un décor, car tout le ClickItem est le bouton.
+- **1.0.0 - 25/11/26.** La flèche est un Button secondary à icône seule, avec l'icône icon/arrow-forward. Il remplace l'ancien ClickIcon de Figma, archivé. Dans le code, ce rond n'est qu'un décor, car tout le ClickItem est le lien ou le bouton.
 - **1.0.0 - 25/11/26.** D'habitude, quand un composant est cliquable en entier, lui seul prend le hover et le focus, et le composant qu'il contient ne change pas. Le ClickItem fait exception : son Button à icône seule passe en state=hover au survol, et le garde au focus. Le ClickItem n'a pas d'état press.
 - **1.0.0 - 25/11/26.** En chargement, le Button à icône seule passe en loading=true, au lieu d'un Spinner posé à part, pour garder le même rond dans tous les états.
 - **1.0.0 - 25/11/26.** Le titre passe en color/gray/900 et l'icône en color/gray/800, car color/blue/700 est réservé aux éléments interactifs. Dans le ClickItem, seul le Button à icône seule garde color/blue/700.
@@ -189,15 +191,14 @@ Ces noms désignent ClickItem. Le seul nom à employer est ClickItem.
 
 - **Couleur de l'icône dans le code.** Le code met l'icône en `--blue-1000` (`IconCommon.css:24`), alors que Figma la met en color/gray/900 dans un _LeadingIcon. En attendant : signaler.
 - **Survol et focus dans le code.** Le code ne change le rond que si le pointeur passe sur le rond lui-même (`ClickIconApollo.css:7`). Au focus clavier, le rond ne change pas, et le ClickItem garde le contour par défaut du navigateur, car son CSS n'a pas de style de focus. En attendant : signaler.
-- **Nom de la prop dans le code.** `ariaLabelForActionIcon` nomme tout le bouton (`ClickItemCommon.tsx:40`), et non la flèche. En attendant : cette prop suit la règle du nom accessible.
-- **Contenu du bouton dans le code.** Le code place les textes dans des `<p>`, et ses zones, le Tag et le Spinner dans des `<div>` (`ClickItemCommon.tsx:58`, `ClickItemContentCommon.tsx:28`), à l'intérieur d'un `<button>`, ce que le HTML n'autorise pas. En attendant : signaler.
+- **Nom de la prop dans le code.** Malgré son nom, `ariaLabelForActionIcon` ne nomme ni la flèche ni le ClickItem. Le code en fait une description de l'action, lue après le titre et les autres textes (`ClickItemCommon.tsx:131`). En attendant : cette prop décrit l'action, sans répéter le titre.
+- **Contenu du bouton dans le code.** Le code place les textes dans des `<p>`, et ses zones, le Tag et le Spinner dans des `<div>` (`ClickItemCommon.tsx:102`, `ClickItemContentCommon.tsx:45`). Dans un `<button>`, le HTML ne l'autorise pas. Dans un lien, avec `href`, ce contenu est valide. En attendant : signaler.
 - **Tag désactivé dans le code.** Le code passe le Tag en `variant="neutral"` (`ClickItemCommon.tsx:120`), car le Tag du code n'a pas de prop `disabled`. Son texte reste en `--gray-800` (`TagApollo.css:36`), plus foncé que le color/gray/400 de Figma. En attendant : signaler.
 - **Photo dans le code.** Avec `variant="agent"`, le code masque la description, la légende et le Tag (`ClickItemCommon.css:85`). Il garde la flèche pendant le chargement (`ClickItemSuffixCommon.tsx:28`) et ne grise rien en désactivé (`ClickItemCommon.css:103`). En attendant : signaler.
-- **Focus pendant le chargement.** Le code désactive le bouton en `state="loading"` (`ClickItemCommon.tsx:42`), et le focus clavier risque de quitter le ClickItem. En attendant : signaler.
+- **Focus pendant le chargement.** En bouton, le code désactive le ClickItem en `state="loading"` (`ClickItemCommon.tsx:86`), et le focus clavier risque de le quitter. En lien, le code retire le `href` et garde le focus avec `tabIndex={-1}` (`ClickItemWrapper.tsx:22`). En attendant : signaler.
 - **Chargement dans le code.** Le code remplace le rond par un Spinner seul, de 32 px (`ClickItemSuffixCommon.tsx:29`), alors que Figma garde le rond du Button à icône seule, avec un Spinner à l'intérieur. En attendant : signaler.
 - **Format moyen.** Le code a un `variant="medium"` que Figma n'a pas. Sa règle CSS, prévue pour masquer la description, la légende et la flèche, ne s'applique jamais (`ClickItemCommon.css:93`) : tout reste affiché. En attendant : signaler.
 - **Contenus non définis.** Le nombre maximal de ClickItem dans une liste, la longueur maximale des textes et le comportement d'un ClickItem sans action ne sont pas définis. En attendant : signaler.
-- **Navigation.** Un ClickItem qui mène vers une autre page est rendu en `<button>`, et non en lien (`ClickItemWrapper.tsx:14`). En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 

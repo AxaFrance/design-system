@@ -60,7 +60,7 @@ La ligne n'affiche que son libellé et son chevron. Quand afficher l'icône : No
 
 Un élément `<a href>` quand l'entrée mène vers une page, un `<button>` quand elle lance une action. Le DropdownMenu ou le DataAgent le place dans un `<li>`.
 
-- Le nom accessible est le libellé. Quand le libellé est peu explicite, le développeur donne un nom accessible plus complet, qui commence par le libellé visible.
+- Le nom accessible est le libellé. Quand le libellé est peu explicite, le développeur ajoute une description de l'action, que le lecteur d'écran lit après le libellé.
 - L'icône et le chevron sont décoratifs et ne sont pas annoncés.
 - Chaque ligne s'atteint avec la touche Tab. Entrée ouvre la page d'un lien, et Entrée ou Espace déclenche l'action d'un bouton.
 - Le WCAG demande un contraste de 4,5:1 au moins pour un texte. Le libellé atteint 15:1 sur fond blanc, et 11,9:1 sur le fond gris du hover.
@@ -91,7 +91,7 @@ import settings from "@material-symbols/svg-400/rounded/settings-fill.svg";
 
 <MenuBurger
   buttonLabel="Mon espace"
-  clickItems={[{ icon: settings, title: "Mon profil", onClick: goToProfile }]}
+  clickItems={[{ icon: settings, title: "Mon profil", href: "/profil" }]}
 />
 ```
 
@@ -105,7 +105,8 @@ import settings from "@material-symbols/svg-400/rounded/settings-fill.svg";
 | state=hover, state=focus | Sans équivalent, le navigateur gère le survol et le focus |
 | breakpoint | Sans équivalent, le code agrandit le libellé en desktop avec une media query (`ClickItemApollo.css:40`) |
 | Sans équivalent | `state`, qui vaut `default`, `disabled` ou `loading` |
-| Sans équivalent | `ariaLabelForActionIcon`, qui remplace le libellé comme nom accessible |
+| Sans équivalent | `ariaLabelForActionIcon`, une description de l'action, lue après le libellé (`ClickItemCommon.tsx:131`) |
+| Sans équivalent | `href`, avec `target` et `rel`, qui rend l'entrée en lien (`ClickItemWrapper.tsx:26`) |
 
 En `variant="small"`, le code masque le sous-titre, les textes secondaires et le Tag (`ClickItemCommon.css:68`).
 
@@ -132,7 +133,6 @@ Ces noms désignent _MenuItem. Le seul nom à employer est _MenuItem.
 - **Survol et focus dans le code.** Au survol et au focus, le code souligne le libellé, sans fond gris (`ClickItemCommon.css:75`). Au focus clavier, la ligne garde en plus le contour par défaut du navigateur. En attendant : signaler.
 - **Entrée désactivée dans le code.** Avec `state="disabled"` ou `state="loading"`, le code désactive le bouton sans changer son rendu, car son style désactivé ne vise que les grands formats (`ClickItemCommon.tsx:86`, `ClickItemCommon.css:103`). En attendant : signaler.
 - **Composant dans le code.** Le code n'a pas de composant à part : il passe le ClickItem en `variant="small"`. En attendant : signaler.
-- **Navigation.** Une entrée qui mène vers une autre page est rendue en `<button>`, et non en lien (`ClickItemWrapper.tsx:14`). En attendant : signaler.
 - **Contenus non définis.** Quand afficher l'icône, ce que devient un libellé trop long et la façon de montrer une entrée indisponible ne sont pas définis. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
