@@ -74,7 +74,7 @@ Sur un écran de moins de 1024 px de large. La zone n'affiche que le Button « I
 
 - Un clic n'importe où dans la zone de dépôt ouvre la fenêtre de choix de fichier de l'appareil.
 - Un fichier glissé et déposé dans la zone est importé, quelle que soit la largeur de l'écran.
-- Après le choix d'un fichier, le FileInput garde le même aspect. Le fichier choisi s'affiche dans un FileItem, sous la zone de dépôt, que la page ajoute.
+- Après le choix d'un fichier, le FileInput garde le même aspect. La page ajoute alors, sous la zone de dépôt, un FileItem qui affiche le fichier choisi.
 - Plusieurs fichiers dans un même FileInput : Non documenté.
 - La page vérifie le fichier choisi, son format et sa taille, et passe le champ en tone=error s'il est refusé.
 - En disabled=true, le champ ne réagit ni au clic, ni au glisser-déposer, ni au clavier.

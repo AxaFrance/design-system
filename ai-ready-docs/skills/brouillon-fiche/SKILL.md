@@ -15,7 +15,7 @@ Ce skill demande :
 - la description du composant dans Figma, lue avec le serveur MCP Figma Console ou collée par le designer ;
 - Node.js et Chrome, avec `npm ci` lancé une fois dans le dossier [outils](../outils/), et un accès au web.
 
-L'agent lance les commandes `node` depuis le dossier de ce skill, sauf `check-sheet.mjs`. Les autres chemins partent du dossier `ai-ready-docs/`, sauf le code, qui est à la racine du clone. Dans les commandes, `<Nom>` est le nom du composant dans Figma, `<NomDuCode>` son nom dans le code, et `<nom>` le nom du dossier de sa fiche, comme `switch`. L'agent trouve ce nom dans la rubrique Code des fiches voisines, dans Storybook ou dans le plugin Copilot, sinon il le demande au designer. L'agent écrit le brouillon à sa place définitive, à côté du JSON, pour que les contrôles de la fin le trouvent : `b2c/composants/<nom>/<nom>.md` pour un composant, ou le dossier de son niveau sous `b2c/templates/` pour un template.
+L'agent lance les commandes `node` depuis le dossier de ce skill, sauf `check-sheet.mjs`. Les autres chemins partent du dossier `ai-ready-docs/`, sauf le code, qui est à la racine du clone. Dans les commandes, `<Nom>` est le nom du composant dans Figma, `<NomDuCode>` son nom dans le code, et `<nom>` le nom du dossier de sa fiche, comme `switch`. L'agent trouve `<NomDuCode>` dans la rubrique Code des fiches voisines, dans Storybook ou dans le plugin Copilot, sinon il le demande au designer. L'agent écrit le brouillon à sa place définitive, à côté du JSON, pour que les contrôles de la fin le trouvent : `b2c/composants/<nom>/<nom>.md` pour un composant, ou le dossier de son niveau sous `b2c/templates/` pour un template.
 
 ## Préparer
 

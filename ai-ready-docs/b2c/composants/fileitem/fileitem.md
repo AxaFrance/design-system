@@ -32,11 +32,15 @@ L'import du fichier est en cours.
 
 L'import du fichier a échoué. Le FileItem garde status=completed, car l'import est terminé.
 
+### breakpoint=0
+
+Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobile de leur style de texte.
+
 ## Exemples
 
 - Justificatif importé : status=completed, nom « justificatif-domicile.pdf ».
 - Photo en cours d'import : status=processing, nom « photo-sinistre.jpg ».
-- Import interrompu : tone=error, message « L'import a échoué. Supprimez le fichier, puis importez-le à nouveau. »
+- Import échoué : status=completed, tone=error, message « L'import a échoué. Supprimez le fichier, puis importez-le à nouveau. »
 
 ## Interdits
 
@@ -47,7 +51,7 @@ L'import du fichier a échoué. Le FileItem garde status=completed, car l'import
 
 ## Contenu
 
-- Une icône de statut : icon/check-circle quand l'import est terminé, icon/error en tone=error. Pendant l'import, un Spinner prend sa place.
+- Une icône de statut : icon/check-circle en status=completed et tone=neutral, icon/dangerous en tone=error. En status=processing, un Spinner prend sa place.
 - Un ContentItem de type none, avec le nom du fichier dans subtitle et sa taille dans description. Il se règle dans le panneau des propriétés du FileItem, dans Figma.
 - Un Button à icône seule « Prévisualiser », seulement en status=completed et tone=neutral.
 - Un Button à icône seule « Supprimer », toujours affiché.
@@ -61,7 +65,7 @@ L'import du fichier a échoué. Le FileItem garde status=completed, car l'import
 
 ## Comportement
 
-- Chaque fichier accepté ajoute un FileItem sous la zone de dépôt du FileInput. Le code range les FileItem dans une liste, sous le titre « Vos fichiers importés : ».
+- Chaque fichier accepté ajoute un FileItem sous la zone de dépôt du FileInput. Le code range les FileItem dans une liste, sous le titre « Vos fichiers importés : » (`FileUploadCommon.tsx:44`).
 - Si le format ou la taille d'un fichier ne convient pas, le FileInput passe en tone=error dès le choix. Le FileItem passe en tone=error seulement quand l'import d'un fichier de la liste échoue.
 - Le FileItem ne change pas seul de statut. Le code de la page le passe de status=processing à status=completed quand l'import se termine, ou en tone=error s'il échoue.
 - Le Button « Prévisualiser » ouvre le fichier.
@@ -69,11 +73,11 @@ L'import du fichier a échoué. Le FileItem garde status=completed, car l'import
 
 ## Accessibilité
 
-Dans le code, chaque FileItem est un élément `<section>`, posé dans un `<li>` de la liste des fichiers.
+Chaque FileItem est un élément `<section>`, posé dans un `<li>` de la liste des fichiers (`ItemFileCommon.tsx:119`, `FileUploadCommon.tsx:47`).
 
-- La `<section>` porte `aria-live="polite"`, et `aria-busy="true"` pendant l'import.
+- La `<section>` porte `aria-live="polite"`, et `aria-busy="true"` pendant l'import (`ItemFileCommon.tsx:125`).
 - Le Spinner a le rôle `status`, car l'import laisse l'utilisateur continuer. Le lecteur d'écran annonce son nom, « Chargement en cours », sans interrompre sa lecture.
-- icon/check-circle et icon/error sont décoratives, et masquées aux lecteurs d'écran.
+- icon/check-circle et icon/dangerous sont décoratives, et masquées aux lecteurs d'écran.
 - Le message d'erreur a le rôle `alert`, et le lecteur d'écran l'annonce dès qu'il apparaît.
 - Chaque Button à icône seule porte un nom accessible qui cite le fichier : « Prévisualiser le fichier <nom> » ou « Supprimer le fichier <nom> ».
 - Chaque Button affiché entre dans l'ordre de tabulation, et s'active avec Entrée ou Espace. Le focus reste toujours visible.
@@ -123,7 +127,7 @@ Exemple :
 | Le Button à icône seule « Prévisualiser » | Un `ClickIcon`, avec `onPreview` et `previewProps` |
 | Le Button à icône seule « Supprimer » | Un `ClickIcon`, avec `onRemove` et `removeProps` |
 
-La propriété breakpoint de Figma n'a pas d'équivalent dans le code. Quand `errorMessage` et `isLoading` sont donnés ensemble, l'erreur l'emporte (`ItemFileCommon.tsx:107`). Le composant accepte les attributs d'une `<section>`, sauf `children`. Il s'utilise dans `FileUpload`, qui le range dans la liste des fichiers.
+La propriété breakpoint de Figma n'a pas d'équivalent dans le code. Quand `errorMessage` et `isLoading` sont donnés ensemble, l'erreur l'emporte (`ItemFileCommon.tsx:107`). Le composant accepte les attributs d'une `<section>`, sauf `children` (`ItemFileCommon.tsx:55`). Il s'utilise dans `FileUpload`, qui le range dans la liste des fichiers.
 
 ## Noms à ne pas employer
 
@@ -133,12 +137,13 @@ Ces noms désignent FileItem. Le seul nom à employer est FileItem, sauf dans le
 
 ## Décisions
 
-- **1.0.0 - 15/12/26.** FileItem devient un composant publié, rangé dans Forms à côté de FileInput. Avant, _FileUploadItem était un sous-composant, utilisé seulement par le template FileUpload : un designer qui posait un FileInput ne pouvait pas afficher la liste des fichiers. Le code l'exporte lui aussi comme un composant à part, `ItemFile`.
+- **1.0.0 - 15/12/26.** FileItem devient un composant publié, rangé dans Forms à côté de FileInput. Avant, _FileUploadItem était un sous-composant, utilisé seulement par le template FileUpload : un designer qui posait un FileInput ne pouvait pas afficher la liste des fichiers. Le code exporte lui aussi ce composant à part, sous le nom `ItemFile` (`prospect.ts:68`).
 - **1.0.0 - 15/12/26.** Le nom FileItem suit celui de FileInput. Le code dit `ItemFile`, comme il dit `InputFile` pour FileInput.
 - **1.0.0 - 15/12/26.** Le nom et la taille passent par un ContentItem de type none, qui remplace l'ancien ContentItemMono. Le nom prend la couleur du subtitle de ContentItem, color/gray/700, au lieu de color/gray/900.
 - **1.0.0 - 15/12/26.** L'icône de statut se pose à côté du ContentItem, et non dans son _LeadingIcon, pour que le Spinner de l'import prenne la même place.
 - **1.0.0 - 15/12/26.** Les deux actions sont des Button secondary à icône seule, comme dans ClickItem et Alert. Ils remplacent l'ancien ClickIcon, archivé.
-- **1.0.0 - 15/12/26.** Les icônes viennent de la librairie Figma Fondations Canopée : icon/check-circle en color/green/700, icon/error en color/red/600, icon/visibility et icon/delete. icon/error reprend l'icône du code, plutôt que icon/dangerous du HelperText.
+- **1.0.0 - 15/12/26.** Le Spinner de l'import garde sa couleur par défaut, bleue, comme dans le code.
+- **1.0.0 - 15/12/26.** Les icônes viennent de la librairie Figma Fondations Canopée : icon/check-circle en color/green/700, icon/dangerous en color/red/600, icon/visibility et icon/delete. L'erreur prend icon/dangerous, comme dans le HelperText et l'Alert, pour qu'une erreur n'ait qu'une icône dans Canopée.
 - **1.0.0 - 15/12/26.** Le Button « Prévisualiser » n'apparaît qu'une fois l'import terminé, comme dans le code (`ItemFileCommon.tsx:136`). Un fichier en cours d'import ou en erreur n'a rien à montrer.
 - **1.0.0 - 15/12/26.** Un import échoué se règle avec status=completed et tone=error, et non avec une valeur error ajoutée à status. status dit l'étape de l'import, et tone ce que cette étape signifie, comme le prévoit la nomenclature des propriétés.
 - **1.0.0 - 15/12/26.** FileItem n'a pas de propriété _theme : Canopée ne garde que le thème prospect.
@@ -146,8 +151,9 @@ Ces noms désignent FileItem. Le seul nom à employer est FileItem, sauf dans le
 ## Points ouverts
 
 - **Couleurs et espacements dans le code.** Le code met le contour en bleu foncé (`ItemFileApollo.css:6`), alors que Figma le met en color/gray/500. Le code espace aussi les deux actions de 16 px (`ItemFileApollo.css:11`), contre 24 px dans Figma. En attendant : signaler.
-- **Rôle du Spinner dans le code.** `ItemFile` garde le rôle `alert` que le Spinner prend par défaut. En attendant : signaler.
+- **Rôle du Spinner dans le code.** Le code laisse au Spinner son rôle `alert` par défaut, au lieu de `status` (`ItemFileCommon.tsx:108`). En attendant : signaler.
 - **Noms des actions dans le code.** Le code nomme les actions « Previsualiser le fichier », sans accent, et « Suppression du fichier » (`ItemFileCommon.tsx:140` et `147`). En attendant : passer les noms de cette fiche par `previewProps` et `removeProps`.
+- **Icône d'erreur dans le code.** Le code affiche `error-fill.svg` (`ItemFileCommon.tsx:2`), et non icon/dangerous. En attendant : icon/dangerous.
 - **Format de la taille.** Figma écrit « 0.12Mo », et le code « 0.1 Mo », avec un seul chiffre après le point (`ItemFileCommon.tsx:77`). En attendant : signaler.
 - **Fichier importé sans annonce.** Le lecteur d'écran annonce l'import en cours et l'erreur, mais rien ne dit que l'import est terminé : l'icône de statut est masquée. En attendant : signaler.
 - **Ouverture de l'aperçu.** La façon d'ouvrir le fichier, dans un nouvel onglet ou dans la page, n'est pas définie. En attendant : signaler.

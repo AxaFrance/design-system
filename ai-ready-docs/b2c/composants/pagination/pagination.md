@@ -48,7 +48,7 @@ L'utilisateur appuie sur un numéro de page. La page en cours n'a pas d'état pr
 
 ### current=true
 
-Sur un _PaginationItem : c'est le numéro de la page affichée. Il prend un fond color/blue/700 et un numéro en color/white, et n'a pas de hover. Un seul numéro est en current=true à la fois.
+Sur un _PaginationItem : c'est le numéro de la page affichée. Il n'a pas de hover. Un seul numéro est en current=true à la fois.
 
 ## Exemples
 

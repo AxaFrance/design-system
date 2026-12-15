@@ -42,7 +42,7 @@ Un bouton.
 
 ### size=medium
 
-56 px, la valeur par défaut. Un champ de formulaire. En type=circle, 48 px : un Avatar ou un _LeadingIcon.
+56 px, la valeur par défaut. Un champ de formulaire. En type=circle, 48 px : un Avatar ou un _LeadingIcon de taille medium.
 
 ### size=large
 

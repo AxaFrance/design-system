@@ -18,7 +18,7 @@ Le Tag est un texte court et non cliquable, qui donne le statut ou la catégorie
 ### À ne pas utiliser pour
 
 - Plusieurs statuts ou catégories sur un même élément : Non documenté.
-- Une information longue, de plus de deux mots sans compter la date d'un élément expiré ou résilié : écrire un texte à côté de l'élément.
+- Une information de plus de deux mots : écrire un texte à côté de l'élément. La date d'un élément expiré ou résilié ne compte pas dans ces deux mots.
 - Une action : prendre Button.
 - Un lien : prendre Link.
 - Un filtre : Non documenté.

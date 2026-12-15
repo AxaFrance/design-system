@@ -50,7 +50,7 @@ L'utilisateur appuie sur un _Tab qui n'est pas sélectionné.
 
 ### selected=true
 
-Sur un _Tab : c'est le _Tab dont le contenu s'affiche sous Tabs. Son libellé et son trait de 2 px passent en color/blue/700. Un seul _Tab est sélectionné à la fois, et il ne réagit plus au clic.
+Sur un _Tab : c'est le _Tab dont le contenu s'affiche sous Tabs. Un seul _Tab est sélectionné à la fois, et il ne réagit plus au clic.
 
 ## Exemples
 

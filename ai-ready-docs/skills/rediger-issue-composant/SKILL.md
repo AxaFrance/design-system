@@ -48,7 +48,7 @@ L'agent range chaque écart du rapport et chaque règle de la fiche dans une de 
 | Un nom qui diffère entre Figma et le code | `ok` avec un nom différent dans `props` | Une question au designer : demander le renommage dans le code, ou garder la correspondance de la fiche. Un libellé qui s'appelle `children` dans le code suit la convention de React : ce n'est pas une question de nom |
 | Ce qui n'existe que dans le code | Arguments du code sans équivalent dans Figma | Une question au designer : demander le retrait, ou le garder hors de Figma |
 
-Une prop citée par le plugin Copilot, mais absente de Storybook et du code, ne concerne pas le composant : l'agent la signale au designer comme une correction du plugin. Les lignes `non-controle` ne sont pas comparées au code. L'agent vérifie leurs valeurs dans le navigateur avant d'en tirer un changement. Une valeur brute en pixels pour une marge, un écart ou un arrondi est comparée au CSS, et ne tombe pas dans cette catégorie.
+Une prop citée par le plugin Copilot, mais absente de Storybook et du code, ne concerne pas le composant : l'agent la signale au designer comme une correction du plugin. Les lignes `non-controle` ne sont pas comparées au code. L'agent vérifie leurs valeurs dans le navigateur avant d'en tirer un changement. Une valeur brute en pixels pour une marge, un espacement entre éléments (`gap`) ou un arrondi est comparée au CSS, et ne tombe pas dans cette catégorie.
 
 L'agent pose les questions au designer une par une, avec une recommandation. Il ne décide pas à sa place d'un renommage ou d'un retrait.
 

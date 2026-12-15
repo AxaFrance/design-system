@@ -45,6 +45,25 @@ const famille = (champ) => Object.keys(FAMILLES).find((f) => FAMILLES[f].include
 const DUREE_MAX_MS = 240000;
 
 const debut = Date.now();
+// Lecture prudente d'un calque par son id. Figma peut mettre plusieurs secondes à répondre, puis échouer, pour un id
+// absent du fichier : un calque supprimé qu'une surcharge cite encore, ou un calque d'une autre librairie, comme une
+// icône de Fondations. Le script n'attend donc pas plus d'une seconde et demie, et garde chaque réponse.
+const lus = new Map();
+const lire = (id) => {
+  if (!lus.has(id)) lus.set(id, Promise.race([
+    figma.getNodeByIdAsync(id).catch(() => null),
+    new Promise((r) => setTimeout(() => r(null), 1500)),
+  ]));
+  return lus.get(id);
+};
+// Calques d'un nœud et de ses descendants, rangés par id : une surcharge vise toujours l'un d'eux.
+const parId = (racine) => new Map([racine, ...racine.findAll(() => true)].map((n) => [n.id, n]));
+// Les calques d'un composant principal ne changent pas pendant le contrôle : ils se rangent une seule fois.
+const calquesDuPrincipal = new Map();
+const calquesDe = (mc) => {
+  if (!calquesDuPrincipal.has(mc.id)) calquesDuPrincipal.set(mc.id, parId(mc));
+  return calquesDuPrincipal.get(mc.id);
+};
 const set = await figma.getNodeByIdAsync(SET_ID);
 if (!set || set.type !== "COMPONENT_SET") return "SET_ID ne désigne pas un ensemble de variantes.";
 if (!["Fond", "Contour", "Hybride", "Halo", ""].includes(PATTERN)) return "PATTERN vaut Fond, Contour, Hybride, Halo, ou une chaîne vide.";
@@ -75,8 +94,9 @@ const valeurDe = (n, champ) => {
 // Chaque surcharge garde un libellé lisible et sa valeur.
 const surchargesDe = async (i, page) => {
   const champs = {};
+  const calques = parId(i);
   for (const o of i.overrides || []) for (const f of o.overriddenFields) {
-    const cible = await figma.getNodeByIdAsync(o.id);
+    const cible = calques.get(o.id) || null;
     const ou = cible ? cheminStable(cible, i) : o.id;
     champs["calque|" + ou + "|" + f] = { libelle: page.name + " / " + i.name + " / " + ou + " / " + f, valeur: cible ? valeurDe(cible, f) : undefined };
   }
@@ -360,7 +380,7 @@ const calqueDuComposant = async (i, cible, mc) => {
   const prefixe = "I" + i.id.replace(/^I/, "") + ";";
   if (!cible.id.startsWith(prefixe)) return null;
   const reste = cible.id.slice(prefixe.length);
-  return figma.getNodeByIdAsync(reste.includes(";") ? "I" + reste : reste).catch(() => null);
+  return calquesDe(mc).get(reste.includes(";") ? "I" + reste : reste) || null;
 };
 let instances = 0, coupe = false;
 const vues = new Set();
@@ -377,6 +397,7 @@ for (const v of set.children) {
     const ou = page.name + " / " + i.name + " (" + v.name + ")";
     const props = i.componentProperties || {};
     const champs = new Map();
+    const calquesInstance = parId(i);
     for (const o of i.overrides || []) for (const f of o.overriddenFields) champs.set(o.id.split(";").pop() + "|" + f, o.id);
     // Surcharges présentes au relevé et disparues depuis, avec la valeur notée pour pouvoir la rétablir.
     // Un relevé sans version range les calques par identifiant, et ne garde que le libellé.
@@ -399,7 +420,7 @@ for (const v of set.children) {
       if (refs.visible && props[refs.visible] && n.visible !== props[refs.visible].value)
         note("instance-visibilite", ou + " : " + n.name + " visible=" + n.visible + ", booléen " + props[refs.visible].value);
       const idMain = n.id.split(";").pop();
-      const m = await figma.getNodeByIdAsync(idMain);
+      const m = await lire(idMain);
       if (!m || m.type !== n.type) continue;
       const opa = (x) => x.opacity * (x.fills && Array.isArray(x.fills) && x.fills[0] && typeof x.fills[0].opacity === "number" ? x.fills[0].opacity : 1);
       if (!champs.has(idMain + "|opacity") && !champs.has(idMain + "|fills") && Math.abs(opa(n) - opa(m)) > 0.01)
@@ -416,7 +437,7 @@ for (const v of set.children) {
       if (CONTENU.includes(champ)) { surcharges.permises.contenu++; continue; }
       if (PLACEMENT.includes(champ)) { surcharges.permises.placement++; continue; }
       if (champ === "name") { surcharges.noms++; continue; }
-      const cible = await figma.getNodeByIdAsync(idInstance);
+      const cible = calquesInstance.get(idInstance) || null;
       if (champ === "fills" && cible && Array.isArray(cible.fills) && cible.fills.some((f) => f.type === "IMAGE")) { surcharges.permises.contenu++; continue; }
       // Une largeur ou une hauteur qui suit le contenu, ou qui remplit le parent, n'est pas choisie par le designer.
       const axe = { width: "layoutSizingHorizontal", height: "layoutSizingVertical" }[champ];

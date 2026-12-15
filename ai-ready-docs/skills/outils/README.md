@@ -17,13 +17,13 @@ Ils demandent Node.js et Chrome. Avant le premier usage, lancer `npm ci` dans ce
 
 ## Exporter les variantes de Figma
 
-L'API de Figma demande un accès au fichier de la librairie que tous les jetons n'ont pas. Les captures passent donc par le bridge de Figma Console, dans Figma Desktop, avec le fichier de la librairie ouvert.
+L'API de Figma ne lit la librairie qu'avec un jeton d'accès personnel autorisé sur ce fichier. Les captures passent donc par le bridge de Figma Console, dans Figma Desktop, avec le fichier de la librairie ouvert.
 
 1. L'agent colle [figma/lister-variantes.js](figma/lister-variantes.js) dans `figma_execute`, après avoir remplacé `FIGMA_KEY` par `meta.figmaKey` du JSON. Pour une partie des variantes, il remplit aussi `FILTRE`, avec les mêmes valeurs que le `--filtre` de `comparer.mjs`. Il enregistre le champ `result` de la réponse dans `<dossier de travail>/figma-variantes.json`.
 2. Il exporte les variantes avec `figma_export_assets`, par lots de 50 : `nodeIds` pris dans ce fichier, `format` PNG, `scale` 2, `fileName` `{id}`, `outputDir` `<dossier de travail>/figma-brut`.
 3. Il lance `node capturer-figma.mjs --fiche <dossier de la fiche> --bridge <dossier de travail>/figma-brut --variantes <dossier de travail>/figma-variantes.json --filtre "<même filtre>" --sortie <dossier de travail>`.
 
-Avec un jeton qui a accès à la librairie, `capturer-figma.mjs` exporte aussi les variantes seul, par l'API, sans `--bridge`.
+Avec un jeton d'accès personnel autorisé sur la librairie, `capturer-figma.mjs` exporte aussi les variantes seul, par l'API, sans `--bridge`.
 
 ## Le fichier de correspondance
 

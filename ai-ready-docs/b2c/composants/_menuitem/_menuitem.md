@@ -11,7 +11,7 @@ Le _MenuItem est une entrée cliquable d'un menu, qui mène vers une page ou lan
 ### À utiliser pour
 
 - Construire les entrées d'un DropdownMenu, une par page ou par action du compte. Exemple : « Mon profil ».
-- Construire les actions d'un DataAgent. Exemple : « Prendre rendez-vous ».
+- Construire les actions du DataAgent, en cours de reprise dans Figma. Exemple : « Prendre rendez-vous ».
 
 ### À ne pas utiliser pour
 

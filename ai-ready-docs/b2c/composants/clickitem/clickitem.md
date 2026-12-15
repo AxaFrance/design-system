@@ -62,7 +62,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Interdits
 
-- Un Button qui a sa propre action, un Link ou un autre élément interactif dans le ClickItem. Sa flèche, un Button à icône seule sans action propre, fait exception.
+- Un Button qui a sa propre action, un Link ou un autre élément interactif dans le ClickItem. La flèche du ClickItem, un Button à icône seule sans action propre, fait exception.
 - loading=true avec disabled=true.
 - Modifier localement la taille, l'espacement ou les couleurs du ClickItem, dans Figma comme en CSS. Un besoin particulier se traite avec l'équipe design system.
 
@@ -190,6 +190,7 @@ Ces noms désignent ClickItem. Le seul nom à employer est ClickItem.
 ## Points ouverts
 
 - **Couleur de l'icône dans le code.** Le code met l'icône en `--blue-1000` (`IconCommon.css:24`), alors que Figma la met en color/gray/900 dans un _LeadingIcon. En attendant : signaler.
+- **Icône de la flèche dans le code.** Le code importe une flèche pleine, `rounded/arrow_forward-fill.svg` (`ClickItemSuffixApollo.tsx:1`), que la librairie Figma Fondations Canopée n'a pas. Figma utilise icon/arrow-forward. En attendant : icon/arrow-forward.
 - **Survol et focus dans le code.** Le code ne change le rond que si le pointeur passe sur le rond lui-même (`ClickIconApollo.css:7`). Au focus clavier, le rond ne change pas, et le ClickItem garde le contour par défaut du navigateur, car son CSS n'a pas de style de focus. En attendant : signaler.
 - **Nom de la prop dans le code.** Malgré son nom, `ariaLabelForActionIcon` ne nomme ni la flèche ni le ClickItem. Le code en fait une description de l'action, lue après le titre et les autres textes (`ClickItemCommon.tsx:131`). En attendant : cette prop décrit l'action, sans répéter le titre.
 - **Contenu du bouton dans le code.** Le code place les textes dans des `<p>`, et ses zones, le Tag et le Spinner dans des `<div>` (`ClickItemCommon.tsx:102`, `ClickItemContentCommon.tsx:45`). Dans un `<button>`, le HTML ne l'autorise pas. Dans un lien, avec `href`, ce contenu est valide. En attendant : signaler.

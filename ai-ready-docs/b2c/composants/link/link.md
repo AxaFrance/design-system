@@ -12,7 +12,7 @@ Le Link est un texte cliquable qui mène vers une autre page, un autre endroit d
 
 - Mener vers une autre page, un autre endroit de la page ou une ressource, comme un document à télécharger.
 - Proposer un autre chemin quand l'utilisateur est bloqué. Exemple : « Trouver le numéro Siret » sous le champ Siret.
-- Une action secondaire, posée à côté du texte qu'elle complète, comme « En savoir plus », « Modifier » ou « Voir plus ». Exemples : les actions d'un FormLabel, d'un Banner ou d'un ContentItemDuo. Dans le code, le Link se rend alors en `<button>`, avec `as="button"`. Cette action peut ouvrir un Dialog, comme « En savoir plus » de FormLabel.
+- Une action secondaire, posée à côté du texte qu'elle complète, comme « En savoir plus », « Modifier » ou « Voir plus ». Exemples : les actions d'un FormLabel, d'un Banner ou d'un ContentItemDuo. Cette action peut ouvrir un Dialog, comme « En savoir plus » de FormLabel.
 
 ### À ne pas utiliser pour
 
@@ -79,7 +79,7 @@ Le libellé se construit d'une de ces façons :
 
 - Un verbe d'action et le sujet de la destination. Exemple : « Consulter la FAQ ».
 - Le nom complet d'un document, puis son sigle entre parenthèses.
-- Un verbe à l'infinitif seul, quand le Link mène vers la page où l'utilisateur modifie un élément, hors de l'action d'une ligne de liste, qui prend un Button tertiary. Exemple : « Modifier ». Une modification sur place passe par un Button, sauf une action secondaire posée à côté du texte qu'elle complète, comme « Modifier » dans un FormLabel, qui reste un Link.
+- Un verbe à l'infinitif seul, quand le Link mène vers la page où l'utilisateur modifie un élément. Exemple : « Modifier ». L'action d'une ligne de liste prend un Button tertiary. Une modification sur place passe par un Button, sauf une action secondaire posée à côté du texte qu'elle complète, comme « Modifier » dans un FormLabel, qui reste un Link.
 - « En savoir plus » seul, quand sa place dans l'interface dit le sujet.
 - Une adresse e-mail seule, dans une phrase ou sous un titre qui dit l'action.
 
@@ -191,7 +191,7 @@ Ces noms désignent Link. Le seul nom à employer est Link.
 - **Focus dans le code.** L'anneau de focus est en `--blue-650` et à 3 px du Link dans le code, contre color/blue/400 et 2 px dans Figma. En attendant : rien ne change à l'usage, l'écart se corrige dans le code.
 - **Focus en inverse.** En colorScheme=inverse, l'anneau de focus color/blue/400 atteint 2,19:1 sur un fond color/blue/700, sous les 3:1 demandés par les principes d'interaction. En attendant : signaler.
 - **Tailles dans le code.** Le code n'a qu'une taille de Link, 16 px en mobile et 18 px en desktop (`LinkCommon.css:8`, `LinkCommon.css:17`). En attendant : signaler.
-- **Taille en mobile.** label/2 fait 14 px en mobile, alors que le Link garde 16 px en size=medium. En attendant : le Link reste réglé sur le mode desktop de la typographie, comme le dit la décision du 10/12/26 sur sa taille.
+- **Taille en mobile.** label/2 fait 14 px en mobile, alors que le Link garde 16 px en size=medium. En attendant : le Link reste réglé sur le mode desktop de la typographie, comme le dit la décision du 10/12/26 sur le style du libellé.
 - **Icônes.** Aucune source ne dit quand utiliser l'icône de gauche hors d'un FormLabel, ni une icône de droite autre que icon/open-in-new et les flèches d'un texte qui se déplie. En attendant : signaler.
 - **Nouvel onglet.** L'icône open_in_new du code n'a pas de texte alternatif : un lecteur d'écran n'annonce pas l'ouverture dans un nouvel onglet. En attendant : signaler.
 - **Libellé peu explicite.** L'ancienne documentation propose l'attribut `title` pour le compléter, alors que `title` n'est pas lu de façon fiable. En attendant : signaler.

@@ -83,6 +83,11 @@
             "name": "icon",
             "type": "instance",
             "component": "icon/person"
+          },
+          {
+            "name": "photo",
+            "type": "rectangle",
+            "hidden": true
           }
         ]
       },
@@ -102,6 +107,11 @@
             "values": {
               "type": "solid-blue"
             }
+          },
+          {
+            "name": "photo",
+            "type": "rectangle",
+            "hidden": true
           }
         ]
       }
@@ -173,10 +183,6 @@
             "background": null,
             "layout": null
           },
-          "photo": {
-            "background": null,
-            "layout": null
-          },
           "background": {
             "background": {
               "token": "color/gray/050"
@@ -220,10 +226,6 @@
             "background": {
               "token": "color/blue/700"
             }
-          },
-          "photo": {
-            "background": null,
-            "layout": null
           },
           "logo": {
             "layout": {
@@ -296,7 +298,7 @@
       "rule": "paint",
       "where": "styles.photo.background",
       "message": "Peinture de type IMAGE non reprise : seule une couleur unie se relie à une variable.",
-      "occurrences": 1
+      "occurrences": 3
     },
     {
       "level": "info",

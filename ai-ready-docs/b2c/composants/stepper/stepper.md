@@ -59,7 +59,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 ## Contenu
 
 - Un titre, obligatoire.
-- Un sous-titre, affiché par showSubtitle, et un HelperText, affiché par showMessage, facultatifs.
+- Un sous-titre, facultatif, affiché par showSubtitle.
+- Un HelperText, facultatif, affiché par showMessage.
 - Une ProgressBar par étape. stepsCount règle leur nombre, de 2 à 8, et un _StepperProgress les réunit ([_stepperprogress.json](_stepperprogress.json)).
 
 ## Rédaction

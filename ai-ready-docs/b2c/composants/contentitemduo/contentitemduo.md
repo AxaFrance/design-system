@@ -152,7 +152,7 @@ Ces noms désignent ContentItemDuo. Le seul nom à employer est ContentItemDuo.
 - **1.0.0 - 27/11/26.** ContentItemDuo n'a pas de propriété _theme, car le code a le même rendu dans les deux thèmes, sous réserve de validation par les développeurs de Canopée.
 - **1.0.0 - 01/12/26.** Le booléen du Link s'appelle showMoreButton, et son calque more-button, comme dans FormLabel, car les deux affichent le même lien « En savoir plus ».
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. L'absence de _theme n'a donc plus à être validée avec les développeurs de Canopée.
-- **1.0.0 - 11/12/26.** En size=large et breakpoint=0, le label et la value passent de body/1 à body/2, pour mesurer 16 px en mobile, comme dans le code. C'est une exception à la règle des typographies, qui garde le même style d'un écran à l'autre : body/1 mesure 18 px dans les deux modes.
+- **1.0.0 - 11/12/26.** En size=large et breakpoint=0, le label et la value passent de body/1 à body/2, pour mesurer 16 px en mobile, comme dans le code. body/1 mesure 18 px sur tous les écrans.
 - **1.0.0 - 14/12/26.** showMoreButton vaut false par défaut. Le lien « En savoir plus » reste un complément, que la plupart des usages n'affichent pas.
 
 ## Points ouverts
@@ -164,7 +164,7 @@ Ces noms désignent ContentItemDuo. Le seul nom à employer est ContentItemDuo.
 - **Message aligné à droite.** En size=small, le HelperText est aligné à droite par une surcharge de mise en page dans Figma, faute de propriété pour l'aligner. En attendant : rien ne change à l'usage, le code aligne aussi le message à droite.
 - **Plugin Copilot.** Sa page ContentItemDuo présente le bouton comme une action « Modifier ». Son exemple associe aussi position="vertical" et size="small", ce que le code refuse (`ContentItemDuoCommon.tsx:11`). En attendant : la fiche fait foi, et signaler.
 - **Contenus non définis.** Le format des montants et des dates, la longueur maximale des textes, ce qu'ouvre « En savoir plus » et l'espace entre deux ContentItemDuo ne sont pas définis. En attendant : signaler.
-- **Style des textes en mobile.** En size=large, les textes changent de style en mobile au lieu de changer de mode, par exception à la règle des typographies. Cette exception est à corriger. En attendant : body/2 en breakpoint=0.
+- **Style des textes en mobile.** En size=large, le passage de body/1 à body/2 en mobile est une exception à la règle des typographies, qui garde le même style sur tous les écrans. Cette exception est à corriger. En attendant : body/2 en breakpoint=0.
 
 ## Pour l'IA qui lit cette fiche
 

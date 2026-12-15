@@ -91,7 +91,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 - **Libellé.** Il suit les règles de rédaction de FormLabel.
 - **Placeholder.** Une consigne courte, avec un verbe à l'impératif, comme « Sélectionnez un pays ».
-- **Résumé.** En multiple=true, value suit le motif « X éléments sélectionnés », où X est le nombre d'options choisies, et « 1 élément sélectionné » pour une seule. C'est le texte du code (`useDropdownMultiSelect.hook.tsx:36`).
+- **Résumé.** En multiple=true, value suit le motif « X éléments sélectionnés », où X est le nombre d'options choisies, et « 1 élément sélectionné » pour une seule.
 - **Options.** Un libellé court par option, qui se comprend seul. Les options suivent leur ordre naturel quand elles en ont un, comme du plus petit au plus grand. Sinon, elles vont de la plus courante à la plus rare. Leur longueur maximale : Non documenté.
 - **Aide.** Les consignes indispensables pour choisir. Exemple en multiple=true : « Choisissez un ou plusieurs pays. »
 - **Message.** En tone=error, comment corriger le choix, avec un verbe à l'impératif. Exemple : « Sélectionnez un pays. » En tone=warning, pourquoi le choix mérite l'attention.

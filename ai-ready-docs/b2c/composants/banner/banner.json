@@ -1002,27 +1002,6 @@
             }
           }
         }
-      },
-      {
-        "when": {
-          "open": "false",
-          "tone": "error",
-          "breakpoint": "0"
-        },
-        "styles": {
-          "root": {
-            "layout": {
-              "direction": "column",
-              "wrap": true,
-              "clip": false,
-              "sizingH": "fixed",
-              "width": {
-                "raw": 375
-              },
-              "sizingV": "hug"
-            }
-          }
-        }
       }
     ]
   },

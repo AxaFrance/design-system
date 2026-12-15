@@ -120,7 +120,7 @@ Exemple :
 
 breakpoint n'a pas d'équivalent dans le code. Le composant accepte tous les attributs d'un `<input>`, sauf `type` et `style`, et `className` s'applique au `<label>` qui enveloppe le Switch (`ToggleCommon.tsx:26`). Sans équivalent dans Figma : `id`, `name`, `onChange`, `defaultChecked`.
 
-Le HelperText d'erreur, sous le Switch, s'écrit avec `ItemMessage` en `messageType="error"`.
+Le HelperText d'erreur, sous le Switch, s'écrit avec `ItemMessage` en `messageType="error"` (`ItemMessage.tsx:19`).
 
 ## Noms à ne pas employer
 

@@ -1,6 +1,6 @@
 # Écarts connus
 
-Dernière vérification : 11/12/26, commit `2522822e5`.
+Dernière vérification : 15/12/26, commit `cd1954224`.
 
 Ces écarts sont voulus, ou déjà notés dans un point ouvert de la fiche. Les agents ne les signalent pas. Quand une vérification en trouve un nouveau, l'agent ne l'ajoute ici que si le designer confirme qu'il est voulu, avec sa raison. Il retire aussi ceux qui ont disparu.
 

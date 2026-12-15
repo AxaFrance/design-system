@@ -29,7 +29,7 @@ Sur un fond clair.
 
 ### colorScheme=gray
 
-Sur un fond neutre, comme la ligne d'un fichier dont l'avancement n'est pas connu.
+Sur un fond neutre.
 
 ### colorScheme=inverse
 
@@ -144,7 +144,6 @@ Ces noms désignent Spinner. Le seul nom à employer est Spinner.
 - **Taille moyenne du code.** Le code propose encore `size={32}`, que Figma n'a plus. En attendant : ne pas l'utiliser.
 - **Rôle ARIA du code.** Le code pose role="alert" par défaut, et toujours `aria-live="assertive"`, même pour un chargement qui laisse l'utilisateur continuer. En attendant : signaler.
 - **Mouvement réduit.** Le CSS du Spinner ne tient pas compte de `prefers-reduced-motion`. En attendant : signaler.
-- **Fichier en cours d'envoi.** Dans le code, la ligne d'un fichier en cours d'envoi affiche un Spinner bleu, alors que la fiche le donne en colorScheme=gray. En attendant : signaler.
 - **Spinner du Button dans le code.** Le code met toujours un Spinner de 24 px dans un Button (`ButtonCommon.tsx:56`), même dans un petit bouton. En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
