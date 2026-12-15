@@ -29,10 +29,6 @@ Le titre de l'étape est le titre principal de la page.
 
 Le titre de l'étape est un titre de niveau 2, sous le titre de la page.
 
-### showSubtitle=false
-
-Le sous-titre est masqué. La position dans le parcours n'est alors plus écrite, et aucun lecteur d'écran ne la lit. À éviter, sauf quand un autre texte de la page donne cette position.
-
 ### showMessage=true
 
 Un HelperText sous les barres, neutre et sans icône par défaut. Il donne une aide qui vaut pour toute l'étape, comme « Sauf mention du contraire, tous les champs sont obligatoires. » Il peut aussi confirmer l'étape précédente.
@@ -43,8 +39,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Exemples
 
-- Deuxième étape d'un devis en quatre étapes, à moitié remplie : quatre barres, réglées avec stepsCount, title « Vos coordonnées », subtitle « Étape 2 sur 4 ».
-- Première étape d'une souscription, quand le titre de l'étape est le titre de la page : titleLevel=1, title « Votre besoin », subtitle « Étape 1 sur 3 ».
+- Deuxième étape d'un devis en quatre étapes, à moitié remplie : quatre barres, réglées avec stepsCount, et dans le Heading, le titre « Vos coordonnées » et le sous-titre « Étape 2 sur 4 ».
+- Première étape d'une souscription, quand le titre de l'étape est le titre de la page : titleLevel=1, et dans le Heading, le titre « Votre besoin » et le sous-titre « Étape 1 sur 3 ».
 - Étape avec des champs obligatoires : showMessage=true, message « Sauf mention du contraire, tous les champs sont obligatoires. »
 
 ## Interdits
@@ -58,8 +54,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Contenu
 
-- Un titre, obligatoire.
-- Un sous-titre, facultatif, affiché par showSubtitle.
+- Un Heading, qui porte le titre de l'étape, obligatoire, et sa position dans le parcours, dans son sous-titre. Le designer règle ses textes dans le panneau des propriétés du Stepper, et le Stepper règle son niveau avec titleLevel. Le Tag, l'icône et la description du Heading sont masqués par défaut.
+- Masquer le sous-titre du Heading est à éviter, sauf quand un autre texte de la page donne la position dans le parcours : aucun lecteur d'écran ne la lirait.
 - Un HelperText, facultatif, affiché par showMessage.
 - Une ProgressBar par étape. stepsCount règle leur nombre, de 2 à 8, et un _StepperProgress les réunit ([_stepperprogress.json](_stepperprogress.json)).
 
@@ -77,7 +73,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Accessibilité
 
-Un élément `<div>`. Le titre est une balise de titre HTML, `<h1>` ou `<h2>` selon titleLevel.
+Un élément `<div>`. Le titre est une balise de titre HTML, `<h1>` ou `<h2>` selon titleLevel, et le Heading suit l'accessibilité de sa fiche.
 
 - Les barres forment une liste ordonnée `<ol>`, avec une barre `<progress>` dans chaque `<li>`. Toute la liste est masquée aux lecteurs d'écran avec `aria-hidden`, et ne s'atteint pas avec la touche Tab.
 - Le titre et le sous-titre annoncent la progression. Exemple : « Étape 2 sur 4 ».
@@ -122,8 +118,9 @@ Exemple :
 
 | Figma | Code |
 |---|---|
-| title | `currentTitle` |
-| subtitle, affiché par showSubtitle | `currentSubtitle` |
+| Le titre du Heading | `currentTitle` |
+| Le sous-titre du Heading | `currentSubtitle` |
+| L'icône du Heading | `icon` et `iconProps` |
 | Le HelperText, affiché par showMessage | `helper` pour une aide, ou `message` et `messageType` |
 | Les barres, un _StepperProgress | `ProgressBarGroup`, affiché par Stepper |
 | Le nombre de barres, réglé dans le _StepperProgress | `nbSteps`, transmis à `stepsCount` de `ProgressBarGroup` |
@@ -134,7 +131,7 @@ Dans le code, `currentStep` compte les étapes à partir de 0. Utilisé seul, `P
 
 breakpoint n'a pas d'équivalent dans le code. Une media query change les textes et les espacements à partir de 1024 px.
 
-Sans équivalent dans Figma : `icon` et `iconProps`, qui affichent une icône devant le titre et seront retirés du code, et les attributs de `<div>`, sauf `role`, `title` et `tabIndex`. `className` s'applique à la liste des barres, pas au `<div>` du Stepper.
+Sans équivalent dans Figma : les attributs de `<div>`, sauf `role`, `title` et `tabIndex`. `className` s'applique à la liste des barres, pas au `<div>` du Stepper.
 
 ## Noms à ne pas employer
 
@@ -155,6 +152,7 @@ Ces noms désignent Stepper. Le seul nom à employer est Stepper.
 - **1.0.0 - 02/12/26.** Le sous-titre garde le nom subtitle, proche de `currentSubtitle` dans le code. Il dit pourtant la position dans le parcours, comme « Étape 2 sur 4 », et ne complète pas le titre. Il se place donc au-dessus du titre, en label/2/regular, le style des textes courts d'interface.
 - **1.0.0 - 10/12/26.** Canopée ne garde que le thème prospect. La propriété _theme et les variantes client sont supprimées, et les instances passent sur les variantes prospect. Cette décision remplace celle du 17/11/26 sur les deux thèmes.
 - **1.0.0 - 11/12/26.** En titleLevel=2, le titre passe de color/blue/700 à color/gray/900, comme en titleLevel=1. color/blue/700 est réservé aux éléments qui se cliquent, et seul le site vitrine axa.fr le garde pour ses titres en heading/h2. Pour la couleur du titre, cette décision remplace celle du 01/12/26.
+- **1.0.0 - 15/12/26.** Le titre et la position de l'étape passent par un Heading, comme dans le code. Le sous-titre se place donc sous le titre, en color/gray/600, au lieu d'être au-dessus, en label/2/regular et color/gray/900. Le Heading permet aussi une icône, que le code accepte. Cette décision remplace celles du 17/11/26 sur l'icône, du 01/12/26 sur la couleur du sous-titre et du 02/12/26 sur sa place. Le sous-titre garde « Étape 1 sur 8 » par défaut.
 
 ## Points ouverts
 
@@ -166,7 +164,7 @@ Ces noms désignent Stepper. Le seul nom à employer est Stepper.
 - **Plugin Copilot.** Ses pages Stepper et ProgressBarGroup comptent les étapes à partir de 1, alors que le code compte à partir de 0. La page ProgressBarGroup et son Storybook le présentent aussi comme utilisable seul, sans Stepper. En attendant : la fiche fait foi.
 - **Ancienne documentation.** Une page de l'ancienne documentation du B2C décrit une navigation au clavier d'étape en étape, alors que le Stepper n'est pas interactif. En attendant : la fiche fait foi.
 - **Couleur du titre dans le code.** Le Heading du code met les titres de niveau 1 et 2 en `--blue-1000` (`HeadingApollo.css:11`, `HeadingApollo.css:19`), alors que Figma les met en color/gray/900. En attendant : signaler.
-- **Place du sous-titre dans le code.** Le code affiche le sous-titre sous le titre, dans un `<p>` qui suit la balise de titre (`HeadingWithSubheadings.tsx:20`), alors que Figma le place au-dessus. En attendant : signaler.
+- **Tag dans le Stepper.** Figma permet d'afficher le Tag du Heading dans un Stepper, alors que le code ne lui passe pas de Tag (`StepperCommon.tsx:55`). En attendant : signaler.
 
 ## Pour l'IA qui lit cette fiche
 
