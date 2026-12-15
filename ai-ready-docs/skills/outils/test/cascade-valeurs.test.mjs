@@ -77,6 +77,15 @@ test("statuts : valeur brute, calque absent, calque masqué, effets", () => {
   assert.equal(lignesAttendues("root", { effects: [{ type: "shadow" }] }, tokens)[0].nonControle.includes("Effets"), true);
 });
 
+test("valeur brute en pixels : comparée au CSS, sauf pour une taille de calque", () => {
+  const l = ligne("padding", { top: { raw: 0 } });
+  assert.equal(comparerLigne(l, mesure({ "padding-top": "2px" })).statut, "valeur");
+  assert.equal(comparerLigne(l, mesure({ "padding-top": "0px" })).statut, "ok");
+  assert.equal(comparerLigne(ligne("gap", { raw: 8 }), mesure({ "column-gap": "8px" })).statut, "ok");
+  const taille = lignesAttendues("root", { layout: { width: { raw: 328 } } }, tokens)[0];
+  assert.equal(taille.nonControle, "Valeur brute dans Figma.");
+});
+
 test("dimensions : padding par côté, gap selon la direction, pilule, layout", () => {
   const p = lignesAttendues("root", { padding: { top: { token: "spacing/12" }, left: { token: "spacing/24" } } }, tokens);
   assert.deepEqual(p.map((x) => x.sous), ["padding-top", "padding-left"]);

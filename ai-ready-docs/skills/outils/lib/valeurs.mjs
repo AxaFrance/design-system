@@ -27,6 +27,8 @@ function ligne(calque, propriete, sous, propCss, valeur, tokens, extra = {}) {
     if (!r) return { ...base, token: valeur.token, attendu: null, nonControle: `Token « ${valeur.token} » introuvable dans les tokens.` };
     return { ...base, token: valeur.token, attendu: r, nomsCss: r.nomsCss };
   }
+  // Une valeur brute en pixels se compare au CSS, sauf pour une taille de calque (largeur, hauteur) : celle d'un cadre de démonstration n'est pas une règle du code.
+  if (valeur && typeof valeur === "object" && typeof valeur.raw === "number" && extra.genre === "dimension" && !extra.taille) return { ...base, token: "", attendu: { kind: "px", px: valeur.raw } };
   if (valeur && typeof valeur === "object" && "raw" in valeur) return { ...base, token: "", attendu: null, nonControle: "Valeur brute dans Figma." };
   return { ...base, token: "", attendu: null, nonControle: "Valeur non reliée." };
 }
@@ -82,7 +84,7 @@ export function lignesAttendues(calque, style, tokens, { directionGap } = {}) {
         lignes.push({ calque, propriete: cle, sous: "", propCss: "", token: "", attendu: null, nonControle: "Effets (ombres) : non contrôlés." });
         break;
       case "layout":
-        for (const [k, css] of Object.entries(CLES_LAYOUT)) if (v?.[k] !== undefined) lignes.push(ligne(calque, `layout.${k}`, css, css, v[k], tokens, { genre: "dimension" }));
+        for (const [k, css] of Object.entries(CLES_LAYOUT)) if (v?.[k] !== undefined) lignes.push(ligne(calque, `layout.${k}`, css, css, v[k], tokens, { genre: "dimension", taille: true }));
         for (const k of ["sizingH", "sizingV"]) if (v?.[k] === "fill" || v?.[k] === "hug") lignes.push({ calque, propriete: `layout.${k}`, sous: "", propCss: "", token: "", attendu: null, nonControle: `Taille « ${v[k]} » : non contrôlée.` });
         break;
       default:
