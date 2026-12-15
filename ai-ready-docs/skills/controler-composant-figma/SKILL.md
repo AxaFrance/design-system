@@ -13,7 +13,7 @@ Il demande Figma Desktop, avec le plugin Desktop Bridge ouvert dans le fichier, 
 
 L'agent IA suit ces étapes, puis rend compte au designer qui l'a lancé.
 
-1. Lire [controle.js](controle.js) et remplacer `SET_ID` par l'id de l'ensemble de variantes, par exemple `41:9085`. Remplacer aussi `PATTERN` par le pattern du composant, d'après le tableau « Les quatre patterns » de la page [Principes d'interaction](../../regles/06-principes-d-interaction.md) : `Fond`, `Contour`, `Hybride` ou `Halo`. Un composant sans état d'interaction prend une chaîne vide. Si le composant n'est pas dans le tableau, demander son pattern au designer.
+1. Lire [controle.js](controle.js) et remplacer `SET_ID` par l'id de l'ensemble de variantes, par exemple `41:9085`. Remplacer aussi `PATTERN` par le pattern du composant, d'après le tableau « Les trois patterns » de la page [Principes d'interaction](../../regles/06-principes-d-interaction.md) : `Fond`, `Contour` ou `Hybride`. Un composant sans état d'interaction prend une chaîne vide. Si le composant n'est pas dans le tableau, demander son pattern au designer.
 2. Avant de modifier le composant, lancer le script avec `MODE` à `"releve"`. Le script note les surcharges et les valeurs de propriétés de toutes les instances, dans le stockage local du plugin Desktop Bridge, sans rien écrire dans le fichier. Il range chaque surcharge par le chemin de son calque, qui ne change pas quand une instance passe à une autre variante, et garde sa valeur pour pouvoir la rétablir. Sans relevé, le contrôle ne voit pas les surcharges perdues.
 3. Après la modification, lancer le script avec `MODE` à `"controle"`, avec `figma_execute`, sur le fichier où vit le composant, et une durée maximale de 300 000 ms, soit cinq minutes. Le script parcourt les instances de tout le fichier. Il s'arrête de lui-même au bout de quatre minutes, et le résultat signale alors les instances qu'il n'a pas lues. Le résultat donne la date du relevé : un relevé ancien peut signaler une surcharge qu'un designer a retirée depuis.
 4. Relancer le script dans un second appel. Si le résultat change entre les deux appels, la modification faite avant le contrôle n'est pas terminée. Le script de modification tourne peut-être encore en arrière-plan, ou une écriture se propage d'une variante aux autres.
@@ -46,7 +46,7 @@ Un élément affiché par le navigateur ou le système (native/), comme le curse
 | contour-invisible | Un contour intérieur a la couleur du fond de son calque. |
 | masque-sans-effet | Un masque n'a aucun calque au-dessus de lui, ou c'est un rectangle sans arrondi qui contient déjà tout ce qu'il masque. |
 | calque-toujours-masque | Un calque est masqué dans toutes les variantes, sans booléen pour l'afficher. |
-| press-en-trop | Un composant du pattern Contour ou Halo a une variante state=press. |
+| press-en-trop | Un composant du pattern Contour a une variante state=press. |
 | disabled-avec-etat | Une variante disabled=true a un autre état que state=default. |
 | hover-050 | Une couleur passe à une nuance 050 au hover, alors qu'elle était différente en default. |
 | focus-absent, focus-epaisseur | Une variante state=focus n'a aucun contour color/blue/400, ou ce contour ne fait pas 2 px. |

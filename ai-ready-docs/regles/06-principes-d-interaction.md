@@ -1,6 +1,6 @@
 # Principes d'interaction
 
-Un état est le rendu d'un composant selon ce qui lui arrive : survolé, coché, désactivé... Chaque composant interactif du B2C suit un des quatre patterns d'interaction de cette page, et le rendu de ses états en découle.
+Un état est le rendu d'un composant selon ce qui lui arrive : survolé, coché, désactivé... Chaque composant interactif du B2C suit un des trois patterns d'interaction de cette page, et le rendu de ses états en découle.
 
 ## Vocabulaire
 
@@ -9,7 +9,6 @@ Les bords se nomment comme en CSS :
 - **border** : le bord du composant, dashed quand il est en pointillé. Un composant qui n'a de bord qu'en bas, comme _Tab, a une border-bottom.
 - **outline** : le trait tracé autour du composant au focus. L'outline-offset est l'écart entre le composant et l'outline.
 - **underline** : la ligne sous le texte d'un Link.
-- **halo** : le cercle de couleur qui apparaît derrière la case d'une Checkbox ou le bouton d'un Radio.
 
 Une couleur porte le nom de son token, comme color/blue/700. Une épaisseur en px correspond au token border/width du même nombre. Exemple : 2 px, border/width/2.
 
@@ -23,16 +22,15 @@ Les éléments interactifs prennent color/blue/700, la couleur de la marque, com
 
 Quand le pattern change cette couleur au hover, comme le fond d'un Button primary ou la piste d'un Switch, color/blue/700 passe à color/blue/800, puis à color/blue/900 au press. Le texte d'un Link reste en color/blue/700 au hover, car seul son soulignement change.
 
-## Les quatre patterns
+## Les trois patterns
 
 Le pattern d'un composant dit ce qui change au survol, et le rendu des autres états en découle.
 
 | Pattern | Au survol | Composants |
 |---|---|---|
 | Fond | Le fond change. | Button, _PaginationItem, FormCard, _LevelSelectorStep, Switch, _SelectListItem, ClickItem, _MenuItem, Accordion |
-| Contour | La border s'épaissit, ou l'underline pour Link. | TextInput, TextArea, PhoneInput, DateInput, FileInput, Select, Link |
+| Contour | La border s'épaissit, ou l'underline pour Link. | TextInput, TextArea, PhoneInput, DateInput, FileInput, Select, Link, Checkbox, Radio |
 | Hybride | Le fond change et la border-bottom s'épaissit. | _Tab |
-| Halo | Un halo apparaît derrière la case ou le bouton radio. | Checkbox, Radio |
 
 ## Les états d'interaction
 
@@ -45,7 +43,7 @@ Un pattern peut préciser ces règles. Quand il s'en écarte, sa colonne Excepti
 | État | Règle | Exemple | Exception |
 |---|---|---|---|
 | default | Le rendu au repos, quand personne n'agit sur le composant. Tous les autres états partent de lui. | Button primary : fond color/blue/700, texte color/white. | Aucune. |
-| hover | Le survol change ce que le pattern définit : le fond, la border, la border-bottom, l'underline ou le halo, parfois deux à la fois. Une couleur qui change passe à la nuance suivante. Depuis du blanc ou du transparent, elle passe en color/gray/100. Le hover ne prend jamais une nuance 050. | Button primary : fond color/blue/700 → color/blue/800. _PaginationItem, sans fond : → fond color/gray/100. TextInput : border color/gray/500, 1 px → 2 px. | Voir le tableau de chaque pattern. |
+| hover | Le survol change ce que le pattern définit : le fond, la border, la border-bottom ou l'underline, parfois deux à la fois. Une couleur qui change passe à la nuance suivante. Depuis du blanc ou du transparent, elle passe en color/gray/100. Le hover ne prend jamais une nuance 050. | Button primary : fond color/blue/700 → color/blue/800. _PaginationItem, sans fond : → fond color/gray/100. TextInput : border color/gray/500, 1 px → 2 px. | Voir le tableau de chaque pattern. |
 | focus | Un indicateur color/blue/400 de 2 px s'ajoute au rendu du hover. Un champ ou une surface (carte, ligne de liste, étape) le prend sur sa border, et une surface sans border en prend une. Tout autre composant prend une outline, avec un outline-offset de 2 px. L'arrondi de l'outline vaut celui du composant plus 4 px, pour qu'elle reste parallèle à son contour. | Button primary : fond color/blue/800, comme au hover, et une outline color/blue/400, 2 px. Link, sans arrondi : une outline arrondie à 4 px. TextInput : border color/gray/500, 1 px → color/blue/400, 2 px. | Voir le tableau de chaque pattern et les composants imbriqués. |
 | press | Une nuance de plus que le hover. | Button primary : fond color/blue/700 → color/blue/900. _PaginationItem, sans fond : → fond color/gray/200. | Voir le tableau de chaque pattern. |
 
@@ -64,10 +62,10 @@ Le contraste du focus est d'au moins 3:1 avec les couleurs qui le touchent, comm
 
 | État | Règle | Exemple | Exception |
 |---|---|---|---|
-| default | Border color/gray/500, 1 px, ou de la couleur du ton en tone=error et tone=warning. Le placeholder et l'icône du champ sont en color/gray/600. Link : texte et underline 1 px en color/blue/700. | TextInput : border color/gray/500, 1 px, placeholder color/gray/600. FileInput : border dashed color/gray/500, 1 px. | Aucune. |
+| default | Border color/gray/500, 1 px, ou de la couleur du ton en tone=error et tone=warning. Le placeholder et l'icône du champ sont en color/gray/600. Link : texte et underline 1 px en color/blue/700. | TextInput : border color/gray/500, 1 px, placeholder color/gray/600. FileInput : border dashed color/gray/500, 1 px. Checkbox : case de 24 px, fond color/white, border color/gray/500, 1 px. | Checkbox et Radio en tone=error ou tone=warning : le fond de la case ou du bouton radio prend la nuance 050 de la couleur du ton, et la border sa nuance 600. Radio en tone=error : fond color/red/050, border color/red/600, 1 px. |
 | hover | La border passe à 2 px, sans changer de couleur. Pour Link, l'underline passe à 2 px. | TextInput : border color/gray/500, 1 px → 2 px. Link : underline 1 px → 2 px. | FileInput : le Button « Importer fichier » de la zone de dépôt prend aussi son hover, sans fond → fond color/blue/100, et le garde au focus. C'est une exception à la règle des composants imbriqués. |
-| focus | La border passe en color/blue/400, 2 px, même en tone=error ou tone=warning. Un curseur apparaît dans les champs de saisie. | TextInput : border color/gray/500 → color/blue/400, 2 px. TextInput en cours de saisie : rendu du focus, avec le curseur. | Link : underline 2 px, comme au hover, et outline color/blue/400, 2 px, avec un outline-offset de 2 px. FileInput : la border dashed color/gray/500 devient solid color/blue/400, 2 px. |
-| press | Pas de press. | TextInput : au clic, rendu du focus, sans nuance en plus. | Aucune. |
+| focus | La border passe en color/blue/400, 2 px, même en tone=error ou tone=warning. Un curseur apparaît dans les champs de saisie. | TextInput : border color/gray/500 → color/blue/400, 2 px. TextInput en cours de saisie : rendu du focus, avec le curseur. | Link : underline 2 px, comme au hover, et outline color/blue/400, 2 px, avec un outline-offset de 2 px. FileInput : la border dashed color/gray/500 devient solid color/blue/400, 2 px. Checkbox et Radio : la border garde le rendu du hover, et une outline color/blue/400, 2 px, avec un outline-offset de 2 px, entoure la case ou le bouton radio et son label. Elle prend l'arrondi de la case ou du bouton radio plus 4 px : 10 px pour Checkbox, 16 px pour Radio. |
+| press | Pas de press. | TextInput : au clic, rendu du focus, sans nuance en plus. Checkbox : pas de variante state=press. | Aucune. |
 
 Un champ en tone=error ou tone=warning retrouve la couleur de son tone quand il perd le focus, et son message reste affiché pendant le focus. Il n'existe pas d'état typing : pendant la saisie, le champ reste en state=focus, et passe en filled=true dès le premier caractère.
 
@@ -79,15 +77,6 @@ Un champ en tone=error ou tone=warning retrouve la couleur de son tone quand il 
 | hover | Fond color/gray/100 et border-bottom 2 px, sans changer de couleur. Pas de border sur les autres côtés. | _Tab : sans fond, border-bottom color/gray/200, 1 px → fond color/gray/100, border-bottom color/gray/200, 2 px. | Aucune. |
 | focus | Outline color/blue/400, 2 px, avec un outline-offset de 2 px en haut et en bas. | _Tab : les onglets sont collés, donc l'outline passe par-dessus les 2 premiers px des onglets voisins. | L'outline-offset est de 0 sur les côtés, et non de 2 px comme le veut la règle commune. |
 | press | Fond color/gray/200 et border-bottom 2 px. | _Tab : sans fond → fond color/gray/200, border-bottom color/gray/200, 1 px → 2 px. | Aucune. |
-
-### Halo
-
-| État | Règle | Exemple | Exception |
-|---|---|---|---|
-| default | La case ou le bouton radio a un fond color/white et une border color/gray/500, 1 px, sans halo. En tone=error ou tone=warning, le fond prend la nuance 050 de la couleur du ton, et la border sa nuance 600, en 2 px. | Checkbox : case de 24 px, fond color/white, border color/gray/500, 1 px. Radio en tone=error : fond color/red/050, border color/red/600, 2 px. | Aucune. |
-| hover | Un halo color/blue/100 de 40 px apparaît, centré derrière la case ou le bouton radio. La border de la case ou du bouton radio passe à 2 px, sans changer de couleur. | Checkbox : border color/gray/500, 1 px → 2 px, halo color/blue/100 de 40 px. | Le halo est color/blue/100, et non color/gray/100 comme le veut la règle commune. Dans un composant qui a son propre hover : voir les composants imbriqués. |
-| focus | Outline color/blue/400, 2 px, avec un outline-offset de 2 px, autour de la case ou du bouton radio et de son label. Elle prend l'arrondi de la case ou du bouton radio plus 4 px : 10 px pour Checkbox, 16 px pour Radio. Le halo du hover reste affiché. Plus grand que la case, il dépasse de l'outline, tracée par-dessus. | Radio : halo et border 2 px, comme au hover, et une outline arrondie à 16 px autour du bouton radio et de son label. | Aucune. |
-| press | Pas de press. | Checkbox : pas de variante state=press. | Aucune. |
 
 ## Les autres états
 
@@ -123,6 +112,8 @@ Pendant un chargement, le lecteur d'écran annonce « Chargement en cours ». Qu
 |---|---|---|---|
 | filled | La valeur saisie et l'icône du champ passent en color/gray/900. En filled=false, le placeholder et l'icône restent en color/gray/600. Le label, la description, le texte d'aide et la border ne changent pas. | TextInput en filled=true : valeur color/gray/900. | Aucune. |
 | open | Le rendu du focus. Seuls les champs qui s'ouvrent ont cet état : DateInput et Select. Un champ se ferme quand il perd le focus, donc open=true s'affiche toujours avec state=focus. | Select en open=true : border color/blue/400, 2 px, et la liste affichée. | Aucune. |
+| checked | Seuls Checkbox et Radio ont cet état. La case se remplit de color/blue/700, avec une coche color/white. Le bouton radio prend une border color/blue/700, 2 px, et un point color/blue/700. | Checkbox en checked=true : case color/blue/700, coche color/white. | Aucune. |
+| checked + hover | Le bleu passe à la nuance suivante, color/blue/700 → color/blue/800, et la garde au focus. | Radio en checked=true et state=hover : border et point color/blue/800. | Aucune. |
 
 ### Hybride
 
@@ -131,26 +122,19 @@ Pendant un chargement, le lecteur d'écran annonce « Chargement en cours ». Qu
 | selected, current | Border-bottom color/blue/700, 2 px, et texte color/blue/700. | _Tab en selected=true : texte color/blue/700, border-bottom color/blue/700, 2 px. | Variante header de _Tab : border-bottom color/red/300, 2 px. Son texte est déjà en color/blue/700. |
 | selected, current + hover | Le rendu de selected, avec un fond color/gray/100. | _Tab en selected=true et state=hover : fond color/gray/100, border-bottom color/blue/700, 2 px. | Aucune. |
 
-### Halo
-
-| État | Règle | Exemple | Exception |
-|---|---|---|---|
-| checked + hover | Le rendu de checked, avec le halo color/blue/100. | Checkbox en checked=true et state=hover : case cochée, halo color/blue/100 de 40 px. | Aucune. |
-
 ## Appliquer les principes
 
 ### Choisir le pattern d'un nouveau composant
 
 - Un bouton, un interrupteur, une carte, une étape ou une ligne de liste suit le pattern Fond. Exemple : une nouvelle carte cliquable.
-- Un champ de saisie, un lien, ou un composant dont la border est l'élément principal, suit le pattern Contour. Exemple : un nouveau champ de recherche.
+- Un champ de saisie, un lien, une case à cocher, un bouton radio, ou un composant dont la border est l'élément principal, suit le pattern Contour. Exemple : un nouveau champ de recherche.
 - Un item d'une barre de navigation, collé à ses voisins, suit le pattern Hybride. Exemple : un nouvel item de barre d'onglets.
-- Une case ou un bouton radio posé seul avec son label suit le pattern Halo. Exemple : la case « J'accepte les conditions » sous un formulaire.
 
 ### Créer et décrire les états
 
 - Si un état ne change pas l'apparence du composant, il n'a pas de variante. Exemple : Checkbox ne change pas quand une personne appuie dessus, donc elle n'a pas de variante state=press.
 - Une valeur s'écrit telle quelle, jamais comme un écart. Exemple : « fond color/blue/800 », et non « fond +100 ».
-- Un libellé peut passer sur plusieurs lignes. La case d'une Checkbox, le bouton d'un Radio ou la piste d'un Switch restent alors alignés sur sa première ligne : le composant s'aligne en haut, et le halo s'accroche en haut de la case ou du bouton.
+- Un libellé peut passer sur plusieurs lignes. La case d'une Checkbox, le bouton d'un Radio ou la piste d'un Switch restent alors alignés sur sa première ligne : le composant s'aligne en haut.
 
 ### Les composants imbriqués
 
@@ -159,8 +143,8 @@ Pendant un chargement, le lecteur d'écran annonce « Chargement en cours ». Qu
 
 | Composant | Règle |
 |---|---|
-| _SelectListItem | Seuls default, hover et focus sont les siens, et sa Checkbox ne change pas pendant ces trois états. Au hover, la ligne passe en color/gray/100, et la Checkbox n'a pas de halo. Au focus, la ligne garde ce fond, et l'anneau de 2 px se place à l'intérieur de la ligne, sans écart, car la liste coupe ce qui dépasse sur ses bords. La Checkbox prend tous les autres états, checked et disabled compris. |
-| FormCard | La carte prend le hover et le focus, et porte checked et tone. Son Radio ou sa Checkbox, en showLabel=false, reprend checked et tone, mais ne change pas au hover ni au focus, et n'a pas de halo. |
+| _SelectListItem | Seuls default, hover et focus sont les siens, et sa Checkbox ne change pas pendant ces trois états. Au hover, la ligne passe en color/gray/100. Au focus, la ligne garde ce fond, et l'anneau de 2 px se place à l'intérieur de la ligne, sans écart, car la liste coupe ce qui dépasse sur ses bords. La Checkbox prend tous les autres états, checked et disabled compris. |
+| FormCard | La carte prend le hover et le focus, et porte checked et tone. Son Radio ou sa Checkbox, en showLabel=false, reprend checked et tone, mais ne change pas au hover ni au focus. |
 | PhoneInput | Les propriétés state, filled et tone décrivent le champ du numéro. L'indicatif, toujours rempli et prérempli avec +33, garde son rendu, texte et flèche en color/gray/900. Ses propres états ne sont pas encore définis. |
 | Accordion | L'Accordion est cliquable en entier, par son en-tête. Il prend le hover et le focus, et son Button en iconOnly=true ne change pas. Au focus, il prend la border de focus, même en bordered=false. |
 | ClickItem | Le ClickItem est cliquable en entier, et son Button en iconOnly=true reprend ses états : il passe en state=hover quand le ClickItem prend le hover, et le garde au focus. Le titre ne change pas. |

@@ -5,7 +5,7 @@
 
 const SET_ID = "SET_ID";
 // Pattern d'interaction du composant, d'après la page des principes d'interaction :
-// "Fond", "Contour", "Hybride" ou "Halo". Une chaîne vide pour un composant sans état d'interaction.
+// "Fond", "Contour" ou "Hybride". Une chaîne vide pour un composant sans état d'interaction.
 const PATTERN = "PATTERN";
 // "releve" avant une modification du composant : le script note les surcharges de toutes ses instances, avec leur valeur,
 // dans le stockage local du plugin, sans rien écrire dans le fichier. "controle" ensuite, pour signaler celles qui ont disparu.
@@ -66,7 +66,7 @@ const calquesDe = (mc) => {
 };
 const set = await figma.getNodeByIdAsync(SET_ID);
 if (!set || set.type !== "COMPONENT_SET") return "SET_ID ne désigne pas un ensemble de variantes.";
-if (!["Fond", "Contour", "Hybride", "Halo", ""].includes(PATTERN)) return "PATTERN vaut Fond, Contour, Hybride, Halo, ou une chaîne vide.";
+if (!["Fond", "Contour", "Hybride", ""].includes(PATTERN)) return "PATTERN vaut Fond, Contour, Hybride, ou une chaîne vide.";
 await figma.loadAllPagesAsync();
 
 // Relevé des surcharges, avant une modification du composant.
@@ -327,7 +327,7 @@ const couleurDe = async (p) => (p && p.boundVariables && p.boundVariables.color 
 if (PATTERN) for (const v of set.children) {
   const vp = v.variantProperties || {};
   const etat = vp.state;
-  if (["Contour", "Halo"].includes(PATTERN) && etat === "press") note("press-en-trop", v.name + " : le pattern " + PATTERN + " n'a pas de press");
+  if (PATTERN === "Contour" && etat === "press") note("press-en-trop", v.name + " : le pattern " + PATTERN + " n'a pas de press");
   if (vp.disabled === "true" && etat && etat !== "default") note("disabled-avec-etat", v.name + " : disabled=true n'existe qu'avec state=default");
   // Le hover ne prend jamais une nuance 050 : seule compte une couleur qui change par rapport au default.
   if (etat === "hover") {
