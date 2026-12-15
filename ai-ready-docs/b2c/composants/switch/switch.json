@@ -311,7 +311,7 @@
                   {
                     "name": "icon",
                     "type": "instance",
-                    "component": "icon/check"
+                    "component": "icon/check-small"
                   }
                 ]
               }
@@ -375,7 +375,7 @@
                   {
                     "name": "icon",
                     "type": "instance",
-                    "component": "icon/check"
+                    "component": "icon/check-small"
                   }
                 ]
               }
@@ -393,7 +393,7 @@
       }
     ],
     "uses": [
-      "icon/check",
+      "icon/check-small",
       "icon/cross"
     ]
   },
@@ -477,23 +477,18 @@
         "radius": {
           "token": "border/radius/full"
         },
-        "padding": {
-          "top": {
-            "token": "spacing/2"
-          },
-          "right": {
-            "token": "spacing/2"
-          },
-          "bottom": {
-            "token": "spacing/2"
-          },
-          "left": {
-            "token": "spacing/2"
-          }
-        },
         "layout": {
           "direction": "row",
-          "crossAlign": "center"
+          "mainAlign": "center",
+          "crossAlign": "center",
+          "sizingH": "fixed",
+          "width": {
+            "token": "size/20"
+          },
+          "sizingV": "fixed",
+          "height": {
+            "token": "size/20"
+          }
         }
       },
       "icon": {
@@ -548,6 +543,18 @@
               "sizingV": "fixed",
               "height": {
                 "token": "size/24"
+              }
+            }
+          },
+          "icon": {
+            "layout": {
+              "sizingH": "fixed",
+              "width": {
+                "token": "icon/size/medium"
+              },
+              "sizingV": "fixed",
+              "height": {
+                "token": "icon/size/medium"
               }
             }
           }
@@ -817,6 +824,16 @@
       "collection": "Size",
       "key": "e519598c6039fae5541d56b0787ac7c1c0ca7673"
     },
+    "icon/size/medium": {
+      "library": "Fondations Canopée",
+      "collection": "Size",
+      "key": "9e4bd3df25a2a614d95da75baf2dc6ebd46f65c2"
+    },
+    "size/20": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "be7a0fa4d87c5f568f12c5777f63a6249c663e93"
+    },
     "size/24": {
       "library": "Fondations Canopée",
       "collection": "Primitive",
@@ -845,9 +862,9 @@
     }
   },
   "components": {
-    "icon/check": {
+    "icon/check-small": {
       "library": null,
-      "key": "25f6b9c78953f72ec91ab4874c16ff60ca8aacd3"
+      "key": "036ce61927adaf9fb45c8b6871af386fd9017272"
     },
     "icon/cross": {
       "library": null,
@@ -866,6 +883,12 @@
       "rule": "token-unpublished",
       "where": "tokens.icon/size/extra-small",
       "message": "Token absent de toutes les versions publiées de Canopée : icon/size/extra-small."
+    },
+    {
+      "level": "info",
+      "rule": "token-unpublished",
+      "where": "tokens.icon/size/medium",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium."
     },
     {
       "level": "info",

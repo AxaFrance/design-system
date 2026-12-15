@@ -144,9 +144,11 @@ Ces noms désignent Switch. Le seul nom à employer est Switch, sauf dans le cod
 - **1.0.0 - 25/11/26.** En checked=true, la piste reprend color/blue/700, la couleur de la marque et du code. Au hover et au focus, elle passe en color/blue/800. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 01/12/26.** Le Switch n'a pas de propriété loading pour le moment, par exception à la règle des propriétés. Pendant l'enregistrement d'un réglage, rien ne montre que l'action est en cours.
 - **1.0.0 - 10/12/26.** L'anneau de focus est arrondi à 16 px, l'arrondi de la piste plus 4 px, pour rester parallèle à son contour. Il était à angles droits.
+- **1.0.0 - 15/12/26.** En checked=true, la coche de la poignée passe de icon/check, à 16 px, à icon/check-small, à 24 px : c'est la coche de la Checkbox, au trait plus épais. Son cadre dépasse de 2 px de chaque côté de la poignée, qui garde 20 px, sans effet visible. En checked=false, la croix garde icon/size/extra-small. Pour la coche, cette décision remplace celle du 17/11/26 sur la taille des icônes.
 
 ## Points ouverts
 
+- **Coche dans le code.** Le code affiche encore check.svg, la coche fine (`ToggleCommon.tsx:1`), et non icon/check-small. En attendant : signaler.
 - **Rôle dans le code.** Le code utilise une case à cocher sans `role="switch"` (`ToggleCommon.tsx:45`). Le lecteur d'écran annonce donc « case à cocher » au lieu d'« interrupteur ». En attendant : signaler.
 - **Libellé dans le code.** Le code n'a pas de libellé : son `<label>` n'enveloppe que le Switch, sans texte. En attendant : écrire le libellé à part et le relier par `htmlFor` ou `aria-labelledby`.
 - **Hover dans le code.** Le code n'a pas de hover (`ToggleCommon.css`). En attendant : signaler.
