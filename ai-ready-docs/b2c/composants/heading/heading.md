@@ -16,7 +16,7 @@ Le Heading titre une page ou une section, pour que l'utilisateur sache où il se
 
 ### À ne pas utiliser pour
 
-- Le titre d'un Dialog ou d'un Stepper : ces composants ont déjà leur titre.
+- Le titre d'un Dialog ou d'un Stepper : ces composants contiennent déjà un Heading, à régler dans leur panneau.
 - Le titre d'un bloc de contenu (ContentItem), d'une ligne de liste (ClickItem) ou d'un message (Alert) : prendre le titre de ce composant.
 - Mettre un texte en valeur sans qu'il titre une partie de la page : prendre un style de texte de Fondations.
 
