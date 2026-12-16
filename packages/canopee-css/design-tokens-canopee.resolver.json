@@ -5,7 +5,7 @@
     "fr.axa.canopee": {
       "source": "Fondations Canopée",
       "plugin": "0.32.0",
-      "date": "2026-11-16T14:07:45Z"
+      "date": "2026-12-16T13:26:17Z"
     }
   },
   "sets": {
@@ -37,6 +37,14 @@
                   "unit": "px"
                 },
                 "$description": "Arrondi d'angle de 8 px."
+              },
+              "10": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 10,
+                  "unit": "px"
+                },
+                "$description": "Arrondi d'angle de 10 px."
               },
               "12": {
                 "$type": "dimension",
@@ -646,91 +654,91 @@
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.9664, 0.9936, 0.9746],
-                  "hex": "#f6fdf9"
+                  "components": [0.8863, 0.9804, 0.9137],
+                  "hex": "#e2fae9"
                 },
-                "$description": "Couleur green, palier 050, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #F6FDF9. Contraste de 1:1 sur blanc."
+                "$description": "Couleur green, palier 050, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #E2FAE9. Contraste de 1,1:1 sur blanc."
               },
               "100": {
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.832, 0.968, 0.8728],
-                  "hex": "#d4f7df"
+                  "components": [0.7137, 0.9451, 0.7843],
+                  "hex": "#b6f1c8"
                 },
-                "$description": "Couleur green, palier 100, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #D4F7DF. Contraste de 1,2:1 sur blanc."
+                "$description": "Couleur green, palier 100, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #B6F1C8. Contraste de 1,3:1 sur blanc."
               },
               "200": {
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.664, 0.936, 0.7456],
-                  "hex": "#a9efbe"
+                  "components": [0.3843, 0.8824, 0.5333],
+                  "hex": "#62e188"
                 },
-                "$description": "Couleur green, palier 200, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #A9EFBE. Contraste de 1,3:1 sur blanc."
+                "$description": "Couleur green, palier 200, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #62E188. Contraste de 1,7:1 sur blanc."
               },
               "300": {
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.496, 0.904, 0.6184],
-                  "hex": "#7ee79e"
+                  "components": [0.1529, 0.7922, 0.3451],
+                  "hex": "#27ca58"
                 },
-                "$description": "Couleur green, palier 300, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #7EE79E. Contraste de 1,5:1 sur blanc."
+                "$description": "Couleur green, palier 300, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #27CA58. Contraste de 2,2:1 sur blanc."
               },
               "400": {
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.328, 0.872, 0.4912],
-                  "hex": "#54de7d"
+                  "components": [0.1333, 0.6941, 0.302],
+                  "hex": "#22b14d"
                 },
-                "$description": "Couleur green, palier 400, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #54DE7D. Contraste de 1,7:1 sur blanc."
+                "$description": "Couleur green, palier 400, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #22B14D. Contraste de 2,8:1 sur blanc."
               },
               "500": {
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.16, 0.84, 0.3698],
-                  "hex": "#29d65e"
+                  "components": [0.1176, 0.6078, 0.2627],
+                  "hex": "#1e9b43"
                 },
-                "$description": "Couleur green, palier 500, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #29D65E. Contraste de 1,9:1 sur blanc."
+                "$description": "Couleur green, palier 500, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #1E9B43. Contraste de 3,6:1 sur blanc."
               },
               "600": {
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.128, 0.672, 0.2951],
-                  "hex": "#21ab4b"
+                  "components": [0.0941, 0.4863, 0.2118],
+                  "hex": "#187c36"
                 },
-                "$description": "Couleur green, palier 600, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #21AB4B. Contraste de 3:1 sur blanc."
+                "$description": "Couleur green, palier 600, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #187C36. Contraste de 5,3:1 sur blanc."
               },
               "700": {
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.0941, 0.502, 0.2196],
-                  "hex": "#188038"
+                  "components": [0.0706, 0.3647, 0.1569],
+                  "hex": "#125d28"
                 },
-                "$description": "Couleur green, palier 700, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #188038. Contraste de 5:1 sur blanc."
+                "$description": "Couleur green, palier 700, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #125D28. Contraste de 8:1 sur blanc."
               },
               "800": {
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.064, 0.336, 0.1456],
-                  "hex": "#105625"
+                  "components": [0.0471, 0.2392, 0.1059],
+                  "hex": "#0c3d1b"
                 },
-                "$description": "Couleur green, palier 800, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #105625. Contraste de 8,9:1 sur blanc."
+                "$description": "Couleur green, palier 800, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #0C3D1B. Contraste de 12,4:1 sur blanc."
               },
               "900": {
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.032, 0.168, 0.0728],
-                  "hex": "#082b13"
+                  "components": [0.0235, 0.1176, 0.051],
+                  "hex": "#061e0d"
                 },
-                "$description": "Couleur green, palier 900, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #082B13. Contraste de 15,4:1 sur blanc."
+                "$description": "Couleur green, palier 900, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #061E0D. Contraste de 17,5:1 sur blanc."
               }
             },
             "mint": {
@@ -1965,7 +1973,7 @@
               },
               "font-weight": {
                 "$type": "fontWeight",
-                "$value": "{font.weight.bold}",
+                "$value": "{font.weight.light}",
                 "$description": "Graisse du style heading/h1."
               },
               "line-height": {
@@ -1987,7 +1995,7 @@
               },
               "font-weight": {
                 "$type": "fontWeight",
-                "$value": "{font.weight.light}",
+                "$value": "{font.weight.bold}",
                 "$description": "Graisse du style heading/h2."
               },
               "line-height": {
@@ -2287,7 +2295,7 @@
                 },
                 "font-size": {
                   "$type": "dimension",
-                  "$value": "{font.size.18}",
+                  "$value": "{font.size.20}",
                   "$description": "Taille de texte du style title/1/regular."
                 },
                 "font-weight": {
@@ -2309,7 +2317,7 @@
                 },
                 "font-size": {
                   "$type": "dimension",
-                  "$value": "{font.size.18}",
+                  "$value": "{font.size.20}",
                   "$description": "Taille de texte du style title/1/semibold."
                 },
                 "font-weight": {
@@ -2333,7 +2341,7 @@
                 },
                 "font-size": {
                   "$type": "dimension",
-                  "$value": "{font.size.16}",
+                  "$value": "{font.size.18}",
                   "$description": "Taille de texte du style title/2/semibold."
                 },
                 "font-weight": {
@@ -2357,6 +2365,11 @@
         {
           "icon": {
             "size": {
+              "extra-large": {
+                "$type": "dimension",
+                "$value": "{size.40}",
+                "$description": "Taille d'une icône, en largeur et en hauteur. Plus grande que large."
+              },
               "extra-small": {
                 "$type": "dimension",
                 "$value": "{size.16}",
@@ -2364,17 +2377,17 @@
               },
               "large": {
                 "$type": "dimension",
-                "$value": "{size.40}",
-                "$description": "Taille d'une icône, en largeur et en hauteur. Plus grande que medium."
+                "$value": "{size.32}",
+                "$description": "Taille d'une icône, en largeur et en hauteur. Entre medium et extra-large."
               },
               "medium": {
                 "$type": "dimension",
-                "$value": "{size.32}",
+                "$value": "{size.24}",
                 "$description": "Taille d'une icône, en largeur et en hauteur. Entre small et large."
               },
               "small": {
                 "$type": "dimension",
-                "$value": "{size.24}",
+                "$value": "{size.20}",
                 "$description": "Taille d'une icône, en largeur et en hauteur. Entre extra-small et medium."
               }
             }
@@ -2817,50 +2830,6 @@
         "prospect-desktop": [],
         "prospect-mobile": [
           {
-            "body": {
-              "1": {
-                "regular": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.16}",
-                    "$description": "Taille de texte du style body/1/regular."
-                  }
-                },
-                "semibold": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.16}",
-                    "$description": "Taille de texte du style body/1/semibold."
-                  }
-                }
-              },
-              "2": {
-                "regular": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.14}",
-                    "$description": "Taille de texte du style body/2/regular."
-                  },
-                  "line-height": {
-                    "$type": "dimension",
-                    "$value": "{font.line-height.20}",
-                    "$description": "Interligne du style body/2/regular."
-                  }
-                },
-                "semibold": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.14}",
-                    "$description": "Taille de texte du style body/2/semibold."
-                  },
-                  "line-height": {
-                    "$type": "dimension",
-                    "$value": "{font.line-height.20}",
-                    "$description": "Interligne du style body/2/semibold."
-                  }
-                }
-              }
-            },
             "caption": {
               "1": {
                 "regular": {
@@ -3022,14 +2991,14 @@
                 "regular": {
                   "font-size": {
                     "$type": "dimension",
-                    "$value": "{font.size.16}",
+                    "$value": "{font.size.18}",
                     "$description": "Taille de texte du style title/1/regular."
                   }
                 },
                 "semibold": {
                   "font-size": {
                     "$type": "dimension",
-                    "$value": "{font.size.16}",
+                    "$value": "{font.size.18}",
                     "$description": "Taille de texte du style title/1/semibold."
                   }
                 }
@@ -3038,267 +3007,8 @@
                 "semibold": {
                   "font-size": {
                     "$type": "dimension",
-                    "$value": "{font.size.14}",
+                    "$value": "{font.size.16}",
                     "$description": "Taille de texte du style title/2/semibold."
-                  },
-                  "line-height": {
-                    "$type": "dimension",
-                    "$value": "{font.line-height.20}",
-                    "$description": "Interligne du style title/2/semibold."
-                  }
-                }
-              }
-            }
-          }
-        ],
-        "client-desktop": [
-          {
-            "heading": {
-              "h2": {
-                "font-weight": {
-                  "$type": "fontWeight",
-                  "$value": "{font.weight.bold}",
-                  "$description": "Graisse du style heading/h2."
-                }
-              }
-            }
-          }
-        ],
-        "client-mobile": [
-          {
-            "body": {
-              "1": {
-                "regular": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.16}",
-                    "$description": "Taille de texte du style body/1/regular."
-                  }
-                },
-                "semibold": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.16}",
-                    "$description": "Taille de texte du style body/1/semibold."
-                  }
-                }
-              },
-              "2": {
-                "regular": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.14}",
-                    "$description": "Taille de texte du style body/2/regular."
-                  },
-                  "line-height": {
-                    "$type": "dimension",
-                    "$value": "{font.line-height.20}",
-                    "$description": "Interligne du style body/2/regular."
-                  }
-                },
-                "semibold": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.14}",
-                    "$description": "Taille de texte du style body/2/semibold."
-                  },
-                  "line-height": {
-                    "$type": "dimension",
-                    "$value": "{font.line-height.20}",
-                    "$description": "Interligne du style body/2/semibold."
-                  }
-                }
-              }
-            },
-            "caption": {
-              "1": {
-                "regular": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.14}",
-                    "$description": "Taille de texte du style caption/1/regular."
-                  },
-                  "line-height": {
-                    "$type": "dimension",
-                    "$value": "{font.line-height.20}",
-                    "$description": "Interligne du style caption/1/regular."
-                  }
-                }
-              },
-              "2": {
-                "regular": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.12}",
-                    "$description": "Taille de texte du style caption/2/regular."
-                  },
-                  "line-height": {
-                    "$type": "dimension",
-                    "$value": "{font.line-height.16}",
-                    "$description": "Interligne du style caption/2/regular."
-                  }
-                }
-              }
-            },
-            "heading": {
-              "h1": {
-                "font-size": {
-                  "$type": "dimension",
-                  "$value": "{font.size.28}",
-                  "$description": "Taille de texte du style heading/h1."
-                },
-                "line-height": {
-                  "$type": "dimension",
-                  "$value": "{font.line-height.36}",
-                  "$description": "Interligne du style heading/h1."
-                }
-              },
-              "h2": {
-                "font-size": {
-                  "$type": "dimension",
-                  "$value": "{font.size.24}",
-                  "$description": "Taille de texte du style heading/h2."
-                },
-                "font-weight": {
-                  "$type": "fontWeight",
-                  "$value": "{font.weight.bold}",
-                  "$description": "Graisse du style heading/h2."
-                },
-                "line-height": {
-                  "$type": "dimension",
-                  "$value": "{font.line-height.30}",
-                  "$description": "Interligne du style heading/h2."
-                }
-              },
-              "h3": {
-                "font-size": {
-                  "$type": "dimension",
-                  "$value": "{font.size.20}",
-                  "$description": "Taille de texte du style heading/h3."
-                },
-                "line-height": {
-                  "$type": "dimension",
-                  "$value": "{font.line-height.24}",
-                  "$description": "Interligne du style heading/h3."
-                }
-              },
-              "h4": {
-                "font-size": {
-                  "$type": "dimension",
-                  "$value": "{font.size.18}",
-                  "$description": "Taille de texte du style heading/h4."
-                }
-              }
-            },
-            "label": {
-              "1": {
-                "regular": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.16}",
-                    "$description": "Taille de texte du style label/1/regular."
-                  }
-                },
-                "semibold": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.16}",
-                    "$description": "Taille de texte du style label/1/semibold."
-                  }
-                }
-              },
-              "2": {
-                "regular": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.14}",
-                    "$description": "Taille de texte du style label/2/regular."
-                  },
-                  "line-height": {
-                    "$type": "dimension",
-                    "$value": "{font.line-height.20}",
-                    "$description": "Interligne du style label/2/regular."
-                  }
-                },
-                "semibold": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.14}",
-                    "$description": "Taille de texte du style label/2/semibold."
-                  },
-                  "line-height": {
-                    "$type": "dimension",
-                    "$value": "{font.line-height.20}",
-                    "$description": "Interligne du style label/2/semibold."
-                  }
-                }
-              }
-            },
-            "subtitle": {
-              "1": {
-                "regular": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.16}",
-                    "$description": "Taille de texte du style subtitle/1/regular."
-                  }
-                }
-              },
-              "2": {
-                "regular": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.14}",
-                    "$description": "Taille de texte du style subtitle/2/regular."
-                  },
-                  "line-height": {
-                    "$type": "dimension",
-                    "$value": "{font.line-height.20}",
-                    "$description": "Interligne du style subtitle/2/regular."
-                  }
-                },
-                "semibold": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.14}",
-                    "$description": "Taille de texte du style subtitle/2/semibold."
-                  },
-                  "line-height": {
-                    "$type": "dimension",
-                    "$value": "{font.line-height.20}",
-                    "$description": "Interligne du style subtitle/2/semibold."
-                  }
-                }
-              }
-            },
-            "title": {
-              "1": {
-                "regular": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.16}",
-                    "$description": "Taille de texte du style title/1/regular."
-                  }
-                },
-                "semibold": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.16}",
-                    "$description": "Taille de texte du style title/1/semibold."
-                  }
-                }
-              },
-              "2": {
-                "semibold": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.14}",
-                    "$description": "Taille de texte du style title/2/semibold."
-                  },
-                  "line-height": {
-                    "$type": "dimension",
-                    "$value": "{font.line-height.20}",
-                    "$description": "Interligne du style title/2/semibold."
                   }
                 }
               }
@@ -3549,24 +3259,13 @@
               }
             },
             "title": {
-              "1": {
-                "regular": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.20}",
-                    "$description": "Taille de texte du style title/1/regular."
-                  }
-                },
-                "semibold": {
-                  "font-size": {
-                    "$type": "dimension",
-                    "$value": "{font.size.20}",
-                    "$description": "Taille de texte du style title/1/semibold."
-                  }
-                }
-              },
               "2": {
                 "semibold": {
+                  "font-size": {
+                    "$type": "dimension",
+                    "$value": "{font.size.16}",
+                    "$description": "Taille de texte du style title/2/semibold."
+                  },
                   "line-height": {
                     "$type": "dimension",
                     "$value": "{font.line-height.22}",
