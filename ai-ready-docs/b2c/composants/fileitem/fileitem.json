@@ -156,14 +156,14 @@
   ],
   "structure": {
     "slots": {
-      "title": {
+      "label": {
         "as": "children",
         "default": {
-          "text": "Title"
+          "text": "Label"
         },
         "controls": [
           {
-            "layer": "title",
+            "layer": "label",
             "attribute": "text"
           }
         ]
@@ -199,7 +199,7 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "title",
+                    "name": "label",
                     "type": "text"
                   },
                   {
@@ -289,7 +289,7 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "title",
+                    "name": "label",
                     "type": "text"
                   },
                   {
@@ -379,7 +379,7 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "title",
+                    "name": "label",
                     "type": "text"
                   },
                   {
@@ -442,7 +442,7 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "title",
+                    "name": "label",
                     "type": "text"
                   },
                   {
@@ -516,7 +516,7 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "title",
+                    "name": "label",
                     "type": "text"
                   },
                   {
@@ -591,7 +591,7 @@
                 "type": "frame",
                 "children": [
                   {
-                    "name": "title",
+                    "name": "label",
                     "type": "text"
                   },
                   {
@@ -747,11 +747,11 @@
           "sizingH": "fill"
         }
       },
-      "title": {
+      "label": {
         "textColor": {
           "token": "color/gray/900"
         },
-        "textStyle": "subtitle/1/regular",
+        "textStyle": "label/1/regular",
         "layout": {
           "sizingH": "fill"
         }
@@ -1100,9 +1100,9 @@
     }
   },
   "textStyles": {
-    "subtitle/1/regular": {
+    "label/1/regular": {
       "library": null,
-      "key": "0737ef809688475d8b0a7a8d2bab9fcded3b9ed6"
+      "key": "25d5f460b082ed62adea298eec870f2fdb097ee7"
     },
     "subtitle/2/regular": {
       "library": null,
@@ -1197,8 +1197,8 @@
     {
       "level": "info",
       "rule": "token-value-unpublished",
-      "where": "textStyles.subtitle/1/regular",
-      "message": "Valeur absente de toutes les versions publiées de Canopée : subtitle/1/regular."
+      "where": "textStyles.label/1/regular",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/regular."
     },
     {
       "level": "info",

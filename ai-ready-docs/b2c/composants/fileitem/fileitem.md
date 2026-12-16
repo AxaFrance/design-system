@@ -38,8 +38,8 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 
 ## Exemples
 
-- Justificatif importé : status=completed, title « justificatif-domicile.pdf ».
-- Photo en cours d'import : status=processing, title « photo-sinistre.jpg ».
+- Justificatif importé : status=completed, label « justificatif-domicile.pdf ».
+- Photo en cours d'import : status=processing, label « photo-sinistre.jpg ».
 - Import échoué : status=completed, tone=error, message « L'import a échoué. Supprimez le fichier, puis importez-le à nouveau. »
 
 ## Interdits
@@ -52,7 +52,7 @@ Sur un écran de moins de 1024 px de large. Les textes utilisent la version mobi
 ## Contenu
 
 - Une icône de statut : icon/check-circle en status=completed et tone=neutral, icon/emergency-home en tone=error. En status=processing, un _Spinner prend sa place.
-- Le nom du fichier, dans title, et sa taille, dans description.
+- Le nom du fichier, dans label, et sa taille, dans description.
 - Un Button à icône seule « Prévisualiser », seulement en status=completed et tone=neutral.
 - Un Button à icône seule « Supprimer », toujours affiché.
 - Un message en tone=error : un HelperText d'erreur, sous le contour du FileItem. Il se règle lui aussi dans le panneau des propriétés du FileItem.
@@ -123,7 +123,7 @@ Exemple :
 | status=processing | `isLoading` |
 | tone=error et le message | `errorMessage`, dont la présence suffit à passer en erreur |
 | Le nom et la taille | Calculés depuis `file`, l'objet `File` choisi par l'utilisateur |
-| Le cadre file, avec title et description | `ContentItemMonoCore`, avec l'icône de statut dans `leftComponent` |
+| Le cadre file, avec label et description | `ContentItemMonoCore`, avec l'icône de statut dans `leftComponent` |
 | Le Button à icône seule « Prévisualiser » | Un `ClickIcon`, avec `onPreview` et `previewProps` |
 | Le Button à icône seule « Supprimer » | Un `ClickIcon`, avec `onRemove` et `removeProps` |
 
@@ -139,7 +139,7 @@ Ces noms désignent FileItem. Le seul nom à employer est FileItem, sauf dans le
 
 - **1.0.0 - 15/12/26.** FileItem devient un composant publié, rangé dans Forms à côté de FileInput. Avant, _FileUploadItem était un sous-composant, utilisé seulement par le template FileUpload : un designer qui posait un FileInput ne pouvait pas afficher la liste des fichiers. Le code exporte lui aussi ce composant à part, sous le nom `ItemFile` (`prospect.ts:68`).
 - **1.0.0 - 15/12/26.** Le nom FileItem suit celui de FileInput. Le code dit `ItemFile`, comme il dit `InputFile` pour FileInput.
-- **1.0.0 - 15/12/26.** Le nom et la taille sont deux textes du FileItem, title et description, qui remplacent l'ancien ContentItemMono. Le nom est en color/gray/900, et la taille en color/gray/600. Un ContentItem de type none aurait mis le nom en color/gray/700, la couleur de son subtitle.
+- **1.0.0 - 15/12/26.** Le nom et la taille sont deux textes du FileItem, label et description, qui remplacent l'ancien ContentItemMono. Le nom est en color/gray/900, et la taille en color/gray/600. Un ContentItem de type none aurait mis le nom en color/gray/700, la couleur de son subtitle.
 - **1.0.0 - 15/12/26.** L'icône de statut et le _Spinner de l'import prennent la même place, à gauche du nom.
 - **1.0.0 - 15/12/26.** Les deux actions sont des Button secondary à icône seule, comme dans ClickItem. Ils remplacent l'ancien ClickIcon, archivé.
 - **1.0.0 - 15/12/26.** Le _Spinner de l'import garde sa couleur par défaut, bleue, comme dans le code (`ItemFileCommon.tsx:108`).
@@ -148,6 +148,7 @@ Ces noms désignent FileItem. Le seul nom à employer est FileItem, sauf dans le
 - **1.0.0 - 15/12/26.** Un import échoué se règle avec status=completed et tone=error, et non avec une valeur error ajoutée à status. status dit l'étape de l'import, et tone ce que cette étape signifie, comme le prévoit la nomenclature des propriétés.
 - **1.0.0 - 15/12/26.** FileItem n'a pas de propriété _theme : Canopée ne garde que le thème prospect.
 - **1.0.0 - 15/12/26.** En breakpoint=1024, l'icône de statut passe de 24 à 32 px, avec icon/size/large, comme dans l'Alert. Le _Spinner de l'import garde 24 px, sa taille small, centré dans un cadre status de 32 px : le nom du fichier ne bouge pas à la fin de l'import. En breakpoint=0, tout reste à 24 px.
+- **1.0.0 - 16/12/26.** Le nom du fichier est la propriété label, en label/1/regular, et non plus title : la page Typographies réserve la famille title au titre d'un composant, et la famille label au texte court qui nomme un élément. Le rendu ne change pas, car label/1 et subtitle/1 ont les mêmes tailles en B2C.
 
 ## Points ouverts
 
