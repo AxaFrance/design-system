@@ -1,6 +1,6 @@
 # Écarts connus
 
-Dernière vérification : 15/12/26, commit `cd1954224`.
+Dernière vérification : 16/12/26, commit `d29fddd80`.
 
 Ces écarts sont voulus, ou déjà notés dans un point ouvert de la fiche. Les agents ne les signalent pas. Quand une vérification en trouve un nouveau, l'agent ne l'ajoute ici que si le designer confirme qu'il est voulu, avec sa raison. Il retire aussi ceux qui ont disparu.
 
@@ -23,9 +23,17 @@ Ces écarts sont voulus, ou déjà notés dans un point ouvert de la fiche. Les 
 - Les en-têtes Header Composants de DropdownMenu, Table, TableMobileCard, _TableMobileCardRow, _TableHeaderCell, _TableCell et _TableColumn n'ont pas de lien Storybook. L'équipe design system ne les juge pas nécessaires pour l'instant.
 - Les Button à icône seule posés dans un composant restent en breakpoint=1024 dans ses variantes mobiles : leur rendu est le même sur tous les écrans.
 - ContentItemDuo aligne son HelperText à droite par une surcharge de mise en page. C'est un point ouvert de sa fiche.
+- Le pourcentage de la ProgressBar a une largeur fixe sans token, 42 px en desktop et 37 px en mobile, la largeur de « 100 % ». C'est un point ouvert de sa fiche.
+- Le cadre `status` du FileItem en mobile n'enveloppe que le _Spinner, à la même taille. Il garde la même structure qu'en desktop, où il centre le _Spinner de 24 px dans 32 px.
+- La largeur de 480 px du Dialog en type=confirmation est une largeur d'exemple, comme les 720 px du type=default.
+
+## Dans les JSON
+
+- Le plugin n'exporte pas encore quatre informations de Figma, que seules les fiches Markdown portent : la bordure en pointillés du FileInput, la coupure de la description du Banner à trois lignes en open=false, le Tag en disabled=true dans le Select désactivé, et l'icône en color/gray/400 du ClickItem désactivé. Une évolution du plugin est prévue.
 
 ## Dans la doc
 
 - Des décisions antérieures au 10/12/26 parlent des deux thèmes ou de la propriété _theme. Elles décrivent l'état d'avant cette date, comme le dit la page des propriétés.
-- Des fiches renvoient vers des composants qui n'ont pas encore de fiche : FormCard, le Header et son menu, DataAgent et trois templates : Heading, FileUpload et Loader.
+- Des fiches renvoient vers des composants qui n'ont pas encore de fiche : FormCard, le Header et son menu, DataAgent et deux templates : FileUpload et Loader.
+- Une fiche nomme l'état d'un autre composant par une périphrase, comme « Button à icône seule » ou « Heading de niveau 2 », et non par sa propriété=valeur, car `check-sheet.mjs` refuse dans une fiche les propriétés d'un autre composant.
 - Des décisions antérieures au 10/12/26 disent remplacer « celle du » d'une date où la fiche compte plusieurs décisions.

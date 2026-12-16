@@ -130,6 +130,7 @@ Ces noms désignent _MenuItem. Le seul nom à employer est _MenuItem, sauf dans 
 
 ## Points ouverts
 
+- **Chargement.** Les règles demandent la propriété loading à tout composant qui peut charger, et le code accepte `state="loading"` sur une entrée de menu. Le _MenuItem n'a pas de loading, et rien ne dit qu'une entrée de menu doive en afficher un. En attendant : signaler.
 - **Survol et focus dans le code.** Au survol et au focus, le code souligne le libellé, sans fond gris (`ClickItemCommon.css:75`). Au focus clavier, la ligne garde en plus le contour par défaut du navigateur. En attendant : signaler.
 - **Entrée désactivée dans le code.** Avec `state="disabled"` ou `state="loading"`, le code désactive le bouton sans changer son rendu, car son style désactivé ne vise que les grands formats (`ClickItemCommon.tsx:86`, `ClickItemCommon.css:103`). En attendant : signaler.
 - **Composant dans le code.** Le code n'a pas de composant à part : il passe le ClickItem en `variant="small"`. En attendant : signaler.
