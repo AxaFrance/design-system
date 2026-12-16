@@ -21,7 +21,9 @@ Une primitive est une valeur brute du design system, comme une couleur ou un esp
 | Une largeur ou une hauteur | size/24 | --size-24 |
 | Un breakpoint | breakpoint/1024 | --breakpoint-1024 |
 
-Ces modèles sont les seuls admis. Le plugin Canopée signale un nom qui n'en suit aucun.
+Le noir et les couleurs transparentes n'ont pas encore de token. Leurs lignes donnent le nom à prendre le jour où ils seront créés.
+
+Ces modèles sont les seuls admis. Le plugin « Canopée, design tokens » signale un nom qui n'en suit aucun.
 
 Deux parties du nom n'acceptent que certaines valeurs.
 
@@ -57,7 +59,7 @@ Ces règles valent dans Figma comme dans le code. Les exemples donnent le nom Fi
 ### Spacing ou size
 
 - spacing pour l'espace dans un élément ou entre deux éléments, comme un padding ou un gap.
-- size pour la largeur ou la hauteur d'un élément, comme un logo. En B2C, une icône prend une taille d'icône, comme icon/size/small, et non une primitive size.
+- size pour la largeur ou la hauteur d'un élément, comme un logo. En B2C, une icône prend une taille d'icône, comme icon/size/medium, et non une primitive size.
 
 ### Les breakpoints
 
@@ -68,6 +70,7 @@ Ces règles valent dans Figma comme dans le code. Les exemples donnent le nom Fi
 
 - Les dimensions s'écrivent en rem, mais le nom garde la valeur en pixels. Exemple : --spacing-16 vaut 1rem.
 - Les arrondis, les épaisseurs de bordure et les breakpoints restent en pixels. Exemple : --border-radius-8 vaut 8px.
+- Les couleurs s'écrivent en HSL, arrondies à une décimale. Exemple : --color-blue-700 vaut hsl(240deg, 100%, 28%). Le fichier de design tokens garde les couleurs au format DTCG, en sRGB, et le build de Canopée les convertit en HSL.
 - Les media queries utilisent les custom media propres au B2C et au B2B, générées à partir des breakpoints. Exemple : @media (--desktop-small).
 - Les anciennes variables CSS restent utilisables le temps de la migration.
 

@@ -6,19 +6,19 @@ Un design token se crée une seule fois, dans la librairie Figma Fondations Cano
 > Seule l'équipe design system peut créer, modifier ou supprimer un token. Un designer ou un développeur qui a besoin d'un token le demande à l'équipe, comme expliqué à l'étape 1.
 
 ```
-Figma  →  plugin Canopée  →  fichier JSON  →  PR sur GitHub  →  variables CSS
+Figma  →  plugin « Canopée, design tokens »  →  fichier JSON  →  PR sur GitHub  →  variables CSS
 ```
 
-Le plugin Canopée transforme les tokens de Figma en fichier JSON. Ce fichier est envoyé sur GitHub dans une PR, c'est-à-dire une demande de modification. Les développeurs la relisent, puis l'acceptent. Ensuite, un outil appelé Terrazzo crée les variables CSS à partir du fichier.
+Le plugin « Canopée, design tokens » transforme les tokens de Figma en fichier JSON. Ce fichier est envoyé sur GitHub dans une PR, c'est-à-dire une demande de modification. Les développeurs la relisent, puis l'acceptent. Ensuite, un outil appelé Terrazzo crée les variables CSS à partir du fichier.
 
 ## Les étapes
 
 | Étape | Qui | Outil |
 |---|---|---|
 | 1. Remonter le besoin | Tout designer ou développeur | Instance design system ou Teams |
-| 2. Modifier les tokens | Équipe design system | Figma, plugin Canopée |
+| 2. Modifier les tokens | Équipe design system | Figma, plugin « Canopée, design tokens » |
 | 3. Publier et valider dans Figma | Équipe design system | Figma |
-| 4. Déposer sur GitHub | Équipe design system | GitHub, plugin Canopée |
+| 4. Déposer sur GitHub | Équipe design system | GitHub, plugin « Canopée, design tokens » |
 | 5. Relire et intégrer | Développeurs de Canopée | GitHub |
 | 6. Générer le CSS | Automatique | Terrazzo |
 | 7. Publier une version | Développeurs de Canopée | Package CSS de Canopée |
@@ -31,11 +31,11 @@ Il manque un token, ou une valeur ne convient plus ? Il suffit de le signaler en
 
 L'équipe design system crée et modifie les tokens uniquement dans le fichier Figma Fondations Canopée. Les librairies de composants B2C et B2B utilisent exclusivement ces tokens.
 
-Un token sémantique porte un nom qui dit son usage, comme icon/size/small. Sa valeur pointe vers une primitive, une valeur brute comme size/24. L'équipe design system range chaque token sémantique dans une collection, selon ce qui fait changer la valeur du token.
+Un token sémantique porte un nom qui dit son usage, comme icon/size/medium. Sa valeur pointe vers une primitive, un token qui porte la valeur elle-même, comme size/24. L'équipe design system range chaque token sémantique dans une collection, selon ce qui fait changer la valeur du token.
 
-La collection Typography change selon le B2C ou le B2B, le thème et l'écran. Elle a un jeu de valeurs, appelé mode, pour chaque combinaison, soit cinq en tout. La collection Size garde les mêmes valeurs partout et n'a qu'un mode. Pour des couleurs qui changent selon le thème, l'équipe créerait une collection Color, avec un mode par thème.
+La collection Typography change selon le B2C ou le B2B, et selon l'écran. Elle a un jeu de valeurs, appelé mode, pour chaque combinaison, soit trois en tout. La collection Size garde les mêmes valeurs partout et n'a qu'un mode.
 
-Avant de publier, vérifier dans le plugin Canopée qu'il n'y a pas d'erreur.
+Avant de publier, vérifier dans le plugin « Canopée, design tokens » qu'il n'y a pas d'erreur.
 
 ### 3. Publier et valider dans Figma
 
@@ -57,9 +57,9 @@ Le dépôt fait des allers-retours entre le plugin et GitHub. Le plugin guide ch
 
 **a. Relire les changements**
 
-Ouvrir le fichier Figma Fondations Canopée et lancer le plugin Canopée. La section Changements résume ce qui part dans la PR. Cliquer sur son titre pour voir le détail : les tokens ajoutés, modifiés, supprimés et dépréciés, avec l'ancienne et la nouvelle valeur.
+Ouvrir le fichier Figma Fondations Canopée et lancer le plugin « Canopée, design tokens ». La section Changements résume ce qui part dans la PR. Cliquer sur son titre pour voir le détail : les tokens ajoutés, modifiés, supprimés et dépréciés, avec l'ancienne et la nouvelle valeur.
 
-![Le plugin Canopée : la section Changements et le bouton Déposer sur GitHub](images/depot-1-changements.png)
+![Le plugin « Canopée, design tokens » : la section Changements et le bouton Déposer sur GitHub](images/depot-1-changements.png)
 *Cliquer sur Déposer sur GitHub pour lancer le dépôt.*
 
 Cliquer sur **Déposer sur GitHub**. Le bouton est bloqué s'il reste une erreur à corriger, ou si les tokens sont identiques au code. Il est aussi bloqué tant qu'une PR de tokens est ouverte. Un bandeau bleu, juste au-dessus du bouton, donne alors son lien. Le dépôt redevient possible une fois cette PR intégrée ou fermée.
@@ -137,7 +137,7 @@ Le niveau décrit le changement des tokens. Les développeurs de Canopée décid
 
 ## Déprécier un token
 
-Un token qui ne doit plus servir n'est pas supprimé tout de suite. Il est d'abord déprécié, pour laisser aux designers et aux développeurs le temps de le remplacer dans leurs fichiers et leur code. Il est supprimé à la version majeure suivante de Canopée.
+Un token qui ne doit plus servir n'est pas supprimé tout de suite. Il est d'abord déprécié, pour laisser aux designers et aux développeurs le temps de le remplacer dans leurs fichiers et leur code. Il est supprimé dans une version suivante de Canopée, mineure elle aussi.
 
 ### Déprécier
 
@@ -147,10 +147,20 @@ L'équipe design system :
 2. Retire tous les scopes de la variable. Elle n'apparaît plus dans les sélecteurs de Figma, mais les fichiers qui l'utilisent continuent de fonctionner.
 3. Dépose le changement sur GitHub avec le plugin, comme décrit à l'étape 4 « Déposer sur GitHub ». Le plugin compte le token comme déprécié, ce qui donne une version mineure.
 
-Quand le token a un remplaçant, sa valeur est souvent reliée à ce nouveau token, sous forme d'alias. Les projets qui ne sont pas encore à jour affichent ainsi déjà la nouvelle valeur. Cette phase de transition dure jusqu'à la version majeure suivante.
+Quand le token a un remplaçant, sa valeur est souvent reliée à ce nouveau token, sous forme d'alias. Les projets qui ne sont pas encore à jour affichent ainsi déjà la nouvelle valeur. Cette phase de transition dure au moins une version.
 
 La variable ne doit être ni renommée, ni masquée à la publication. Dans le code, elle reste disponible jusqu'à sa suppression.
 
 ### Supprimer
 
-Les tokens dépréciés sont supprimés tous ensemble, à la version majeure suivante de Canopée. Les développeurs de Canopée décident quand elle sort. L'équipe design system supprime alors les variables dans Fondations Canopée, puis dépose le changement sur GitHub avec le plugin.
+Un token déprécié est supprimé au plus tôt dans la version suivante de Canopée. Le plugin compte la suppression comme un changement mineur. L'équipe design system supprime la variable dans Fondations Canopée, puis dépose le changement sur GitHub avec le plugin.
+
+## Installer le plugin
+
+Le plugin « Canopée, design tokens » se récupère sous forme de zip, en pièce jointe de la page « Créer ou modifier un token » sur Zeroheight. Il s'installe une seule fois, dans Figma Desktop.
+
+1. Télécharger le zip et le décompresser sur son poste.
+2. Dans Figma Desktop, ouvrir le menu **Plugins › Development › Import plugin from manifest**.
+3. Choisir le fichier manifest.json du dossier décompressé.
+
+Le plugin apparaît ensuite dans **Plugins › Development**, sous le nom **Canopée, design tokens**. Pour installer une nouvelle version, il suffit de remplacer les fichiers du dossier par ceux du nouveau zip. Figma la charge au prochain lancement du plugin.

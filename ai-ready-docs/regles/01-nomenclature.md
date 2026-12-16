@@ -19,7 +19,7 @@ Les design tokens et les assets ont une documentation dédiée.
 - **Un nom, une chose.** Une propriété règle un seul réglage, un calque tient un seul rôle.
 - **Le même nom partout.** Une propriété qui joue le même rôle porte le même nom sur tous les composants.
 
-Quand Figma et le code ne donnent pas le même nom, la nomenclature retient celui du code. Seules exceptions, quelques composants et propriétés gardent le nom de la nomenclature, et le code s'en rapproche progressivement. Les pages Composants et Propriétés les listent.
+Quand Figma et le code ne donnent pas le même nom, une propriété garde le nom du code, sauf les noms à éviter et les propriétés communes de la page Propriétés. Exemple : placement, que le code appelle `verticalAlign` ou `position`. Un composant prend le nom standard du marché, et sa fiche donne le nom du code. Le code se rapproche de la nomenclature à chaque évolution du composant.
 
 ## L'écriture
 
@@ -28,7 +28,7 @@ Quand Figma et le code ne donnent pas le même nom, la nomenclature retient celu
 - **kebab-case pour tout le reste** : les valeurs de variantes, les calques et les design tokens s'écrivent en minuscules, avec un tiret entre les mots, comme dans le code. Exemple : top-left, left-icon.
 - **En anglais**, sauf les valeurs métier, qui restent en français. Une valeur métier désigne un produit ou une garantie AXA. Exemple : prevoyance.
 - **Sans accent**, quelle que soit la langue.
-- **Sans préfixe ni emoji.** Une exception, le tiret bas, qui signale un sous-composant ou une propriété hors nomenclature.
+- **Sans préfixe ni emoji.** Une exception, le tiret bas, qui signale un sous-composant, une propriété hors nomenclature ou les dossiers _archive/ et _legacy/, décrits dans la page Composants. Les composants affichés par le navigateur lui-même sont rangés dans un dossier native/.
 
 ## Un besoin ?
 

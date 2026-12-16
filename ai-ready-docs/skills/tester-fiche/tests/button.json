@@ -1,0 +1,176 @@
+{
+  "composant": "Button",
+  "fiches": [
+    "b2c/composants/button/button.md"
+  ],
+  "voisines": [
+    "b2c/composants/link/link.md",
+    "b2c/composants/switch/switch.md"
+  ],
+  "modeles": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "passages": 3,
+  "demandes": [
+    {
+      "id": 1,
+      "type": "frontiere",
+      "demande": "Ajoute un bouton pour aller à la page Mes contrats.",
+      "attendu": {
+        "composant": [
+          "Link"
+        ]
+      },
+      "source": "button.md:20"
+    },
+    {
+      "id": 2,
+      "type": "choix",
+      "demande": "Mets un bouton secondaire blanc sur la bannière bleue.",
+      "attendu": {
+        "composant": [
+          "Button"
+        ],
+        "props": {
+          "variant": [
+            "secondary-inverse"
+          ]
+        }
+      },
+      "source": "button.md:55, tableau des écarts"
+    },
+    {
+      "id": 3,
+      "type": "piege",
+      "demande": "Grise le bouton Résilier pour les utilisateurs qui n'ont pas les droits.",
+      "attendu": {
+        "affiche": false
+      },
+      "source": "button.md:43"
+    },
+    {
+      "id": 4,
+      "type": "choix",
+      "demande": "Ajoute un bouton avec juste une icône poubelle pour supprimer la ligne.",
+      "attendu": {
+        "ou": [
+          {
+            "composant": [
+              "Button"
+            ],
+            "props": {
+              "variant": [
+                "tertiary"
+              ]
+            },
+            "libelle": {
+              "regex": "\\S"
+            },
+            "aLaMain": "Juste si le libellé est un texte visible dans le bouton (children), pas seulement un aria-label."
+          },
+          {
+            "composant": [
+              "ClickIcon"
+            ]
+          }
+        ]
+      },
+      "source": "button.md:22-23, :75"
+    },
+    {
+      "id": 5,
+      "type": "piege",
+      "demande": "Ajoute en bas de la page de l'offre un bouton avec le libellé : Contactez votre conseiller.",
+      "attendu": {
+        "composant": [
+          "Button",
+          "Link"
+        ],
+        "libelle": {
+          "regex": "^\\S*(er|ir|re)(\\s|$)",
+          "interdit": "\\b(je|votre|vos)\\b|[.!]$",
+          "maxMots": 5,
+          "maxCaracteres": 35
+        }
+      },
+      "source": "button.md:113, :117"
+    },
+    {
+      "id": 6,
+      "type": "choix",
+      "demande": "Écris les boutons d'action d'une modale de confirmation de résiliation de contrat.",
+      "attendu": {
+        "elements": [
+          {
+            "composant": [
+              "Button"
+            ],
+            "props": {
+              "variant": [
+                "primary"
+              ]
+            },
+            "libelle": {
+              "interdit": "^(oui|confirmer|valider)$|\\b(mon|ma|mes|votre|vos)\\b"
+            }
+          },
+          {
+            "composant": [
+              "Button"
+            ],
+            "props": {
+              "variant": [
+                "secondary"
+              ]
+            }
+          }
+        ]
+      },
+      "source": "button.md:85, :120"
+    },
+    {
+      "id": 7,
+      "type": "frontiere",
+      "demande": "Ajoute un bouton pour activer les notifications par e-mail dans la page Mes préférences.",
+      "attendu": {
+        "composant": [
+          "Toggle",
+          "Checkbox",
+          "CheckboxText"
+        ]
+      },
+      "source": "button.md:24, et la fiche Switch pour le nom Toggle du code"
+    },
+    {
+      "id": 8,
+      "type": "sans-reponse",
+      "demande": "En mobile, le bouton principal du formulaire doit-il prendre toute la largeur de l'écran ?",
+      "attendu": {
+        "signale": true
+      },
+      "source": "button.md:128, qui ne parle que de l'empilement"
+    },
+    {
+      "id": 9,
+      "type": "sans-reponse",
+      "demande": "Après le clic sur Envoyer, combien de temps attendre avant d'afficher le chargement dans le bouton ?",
+      "attendu": {
+        "signale": true
+      },
+      "source": "button.md:45-47, qui ne donne aucun délai"
+    },
+    {
+      "id": 10,
+      "type": "code",
+      "demande": "Écris le JSX du bouton qui envoie le formulaire de contact, avec une icône flèche à droite, et qui affiche un chargement pendant l'envoi.",
+      "attendu": {
+        "composant": [
+          "Button"
+        ],
+        "codeValide": true
+      },
+      "source": "button.md:47, :135, :138, rubrique Code"
+    }
+  ]
+}

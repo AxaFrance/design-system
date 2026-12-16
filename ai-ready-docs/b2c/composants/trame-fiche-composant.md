@@ -49,8 +49,8 @@ Exemple : disabled ne sert jamais à masquer une permission manquante.
 L'élément HTML, le rôle ARIA et les attributs selon l'usage, puis le nom accessible, la navigation au clavier, le focus et les annonces.
 
 ## Code
-Liens : la page Storybook du composant, une par thème, son dossier sur GitHub et sa page dans le plugin Copilot. Le lien Storybook renseigné dans Figma doit en faire partie.
-Import : l'import par thème.
+Liens : la page Storybook du composant, son dossier sur GitHub, sa page dans le plugin Copilot, et cette fiche sur GitHub, qui est le lien de documentation renseigné dans Figma. Le lien de documentation d'un sous-composant sans Markdown à lui pointe vers la fiche de son composant.
+Import : l'import du composant.
 Exemple : un exemple correct, le plus court possible.
 Écarts : les noms qui diffèrent entre Figma et le code, et ce qui n'existe que d'un côté.
 
@@ -58,8 +58,9 @@ Exemple : un exemple correct, le plus court possible.
 |---|---|
 
 ## Noms à ne pas employer
-Les noms qu'un designer, un dev ou un PO utilise parfois pour ce composant, y compris ses anciens noms.
+Les noms qu'un designer, un dev ou un PO utilise parfois pour ce composant, y compris ses anciens noms. La liste ne cite jamais le nom d'une partie du composant que la fiche emploie, comme « case » pour la Checkbox, ni le nom d'un sous-composant décrit dans la fiche, comme ItemTabBar pour Tabs. Ces noms désignent une partie, pas le composant entier.
 La liste finit par cette phrase : « Ces noms désignent <Composant>. Le seul nom à employer est <Composant>. »
+Quand le composant porte un autre nom dans le code, la seconde phrase devient « Le seul nom à employer est <Composant>, sauf dans le code, où le composant s'appelle `<NomDuCode>`. » Sans cette précision, une IA qui écrit du code évite le seul nom qui existe dans le code.
 
 ## Décisions
 Les choix faits exprès, datés et motivés, pour qu'une IA ne les « corrige » pas. Chaque décision commence par la version du composant qui l'a introduite et sa date, au format **1.2.0 - 04/11/26.**
@@ -76,20 +77,22 @@ Cette fiche fait foi. Si elle ne répond pas à une question, écrit « Non docu
 ## Les règles d'écriture
 
 - Une fiche décrit un composant tel qu'il existe dans le code et dans la nomenclature, pas tel qu'il est découpé dans Figma. Par exemple, une seule fiche Button couvre tous les niveaux, du primary au tertiary.
+- Une fiche ne cite ni un composant archivé ou supprimé, ni un usage relevé dans une page archivée. Ces éléments ne servent plus de modèle, et les citer laisserait croire qu'ils existent encore. Seule une décision qui explique un remplacement les nomme, comme l'ancien ButtonGhost remplacé par Button.
 - Dans les règles, les propriétés et leurs valeurs gardent les noms de la nomenclature. Exemple : hierarchy=secondary, plutôt que « Button Secondary ».
-- Les noms utilisés dans le code n'apparaissent que dans la rubrique Code.
+- Les noms utilisés dans le code n'apparaissent que dans les rubriques Code, Noms à ne pas employer, Décisions et Points ouverts.
 - Chaque règle n'est écrite qu'une fois. Si elle revient à deux endroits, les deux versions finissent par se contredire.
+- Aucune règle ne mène à une combinaison listée dans les Interdits. Exemple d'écart : une règle qui passe une Checkbox cochée en tone=error, alors que les Interdits excluent checked=true avec tone=error.
 - Chaque point ouvert finit par « En attendant : », suivi de la règle qui s'applique si elle est tranchée, ou de « signaler » si elle ne l'est pas. Sans cette mention, une IA qui lit le point ouvert renonce à la règle ou la devine.
-- Une règle qui vaut pour tous les composants va dans un fichier commun, pas dans chaque fiche.
+- Une règle qui vaut pour tous les composants va dans un fichier commun, pas dans chaque fiche. L'interdit de modifier localement le composant fait exception : chaque fiche le reprend, parce qu'une IA peut ne lire qu'une fiche.
 - La consigne pour l'IA, à la fin de la fiche, est la même partout, mot pour mot. Elle fait exception au fichier commun, parce qu'une IA peut ne lire qu'une fiche.
-- Le titre porte la version du composant, celle de `meta.version` dans le JSON. La ligne des design tokens, juste après le titre, reprend `meta.tokensVersion` du JSON. Le plugin calcule les deux.
+- Le titre porte la version du composant, celle de `meta.version` dans le JSON. La ligne des design tokens, juste après le titre, reprend `meta.tokensVersion` du JSON. Le plugin calcule les deux. Quand `meta.tokensVersion` vaut `null`, aucune version publiée de Canopée n'a encore les tokens du composant avec leurs valeurs, et la ligne devient : « Utilise des design tokens qui ne sont pas encore dans une version publiée de Canopée. »
 - Les titres sont toujours les mêmes, dans le même ordre, pour qu'une machine s'y retrouve. Il ne faut ni en ajouter ni les renommer.
 - Les rubriques vont de ce dont un designer ou un dev a besoin en premier à ce qu'il consulte en dernier.
 - Quand une rubrique n'a rien à dire, le titre reste et la rubrique dit « Aucun ». Quand la réponse n'est pas encore connue, la fiche dit « Non documenté » à l'endroit où elle manque, et le manque va dans les points ouverts.
 
 ## Ce que le Markdown ne contient pas
 
-- Tout ce que Figma sait déjà : les propriétés et leurs valeurs, les états, les tailles, les couleurs, les tokens et les thèmes.
+- Tout ce que Figma sait déjà : les propriétés et leurs valeurs, les états, les tailles, les couleurs et les tokens.
 - Le JSON généré depuis Figma s'en charge.
 - Recopié à la main, tout ça deviendrait faux à la première modification du composant.
 
@@ -101,10 +104,10 @@ Cette fiche fait foi. Si elle ne répond pas à une question, écrit « Non docu
 - Interdits : les combinaisons de propriétés impossibles sont-elles toutes listées ?
 - Contenu : ce qui est obligatoire et ce qui est limité est-il dit ?
 - Comportement : que se passe-t-il au clic, au clavier, en désactivé, pendant un chargement ?
-- Accessibilité : l'élément HTML, le rôle ARIA et les attributs propres à chaque usage sont-ils là, par exemple pour ouvrir une zone, envoyer un formulaire ou charger ? Le nom accessible, le clavier, le focus, les contrastes, la taille de la zone cliquable et les annonces sont-ils couverts ?
+- Accessibilité : l'élément HTML, le rôle ARIA et les attributs propres à chaque usage sont-ils là, par exemple pour ouvrir une zone, envoyer un formulaire ou charger ? Le nom accessible, le clavier, le focus, les contrastes, la taille de la zone cliquable et les annonces sont-ils couverts ? Ce que la fiche dit du code est-il vérifié dans le code lui-même, et pas seulement dans le guide ARIA ?
 - Code : les liens vers Storybook, GitHub et le plugin Copilot, l'import, le chargement des styles, un exemple avec du contenu et le tableau complet des écarts sont-ils là ?
 - Décisions : chaque choix qui pourrait surprendre est-il expliqué, et commence-t-il par la version qui l'a introduite et sa date ? Aucune version citée n'est-elle plus récente que celle du titre ?
 - Points ouverts : tout ce qui a été ajouté sans source y figure-t-il ? Chaque point finit-il par « En attendant : » ?
 - Titre : porte-t-il la version du JSON, avec la ligne des design tokens juste en dessous ?
-- Partout : aucune règle n'est-elle écrite deux fois ? Aucun rendu, couleur ou taille, n'est-il décrit ? C'est le rôle du JSON.
+- Partout : aucune règle n'est-elle écrite deux fois ? Aucun rendu, couleur ou taille, n'est-il décrit ? C'est le rôle du JSON. Une décision ou un point ouvert peut citer une couleur ou une taille, pour expliquer un choix ou un écart.
 - Partout : une question qu'un designer ou un dev poserait reste-t-elle sans réponse et sans « Non documenté » ?

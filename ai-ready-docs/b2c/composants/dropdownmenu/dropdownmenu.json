@@ -1,0 +1,778 @@
+{
+  "formatVersion": "0.9",
+  "meta": {
+    "name": "DropdownMenu",
+    "version": "1.0.0",
+    "tokensVersion": null,
+    "codeVersion": "2.0.0",
+    "type": "atom",
+    "figmaKey": "7491774a04e292b1a936bb92a3f1aec2e2daf9c1",
+    "library": "B2C",
+    "breakpoints": [
+      0,
+      1024
+    ],
+    "documentationLinks": [
+      "https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/dropdownmenu/dropdownmenu.md"
+    ]
+  },
+  "api": {
+    "props": {}
+  },
+  "variants": [
+    {
+      "values": {
+        "breakpoint": "1024"
+      },
+      "position": [
+        40,
+        40
+      ]
+    },
+    {
+      "values": {
+        "breakpoint": "0"
+      },
+      "position": [
+        380,
+        40
+      ]
+    }
+  ],
+  "structure": {
+    "slots": {
+      "children": {
+        "as": "slot",
+        "controls": [
+          {
+            "layer": "children",
+            "attribute": "slotContentId"
+          }
+        ]
+      },
+      "items": {
+        "as": "slot",
+        "controls": [
+          {
+            "layer": "items",
+            "attribute": "slotContentId"
+          }
+        ]
+      }
+    },
+    "trees": [
+      {
+        "when": {},
+        "tree": [
+          {
+            "name": "items",
+            "type": "slot",
+            "children": [
+              {
+                "name": "item",
+                "type": "instance",
+                "component": "_MenuItem",
+                "values": {
+                  "state": "default",
+                  "breakpoint": "0"
+                }
+              },
+              {
+                "name": "item",
+                "type": "instance",
+                "component": "_MenuItem",
+                "values": {
+                  "state": "default",
+                  "breakpoint": "0"
+                }
+              },
+              {
+                "name": "item",
+                "type": "instance",
+                "component": "_MenuItem",
+                "values": {
+                  "state": "default",
+                  "breakpoint": "0"
+                }
+              },
+              {
+                "name": "item",
+                "type": "instance",
+                "component": "_MenuItem",
+                "values": {
+                  "state": "default",
+                  "breakpoint": "0"
+                }
+              },
+              {
+                "name": "item",
+                "type": "instance",
+                "component": "_MenuItem",
+                "values": {
+                  "state": "default",
+                  "breakpoint": "0"
+                }
+              }
+            ]
+          },
+          {
+            "name": "children",
+            "type": "slot",
+            "children": [
+              {
+                "name": "secondary-button",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "secondary",
+                  "colorScheme": "default",
+                  "size": "large",
+                  "iconOnly": "false",
+                  "breakpoint": "0"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Secondary"
+                  }
+                }
+              },
+              {
+                "name": "tertiary-button",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "large",
+                  "iconOnly": "false",
+                  "breakpoint": "0"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Tertiary"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "when": {
+          "breakpoint": "1024"
+        },
+        "tree": [
+          {
+            "name": "items",
+            "type": "slot",
+            "children": [
+              {
+                "name": "item",
+                "type": "instance",
+                "component": "_MenuItem",
+                "values": {
+                  "state": "default",
+                  "breakpoint": "1024"
+                }
+              },
+              {
+                "name": "item",
+                "type": "instance",
+                "component": "_MenuItem",
+                "values": {
+                  "state": "default",
+                  "breakpoint": "1024"
+                }
+              },
+              {
+                "name": "item",
+                "type": "instance",
+                "component": "_MenuItem",
+                "values": {
+                  "state": "default",
+                  "breakpoint": "1024"
+                }
+              },
+              {
+                "name": "item",
+                "type": "instance",
+                "component": "_MenuItem",
+                "values": {
+                  "state": "default",
+                  "breakpoint": "1024"
+                }
+              },
+              {
+                "name": "item",
+                "type": "instance",
+                "component": "_MenuItem",
+                "values": {
+                  "state": "default",
+                  "breakpoint": "1024"
+                }
+              }
+            ]
+          },
+          {
+            "name": "children",
+            "type": "slot",
+            "children": [
+              {
+                "name": "secondary-button",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "secondary",
+                  "colorScheme": "default",
+                  "size": "large",
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Secondary"
+                  }
+                }
+              },
+              {
+                "name": "tertiary-button",
+                "type": "instance",
+                "component": "Button",
+                "values": {
+                  "state": "default",
+                  "disabled": "false",
+                  "loading": "false",
+                  "hierarchy": "tertiary",
+                  "colorScheme": "default",
+                  "size": "large",
+                  "iconOnly": "false",
+                  "breakpoint": "1024"
+                },
+                "properties": {
+                  "label": {
+                    "text": "Tertiary"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "uses": [
+      "Button",
+      "_MenuItem"
+    ]
+  },
+  "styles": {
+    "default": {
+      "when": {
+        "breakpoint": "0"
+      },
+      "modes": {
+        "Typography": "prospect-mobile"
+      },
+      "root": {
+        "background": {
+          "token": "color/white"
+        },
+        "radius": {
+          "raw": 0
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/24"
+          },
+          "right": {
+            "token": "spacing/8"
+          },
+          "bottom": {
+            "token": "spacing/24"
+          },
+          "left": {
+            "token": "spacing/8"
+          }
+        },
+        "gap": {
+          "token": "spacing/16"
+        },
+        "layout": {
+          "direction": "column",
+          "mainAlign": "center",
+          "clip": false,
+          "sizingH": "fixed",
+          "width": {
+            "raw": 375
+          },
+          "sizingV": "hug"
+        }
+      },
+      "items": {
+        "layout": {
+          "direction": "column",
+          "sizingH": "fill"
+        }
+      },
+      "item-1": {
+        "background": {
+          "token": "color/white"
+        },
+        "radius": {
+          "token": "border/radius/8"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/12"
+          },
+          "right": {
+            "token": "spacing/8"
+          },
+          "bottom": {
+            "token": "spacing/12"
+          },
+          "left": {
+            "token": "spacing/8"
+          }
+        },
+        "gap": {
+          "token": "spacing/12"
+        },
+        "layout": {
+          "direction": "row",
+          "crossAlign": "center",
+          "sizingH": "fill"
+        }
+      },
+      "item-2": {
+        "background": {
+          "token": "color/white"
+        },
+        "radius": {
+          "token": "border/radius/8"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/12"
+          },
+          "right": {
+            "token": "spacing/8"
+          },
+          "bottom": {
+            "token": "spacing/12"
+          },
+          "left": {
+            "token": "spacing/8"
+          }
+        },
+        "gap": {
+          "token": "spacing/12"
+        },
+        "layout": {
+          "direction": "row",
+          "crossAlign": "center",
+          "sizingH": "fill"
+        }
+      },
+      "item-3": {
+        "background": {
+          "token": "color/white"
+        },
+        "radius": {
+          "token": "border/radius/8"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/12"
+          },
+          "right": {
+            "token": "spacing/8"
+          },
+          "bottom": {
+            "token": "spacing/12"
+          },
+          "left": {
+            "token": "spacing/8"
+          }
+        },
+        "gap": {
+          "token": "spacing/12"
+        },
+        "layout": {
+          "direction": "row",
+          "crossAlign": "center",
+          "sizingH": "fill"
+        }
+      },
+      "item-4": {
+        "background": {
+          "token": "color/white"
+        },
+        "radius": {
+          "token": "border/radius/8"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/12"
+          },
+          "right": {
+            "token": "spacing/8"
+          },
+          "bottom": {
+            "token": "spacing/12"
+          },
+          "left": {
+            "token": "spacing/8"
+          }
+        },
+        "gap": {
+          "token": "spacing/12"
+        },
+        "layout": {
+          "direction": "row",
+          "crossAlign": "center",
+          "sizingH": "fill"
+        }
+      },
+      "item-5": {
+        "background": {
+          "token": "color/white"
+        },
+        "radius": {
+          "token": "border/radius/8"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/12"
+          },
+          "right": {
+            "token": "spacing/8"
+          },
+          "bottom": {
+            "token": "spacing/12"
+          },
+          "left": {
+            "token": "spacing/8"
+          }
+        },
+        "gap": {
+          "token": "spacing/12"
+        },
+        "layout": {
+          "direction": "row",
+          "crossAlign": "center",
+          "sizingH": "fill"
+        }
+      },
+      "children": {
+        "padding": {
+          "top": {
+            "raw": 0
+          },
+          "right": {
+            "token": "spacing/8"
+          },
+          "bottom": {
+            "raw": 0
+          },
+          "left": {
+            "token": "spacing/8"
+          }
+        },
+        "gap": {
+          "token": "spacing/12"
+        },
+        "layout": {
+          "direction": "column",
+          "sizingH": "fill"
+        }
+      },
+      "secondary-button": {
+        "background": {
+          "token": "color/blue/050"
+        },
+        "radius": {
+          "token": "border/radius/full"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/12"
+          },
+          "right": {
+            "token": "spacing/24"
+          },
+          "bottom": {
+            "token": "spacing/12"
+          },
+          "left": {
+            "token": "spacing/24"
+          }
+        },
+        "gap": {
+          "token": "spacing/12"
+        },
+        "layout": {
+          "direction": "row",
+          "mainAlign": "center",
+          "crossAlign": "center",
+          "minHeight": {
+            "token": "size/48"
+          },
+          "sizingH": "fill"
+        }
+      },
+      "tertiary-button": {
+        "radius": {
+          "token": "border/radius/full"
+        },
+        "padding": {
+          "top": {
+            "token": "spacing/12"
+          },
+          "right": {
+            "token": "spacing/24"
+          },
+          "bottom": {
+            "token": "spacing/12"
+          },
+          "left": {
+            "token": "spacing/24"
+          }
+        },
+        "gap": {
+          "token": "spacing/12"
+        },
+        "layout": {
+          "direction": "row",
+          "mainAlign": "center",
+          "crossAlign": "center",
+          "minHeight": {
+            "token": "size/48"
+          },
+          "sizingH": "fill"
+        }
+      }
+    },
+    "overrides": [
+      {
+        "when": {
+          "breakpoint": "1024"
+        },
+        "styles": {
+          "modes": {
+            "Typography": "prospect-desktop"
+          },
+          "root": {
+            "radius": {
+              "token": "border/radius/8"
+            },
+            "padding": {
+              "top": {
+                "token": "spacing/16"
+              },
+              "right": {
+                "token": "spacing/8"
+              },
+              "bottom": {
+                "token": "spacing/16"
+              },
+              "left": {
+                "token": "spacing/8"
+              }
+            },
+            "layout": {
+              "direction": "column",
+              "mainAlign": "center",
+              "clip": false,
+              "sizingH": "fixed",
+              "width": {
+                "raw": 300
+              },
+              "sizingV": "hug"
+            },
+            "effects": [
+              {
+                "type": "shadow",
+                "radius": 8,
+                "color": {
+                  "raw": "#33333340"
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          "secondary-button": {
+            "padding": {
+              "top": {
+                "token": "spacing/16"
+              },
+              "right": {
+                "token": "spacing/24"
+              },
+              "bottom": {
+                "token": "spacing/16"
+              },
+              "left": {
+                "token": "spacing/24"
+              }
+            },
+            "layout": {
+              "direction": "row",
+              "mainAlign": "center",
+              "crossAlign": "center",
+              "minHeight": {
+                "token": "size/56"
+              },
+              "sizingH": "fill"
+            }
+          },
+          "tertiary-button": {
+            "padding": {
+              "top": {
+                "token": "spacing/16"
+              },
+              "right": {
+                "token": "spacing/24"
+              },
+              "bottom": {
+                "token": "spacing/16"
+              },
+              "left": {
+                "token": "spacing/24"
+              }
+            },
+            "layout": {
+              "direction": "row",
+              "mainAlign": "center",
+              "crossAlign": "center",
+              "minHeight": {
+                "token": "size/56"
+              },
+              "sizingH": "fill"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "tokens": {
+    "border/radius/8": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "a1de4b2e8994f5a0b6465f03861f2c845d0c7fe4"
+    },
+    "border/radius/full": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "1fcf11522d356a0d693232bf2ced5fbcc75d781a"
+    },
+    "color/blue/050": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "3fb21c8df55ccf7a7df6229f6fb763554f92899b"
+    },
+    "color/white": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "207050c6310c4663b3209cbaa9d2426f268f67b0"
+    },
+    "size/48": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "e7040d5d297c3771090baa2b84f63664b7b3cde8"
+    },
+    "size/56": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "0e0e1c903b515483bcc195921f33ddc7196c95c3"
+    },
+    "spacing/12": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "6cfd5a3c3e9c964463b4b26cce753ba1aec30649"
+    },
+    "spacing/16": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "c671d8ceb08a490376605ccd3862b43109626d25"
+    },
+    "spacing/24": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "4344572ea5671cb93751381dd4d4db2d8ee60144"
+    },
+    "spacing/8": {
+      "library": "Fondations Canopée",
+      "collection": "Primitive",
+      "key": "f79c6b1de93d24589305065ca591b49ab3a32d6b"
+    }
+  },
+  "textStyles": {},
+  "components": {
+    "Button": {
+      "library": "B2C",
+      "key": "cbe527a60bc95af0ec43a05d55103c699fa75f2d"
+    },
+    "_MenuItem": {
+      "library": "B2C",
+      "key": "6869cd8df2c95a4b71fa6850aff748982a3d5ae7"
+    }
+  },
+  "modeCollections": {
+    "Typography": {
+      "library": "Fondations Canopée",
+      "key": "be959715ddac77dedafba55e157014b702551c02"
+    }
+  },
+  "issues": [
+    {
+      "level": "warning",
+      "rule": "raw-value",
+      "where": "styles.root.effects[0].color",
+      "message": "Valeur brute (#33333340) : la relier à une variable.",
+      "occurrences": 1
+    },
+    {
+      "level": "info",
+      "rule": "token-unpublished",
+      "where": "structure.uses",
+      "message": "Token absent de toutes les versions publiées de Canopée : icon/size/medium, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/1/semibold/line-height, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold, dans un composant inclus."
+    },
+    {
+      "level": "info",
+      "rule": "token-value-unpublished",
+      "where": "structure.uses",
+      "message": "Valeur absente de toutes les versions publiées de Canopée : label/2/semibold/line-height, dans un composant inclus."
+    }
+  ],
+  "_tool": "canopee-export-components 0.9.0"
+}

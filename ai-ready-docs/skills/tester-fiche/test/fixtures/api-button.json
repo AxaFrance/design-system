@@ -1,0 +1,17 @@
+{
+  "titre": "Components/Button",
+  "stories": [
+    {
+      "id": "components-button--playground",
+      "nom": "Playground",
+      "argTypes": {
+        "variant": { "options": ["primary", "primary-business", "primary-inverse", "secondary", "secondary-inverse", "tertiary", "ghost"] },
+        "children": {},
+        "iconLeft": {},
+        "iconRight": {},
+        "onClick": {}
+      },
+      "initialArgs": { "variant": "primary" }
+    }
+  ]
+}

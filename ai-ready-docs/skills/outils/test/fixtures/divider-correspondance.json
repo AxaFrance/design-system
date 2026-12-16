@@ -1,0 +1,22 @@
+{
+  "story": "components-divider--default",
+  "largeur": 1280,
+  "props": {},
+  "sansEquivalent": {
+    "orientation": "Le code n'a pas de Divider vertical."
+  },
+  "argsIgnores": [
+    "className"
+  ],
+  "regles": [
+    {
+      "quand": {
+        "orientation": "vertical"
+      },
+      "absent": "Le code n'a pas de Divider vertical."
+    }
+  ],
+  "calques": {
+    "root": "hr"
+  }
+}

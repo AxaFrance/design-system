@@ -1,0 +1,26 @@
+{
+  "story": "components-button--playground",
+  "args": { "children": "Label" },
+  "largeur": 1280,
+  "props": { "hierarchy": "variant", "colorScheme": "variant", "disabled": "disabled", "loading": "loading", "label": "children", "leftIcon": "iconLeft", "showLeftIcon": "iconLeft", "rightIcon": "iconRight", "showRightIcon": "iconRight" },
+  "sansEquivalent": { "state": "Le code rend les états par :hover, :focus-visible et :active.", "size": "Le code n'a qu'une taille.", "breakpoint": "Le code passe par une media query.", "iconOnly": "Le code utilise ClickIcon.", "icon": "Propriété de ClickIcon.", "label": "x" },
+  "argsIgnores": ["onClick", "className"],
+  "regles": [
+    { "quand": { "hierarchy": "primary", "colorScheme": "default" }, "args": { "variant": "primary" } },
+    { "quand": { "hierarchy": "primary", "colorScheme": "business" }, "args": { "variant": "primary-business" } },
+    { "quand": { "hierarchy": "primary", "colorScheme": "inverse" }, "args": { "variant": "primary-inverse" } },
+    { "quand": { "hierarchy": "secondary", "colorScheme": "default" }, "args": { "variant": "secondary" } },
+    { "quand": { "hierarchy": "secondary", "colorScheme": "inverse" }, "args": { "variant": "secondary-inverse" } },
+    { "quand": { "hierarchy": "tertiary", "colorScheme": "default" }, "args": { "variant": "tertiary" } },
+    { "quand": { "hierarchy": "tertiary", "colorScheme": "inverse" }, "absent": "Le code n'a pas de variante tertiary en colorScheme=inverse." },
+    { "quand": { "state": "hover" }, "etat": "hover" },
+    { "quand": { "state": "focus" }, "etat": "focus-visible" },
+    { "quand": { "state": "press" }, "etat": "active" },
+    { "quand": { "breakpoint": "0" }, "largeur": 375 },
+    { "quand": { "breakpoint": "1024" }, "largeur": 1280 },
+    { "quand": { "disabled": "true" }, "args": { "disabled": true } },
+    { "quand": { "loading": "true" }, "args": { "loading": true } },
+    { "quand": { "iconOnly": "true" }, "absent": "En iconOnly=true, le code utilise ClickIcon, un autre composant." }
+  ],
+  "calques": { "root": "button", "label": "button", "left-icon": null, "right-icon": null, "icon": null, "left-icon/vector": null, "right-icon/vector": null, "icon/vector": null, "focus-ring": null, "spinner": null }
+}
