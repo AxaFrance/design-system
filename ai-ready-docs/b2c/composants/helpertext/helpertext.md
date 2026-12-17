@@ -151,7 +151,7 @@ Ces noms désignent HelperText. Le seul nom à employer est HelperText, sauf dan
 - **1.0.0 - 16/11/26.** tone=neutral est ajouté pour l'aide à la saisie, comme le helper text de Material Design et de Carbon.
 - **1.0.0 - 16/11/26.** showIcon masque l'icône, seulement avec tone=neutral. Une aide se lit sans icône, comme dans Material Design et Carbon. Dans les autres tons, l'icône double le sens du texte, pour qu'il ne repose pas sur la couleur seule. L'ancienne documentation du B2C interdisait de masquer l'icône, quel que soit le ton.
 - **1.0.0 - 16/11/26.** Les icônes viennent de Fondations Canopée, à la taille icon/size/extra-small.
-- **1.0.0 - 17/11/26.** tone=error est la valeur par défaut, comme dans le code.
+- **1.0.0 - 17/11/26.** tone=error est la valeur par défaut, car un HelperText sert d'abord à signaler une erreur sous un champ.
 - **1.0.0 - 17/11/26.** Dans Figma, le HelperText s'adapte à la longueur de son texte. Le composant qui le contient, comme un champ, règle sa largeur et le retour à la ligne.
 - **1.0.0 - 18/11/26.** Le texte et l'icône prennent le palier 600 dans tous les tons, comme la bordure d'un champ en tone=error ou tone=warning. Le palier 700 de l'ancienne version n'est plus utilisé.
 - **1.0.0 - 19/11/26.** Sous un champ, l'aide et le message sont deux HelperText qui s'affichent l'un sous l'autre, comme `helper` et `message` dans le code.
