@@ -6,15 +6,15 @@ La collection Size de la librairie Fondations Canopée réunit les tailles séma
 
 Elles reprennent les quatre tailles d'icône du code B2C, plus une taille de 20 px, icon/size/small. Le B2B n'a pas encore de tailles d'icônes.
 
-| Nom dans Figma | Primitive | Nom dans le code |
-|---|---|---|
-| icon/size/extra-small | size/16 | --icon-size-extra-small |
-| icon/size/small | size/20 | --icon-size-small |
-| icon/size/medium | size/24 | --icon-size-medium |
-| icon/size/large | size/32 | --icon-size-large |
-| icon/size/extra-large | size/40 | --icon-size-extra-large |
+| Nom dans Figma | Primitive | Nom dans le code | Nom dans le code actuel |
+|---|---|---|---|
+| icon/size/extra-small | size/16 | --icon-size-extra-small | --icon-size-extra-small |
+| icon/size/small | size/20 | --icon-size-small | Aucun |
+| icon/size/medium | size/24 | --icon-size-medium | --icon-size-small |
+| icon/size/large | size/32 | --icon-size-large | --icon-size-medium |
+| icon/size/extra-large | size/40 | --icon-size-extra-large | --icon-size-large |
 
-La colonne Nom dans le code donne le nom de la variable CSS générée depuis Figma. Le code actuel n'utilise pas encore ces variables. Ses propres noms sont décalés d'un cran au-delà de 16 px : son --icon-size-small vaut 24 px (`IconCommon.css:5`).
+La colonne Nom dans le code donne le nom de la variable CSS générée depuis Figma. Le code actuel n'utilise pas encore ces variables : le composant Icon définit ses propres tailles (`IconCommon.css:3`), avec des noms décalés d'un cran au-delà de 16 px. La dernière colonne donne le nom qu'il emploie pour la même taille. Quand le code passera aux variables de Figma, un même nom changera donc de valeur. Exemple : --icon-size-medium passera de 32 à 24 px.
 
 Dans Figma, ces variables ne sont proposées que dans les champs de largeur et de hauteur.
 
