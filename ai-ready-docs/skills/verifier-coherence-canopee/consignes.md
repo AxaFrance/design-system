@@ -3,7 +3,7 @@
 L'agent qui lance la vérification donne chaque consigne telle quelle à un sous-agent, après avoir remplacé :
 - `<CLE_FIGMA>` par la clé du fichier Figma de la librairie B2C ;
 - `<DOC>` par le chemin absolu du dossier `ai-ready-docs/` dans le clone du repo Canopée ;
-- `<COMMIT>` par le commit de la vérification précédente, donné en tête de ecarts-connus.md ;
+- `<COMMIT>` par le commit de la vérification précédente, donné en tête de ecarts-connus.md. Si la ligne donne une PR, c'est le commit de son merge sur main, donné par `gh pr view <n> --repo AxaFrance/design-system --json mergeCommit --jq .mergeCommit.oid`, ou le dernier commit de sa branche tant qu'elle n'est pas mergée, donné par `--json headRefOid --jq .headRefOid` ;
 - `<ECARTS>` par la liste de ecarts-connus.md, recopiée.
 
 Les pages Figma contrôlées sont Actions, Content, Feedback, Forms, Navigation, Progression et Structure. Les composants dont le nom commence par `_archive` ou `_legacy` sont exclus.
