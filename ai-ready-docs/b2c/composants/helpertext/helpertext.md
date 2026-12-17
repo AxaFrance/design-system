@@ -155,11 +155,11 @@ Ces noms désignent HelperText. Le seul nom à employer est HelperText, sauf dan
 - **1.0.0 - 17/11/26.** Dans Figma, le HelperText s'adapte à la longueur de son texte. Le composant qui le contient, comme un champ, règle sa largeur et le retour à la ligne.
 - **1.0.0 - 18/11/26.** Le texte et l'icône prennent le palier 600 dans tous les tons, comme la bordure d'un champ en tone=error ou tone=warning. Le palier 700 de l'ancienne version n'est plus utilisé.
 - **1.0.0 - 19/11/26.** Sous un champ, l'aide et le message sont deux HelperText qui s'affichent l'un sous l'autre, comme `helper` et `message` dans le code.
-- **1.0.0 - 01/12/26.** FormHelperText devient un composant publié, et non plus un sous-composant nommé _FormHelperText, car il se pose aussi seul, sous un élément qui n'est pas un champ de Canopée. Son nom suit le FormHelperText de MUI, et le code l'exporte déjà à part, sous le nom ItemMessage.
+- **1.0.0 - 01/12/26.** Remplacée en partie le 10/12/26, pour le nom. FormHelperText devient un composant publié, et non plus un sous-composant nommé _FormHelperText, car il se pose aussi seul, sous un élément qui n'est pas un champ de Canopée. Son nom suit le FormHelperText de MUI, et le code l'exporte déjà à part, sous le nom ItemMessage.
 - **1.0.0 - 02/12/26.** tone=success confirme une action, jamais une saisie : un champ n'affiche pas de message de succès.
 - **1.0.0 - 02/12/26.** En tone=neutral, l'aide ne commence par aucun texte masqué : le lecteur d'écran la lit telle quelle, avec le champ. Un texte « Information : » ferait croire au ton information d'Alert, de Banner et de Tag.
 - **1.0.0 - 10/12/26.** Le composant s'appelle HelperText, et non plus FormHelperText, car il se pose aussi sous un élément qui n'est pas un champ, comme une étape de Stepper ou une valeur de ContentItemDuo. Il garde le terme helper text de MUI, sans le préfixe Form. Pour le nom, cette décision remplace celle du 01/12/26.
-- **1.0.0 - 11/12/26.** En tone=error, l'icône passe de icon/error à icon/dangerous, comme dans l'Alert, pour mieux distinguer l'erreur de l'avertissement : les icônes des deux tons étaient trop proches.
+- **1.0.0 - 11/12/26.** Remplacée le 15/12/26. En tone=error, l'icône passe de icon/error à icon/dangerous, comme dans l'Alert, pour mieux distinguer l'erreur de l'avertissement : les icônes des deux tons étaient trop proches.
 - **1.0.0 - 15/12/26.** En tone=error, l'icône passe de icon/dangerous à icon/emergency-home, comme dans l'Alert, pour qu'une erreur n'ait qu'une icône dans Canopée. Cette décision remplace celle du 11/12/26.
 
 ## Points ouverts

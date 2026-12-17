@@ -175,14 +175,14 @@ Ces noms désignent Pagination. Le seul nom à employer est Pagination.
 - **1.0.0 - 20/11/26.** Les flèches sont des Button secondary à icône seule, avec les icônes icon/keyboard-arrow-left et icon/keyboard-arrow-right de la librairie Figma Fondations Canopée. Ils remplacent l'ancien ClickIcon de Figma.
 - **1.0.0 - 20/11/26.** Les _PaginationItem se posent dans le slot items. items remplace les anciennes propriétés currentPage et numberPages, car Figma ne sait pas calculer les numéros à afficher. items n'accepte que des _PaginationItem.
 - **1.0.0 - 20/11/26.** Par défaut, items contient 7 _PaginationItem, numérotés de 1 à 7, avec la page 1 en cours.
-- **1.0.0 - 20/11/26.** Les « ... » sont une valeur de la propriété texte page, comme dans le code, et non plus une variante. Ils prennent la couleur des numéros.
+- **1.0.0 - 20/11/26.** Remplacée le 15/12/26. Les « ... » sont une valeur de la propriété texte page, comme dans le code, et non plus une variante. Ils prennent la couleur des numéros.
 - **1.0.0 - 20/11/26.** Le _PaginationItem suit le pattern Fond des principes d'interaction : son fond passe en color/gray/100 au hover et en color/gray/200 au press, et un anneau color/blue/400 de 2 px, écarté de 2 px, s'ajoute au focus. La page en cours n'a ni hover ni press.
 - **1.0.0 - 20/11/26.** Le _PaginationItem n'a pas d'état désactivé, absent du code.
 - **1.0.0 - 20/11/26.** counter et la propriété page du _PaginationItem montrent par défaut un exemple de leur format, et non le nom de leur propriété, comme un champ au format fixe.
 - **1.0.0 - 20/11/26.** showPrevNext reprend la convention show des booléens, à l'inverse de `hidePrevNext` dans le code. Il n'agit qu'en breakpoint=1024, car le code affiche toujours les flèches sur mobile.
 - **1.0.0 - 20/11/26.** La Pagination a une propriété breakpoint, avec une variante par largeur d'écran : breakpoint=1024 pour desktop et breakpoint=0 pour mobile. La valeur par défaut est breakpoint=1024.
 - **1.0.0 - 23/11/26.** Toutes les variantes contiennent les numéros et le compteur, comme le code : le compteur est masqué en breakpoint=1024, et les numéros en breakpoint=0. Le compteur vaut « Page 1 sur 7 » par défaut, comme les 7 numéros d'items.
-- **1.0.0 - 26/11/26.** Les « ... » gardent color/blue/700 sans être cliquables, comme dans le code (`ItemPaginationApollo.css:5`). Ils prennent la couleur des numéros qu'ils remplacent, et la page des principes d'interaction en fait une exception à la règle du bleu.
+- **1.0.0 - 26/11/26.** Remplacée le 15/12/26. Les « ... » gardent color/blue/700 sans être cliquables, comme dans le code (`ItemPaginationApollo.css:5`). Ils prennent la couleur des numéros qu'ils remplacent, et la page des principes d'interaction en fait une exception à la règle du bleu.
 - **1.0.0 - 27/11/26.** La Pagination n'a pas de propriété _theme : son contour et ses flèches restent ronds dans les deux thèmes, comme dans le code (`PaginationCommon.css:6`, `ClickIconCommon.css:7`).
 - **1.0.0 - 30/11/26.** Les flèches sont exposées dans le panneau de la Pagination, pour que le designer désactive la flèche de la première ou de la dernière page.
 - **1.0.0 - 30/11/26.** Des « ... » ne remplacent jamais une seule page, comme chez MUI. Le numéro prend la même place que les « ... », et dit quelle page se trouve là.

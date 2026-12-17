@@ -119,7 +119,7 @@ Ces noms désignent Avatar. Le seul nom à employer est Avatar, sauf dans le cod
 - **1.0.0 - 10/11/26.** type=picture est la valeur par défaut, car c'est l'usage le plus fréquent.
 - **1.0.0 - 10/11/26.** Le logo et l'icône viennent de Fondations Canopée, logo/axa et icon/person. L'icône prend la taille icon/size/medium, et le logo la taille size/48.
 - **1.0.0 - 12/11/26.** Le texte alternatif se limite au nom de la personne, sans « Photo de profil de », car le lecteur d'écran annonce déjà une image.
-- **1.0.0 - 30/11/26.** En type=profile, le fond passe en color/azure/050 et la silhouette en color/gray/900, comme le rond des icônes du Dialog et de ContentItem.
+- **1.0.0 - 30/11/26.** Remplacée en partie le 10/12/26, pour la couleur du fond. En type=profile, le fond passe en color/azure/050 et la silhouette en color/gray/900, comme le rond des icônes du Dialog et de ContentItem.
 - **1.0.0 - 10/12/26.** En type=profile, le fond passe de color/azure/050 à color/gray/050, comme le rond des icônes du Dialog, du ContentItem et du ClickItem. Pour la couleur du fond, cette décision remplace celle du 30/11/26.
 
 ## Points ouverts

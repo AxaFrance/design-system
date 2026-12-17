@@ -65,6 +65,7 @@ Quand le composant porte un autre nom dans le code, la seconde phrase devient «
 ## Décisions
 Les choix faits exprès, datés et motivés, pour qu'une IA ne les « corrige » pas. Chaque décision commence par la version du composant qui l'a introduite et sa date, au format **1.2.0 - 04/11/26.**
 Exemple : **1.2.0 - 04/11/26.** Le libellé reste sur une seule ligne, pour garder des boutons de hauteur identique.
+Une décision qui en remplace une autre le dit, avec la date de celle qu'elle remplace. La décision remplacée reste dans la fiche, et porte juste après sa date « Remplacée le 10/12/26. ». Si une partie seulement ne vaut plus, elle porte « Remplacée en partie le 10/12/26, pour le secondary. ».
 
 ## Points ouverts
 Ce qui est faux ou pas encore tranché. Chaque point finit par « En attendant : », suivi de ce qui s'applique ou de « signaler ».
@@ -106,7 +107,7 @@ Cette fiche fait foi. Si elle ne répond pas à une question, écrit « Non docu
 - Comportement : que se passe-t-il au clic, au clavier, en désactivé, pendant un chargement ?
 - Accessibilité : l'élément HTML, le rôle ARIA et les attributs propres à chaque usage sont-ils là, par exemple pour ouvrir une zone, envoyer un formulaire ou charger ? Le nom accessible, le clavier, le focus, les contrastes, la taille de la zone cliquable et les annonces sont-ils couverts ? Ce que la fiche dit du code est-il vérifié dans le code lui-même, et pas seulement dans le guide ARIA ?
 - Code : les liens vers Storybook, GitHub et le plugin Copilot, l'import, le chargement des styles, un exemple avec du contenu et le tableau complet des écarts sont-ils là ?
-- Décisions : chaque choix qui pourrait surprendre est-il expliqué, et commence-t-il par la version qui l'a introduite et sa date ? Aucune version citée n'est-elle plus récente que celle du titre ?
+- Décisions : chaque choix qui pourrait surprendre est-il expliqué, et commence-t-il par la version qui l'a introduite et sa date ? Aucune version citée n'est-elle plus récente que celle du titre ? Chaque décision remplacée porte-t-elle sa mention ?
 - Points ouverts : tout ce qui a été ajouté sans source y figure-t-il ? Chaque point finit-il par « En attendant : » ?
 - Titre : porte-t-il la version du JSON, avec la ligne des design tokens juste en dessous ?
 - Partout : aucune règle n'est-elle écrite deux fois ? Aucun rendu, couleur ou taille, n'est-il décrit ? C'est le rôle du JSON. Une décision ou un point ouvert peut citer une couleur ou une taille, pour expliquer un choix ou un écart.

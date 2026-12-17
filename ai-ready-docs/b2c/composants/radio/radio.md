@@ -150,8 +150,8 @@ Ces noms désignent Radio. Le seul nom à employer est Radio, sauf dans le code,
 ## Décisions
 
 - **1.0.0 - 17/11/26.** Dans Figma, les thèmes prospect et client partagent un seul Radio. Leurs variantes étaient identiques.
-- **1.0.0 - 17/11/26.** Le Radio a une propriété state : default, hover et focus. Au hover et au focus, un halo, un cercle de couleur claire, apparaît derrière le bouton radio. Le Radio n'a pas de press, car l'option est sélectionnée dès l'appui.
-- **1.0.0 - 17/11/26.** En checked=true, le contour et le point prennent color/blue/600, la couleur réservée aux éléments interactifs, au lieu du color/blue/700 de l'ancienne version.
+- **1.0.0 - 17/11/26.** Remplacée en partie le 15/12/26, pour le halo. Le Radio a une propriété state : default, hover et focus. Au hover et au focus, un halo, un cercle de couleur claire, apparaît derrière le bouton radio. Le Radio n'a pas de press, car l'option est sélectionnée dès l'appui.
+- **1.0.0 - 17/11/26.** Remplacée le 25/11/26. En checked=true, le contour et le point prennent color/blue/600, la couleur réservée aux éléments interactifs, au lieu du color/blue/700 de l'ancienne version.
 - **1.0.0 - 17/11/26.** Le Radio a une propriété disabled, absente du code, pour qu'une option indisponible reste visible dans son groupe.
 - **1.0.0 - 17/11/26.** tone=error et tone=warning n'existent qu'en checked=false. Un groupe en erreur est un groupe où aucune option n'est sélectionnée.
 - **1.0.0 - 18/11/26.** Le Radio porte son libellé, à droite, comme `RadioText` dans le code. showLabel=false masque ce libellé quand un autre texte visible nomme déjà l'option, comme dans FormCard. Le bouton radio seul n'est plus un composant à part.

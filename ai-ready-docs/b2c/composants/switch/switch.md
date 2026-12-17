@@ -135,11 +135,11 @@ Ces noms désignent Switch. Le seul nom à employer est Switch, sauf dans le cod
 - **1.0.0 - 17/11/26.** Le Switch a une propriété state : default, hover et focus. Il n'a pas de press, car sa poignée bouge dès l'appui.
 - **1.0.0 - 17/11/26.** Le Switch porte son libellé, à droite, comme une Checkbox. showLabel=false masque ce libellé quand un autre texte visible nomme déjà l'option.
 - **1.0.0 - 17/11/26.** En checked=false, la piste passe en color/gray/500 au repos et en color/gray/600 au hover et au focus. Elle atteint ainsi les 3:1 du WCAG, que le color/gray/400 de l'ancienne version et du code n'atteignait pas.
-- **1.0.0 - 17/11/26.** En checked=true, la piste prend color/blue/600, la couleur réservée aux éléments interactifs, au lieu du color/blue/700 de l'ancienne version et du code. Au hover et au focus, elle passe en color/blue/700.
+- **1.0.0 - 17/11/26.** Remplacée le 25/11/26. En checked=true, la piste prend color/blue/600, la couleur réservée aux éléments interactifs, au lieu du color/blue/700 de l'ancienne version et du code. Au hover et au focus, elle passe en color/blue/700.
 - **1.0.0 - 17/11/26.** L'icône de la poignée prend la couleur de la piste, comme dans le code, sauf en disabled=true.
 - **1.0.0 - 17/11/26.** En disabled=true, la piste prend la couleur d'accent des composants désactivés, color/gray/300, en checked=false comme en checked=true. La poignée passe en color/gray/100, pour qu'un Switch en disabled=true se distingue d'un Switch en state=default. L'icône passe en color/gray/400.
 - **1.0.0 - 17/11/26.** Le Switch mesure 40 × 24 px, comme dans le code.
-- **1.0.0 - 17/11/26.** Les icônes de la poignée viennent de Fondations Canopée, à la taille icon/size/extra-small.
+- **1.0.0 - 17/11/26.** Remplacée en partie le 15/12/26, pour la coche. Les icônes de la poignée viennent de Fondations Canopée, à la taille icon/size/extra-small.
 - **1.0.0 - 18/11/26.** L'anneau de focus entoure la piste et le libellé, comme celui de Checkbox et Radio, car un clic sur le libellé bascule aussi le Switch.
 - **1.0.0 - 25/11/26.** En checked=true, la piste reprend color/blue/700, la couleur de la marque et du code. Au hover et au focus, elle passe en color/blue/800. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 01/12/26.** Le Switch n'a pas de propriété loading pour le moment, par exception à la règle des propriétés. Pendant l'enregistrement d'un réglage, rien ne montre que l'action est en cours.
