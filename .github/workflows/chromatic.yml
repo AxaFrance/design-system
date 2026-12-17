@@ -8,41 +8,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
         uses: ./.github/action/setup-node
+        with:
+          turbo-cache: true
 
       - name: Build packages
         run: npm run build
 
-      - uses: chromaui/action@94713c544284a14195de3b50ef24301579f1877e # v18.0.1
+      - uses: chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601 # v18.17.0
         name: Run Chromatic for design-system-slash-react
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_SLASH_REACT }}
           zip: true
-          buildScriptName: "build"
+          storybookBuildDir: storybook-static
           workingDir: "apps/slash-stories"
           onlyChanged: true
           skip: "@(renovate/**|dependabot/**)"
+          autoAcceptChanges: "main"
 
-      - uses: chromaui/action@94713c544284a14195de3b50ef24301579f1877e # v18.0.1
+      - uses: chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601 # v18.17.0
         name: Run Chromatic for design-system-lookandfeel-react
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_LOOKANDFEEL_REACT }}
           zip: true
-          buildScriptName: "build"
+          storybookBuildDir: storybook-static
           workingDir: "apps/look-and-feel-stories"
           onlyChanged: true
           skip: "@(renovate/**|dependabot/**)"
-      - uses: chromaui/action@94713c544284a14195de3b50ef24301579f1877e # v18.0.1
+          autoAcceptChanges: "main"
+      - uses: chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601 # v18.17.0
         name: Run Chromatic for design-system-apollo-react
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_APOLLO_REACT }}
           zip: true
-          buildScriptName: "build"
+          storybookBuildDir: storybook-static
           workingDir: "apps/apollo-stories"
           onlyChanged: true
           skip: "@(renovate/**|dependabot/**)"
+          autoAcceptChanges: "main"

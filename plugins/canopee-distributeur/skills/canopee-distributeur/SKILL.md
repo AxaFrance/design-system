@@ -57,7 +57,7 @@ Jamais de sélecteurs par tag HTML ou par ID.
 
 **Messages de formulaire — `forceDisplayMessage` obligatoire**
 
-Les composants formulaire haut niveau (`TextInput`, `SelectInput`, `TextareaInput`, `DateInput`, `NumberInput`, `PassInput`, `CheckboxInput`, `RadioInput`, `ChoiceInput`, `MultiSelectInput`, `FileInput`) gèrent deux types de messages :
+Les composants formulaire haut niveau (`TextInput`, `SelectInput`, `TextareaInput`, `DateInput`, `NumberInput`, `CheckboxInput`, `RadioInput`, `ChoiceInput`, `MultiSelectInput`, `FileInput`) gèrent deux types de messages :
 
 - **`helpMessage`** : message d'aide affiché par défaut sous le champ (texte gris discret).
 - **`message`** + **`messageType`** + **`forceDisplayMessage={true}`** : message de statut (erreur, succès, avertissement) qui **remplace** `helpMessage` quand il est activé.
@@ -149,7 +149,6 @@ Lis la référence correspondante dès que le développeur demande de l'aide sur
 | ---------------------------- | ----------------------------------------------------- | ---------------------------------------- |
 | `TextInput` / `Text`         | [03-text-input.md](./references/03-text-input.md)     | Champs texte, email, tel, password, url… |
 | `Textarea` / `TextareaInput` | [29-textarea.md](./references/29-textarea.md)         | Texte multiligne                         |
-| `Pass` / `PassInput`         | [32-pass-input.md](./references/32-pass-input.md)     | Mot de passe avec toggle visibilité      |
 | `Number` / `NumberInput`     | [33-number-input.md](./references/33-number-input.md) | Entrée numérique                         |
 | `Date` / `DateInput`         | [31-date-input.md](./references/31-date-input.md)     | Sélecteur de date                        |
 
@@ -179,6 +178,7 @@ Disponibles via `@axa-fr/canopee-react/distributeur-experimental` — API instab
 | `Table`                                                     | [09-table.md](./references/09-table.md)                         | Tableaux avec THead/TBody/Th/Td, pagination           |
 | `Tabs`                                                      | [12-tabs.md](./references/12-tabs.md)                           | Navigation par onglets                                |
 | `Steps` / `VerticalStep` / `ItemFormHelper`                 | [13-steps.md](./references/13-steps.md)                         | Progression horizontale/verticale, état d'une section |
+| `FormHelper` / `ListFormHelper`                             | [13-steps.md](./references/13-steps.md)                         | Avancement d'un formulaire à sections sur une page    |
 | `Restitution` / `SectionRestitution` / `ArticleRestitution` | [14-restitution.md](./references/14-restitution.md)             | Affichage récapitulatif label/valeur en lecture seule |
 | `Popover`                                                   | [23-popover.md](./references/23-popover.md)                     | Infobulle au clic ou au survol                        |
 | `HelpButton`                                                | [24-help-button.md](./references/24-help-button.md)             | Bouton d'aide contextuelle (wrap Popover)             |
@@ -186,6 +186,7 @@ Disponibles via `@axa-fr/canopee-react/distributeur-experimental` — API instab
 | `CardData`                                                  | [26-card-data.md](./references/26-card-data.md)                 | Carte de données avec en-tête structuré               |
 | `EditorialMessage`                                          | [27-editorial-message.md](./references/27-editorial-message.md) | Message éditorial (écologie, promo, info)             |
 | `Summary`                                                   | [28-summary.md](./references/28-summary.md)                     | Récapitulatif des erreurs de formulaire               |
+| `FileDownload`                                              | [41-file-download.md](./references/41-file-download.md)         | Présentation, téléchargement et consultation d'un fichier  |
 
 ## Variants rapides à mémoriser
 

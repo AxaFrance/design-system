@@ -1,6 +1,6 @@
 // Canopée, composants.
 // Exports the JSON of a Figma component, in the format described in
-// ai-ready-docs/b2c/composants/format-json-composant.md (AXA repo, ai-ready-docs branch). Built by Vite into dist/code.js.
+// ai-ready-docs/b2c/composants/format-json-composant.md (AXA repo, main branch). Built by Vite into dist/code.js.
 // Derived from the Component as Data kit (Alexis Vaysse, MIT license).
 //
 // Organization: the extraction core sits between the two markers START and END.
@@ -4575,9 +4575,9 @@ const createGitHubReader = (timeout: number): GitHubReader => {
 const githubReader = createGitHubReader(GITHUB_TIMEOUT);
 
 // ------------------------------------------------------------ doc rules
-// At launch, the plugin reads its rules in the Properties page, on the branch where the doc evolves.
+// At launch, the plugin reads its rules in the Properties page, on the main branch.
 const RULES_URL =
-  "https://raw.githubusercontent.com/AxaFrance/design-system/ai-ready-docs/ai-ready-docs/regles/03-proprietes.md";
+  "https://raw.githubusercontent.com/AxaFrance/design-system/main/ai-ready-docs/regles/03-proprietes.md";
 // A short timeout: the first check of the component waits for this reading.
 const RULES_TIMEOUT = 3000;
 const UNREADABLE_RULES_MESSAGE =

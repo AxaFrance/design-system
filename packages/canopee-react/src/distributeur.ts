@@ -49,6 +49,7 @@ export { Select, SelectInput } from "./distributeur/Form/Select";
 export { Text, TextInput } from "./distributeur/Form/Text";
 export { Textarea, TextareaInput } from "./distributeur/Form/Textarea";
 export { Footer } from "./distributeur/Layout/Footer";
+export { FileDownload } from "./distributeur/FileDownload/FileDownload";
 export {
   Header,
   HeaderTitle,
@@ -153,3 +154,14 @@ export {
   type ItemFormHelperProps,
   type ItemFormHelperVariant,
 } from "./distributeur/ItemFormHelper/ItemFormHelper";
+
+export {
+  FormHelper,
+  type FormHelperProps,
+} from "./distributeur/FormHelper/FormHelper";
+export {
+  ListFormHelper,
+  type ListFormHelperProps,
+  type ListFormHelperStep,
+} from "./distributeur/FormHelper/ListFormHelper";
+export type { FormHelperStateLabels } from "./distributeur/FormHelper/types";

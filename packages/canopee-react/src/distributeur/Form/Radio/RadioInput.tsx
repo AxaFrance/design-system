@@ -2,7 +2,8 @@ import { type ComponentPropsWithRef } from "react";
 import { type ConsumerFieldProps, Field, useOptionsWithId } from "../core";
 import { Radio, RadioModes } from "./Radio";
 
-type RadioInputProps = ConsumerFieldProps & ComponentPropsWithRef<typeof Radio>;
+export type RadioInputProps = ConsumerFieldProps &
+  ComponentPropsWithRef<typeof Radio>;
 
 const RadioInput = ({
   label,
@@ -21,11 +22,19 @@ const RadioInput = ({
       roleContainer="radiogroup"
       fieldClassNameSuffix="inputgroup"
       {...props}
-      renderInput={({ inputClassName, ...radioProps }) => (
+      renderInput={({
+        inputClassName,
+        errorId,
+        // aria-invalid stays on the radiogroup, set by Field
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        ariaInvalid,
+        ...radioProps
+      }) => (
         <Radio
           options={newOptions}
           mode={mode}
           className={inputClassName}
+          aria-describedby={errorId}
           {...radioProps}
         >
           {children}

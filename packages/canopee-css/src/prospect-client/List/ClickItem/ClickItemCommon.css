@@ -18,6 +18,11 @@
     }
   }
 
+  a.af-apollo-click-item {
+    text-decoration: none;
+    color: inherit;
+  }
+
   .af-apollo-click-item__content {
     display: flex;
     flex: 1;
