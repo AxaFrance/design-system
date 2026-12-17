@@ -68,6 +68,7 @@ Les pages Figma contrôlées sont Actions, Content, Feedback, Forms, Navigation,
 > 4. Dans chaque fiche, une décision qui renvoie à une décision datée, quelle que soit la forme du renvoi, désigne une décision qui existe à cette date, sans ambiguïté si plusieurs décisions partagent cette date. Deux décisions en vigueur ne se contredisent pas sans que l'une remplace l'autre. Une décision remplacée porte, juste après sa date, « Remplacée le JJ/MM/AA. » ou « Remplacée en partie le JJ/MM/AA, pour … ». Un point ouvert ne contredit pas une décision plus récente.
 > 5. Le format des JSON : `format-json-composant.md`, le README du plugin des composants et son code (`const FORMAT` et `const VERSION` dans `src/code.ts`, interface `Meta` dans `src/types.ts`) disent la même chose. Chaque JSON de `b2c/composants/` est au format annoncé. Un écart qui ne se lit que dans un JSON se signale aussi, car le JSON fait partie de la fiche.
 > 6. Pour chaque dossier de `b2c/composants/` qui a un `<nom>.md` et un `<nom>.json`, lance `node plugins-figma/plugin-export-components/scripts/check-sheet.mjs <md> <json>` depuis `<DOC>`, et rapporte les erreurs.
+> 7. Chaque citation `fichier:ligne` du code de Canopée, dans les fiches, les règles et les fondations, pointe vers une ligne qui dit encore ce qu'affirme la phrase sur `origin/main`. Trouve le chemin du fichier avec `git ls-tree -r --name-only origin/main packages`, puis lis la ligne avec `git show origin/main:<chemin>`. Rapporte chaque citation décalée avec la ligne juste.
 >
 > Écarts connus, à ne pas remonter : <ECARTS>
 >
