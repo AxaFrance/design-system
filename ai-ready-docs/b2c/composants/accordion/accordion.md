@@ -201,7 +201,7 @@ Ces noms désignent Accordion. Le seul nom à employer est Accordion, sauf dans 
 - **Divider en colorScheme=inverse.** Le Divider n'a pas de version inverse, et garde sa couleur claire sur le fond bleu. En attendant : signaler.
 - **Rendu dans le code.** Le code a des marges latérales de 12 px (`AccordionContextualCommon.css:6`), et ses couleurs viennent de l'ancienne palette. Figma suit les décisions. En attendant : Figma fait foi, et signaler l'écart.
 - **Composant Accordion du code.** Le code a aussi un composant `Accordion`, le résumé de contrat (`prospect.ts:7`), que le plugin Copilot appelle aussi Accordion (`02-accordion.md:7`). Ce n'est pas cet Accordion. En attendant : importer `AccordionContextual`, et signaler.
-- **Bordure dans le code.** `AccordionContextual` n'a pas de bordure. Seul le composant `Accordion` du code en a une, avec `isPlain` (`AccordionCoreCommon.css:22`). En attendant : signaler.
+- **Bordure dans le code.** `AccordionContextual` n'a pas de bordure. Seul le composant `Accordion` du code en a une, avec `isPlain` (`AccordionCoreCommon.css:26`). En attendant : signaler.
 - **Hover et focus dans le code.** Le code ne dessine ni le fond du hover, ni la bordure du focus. Le focus est celui du navigateur. En attendant : Figma fait foi, et signaler.
 - **Focus en inverse.** La bordure du focus color/blue/400 atteint environ 2,2:1 sur color/blue/700. Le WCAG demande 3:1 pour un indicateur de focus. Button et Link ont le même écart. En attendant : color/blue/400, et signaler.
 - **Titre.** Le titre est un paragraphe, et non un titre HTML, alors que l'ARIA Authoring Practices Guide place chaque en-tête de son motif Accordion dans un titre (`AccordionContextualCommon.tsx:62`). En attendant : signaler.

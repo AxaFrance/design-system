@@ -27,7 +27,7 @@ Ce skill demande :
 |---|---|
 | Contrôle technique de Figma | Chaque composant et ses instances, avec le skill [controler-composant-figma](../controler-composant-figma/SKILL.md), puis quelques points sur tout le fichier. |
 | Figma face aux fiches | Les propriétés, valeurs, couleurs, tailles et icônes citées dans les fiches, le JSON et la description de chaque composant. |
-| Cohérence de la doc | L'index, les liens, les anciens noms, les contradictions entre fiches et règles, les renvois d'une décision vers celle qu'elle remplace, et le format JSON. |
+| Cohérence de la doc | L'index, les liens, les anciens noms, les contradictions entre fiches et règles, les renvois d'une décision vers celle qu'elle remplace, le format JSON et les citations du code. |
 | Relecture des textes | Les lignes écrites depuis la vérification précédente. |
 
 Figma n'exécute qu'un script à la fois. Le contrôle technique lance des scripts longs : l'agent qui compare Figma aux fiches garde donc ses appels courts, et relance un appel qui échoue par délai dépassé.
