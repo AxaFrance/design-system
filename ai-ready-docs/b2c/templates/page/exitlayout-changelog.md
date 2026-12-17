@@ -1,6 +1,9 @@
 # Changelog d'ExitLayout
 
-## 1.0.1 - 17/12/26
+## 1.0.0 - 17/12/26
+
+### Ajouté
+- Première version de la fiche du template de page de sortie.
 
 ### Modifié
 - Précision de l'alignement et de la largeur des CTA, des espacements entre les blocs et du style de la description.
@@ -9,8 +12,3 @@
 - Ajout des icônes recommandées par cas de sortie, personnalisables selon le contexte.
 - Clarification du niveau de titre, de l'icône du cas « condition non remplie » et de l'espacement desktop avant les actions.
 - Précision de la largeur du `Heading` desktop sans carte conseiller.
-
-## 1.0.0 - 16/12/26
-
-### Ajouté
-- Première version de la fiche du template de page de sortie.
