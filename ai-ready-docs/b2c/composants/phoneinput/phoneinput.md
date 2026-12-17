@@ -136,6 +136,7 @@ Exemple :
 // Les drapeaux sont des fichiers SVG du projet, importés à part.
 import franceFlag from "./flags/france.svg";
 import belgiumFlag from "./flags/belgium.svg";
+import { useState } from "react";
 
 const [phone, setPhone] = useState("");
 

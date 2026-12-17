@@ -129,7 +129,10 @@ Une icône se passe dans `leftIcon` ou `rightIcon`, sous la forme d'un élément
 ```tsx
 import keyboardArrowDown from "@material-symbols/svg-400/outlined/keyboard_arrow_down.svg";
 import keyboardArrowUp from "@material-symbols/svg-400/outlined/keyboard_arrow_up.svg";
+import { useState } from "react";
 import { Link, Svg } from "@axa-fr/canopee-react/prospect";
+
+const [open, setOpen] = useState(false);
 
 <Link
   as="button"
