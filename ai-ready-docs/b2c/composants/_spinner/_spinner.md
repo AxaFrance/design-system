@@ -147,6 +147,7 @@ Ces noms désignent _Spinner. Le seul nom à employer est _Spinner, sauf dans le
 - **Gris dans le code.** Le code met l'anneau du _Spinner gris en `--gray-500-20` et l'arc en `--gray-1000` (`SpinnerApollo.css:15`), au lieu d'une seule couleur. En attendant : signaler.
 - **Mouvement réduit.** Le CSS du _Spinner ne tient pas compte de `prefers-reduced-motion`. En attendant : signaler.
 - **_Spinner du Button dans le code.** Le code met toujours un `Spinner` de 24 px dans un Button (`ButtonCommon.tsx:56`), même dans un petit bouton. En attendant : signaler.
+- **Template Loader sans fiche.** Un chargement posé seul passe par le template Loader, qui n'a pas encore de fiche. Le code l'exporte sous le nom `Loader` (`prospect.ts:187`). En attendant : utiliser le `Loader` du code, sans le modifier.
 
 ## Pour l'IA qui lit cette fiche
 
