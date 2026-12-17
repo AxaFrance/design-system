@@ -1,0 +1,9 @@
+{
+  "name": "tester-fiche",
+  "private": true,
+  "type": "module",
+  "description": "Teste une fiche composant Canopée auprès d'IA qui ne voient que la fiche, puis note les réponses.",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

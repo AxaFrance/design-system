@@ -39,7 +39,7 @@ Les éléments assemblés, dans leur ordre d'affichage, avec leur présence et l
 
 | Élément | Présence | Nombre maximal |
 |---|---|---|
-| Spinner | Requis | 1 |
+| _Spinner | Requis | 1 |
 | title | Facultatif | 1 |
 
 ## Rédaction
@@ -54,8 +54,8 @@ L'élément HTML et le rôle ARIA de l'ensemble, l'ordre de lecture et de tabula
 
 ## Code
 Si le template existe dans le code :
-Liens : la page Storybook du template, une par thème, son dossier sur GitHub et sa page dans le plugin Copilot. Le lien Storybook renseigné dans Figma doit en faire partie.
-Import : l'import par thème.
+Liens : la page Storybook du template, son dossier sur GitHub, sa page dans le plugin Copilot, et cette fiche sur GitHub, qui est le lien de documentation renseigné dans Figma.
+Import : l'import du template.
 Exemple : un exemple correct, le plus court possible.
 Écarts : les noms qui diffèrent entre Figma et le code, et ce qui n'existe que d'un côté.
 
@@ -63,8 +63,8 @@ Exemple : un exemple correct, le plus court possible.
 |---|---|
 
 Si le template n'existe pas dans le code :
-Composants : les composants du code à assembler, avec le lien vers leur fiche.
-Import : l'import de ces composants, par thème.
+Composants : les composants du code à assembler, par leur nom dans la nomenclature.
+Import : l'import de ces composants.
 Exemple : un exemple d'assemblage correct, le plus court possible.
 
 ## Noms à ne pas employer
@@ -86,18 +86,18 @@ Cette fiche fait foi. Si elle ne répond pas à une question, écrit « Non docu
 ## Les règles d'écriture
 
 - Une fiche n'écrit que ce qui est propre à l'assemblage. Les règles d'un composant assemblé restent dans la fiche de ce composant.
-- Une fiche nomme les éléments assemblés par leur nom dans la nomenclature, sans les décrire de nouveau. Ainsi, le template Loader cite Spinner, et ne dit pas à quoi ressemble un Spinner.
+- Une fiche nomme les éléments assemblés par leur nom dans la nomenclature, sans les décrire de nouveau. Ainsi, le template Loader cite _Spinner, et ne dit pas à quoi ressemble un _Spinner.
 - Dans les règles, les propriétés et leurs valeurs gardent les noms de la nomenclature.
-- Les noms utilisés dans le code n'apparaissent que dans la rubrique Code.
+- Les noms utilisés dans le code n'apparaissent que dans les rubriques Code, Noms à ne pas employer, Décisions et Points ouverts.
 - Chaque règle n'est écrite qu'une fois. Si elle revient à deux endroits, les deux versions finissent par se contredire.
 - La consigne pour l'IA, à la fin de la fiche, est la même partout, mot pour mot, parce qu'une IA peut ne lire qu'une fiche.
-- Le titre de la fiche porte la version du template, celle de `meta.version` dans le JSON. La ligne des design tokens, juste après le titre, reprend `meta.tokensVersion` du JSON.
+- Le titre de la fiche porte la version du template, celle de `meta.version` dans le JSON. La ligne des design tokens, juste après le titre, reprend `meta.tokensVersion` du JSON. Quand `meta.tokensVersion` vaut `null`, aucune version publiée de Canopée n'a encore les tokens du composant avec leurs valeurs, et la ligne devient : « Utilise des design tokens qui ne sont pas encore dans une version publiée de Canopée. »
 - Les titres des rubriques sont toujours les mêmes, dans le même ordre, pour qu'une machine s'y retrouve. Il ne faut ni en ajouter ni les renommer.
 - Quand une rubrique n'a rien à dire, le titre reste et la rubrique dit « Aucun ». Quand la réponse n'est pas encore connue, la fiche dit « Non documenté » à l'endroit où elle manque, et le manque va dans les points ouverts.
 
 ## Ce que le Markdown ne contient pas
 
-Comme pour un composant, le Markdown ne recopie pas ce que Figma sait déjà : les propriétés et leurs valeurs, les tailles, les couleurs, les tokens et les thèmes. Le JSON généré depuis Figma s'en charge.
+Comme pour un composant, le Markdown ne recopie pas ce que Figma sait déjà : les propriétés et leurs valeurs, les tailles, les couleurs et les tokens. Le JSON généré depuis Figma s'en charge.
 
 ## Avant de terminer une fiche
 

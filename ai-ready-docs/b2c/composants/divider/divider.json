@@ -1,9 +1,10 @@
 {
-  "formatVersion": "0.6",
+  "formatVersion": "0.9",
   "meta": {
     "name": "Divider",
     "version": "1.0.0",
     "tokensVersion": "2.0.0",
+    "codeVersion": "2.0.0",
     "type": "atom",
     "figmaKey": "0841d322d140783b9b43fc5aed99d67a34ccf0a6",
     "library": "B2C",
@@ -141,35 +142,6 @@
   "textStyles": {},
   "components": {},
   "modeCollections": {},
-  "issues": [
-    {
-      "level": "warning",
-      "rule": "raw-value",
-      "where": "styles.root.layout.height",
-      "message": "Valeur brute (100) : la relier à une variable.",
-      "occurrences": 1
-    },
-    {
-      "level": "warning",
-      "rule": "raw-value",
-      "where": "styles.root.layout.maxHeight",
-      "message": "Valeur brute (1) : la relier à une variable.",
-      "occurrences": 1
-    },
-    {
-      "level": "warning",
-      "rule": "raw-value",
-      "where": "styles.root.layout.maxWidth",
-      "message": "Valeur brute (1) : la relier à une variable.",
-      "occurrences": 1
-    },
-    {
-      "level": "warning",
-      "rule": "raw-value",
-      "where": "styles.root.layout.width",
-      "message": "Valeur brute (100) : la relier à une variable.",
-      "occurrences": 1
-    }
-  ],
-  "_tool": "canopee-export-components 0.6.0"
+  "issues": [],
+  "_tool": "canopee-export-components 0.9.0"
 }

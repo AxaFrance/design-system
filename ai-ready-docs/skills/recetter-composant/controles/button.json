@@ -1,0 +1,169 @@
+[
+  {
+    "nom": "Le bouton est un <button> natif, de type button par défaut",
+    "story": "components-button--playground",
+    "args": {
+      "children": "Label"
+    },
+    "etapes": [],
+    "attendu": {
+      "attribut": {
+        "selecteur": "button",
+        "nom": "type",
+        "valeur": "button"
+      }
+    }
+  },
+  {
+    "nom": "Le lecteur d'écran trouve un bouton nommé par son libellé",
+    "story": "components-button--playground",
+    "args": {
+      "children": "Label"
+    },
+    "etapes": [],
+    "attendu": {
+      "aria": "button \"Label\""
+    }
+  },
+  {
+    "nom": "Le bouton s'atteint avec Tab et affiche son anneau de focus",
+    "story": "components-button--playground",
+    "args": {
+      "children": "Label"
+    },
+    "etapes": [
+      {
+        "touche": "Tab"
+      }
+    ],
+    "attendu": {
+      "focus": "button",
+      "focusVisible": true
+    }
+  },
+  {
+    "nom": "L'anneau de focus est en color/blue/400",
+    "story": "components-button--playground",
+    "args": {
+      "children": "Label"
+    },
+    "etapes": [
+      {
+        "touche": "Tab"
+      }
+    ],
+    "attendu": {
+      "style": {
+        "selecteur": "button",
+        "propriete": "outline-color",
+        "valeur": "rgb(51, 51, 255)"
+      }
+    }
+  },
+  {
+    "nom": "Un bouton désactivé n'est pas atteignable au clavier",
+    "story": "components-button--playground",
+    "args": {
+      "children": "Label",
+      "disabled": true
+    },
+    "etapes": [
+      {
+        "touche": "Tab"
+      }
+    ],
+    "attendu": {
+      "focus": "body",
+      "attribut": {
+        "selecteur": "button",
+        "nom": "disabled",
+        "valeur": ""
+      }
+    }
+  },
+  {
+    "nom": "Pendant un chargement, le bouton reste atteignable au clavier et garde son anneau de focus",
+    "story": "components-button--playground",
+    "args": {
+      "children": "Label",
+      "loading": true
+    },
+    "etapes": [
+      {
+        "touche": "Tab"
+      }
+    ],
+    "attendu": {
+      "focus": "button",
+      "focusVisible": true
+    }
+  },
+  {
+    "nom": "Pendant un chargement, le bouton n'a pas l'attribut disabled",
+    "story": "components-button--playground",
+    "args": {
+      "children": "Label",
+      "loading": true
+    },
+    "etapes": [],
+    "attendu": {
+      "attribut": {
+        "selecteur": "button",
+        "nom": "disabled",
+        "valeur": null
+      }
+    }
+  },
+  {
+    "nom": "Pendant un chargement, le bouton porte aria-busy=\"true\"",
+    "story": "components-button--playground",
+    "args": {
+      "children": "Label",
+      "loading": true
+    },
+    "etapes": [],
+    "attendu": {
+      "attribut": {
+        "selecteur": "button",
+        "nom": "aria-busy",
+        "valeur": "true"
+      }
+    }
+  },
+  {
+    "nom": "Pendant un chargement, le bouton porte aria-disabled=\"true\"",
+    "story": "components-button--playground",
+    "args": {
+      "children": "Label",
+      "loading": true
+    },
+    "etapes": [],
+    "attendu": {
+      "attribut": {
+        "selecteur": "button",
+        "nom": "aria-disabled",
+        "valeur": "true"
+      }
+    }
+  },
+  {
+    "nom": "Pendant un chargement, le fond ne change pas au survol",
+    "story": "components-button--playground",
+    "args": {
+      "children": "Label",
+      "loading": true
+    },
+    "etapes": [
+      {
+        "survol": "button"
+      }
+    ],
+    "attendu": {
+      "style": {
+        "selecteur": "button",
+        "propriete": "background-color",
+        "valeur": "rgb(0, 0, 143)"
+      }
+    }
+  }
+]

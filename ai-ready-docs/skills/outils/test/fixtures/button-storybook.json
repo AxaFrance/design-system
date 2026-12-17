@@ -1,0 +1,74 @@
+{
+  "storybook": "https://axafrance.github.io/design-system/prospect/react/latest",
+  "titre": "Components/Button",
+  "stories": [
+    {
+      "id": "components-button--playground",
+      "nom": "Button",
+      "initialArgs": {
+        "children": "Button"
+      },
+      "argTypes": {
+        "children": {
+          "type": "string",
+          "control": "text",
+          "options": null,
+          "defaut": "Button",
+          "description": null
+        },
+        "onClick": {
+          "type": null,
+          "control": null,
+          "options": null,
+          "defaut": null,
+          "description": null
+        },
+        "variant": {
+          "type": null,
+          "control": "multi-select",
+          "options": [
+            "primary",
+            "primary-business",
+            "primary-inverse",
+            "secondary",
+            "secondary-inverse",
+            "tertiary",
+            "ghost"
+          ],
+          "defaut": null,
+          "description": null
+        },
+        "iconLeft": {
+          "type": null,
+          "control": "text",
+          "options": null,
+          "defaut": null,
+          "description": null
+        },
+        "iconRight": {
+          "type": null,
+          "control": "text",
+          "options": null,
+          "defaut": null,
+          "description": null
+        }
+      },
+      "rendu": "<button class=\"af-btn-client af-btn-client--primary\" type=\"button\">Button </button>"
+    },
+    {
+      "id": "components-button--all",
+      "nom": "All",
+      "initialArgs": {},
+      "argTypes": {
+        "onClick": {
+          "type": null,
+          "control": null,
+          "options": null,
+          "defaut": null,
+          "description": null
+        }
+      },
+      "rendu": "<div class=\"af-btn-client-demo\"><div class=\"af-btn-client-demo-variant\"><div class=\"af-btn-client-demo__bloc\"><h2 class=\"af-title\">primary</h2><button class=\"af-btn-client af-btn-client--primary\" type=\"button\">primary</button><button class=\"af-btn-client af-btn-client--primary\" disabled=\"\" type=\"but"
+    }
+  ]
+}
