@@ -45,5 +45,5 @@ Une correction dans Figma suit la [nomenclature](../../regles/) et les [principe
 
 1. L'agent réexporte le JSON de chaque composant modifié, avec l'export groupé décrit dans le [README du plugin « Canopée, composants »](../../plugins-figma/plugin-export-components/README.md).
 2. Dans `plugins-figma/plugin-export-components/`, il lance `node scripts/check-sheet.mjs <fiche.md> <fiche.json>` pour chaque fiche touchée, et corrige jusqu'à zéro erreur. Si la vérification a touché `regles/` ou `fondations/`, il lance aussi `npm ci` puis `npm test` dans le dossier de chaque plugin, car les deux plugins lisent ces pages.
-3. Il remplace la ligne « Dernière vérification » de ecarts-connus.md par la date du jour et le commit noté à l'étape 2 du lancement. La vérification suivante relira donc aussi les corrections de celle-ci.
+3. Il remplace la ligne « Dernière vérification » de ecarts-connus.md par la date du jour et le commit noté à l'étape 2 du lancement. La vérification suivante relira donc aussi les corrections de celle-ci. Quand la branche de travail part vers main dans une PR mergée en squash, ce commit disparaîtra : la ligne donne alors le numéro de la PR à sa place.
 4. Il committe. Le designer colle ensuite chaque fiche et chaque JSON modifiés dans le bloc de spec du composant : les cartes Markdown et JSON posées à côté du composant, dans sa page Figma.
