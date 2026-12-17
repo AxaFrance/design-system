@@ -125,6 +125,8 @@ L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer e
 Exemple en type=default :
 
 ```tsx
+import { useRef } from "react";
+
 const modalRef = useRef<HTMLDialogElement>(null);
 
 <Button aria-haspopup="dialog" onClick={() => modalRef.current?.showModal()}>

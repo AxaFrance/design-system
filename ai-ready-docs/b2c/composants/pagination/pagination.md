@@ -133,6 +133,8 @@ L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer e
 Exemple :
 
 ```tsx
+import { useState } from "react";
+
 const [page, setPage] = useState(1);
 
 <Pagination
