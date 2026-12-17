@@ -140,12 +140,12 @@ Ces noms désignent FormLabel. Le seul nom à employer est FormLabel, sauf dans 
 
 ## Décisions
 
-- **1.0.0 - 02/11/26.** Les actions « Modifier » et « En savoir plus » passent par un Button tertiary small, et non par l'ancien ButtonGhost.
+- **1.0.0 - 02/11/26.** Remplacée le 17/11/26. Les actions « Modifier » et « En savoir plus » passent par un Button tertiary small, et non par l'ancien ButtonGhost.
 - **1.0.0 - 16/11/26.** Dans Figma, les thèmes prospect et client partagent un seul FormLabel, celui du thème prospect, car leurs deux versions ne différaient que par le thème des actions.
 - **1.0.0 - 16/11/26.** showSideButton est un booléen, et non une variante. Les deux actions peuvent s'afficher ensemble, comme dans le code.
 - **1.0.0 - 16/11/26.** Dans Figma, « Modifier » est centré en hauteur à côté du libellé et de la description, dans tous les cas.
 - **1.0.0 - 17/11/26.** Les actions « Modifier » et « En savoir plus » passent par un Link small, rendu en `<button>` dans le code. Sans marge, elles s'alignent sur le libellé et gardent la hauteur du texte. Cette décision remplace celle du 02/11/26, qui les faisait passer par Button.
-- **1.0.0 - 17/11/26.** Les actions « Modifier » et « En savoir plus » prennent color/blue/600, la couleur réservée aux éléments interactifs, comme tout Link.
+- **1.0.0 - 17/11/26.** Remplacée le 25/11/26. Les actions « Modifier » et « En savoir plus » prennent color/blue/600, la couleur réservée aux éléments interactifs, comme tout Link.
 - **1.0.0 - 25/11/26.** Les actions « Modifier » et « En savoir plus » reprennent color/blue/700, comme tout Link. Cette décision remplace celle du 17/11/26.
 - **1.0.0 - 01/12/26.** FormLabel devient un composant publié, et non plus un sous-composant nommé _FormLabel, car il se pose aussi seul, pour nommer un groupe de champs ou un champ propre à un produit. Son nom suit le FormLabel de MUI, et le code l'exporte déjà à part, sous le nom ItemLabel.
 - **1.0.0 - 02/12/26.** Le FormLabel sert aussi de titre à un groupe de Checkbox ou de Radio. En HTML, il devient alors la `<legend>` du `<fieldset>` du groupe.

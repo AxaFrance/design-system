@@ -124,8 +124,8 @@ Ces noms désignent DropdownMenu. Le seul nom à employer est DropdownMenu, sauf
 - **1.0.0 - 26/11/26.** Figma sépare le DropdownMenu de son déclencheur, comme MUI et Radix, alors que le code les réunit dans `MenuBurger`. La fiche n'impose pas de déclencheur précis.
 - **1.0.0 - 26/11/26.** Les lignes passent par _MenuItem, un sous-composant partagé avec le DataAgent, au lieu de l'ancien ClickItem en petit format.
 - **1.0.0 - 26/11/26.** children accepte tout contenu, comme dans le code. Par défaut, il montre un Button secondary et un Button tertiary.
-- **1.0.0 - 26/11/26.** Le DropdownMenu garde une propriété _theme, car ses Button changent beaucoup d'un thème à l'autre.
-- **1.0.0 - 26/11/26.** En desktop, le panneau garde une bordure, comme dans le code, pour se détacher de la page qu'il recouvre. MUI et Radix utilisent plutôt une ombre, qui demanderait un token d'ombre et une évolution du code.
+- **1.0.0 - 26/11/26.** Remplacée le 10/12/26. Le DropdownMenu garde une propriété _theme, car ses Button changent beaucoup d'un thème à l'autre.
+- **1.0.0 - 26/11/26.** Remplacée le 02/12/26. En desktop, le panneau garde une bordure, comme dans le code, pour se détacher de la page qu'il recouvre. MUI et Radix utilisent plutôt une ombre, qui demanderait un token d'ombre et une évolution du code.
 - **1.0.0 - 26/11/26.** Le panneau a un padding de 8 px à gauche et à droite, et children ajoute 8 px de chaque côté. Au hover, le fond gris d'un _MenuItem s'arrête à 8 px du bord du panneau, et son icône reste alignée sur les Button de children.
 - **1.0.0 - 26/11/26.** Le DropdownMenu ne contient pas les liens de navigation du Header, comme `MenuBurger` dans le code. En mobile, ces liens s'affichent au-dessus de lui, dans le menu de l'en-tête, séparés par un trait.
 - **1.0.0 - 30/11/26.** Le DropdownMenu est un panneau de liens et de boutons, qui se parcourt avec la touche Tab. Ce n'est pas un menu au sens ARIA, qui se parcourt avec les flèches du clavier : son déclencheur n'annonce donc pas de menu, seulement l'ouverture du panneau.

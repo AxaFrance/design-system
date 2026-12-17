@@ -120,7 +120,7 @@ Ces noms désignent ProgressBar. Le seul nom à employer est ProgressBar.
 - **1.0.0 - 16/11/26.** Dans Figma, les thèmes prospect et client partagent une seule ProgressBar, celle du thème prospect, car leurs deux versions avaient le même rendu.
 - **1.0.0 - 16/11/26.** La ProgressBar s'utilise seule, quand l'avancement d'une tâche se mesure. L'ancienne documentation du B2C la réservait au Stepper.
 - **1.0.0 - 16/11/26.** value prend 21 valeurs, de 0 à 100 par pas de 5, parce que Figma ne peut pas faire varier une longueur avec un nombre. Dans une maquette, une autre valeur s'arrondit au multiple de 5 le plus proche.
-- **1.0.0 - 16/11/26.** Le pourcentage est en label/2/semibold, comme dans le code. Dans Figma, sa largeur suit son texte.
+- **1.0.0 - 16/11/26.** Remplacée en partie le 15/12/26, pour la largeur. Le pourcentage est en label/2/semibold, comme dans le code. Dans Figma, sa largeur suit son texte.
 - **1.0.0 - 16/11/26.** La hauteur de la barre reprend celle du code, sans token, car Fondations Canopée n'a pas de taille qui lui corresponde.
 - **1.0.0 - 16/11/26.** Le libellé n'a pas de propriété dans Figma, car il ne s'affiche pas : il ne sert qu'aux lecteurs d'écran.
 - **1.0.0 - 16/11/26.** Le pourcentage s'affiche quand la tâche dure assez longtemps pour être suivie. Aucune source ne le disait : la règle reprend les pratiques courantes.
