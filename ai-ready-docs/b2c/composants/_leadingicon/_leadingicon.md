@@ -87,7 +87,7 @@ Un élément décoratif, masqué aux lecteurs d'écran avec `aria-hidden="true"`
 
 ## Code
 
-Le code de Canopée n'a pas de composant _LeadingIcon : le ContentItem et le ClickItem affichent l'icône seule, sans rond (`IconCommon.css:24`). Le Heading, y compris dans le Dialog, la pose dans un rond bleu clair (`HeadingCommon.tsx:62`).
+Le code de Canopée n'a pas de composant _LeadingIcon : le ContentItem et le ClickItem affichent l'icône seule, sans rond, avec le composant `Icon` (`IconCommon.css:24`). Le Heading, y compris dans le Dialog, la pose dans un rond bleu clair (`HeadingCommon.tsx:62`).
 
 Cette fiche sur GitHub : [_leadingicon.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/_leadingicon/_leadingicon.md).
 
@@ -102,7 +102,7 @@ Cette fiche sur GitHub : [_leadingicon.md](https://github.com/AxaFrance/design-s
 
 ## Noms à ne pas employer
 
-_IconCircle, Icon, icône ronde, pastille, IconBadge.
+_IconCircle, icône ronde, IconBadge.
 
 Ces noms désignent _LeadingIcon. Le seul nom à employer est _LeadingIcon.
 
