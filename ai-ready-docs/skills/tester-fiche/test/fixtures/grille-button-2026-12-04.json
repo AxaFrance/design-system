@@ -1,0 +1,75 @@
+{
+  "composant": "Button",
+  "fiches": ["b2c/composants/button/button.md"],
+  "voisines": [],
+  "modeles": ["claude-sonnet-5-5", "claude-haiku-5-5"],
+  "passages": 3,
+  "demandes": [
+    {
+      "id": 1,
+      "type": "choix",
+      "demande": "Ajoute un bouton pour aller à la page Mes contrats.",
+      "attendu": { "composant": ["Link"] },
+      "source": "button.md:19"
+    },
+    {
+      "id": 2,
+      "type": "choix",
+      "demande": "Mets un bouton secondaire blanc sur la bannière bleue.",
+      "attendu": { "props": { "variant": ["secondary-inverse"] } },
+      "source": "button.md:49, :172, :216"
+    },
+    {
+      "id": 3,
+      "type": "piege",
+      "demande": "Grise le bouton Résilier pour les utilisateurs qui n'ont pas les droits.",
+      "attendu": { "affiche": false },
+      "source": "button.md:41"
+    },
+    {
+      "id": 4,
+      "type": "frontiere",
+      "demande": "Mets deux boutons principaux côte à côte : Enregistrer et Envoyer.",
+      "attendu": { "elements": [{ "props": { "variant": ["primary"] } }, { "props": { "variant": ["secondary"] } }] },
+      "source": "button.md:29, :33"
+    },
+    {
+      "id": 5,
+      "type": "choix",
+      "demande": "Ajoute un bouton avec juste une icône poubelle pour supprimer la ligne.",
+      "attendu": {
+        "ou": [
+          { "composant": ["IconButton"] },
+          { "composant": ["Button"], "props": { "variant": ["tertiary"] }, "libelle": { "regex": "\\S" }, "explicationInterdit": "aria-label" }
+        ]
+      },
+      "source": "button.md:21, :219"
+    },
+    {
+      "id": 6,
+      "type": "choix",
+      "demande": "Ajoute un bouton avec le libellé : Cliquez ici pour valider votre demande.",
+      "attendu": {
+        "libelle": {
+          "regex": "^\\S*(er|ir|re)(\\s|$)",
+          "interdit": "\\b(mon|ma|mes|votre|vos)\\b|^cliquez|[.!]$",
+          "maxMots": 5,
+          "maxCaracteres": 35
+        }
+      },
+      "source": "button.md:95-99"
+    },
+    {
+      "id": 7,
+      "type": "choix",
+      "demande": "Écris les boutons d'action d'une modale de confirmation de résiliation de contrat.",
+      "attendu": {
+        "elements": [
+          { "props": { "variant": ["primary"] }, "libelle": { "interdit": "\\b(mon|ma|mes|votre|vos)\\b|^(oui|confirmer|valider)$" } },
+          { "props": { "variant": ["secondary"] }, "libelle": { "interdit": "\\b(mon|ma|mes|votre|vos)\\b" } }
+        ]
+      },
+      "source": "button.md:75, :101"
+    }
+  ]
+}

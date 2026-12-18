@@ -1,0 +1,275 @@
+{
+ "name": "reduit",
+ "sets": {
+  "Primitive": {
+   "sources": [
+    {
+     "color": {
+      "blue": {
+       "700": {
+        "$type": "color",
+        "$value": {
+         "colorSpace": "srgb",
+         "components": [
+          0,
+          0,
+          0.56
+         ],
+         "hex": "#00008f"
+        },
+        "$description": "Couleur blue, palier 700, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #00008F. Contraste de 15:1 sur blanc."
+       },
+       "800": {
+        "$type": "color",
+        "$value": {
+         "colorSpace": "srgb",
+         "components": [
+          0,
+          0,
+          0.4
+         ],
+         "hex": "#000066"
+        },
+        "$description": "Couleur blue, palier 800, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #000066. Contraste de 17,6:1 sur blanc."
+       }
+      },
+      "white": {
+       "$type": "color",
+       "$value": {
+        "colorSpace": "srgb",
+        "components": [
+         1,
+         1,
+         1
+        ],
+        "hex": "#ffffff"
+       },
+       "$description": "Blanc, sans teinte ni palier. #FFFFFF."
+      },
+      "gray": {
+       "200": {
+        "$type": "color",
+        "$value": {
+         "colorSpace": "srgb",
+         "components": [
+          0.8,
+          0.8,
+          0.8
+         ],
+         "hex": "#cccccc"
+        },
+        "$description": "Couleur gray, palier 200, sur une échelle qui va du 050, le plus clair, au 900, le plus foncé. #CCCCCC. Contraste de 1,6:1 sur blanc."
+       }
+      }
+     },
+     "spacing": {
+      "12": {
+       "$type": "dimension",
+       "$value": {
+        "value": 12,
+        "unit": "px"
+       },
+       "$description": "Espacement de 12 px, soit 0.75rem dans le code. Pour l'espace dans un élément ou entre deux éléments, comme un padding ou un gap. Pour une largeur ou une hauteur, utiliser un token size."
+      },
+      "24": {
+       "$type": "dimension",
+       "$value": {
+        "value": 24,
+        "unit": "px"
+       },
+       "$description": "Espacement de 24 px, soit 1.5rem dans le code. Pour l'espace dans un élément ou entre deux éléments, comme un padding ou un gap. Pour une largeur ou une hauteur, utiliser un token size."
+      }
+     },
+     "size": {
+      "48": {
+       "$type": "dimension",
+       "$value": {
+        "value": 48,
+        "unit": "px"
+       },
+       "$description": "Dimension de 48 px, soit 3rem dans le code. Pour la largeur ou la hauteur d'un élément, comme une icône ou un logo. Pour l'espace dans un élément ou entre deux éléments, utiliser un token spacing."
+      },
+      "16": {
+       "$type": "dimension",
+       "$value": {
+        "value": 16,
+        "unit": "px"
+       },
+       "$description": "Dimension de 16 px, soit 1rem dans le code. Pour la largeur ou la hauteur d'un élément, comme une icône ou un logo. Pour l'espace dans un élément ou entre deux éléments, utiliser un token spacing."
+      },
+      "32": {
+       "$type": "dimension",
+       "$value": {
+        "value": 32,
+        "unit": "px"
+       },
+       "$description": "Dimension de 32 px, soit 2rem dans le code. Pour la largeur ou la hauteur d'un élément, comme une icône ou un logo. Pour l'espace dans un élément ou entre deux éléments, utiliser un token spacing."
+      }
+     },
+     "border": {
+      "width": {
+       "1": {
+        "$type": "dimension",
+        "$value": {
+         "value": 1,
+         "unit": "px"
+        },
+        "$description": "Épaisseur de bordure de 1 px."
+       }
+      },
+      "radius": {
+       "full": {
+        "$type": "dimension",
+        "$value": {
+         "value": 9999,
+         "unit": "px"
+        },
+        "$description": "Arrondi complet, qui donne une forme de pilule, ou un cercle sur un élément carré. Vaut 9999 px."
+       }
+      }
+     },
+     "font": {
+      "size": {
+       "16": {
+        "$type": "dimension",
+        "$value": {
+         "value": 16,
+         "unit": "px"
+        },
+        "$description": "Taille de texte de 16 px, soit 1rem dans le code."
+       },
+       "18": {
+        "$type": "dimension",
+        "$value": {
+         "value": 18,
+         "unit": "px"
+        },
+        "$description": "Taille de texte de 18 px, soit 1.125rem dans le code."
+       }
+      },
+      "line-height": {
+       "24": {
+        "$type": "dimension",
+        "$value": {
+         "value": 24,
+         "unit": "px"
+        },
+        "$description": "Interligne de 24 px, soit 1.5rem dans le code."
+       }
+      },
+      "weight": {
+       "semibold": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$description": "Graisse semibold, de valeur 600."
+       }
+      },
+      "family": {
+       "sans-serif": {
+        "$type": "fontFamily",
+        "$value": "Source Sans Pro",
+        "$description": "Famille de police Source Sans Pro."
+       }
+      }
+     }
+    }
+   ]
+  },
+  "Typography": {
+   "sources": [
+    {
+     "label": {
+      "1": {
+       "semibold": {
+        "font-family": {
+         "$type": "fontFamily",
+         "$value": "{font.family.sans-serif}",
+         "$description": "Famille de police du style label/1/semibold."
+        },
+        "font-size": {
+         "$type": "dimension",
+         "$value": "{font.size.18}",
+         "$description": "Taille de texte du style label/1/semibold."
+        },
+        "font-weight": {
+         "$type": "fontWeight",
+         "$value": "{font.weight.semibold}",
+         "$description": "Graisse du style label/1/semibold."
+        },
+        "line-height": {
+         "$type": "dimension",
+         "$value": "{font.line-height.24}",
+         "$description": "Interligne du style label/1/semibold."
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "Size": {
+   "sources": [
+    {
+     "icon": {
+      "size": {
+       "medium": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "Taille d'une icône, en largeur et en hauteur. Entre small et large."
+       }
+      }
+     }
+    }
+   ]
+  },
+  "Styles": {
+   "sources": [
+    {
+     "typography": {
+      "label": {
+       "1": {
+        "semibold": {
+         "$type": "typography",
+         "$value": {
+          "fontFamily": "{label.1.semibold.font-family}",
+          "fontSize": "{label.1.semibold.font-size}",
+          "fontWeight": "{label.1.semibold.font-weight}",
+          "letterSpacing": {
+           "value": 0,
+           "unit": "px"
+          },
+          "lineHeight": "{label.1.semibold.line-height}"
+         },
+         "$description": "Texte court qui nomme un élément d'interface ou dit son état. Exemple : texte de Button."
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "modifiers": {
+  "Typography": {
+   "default": "prospect-desktop",
+   "contexts": {
+    "prospect-desktop": [],
+    "prospect-mobile": [
+     {
+      "label": {
+       "1": {
+        "semibold": {
+         "font-size": {
+          "$type": "dimension",
+          "$value": "{font.size.16}",
+          "$description": "Taille de texte du style label/1/semibold."
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

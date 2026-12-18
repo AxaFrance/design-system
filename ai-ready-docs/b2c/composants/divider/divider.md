@@ -15,10 +15,12 @@ Le Divider sépare deux groupes de contenu par un trait fin. Son sens se règle 
 
 ### À ne pas utiliser pour
 
-- Structurer les sections d'une page : prendre des titres, de heading/h2 à heading/h4.
-- Séparer chaque élément d'une vue : trop de Divider surchargent l'interface.
+- Structurer les sections d'une page : prendre Heading.
+- Séparer chaque élément d'une vue : laisser un espace entre les éléments, car trop de Divider surchargent l'interface.
 
 ## Règles selon les propriétés
+
+Dans une maquette, un Divider en orientation=horizontal se pose en Fill container, et un Divider en orientation=vertical en Fill container en hauteur.
 
 ### orientation=horizontal
 
@@ -26,11 +28,11 @@ Entre deux zones empilées.
 
 ### orientation=vertical
 
-Entre deux éléments posés côte à côte.
+Entre deux éléments posés côte à côte. Le trait prend toute la hauteur de son conteneur.
 
 ## Exemples
 
-- Séparer le contenu d'une fenêtre modale de ses boutons : orientation=horizontal.
+- Séparer le contenu d'un Dialog de ses boutons : orientation=horizontal.
 - Séparer deux lignes d'un tableau : orientation=horizontal.
 - Séparer les liens d'un pied de page : orientation=vertical.
 
@@ -62,7 +64,7 @@ Référence : [WAI-ARIA 1.2, rôle separator](https://www.w3.org/TR/wai-aria-1.2
 
 ## Code
 
-Storybook, selon le thème : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-divider--divider) ou [client](https://axafrance.github.io/design-system/client/react/latest/?path=/docs/components-divider--divider).
+Storybook : [prospect](https://axafrance.github.io/design-system/prospect/react/latest/?path=/docs/components-divider--divider).
 
 Code source : [dossier Divider sur GitHub](https://github.com/AxaFrance/design-system/tree/main/packages/canopee-react/src/prospect-client/Divider).
 
@@ -70,11 +72,10 @@ Détail de l'implémentation : [page Divider du plugin Copilot](https://github.c
 
 Cette fiche sur GitHub : [divider.md](https://github.com/AxaFrance/design-system/blob/main/ai-ready-docs/b2c/composants/divider/divider.md).
 
-Import, selon le thème :
+Import :
 
 ```tsx
 import { Divider } from "@axa-fr/canopee-react/prospect";
-import { Divider } from "@axa-fr/canopee-react/client";
 ```
 
 L'import du composant charge aussi ses styles. Il n'y a pas de CSS à importer en plus.
@@ -92,7 +93,7 @@ Exemple :
 | orientation=horizontal | `<Divider />` |
 | orientation=vertical | Aucun équivalent |
 
-Dans le code, le thème passe par le chemin d'import, `/prospect` ou `/client`. Sans équivalent dans Figma : `className`.
+Sans équivalent dans Figma : `className`.
 
 ## Noms à ne pas employer
 
@@ -113,7 +114,6 @@ Ces noms désignent Divider. Le seul nom à employer est Divider.
 - **Couleur du code.** Le code du B2C trace le trait avec `--blue-200`, et non avec color/gray/200. En attendant : rien ne change à l'usage, l'écart se corrige dans le code.
 - **Plugin Copilot.** La page Divider du plugin cite une propriété `classModifier`, que le code n'a pas. En attendant : ne pas l'utiliser.
 - **Titres plutôt que Divider.** Le renvoi aux titres pour structurer une page vient de l'ancienne documentation du B2B. En attendant : il s'applique.
-- **Retouches locales.** L'interdit de modifier la couleur ou l'épaisseur du trait reprend la règle de Button et d'IconButton, sans source propre au Divider. En attendant : il s'applique.
 
 ## Pour l'IA qui lit cette fiche
 
