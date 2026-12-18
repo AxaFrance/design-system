@@ -7,10 +7,26 @@ const defaultOptions = [
   { label: "Non", value: false },
 ];
 
-type Props = Omit<ComponentPropsWithRef<typeof Radio>, "options" | "value"> & {
+export type ChoiceProps = Omit<
+  ComponentPropsWithRef<typeof Radio>,
+  "options" | "value"
+> & {
+  /**
+   * Id of the choice field.
+   */
   id: string;
+  /**
+   * Name of the radio inputs. If not provided, a unique name will be generated.
+   */
   name?: string;
+  /**
+   * List of boolean options to display.
+   * @default [{ label: "Oui", value: true }, { label: "Non", value: false }]
+   */
   options?: Array<Omit<Option, "value"> & { value: boolean }>;
+  /**
+   * Value of the selected option.
+   */
   value?: boolean | string;
 };
 
@@ -20,7 +36,7 @@ const Choice = ({
   options = defaultOptions,
   name,
   ...otherProps
-}: Props) => {
+}: ChoiceProps) => {
   const choiceOptions = useOptionsWithId(
     options.map((o) => ({
       ...o,

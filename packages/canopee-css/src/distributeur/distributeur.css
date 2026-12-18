@@ -35,6 +35,7 @@
 @import "./Steps/VerticalStep.css";
 @import "./Form/File/File.css";
 @import "./Accordion/Accordion.css";
+@import "./FileDownload/FileDownload.css";
 @import "./Link/Link.css";
 @import "./Popover/Popover.css";
 @import "./Loader/Loader.css";
@@ -46,3 +47,5 @@
 @import "./ItemFormHelper/ItemFormHelper.css";
 @import "./Loader/SquareLoader.css";
 @import "./VisuallyHidden/VisuallyHidden.css";
+@import "./FormHelper/FormHelper.css";
+@import "./FormHelper/ListFormHelper.css";

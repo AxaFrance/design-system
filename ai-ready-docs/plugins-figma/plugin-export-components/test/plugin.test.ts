@@ -1347,7 +1347,7 @@ describe("The grouping of the overrides", () => {
       [...rules.order[0]].sort(),
     );
   });
-  it("rules: the plugin reads the page on the ai-ready-docs branch, once, without a banner if all is well", async () => {
+  it("rules: the plugin reads the page on the main branch, once, without a banner if all is well", async () => {
     const { doc, p, banners } = await openWithRules({
       rules: propertiesPage(),
     });
@@ -1357,7 +1357,7 @@ describe("The grouping of the overrides", () => {
       doc.network.calls.filter(
         (u: string) =>
           u ===
-          "https://raw.githubusercontent.com/AxaFrance/design-system/ai-ready-docs/ai-ready-docs/regles/03-proprietes.md",
+          "https://raw.githubusercontent.com/AxaFrance/design-system/main/ai-ready-docs/regles/03-proprietes.md",
       ).length,
     ).toBe(1);
     expect(activeRules(p)).toStrictEqual(await embeddedCopy());

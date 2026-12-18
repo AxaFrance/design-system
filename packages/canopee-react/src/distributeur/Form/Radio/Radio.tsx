@@ -11,18 +11,28 @@ export enum RadioModes {
   cardRadio = "cardRadio",
 }
 
-type Props = {
+export type RadioProps = {
+  /**
+   * List of options to display, one radio button per option.
+   */
   options: Option[];
 } & (
   | (Omit<ComponentPropsWithRef<typeof RadioItem>, "id" | "label"> & {
+      /**
+       * Display mode of the radio buttons, which determines their style.
+       * @default "default"
+       */
       mode?: "classic" | "default" | "inline";
     })
   | (ComponentPropsWithRef<typeof RadioCardGroup> & {
+      /**
+       * Display mode of the radio buttons, rendered as cards.
+       */
       mode: "cardRadio";
     })
 );
 
-const getClassNameMode = (mode: Props["mode"]) => {
+const getClassNameMode = (mode: RadioProps["mode"]) => {
   switch (mode) {
     case RadioModes.classic:
       return "af-form__radio";
@@ -41,7 +51,7 @@ const Radio = ({
   children,
   disabled,
   ...otherProps
-}: Props) => {
+}: RadioProps) => {
   const { mode, ...onlyNecessaryProps } = otherProps;
   const classNameMode = getClassNameMode(mode ?? "default");
 
