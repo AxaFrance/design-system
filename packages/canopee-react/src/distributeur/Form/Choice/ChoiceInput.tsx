@@ -2,7 +2,8 @@ import { type ComponentPropsWithRef } from "react";
 import { Field, type ConsumerFieldProps } from "../core";
 import { Choice } from "./Choice";
 
-type Props = ComponentPropsWithRef<typeof Choice> & ConsumerFieldProps;
+export type ChoiceInputProps = ComponentPropsWithRef<typeof Choice> &
+  ConsumerFieldProps;
 
 const defaultOptions = [
   { label: "Oui", value: true },
@@ -14,7 +15,7 @@ const ChoiceInput = ({
   options = defaultOptions,
   children,
   ...otherProps
-}: Props) => (
+}: ChoiceInputProps) => (
   <Field
     label={label}
     roleContainer="radiogroup"

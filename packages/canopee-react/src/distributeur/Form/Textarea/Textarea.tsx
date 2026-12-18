@@ -3,7 +3,12 @@ import { type ComponentPropsWithRef, useId } from "react";
 
 import { getClassName } from "../../utilities/helpers/getClassName";
 
-type Props = ComponentPropsWithRef<"textarea"> & { hasInfobulle?: boolean };
+export type TextareaProps = ComponentPropsWithRef<"textarea"> & {
+  /**
+   * Whether the textarea has an infobulle, which adds a modifier class to the textarea.
+   */
+  hasInfobulle?: boolean;
+};
 
 const Textarea = ({
   id,
@@ -11,7 +16,7 @@ const Textarea = ({
   required,
   hasInfobulle,
   ...otherProps
-}: Props) => {
+}: TextareaProps) => {
   const inputUseId = useId();
   const inputId = id ?? inputUseId;
   const componentClassName = getClassName({

@@ -3,9 +3,10 @@ import { type ConsumerFieldProps, Field } from "../core";
 
 import { Number } from "./Number";
 
-type Props = ConsumerFieldProps & ComponentPropsWithRef<typeof Number>;
+export type NumberInputProps = ConsumerFieldProps &
+  ComponentPropsWithRef<typeof Number>;
 
-export const NumberInput = ({ children, ...props }: Props) => {
+export const NumberInput = ({ children, ...props }: NumberInputProps) => {
   return (
     <Field
       {...props}

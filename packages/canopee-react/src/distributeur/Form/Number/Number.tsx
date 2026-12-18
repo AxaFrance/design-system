@@ -2,9 +2,14 @@ import "@axa-fr/canopee-css/distributeur/Form/Text/Text.css";
 import { type ComponentPropsWithRef, useId } from "react";
 import { getClassName } from "../../utilities/helpers/getClassName";
 
-type Props = Omit<ComponentPropsWithRef<"input">, "type"> & {};
+export type NumberProps = Omit<ComponentPropsWithRef<"input">, "type"> & {};
 
-const NumberComponent = ({ id, className, required, ...otherProps }: Props) => {
+const NumberComponent = ({
+  id,
+  className,
+  required,
+  ...otherProps
+}: NumberProps) => {
   const inputUseId = useId();
   const inputId = id ?? inputUseId;
   const componentClassName = getClassName({
