@@ -2,7 +2,6 @@
   "name": "@axa-fr/canopee-react",
   "version": "0.0.0",
   "description": "Package React - Design System Canopée",
-  "type": "module",
   "exports": {
     "./distributeur": {
       "import": "./dist/distributeur.js",
