@@ -54,7 +54,8 @@ Espacements :
 - Entre le Header et le Button de retour : 24 px.
 - Entre le Button de retour et le Heading : 16 px. Sans Button de retour, l'espacement entre le Header et le Heading est de 24 px.
 - Entre les blocs : 48 px sur desktop et tablette, 40 px sur mobile.
-- Entre les éléments d'un même bloc : 16 px.
+- Entre les sous-blocs d'un même bloc : 24 px.
+- Entre les éléments d'un même sous-bloc : 16 px.
 - Entre le contenu et le Footer : au minimum 80 px.
 
 Le Footer reste en bas de l'écran lorsque le contenu est court. Si le contenu dépasse la hauteur de l'écran, le Footer se place après celui-ci, sans le recouvrir.

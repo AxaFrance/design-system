@@ -10,3 +10,4 @@
 - Noms des variantes Full et Light, règles de tablette, espacements de la page, hiérarchie des titres et lien vers la maquette Figma.
 - Harmonisation des espacements autour du retour et maintien du Footer en bas de l'écran lorsque le contenu est court.
 - Précision de la taille medium du Button de retour.
+- Ajout de l'espacement de 24 px entre les sous-blocs d'un même bloc.
