@@ -9,20 +9,31 @@ export const useMultiSelectStyle = () => {
     container: () => ({
       width: "100%",
     }),
-    control: (provided, state) => ({
-      ...provided,
-      whiteSpace: "normal",
-      borderRadius: "0",
-      borderColor: state.isFocused ? "var(--axablue80)" : provided.borderColor,
-      boxShadow: state.isFocused ? "0" : provided.boxShadow,
-      width: "100%",
-      cursor: state.isDisabled ? "not-allowed" : "pointer",
-      ":hover": {
-        borderColor: state.isFocused
-          ? "var(--axablue80)"
-          : provided.borderColor,
-      },
-    }),
+    control: (provided, state) => {
+      const { isDisabled, isFocused, selectProps } = state;
+      const { "aria-invalid": ariaInvalid } = selectProps;
+      const { borderColor: defaultBorderColor } = provided;
+      const isInvalid = ariaInvalid === true || ariaInvalid === "true";
+      let borderColor = defaultBorderColor;
+      if (isInvalid) {
+        borderColor = "var(--error-color)";
+      } else if (isFocused) {
+        borderColor = "var(--axablue80)";
+      }
+
+      return {
+        ...provided,
+        whiteSpace: "normal",
+        borderRadius: "0",
+        borderColor,
+        boxShadow: isFocused ? "0" : provided.boxShadow,
+        width: "100%",
+        cursor: isDisabled ? "not-allowed" : "pointer",
+        ":hover": {
+          borderColor,
+        },
+      };
+    },
     menu: (provided) => ({
       ...provided,
       borderRadius: "0",
