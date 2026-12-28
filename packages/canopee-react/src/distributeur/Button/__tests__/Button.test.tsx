@@ -24,6 +24,22 @@ describe("Button component", () => {
     expect(buttonElement).toHaveClass("af-btn--small");
   });
 
+  it.each(["ghost", "ghost-reverse"] as const)(
+    "should apply a custom class for the %s variant",
+    (variant) => {
+      render(
+        <Button variant={variant} className="custom-button">
+          Click me
+        </Button>,
+      );
+
+      expect(screen.getByRole("button", { name: /click me/i })).toHaveClass(
+        "af-slash-link",
+        "custom-button",
+      );
+    },
+  );
+
   it("should renders with left and right icons", () => {
     render(
       <Button leftIcon={<span>Left</span>} rightIcon={<span>Right</span>}>

@@ -35,6 +35,7 @@ export const Button = ({
         component="button"
         type="button"
         variant={variant === "ghost-reverse" ? "reverse" : "ghost"}
+        className={className}
         {...props}
       >
         {leftIcon}
