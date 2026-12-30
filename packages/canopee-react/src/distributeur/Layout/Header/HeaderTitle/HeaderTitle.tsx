@@ -49,62 +49,67 @@ const HeaderTitle = ({
   anchorNavBarItems,
   newWindowLabel,
 }: Props) => {
-  const componentClassName = getClassName({
-    baseClassName: defaultClassName,
-    modifiers: [isSticky && "sticky"],
-    className,
-  });
-
   const isAnchorNavBarPresent =
     anchorNavBarItems && anchorNavBarItems.length > 0;
 
-  return (
-    <>
-      <div className={classNames("af-container", componentClassName)}>
-        {Boolean(toggleMenu) && (
-          <div className="burger-container">
-            <button
-              type="button"
-              className="btn af-btn--circle af-title-bar__mobile-menu"
-              id="togglemenu"
-              aria-controls={isMenuOpen === undefined ? undefined : "mainmenu"}
-              aria-expanded={isMenuOpen}
-              aria-label={toggleMenuLabel}
-              onClick={toggleMenu}
-            >
-              <i
-                aria-hidden="true"
-                className="glyphicon glyphicon-menu-hamburger"
-              />
-            </button>
-          </div>
-        )}
-        <div className={`${defaultClassName}__leftSection`}>
-          {contentLeft}
-          <h1 className={`${defaultClassName}__title`}>
-            {title}
-            {subtitle ? (
-              <span className={`${defaultClassName}__subtitle`}>
-                {subtitle}
-              </span>
-            ) : null}
-          </h1>
-          {children}
-        </div>
-        {contentRight ? (
-          <div className={`${defaultClassName}__rightSection`}>
-            {contentRight}
-          </div>
-        ) : null}
-      </div>
+  const componentClassName = getClassName({
+    baseClassName: defaultClassName,
+    modifiers: [isSticky && !isAnchorNavBarPresent && "sticky"],
+    className,
+  });
 
-      {isAnchorNavBarPresent ? (
-        <AnchorNavBar
-          items={anchorNavBarItems}
-          newWindowLabel={newWindowLabel}
-        />
+  const titleBar = (
+    <div className={classNames("af-container", componentClassName)}>
+      {Boolean(toggleMenu) && (
+        <div className="burger-container">
+          <button
+            type="button"
+            className="btn af-btn--circle af-title-bar__mobile-menu"
+            id="togglemenu"
+            aria-controls={isMenuOpen === undefined ? undefined : "mainmenu"}
+            aria-expanded={isMenuOpen}
+            aria-label={toggleMenuLabel}
+            onClick={toggleMenu}
+          >
+            <i
+              aria-hidden="true"
+              className="glyphicon glyphicon-menu-hamburger"
+            />
+          </button>
+        </div>
+      )}
+      <div className={`${defaultClassName}__leftSection`}>
+        {contentLeft}
+        <h1 className={`${defaultClassName}__title`}>
+          {title}
+          {subtitle ? (
+            <span className={`${defaultClassName}__subtitle`}>{subtitle}</span>
+          ) : null}
+        </h1>
+        {children}
+      </div>
+      {contentRight ? (
+        <div className={`${defaultClassName}__rightSection`}>
+          {contentRight}
+        </div>
       ) : null}
-    </>
+    </div>
+  );
+
+  if (!isAnchorNavBarPresent) {
+    return titleBar;
+  }
+
+  return (
+    <div
+      className={classNames(
+        "af-title-bar-group",
+        isSticky && "af-title-bar-group--sticky",
+      )}
+    >
+      {titleBar}
+      <AnchorNavBar items={anchorNavBarItems} newWindowLabel={newWindowLabel} />
+    </div>
   );
 };
 
