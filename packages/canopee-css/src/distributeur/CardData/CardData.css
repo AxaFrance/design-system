@@ -35,10 +35,6 @@
       flex-direction: column;
       line-height: 1.2rem;
 
-      &::after {
-        content: none;
-      }
-
       .af-card-data-header-subtitle {
         margin-left: 0;
         font-size: 1rem;

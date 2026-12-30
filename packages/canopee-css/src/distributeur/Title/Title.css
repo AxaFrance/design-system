@@ -13,7 +13,9 @@
 
   .af-title {
     position: relative;
+    display: flex;
     margin-bottom: 0;
+    align-items: center;
     overflow: hidden;
     font-weight: 600;
     color: var(--gray80);
