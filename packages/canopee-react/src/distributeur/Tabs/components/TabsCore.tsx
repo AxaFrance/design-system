@@ -4,7 +4,14 @@ import { TabsStateless, type TabsStatelessProps } from "./TabsStateless";
 const DEFAULT_ACTIVE_INDEX = "0";
 
 type Tabs = {
+  /**
+   * Callback called when a tab is selected, by click or keyboard navigation.
+   */
   onChange?: (event: FormEvent<HTMLButtonElement>) => void;
+  /**
+   * Index of the active tab, as a string. Updating it changes the active tab.
+   * @default "0"
+   */
   activeIndex?: string;
 };
 

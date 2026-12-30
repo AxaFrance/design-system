@@ -1,11 +1,9 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { getClassName } from "../utilities/helpers/getClassName";
 
-const TBody = ({
-  children,
-  className,
-  ...otherProps
-}: ComponentPropsWithoutRef<"tbody">) => {
+export type TBodyProps = ComponentPropsWithoutRef<"tbody">;
+
+const TBody = ({ children, className, ...otherProps }: TBodyProps) => {
   const componentClassName = getClassName({
     baseClassName: "af-table__body",
     className,

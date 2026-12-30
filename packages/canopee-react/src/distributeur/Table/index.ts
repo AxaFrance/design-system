@@ -1,9 +1,9 @@
-export { Pager } from "./Pagination/Pager";
-export { Paging } from "./Pagination/Paging";
-export { Items } from "./Pagination/Items";
-export { TBody } from "./TBody";
-export { THead } from "./THead";
-export { Table } from "./Table";
-export { Td } from "./Td";
+export { Pager, type PagerProps } from "./Pagination/Pager";
+export { Paging, type PagingProps } from "./Pagination/Paging";
+export { Items, type ItemsProps } from "./Pagination/Items";
+export { TBody, type TBodyProps } from "./TBody";
+export { THead, type THeadProps } from "./THead";
+export { Table, type TableProps } from "./Table";
+export { Td, type TdProps } from "./Td";
 export { Th, type ThProps } from "./Th";
-export { Tr } from "./Tr";
+export { Tr, type TrProps } from "./Tr";
