@@ -5,12 +5,18 @@ import { getClassName } from "../../utilities/helpers/getClassName";
 
 const defaultClassName = "af-header";
 
-type Props = {
+export type HeaderProps = {
+  /**
+   * Content of the header (e.g. `Name`, `Infos`, `User`).
+   */
   children: ReactNode;
+  /**
+   * Additional class name(s) to apply to the component.
+   */
   className?: string;
 };
 
-const Header = ({ className, children }: Props) => {
+const Header = ({ className, children }: HeaderProps) => {
   const componentClassName = getClassName({
     baseClassName: defaultClassName,
     className,

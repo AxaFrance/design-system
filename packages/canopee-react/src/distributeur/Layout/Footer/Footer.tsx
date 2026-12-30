@@ -4,12 +4,35 @@ import logo from "@axa-fr/canopee-css/logo-axa.svg";
 import classNames from "classnames";
 import { type PropsWithChildren } from "react";
 
-type FooterProps = {
+export type FooterProps = {
+  /**
+   * URL of the link wrapping the logo, opened in a new tab.
+   * @default "https://www.axa.fr/"
+   */
   href?: string;
+  /**
+   * `title` attribute of the logo link.
+   * @default "Site Axa"
+   */
   title?: string;
+  /**
+   * Alternative text of the logo image.
+   * @default "Logo Axa"
+   */
   alt?: string;
+  /**
+   * Source of the logo image. The logo is not displayed if empty.
+   * @default AXA logo
+   */
   icon?: string;
+  /**
+   * Class name(s) of the footer. Replaces the default `af-footer` class.
+   * @default "af-footer"
+   */
   className?: string;
+  /**
+   * Version of the application, displayed as "Version {version}" when set.
+   */
   version?: string;
 };
 

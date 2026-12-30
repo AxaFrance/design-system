@@ -1,3 +1,3 @@
-export { NavBarItem } from "./NavBarItem";
-export { NavBarItemBase } from "./NavBarItemBase";
-export { NavBarItemLink } from "./NavBarItemLink";
+export { NavBarItem, type NavBarItemProps } from "./NavBarItem";
+export { NavBarItemBase, type NavBarItemBaseProps } from "./NavBarItemBase";
+export { NavBarItemLink, type NavBarItemLinkProps } from "./NavBarItemLink";
