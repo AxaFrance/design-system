@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { Divider } from "../Divider/Divider";
 import { getClassName } from "../utilities/helpers/getClassName";
 
 type Headings = "h2" | "h3" | "h4";
@@ -28,25 +29,27 @@ export const Title = ({
   withDivider = true,
   ...otherProps
 }: PropsWithChildren<TitleProps>) => {
-  const modifiers: string[] = [];
-  if (!withDivider) {
-    modifiers.push("without-divider");
-  }
-
   const componentClassName = getClassName({
     baseClassName: baseClass,
-    modifiers,
     className,
   });
+  const hasContent = Boolean(contentLeft || contentRight || withDivider);
 
   return (
     <div className={`${baseClass}--container`}>
       <Heading className={componentClassName} {...otherProps}>
         {children}
-        {contentLeft}
       </Heading>
-      {contentRight ? (
-        <div className={`${baseClass}__content-right`}>{contentRight}</div>
+      {hasContent ? (
+        <div className={`${baseClass}--content`}>
+          {contentLeft ? (
+            <div className={`${baseClass}__content-left`}>{contentLeft}</div>
+          ) : null}
+          {withDivider ? <Divider mode="horizontal" /> : null}
+          {contentRight ? (
+            <div className={`${baseClass}__content-right`}>{contentRight}</div>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

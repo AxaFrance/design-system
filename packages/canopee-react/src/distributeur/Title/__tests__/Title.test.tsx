@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { axe } from "jest-axe";
 import { Title } from "../Title";
 
@@ -67,20 +67,26 @@ describe("Title", () => {
     expect(container.getAttribute("class")).toEqual("af-title--container");
   });
 
-  it("content left should be child of heading", () => {
+  it("content left should be outside the heading", () => {
     // Act
     render(
-      <Title heading="h3" contentLeft={<p>Some content</p>}>
+      <Title
+        heading="h3"
+        contentLeft={<button type="button">Some content</button>}
+      >
         A title
       </Title>,
     );
 
     // Assert
     const heading = screen.getByRole("heading", {
+      name: "A title",
       level: 3,
     });
 
-    expect(within(heading).getByText("Some content")).toBeInTheDocument();
+    const contentLeft = screen.getByRole("button", { name: "Some content" });
+    expect(heading).not.toContainElement(contentLeft);
+    expect(contentLeft.parentElement).toHaveClass("af-title__content-left");
   });
 
   it("content right should be child of content-right div", () => {
@@ -92,32 +98,22 @@ describe("Title", () => {
     );
 
     // Assert
-    const container = screen.getByRole("heading", {
-      level: 3,
-    }).parentElement!;
+    expect(screen.getByText("Some content").parentElement).toHaveClass(
+      "af-title__content-right",
+    );
+  });
 
-    expect(
-      within(container.childNodes[1] as HTMLElement).getByText("Some content"),
-    ).toBeInTheDocument();
+  it("should show divider by default", () => {
+    const { container } = render(<Title>A title</Title>);
+
+    expect(container.querySelector("hr.af-divider")).toBeInTheDocument();
   });
 
   it("should hide divider when withDivider is false", () => {
     // Act
-    render(<Title withDivider={false}>A title</Title>);
+    const { container } = render(<Title withDivider={false}>A title</Title>);
 
     // Assert
-    expect(
-      screen.getByRole("heading", { name: /A title/, level: 2 }),
-    ).toHaveClass("af-title--without-divider");
-  });
-
-  it("should show divider by default", () => {
-    // Act
-    render(<Title>A title</Title>);
-
-    // Assert
-    expect(
-      screen.getByRole("heading", { name: /A title/, level: 2 }),
-    ).not.toHaveClass("af-title--without-divider");
+    expect(container.querySelector("hr.af-divider")).toBeNull();
   });
 });
