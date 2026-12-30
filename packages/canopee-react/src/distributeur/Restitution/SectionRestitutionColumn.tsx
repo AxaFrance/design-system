@@ -4,7 +4,13 @@ import { getClassName } from "../utilities/helpers/getClassName";
 import { SectionRestitutionTitle } from "./SectionRestitutionTitle";
 
 export type SectionRestitutionColumnProps = {
+  /**
+   * Additional class name(s) to apply to the column.
+   */
   className?: string;
+  /**
+   * Title of the column, displayed with `SectionRestitutionTitle`.
+   */
   title?: string;
 };
 

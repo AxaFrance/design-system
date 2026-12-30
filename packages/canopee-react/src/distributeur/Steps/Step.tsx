@@ -3,8 +3,17 @@ import { StepDisabled } from "./StepDisabled";
 import { StepLink, type StepLinkProps } from "./StepLink";
 import type { StepMode } from "./types";
 
-type Props = Omit<StepLinkProps, "href"> & {
+export type StepProps = Omit<StepLinkProps, "href"> & {
+  /**
+   * URL of the step link, only used in "link" mode.
+   * @default "#"
+   */
   href?: string;
+  /**
+   * Mode of the step: "link" (completed step, clickable), "active" (current step)
+   * or "disabled" (step to come).
+   * @default "link"
+   */
   mode?: StepMode;
 };
 
@@ -17,7 +26,7 @@ const Step = ({
   mode = "link",
   className,
   stateLabel,
-}: Props) => {
+}: StepProps) => {
   switch (mode) {
     case "link":
       return (
