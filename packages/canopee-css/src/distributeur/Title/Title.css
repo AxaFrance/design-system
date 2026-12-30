@@ -42,7 +42,7 @@
   }
 
   .af-title--container:has(> .af-title--content) > .af-title {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
   }
 
   .af-title--content {
