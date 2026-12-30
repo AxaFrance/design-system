@@ -111,7 +111,7 @@ Le composant `HeaderTitle` rend un `<h1>` stylé avec support d'un sous-titre, d
 | `toggleMenu` | `() => void` | - | Affiche, sur petit écran, le bouton hamburger qui ouvre le menu principal (`<button>`) |
 | `isMenuOpen` | `boolean` | - | État du menu ouvert par ce bouton, exposé par `aria-expanded`, avec `aria-controls="mainmenu"` (les deux absents si non renseigné ; `MenuTitleWrapper` le transmet) |
 | `toggleMenuLabel` | `string` | `"Menu principal"` | Nom accessible du bouton hamburger |
-| `anchorNavBarItems` | `AnchorNavBarItem[]` | - | Éléments de navigation par ancres sous le titre (`name`, `link`, `isActive`, `onClick`, `externalLink`, `render`) |
+| `anchorNavBarItems` | `AnchorNavBarItem[]` | - | Éléments de navigation par ancres sous le titre, sticky avec la barre de titre lorsque `isSticky` est actif (`name`, `link`, `isActive`, `onClick`, `externalLink`, `render`) |
 | `newWindowLabel` | `string` | `"nouvelle fenêtre"` | Texte masqué, entre parenthèses, lu après le nom des liens `externalLink` (ouverts dans un nouvel onglet) |
 | `children` | `ReactNode` | - | Contenu additionnel après le titre |
 | `className` | `string` | `"af-title-bar"` | Classe CSS |

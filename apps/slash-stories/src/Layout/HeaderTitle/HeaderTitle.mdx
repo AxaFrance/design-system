@@ -5,7 +5,7 @@ import * as HeaderTitleStories from "./HeaderTitle.stories";
 
 # HeaderTitle
 
-By default, the title bar is sticky on the top when you scroll down the page. If you want to disable that behavior you can set to false the `isSticky` property of the component.
+By default, the title bar is sticky on the top when you scroll down the page. When `anchorNavBarItems` are provided, the title bar and anchor navigation stay sticky together. Set `isSticky={false}` to disable sticky positioning for both.
 
 ## Import
 
@@ -34,7 +34,7 @@ export default TitleComponent;
 
 The `toggleMenu` property adds a button that opens the main menu (`id="mainmenu"`) on small screens. Pass the state of that menu with `isMenuOpen` so that screen readers announce whether it is open: the button then gets `aria-expanded` and `aria-controls="mainmenu"`. `MenuTitleWrapper` passes it for you. The button is named "Menu principal" by default; use `toggleMenuLabel` to change its accessible name.
 
-If you need to have a navbar with anchors, you can use the `anchorNavBarItems` property. The `HeaderTitle` component will then show the `AnchorNavBar` component with the items you provide. You should update the `isActive` property of the items when the user clicks on them to highlight the active item. The `onClick` function will be called when the item is clicked, allowing you to handle navigation or other actions.
+If you need to have a navbar with anchors, you can use the `anchorNavBarItems` property. The `HeaderTitle` component will then show the `AnchorNavBar` component with the items you provide. When the title bar is sticky, the anchor navigation sticks below it as part of the same group. You should update the `isActive` property of the items when the user clicks on them to highlight the active item. The `onClick` function will be called when the item is clicked, allowing you to handle navigation or other actions.
 The `anchorNavBarItems` property is an array of objects with the following structure:
 
 ```tsx
@@ -101,3 +101,11 @@ The properties accepts a ReactNode to give you the flexibility to add any conten
 
 <Canvas of={HeaderTitleStories.HeaderTitleWithAnchorNavBar} />
 <Controls of={HeaderTitleStories.HeaderTitleWithAnchorNavBar} />
+
+### Sticky Title and Anchors on Scroll
+
+This story includes several tall sections so you can scroll and verify that the title bar and anchor navigation remain visible together.
+
+The sticky banner (title bar and anchors) is about 120px tall and covers the top of the viewport. When an anchor is clicked, the target section would end up under it, so set `scroll-margin-top` (for example `8rem`, adjusted to the banner height) on the elements targeted by `anchorNavBarItems`.
+
+<Canvas of={HeaderTitleStories.StickyAnchorNavBarOnScroll} />

@@ -117,18 +117,59 @@ describe("HeaderTitle", () => {
   });
 
   it("Show HeaderTitle with anchor nav bar", () => {
-    render(
+    const { container } = render(
       <HeaderTitle title="Titre de la page" anchorNavBarItems={items}>
         Test
       </HeaderTitle>,
     );
 
+    const stickyGroup = container.querySelector(".af-title-bar-group--sticky");
+
+    expect(stickyGroup).toContainElement(
+      screen.getByRole("heading", { name: "Titre de la page" }),
+    );
+    expect(stickyGroup).toContainElement(screen.getByRole("navigation"));
+    expect(container.querySelector(".af-title-bar--sticky")).toBeNull();
     expect(screen.getByRole("link", { name: "Accueil" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "À Propos" })).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Services (nouvelle fenêtre)" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Contact" })).toBeInTheDocument();
+  });
+
+  it("does not make the title bar or anchor navigation sticky when isSticky is false", () => {
+    const { container } = render(
+      <HeaderTitle
+        title="Titre de la page"
+        anchorNavBarItems={items}
+        isSticky={false}
+      />,
+    );
+
+    expect(container.querySelector(".af-title-bar-group--sticky")).toBeNull();
+    expect(container.querySelector(".af-title-bar--sticky")).toBeNull();
+  });
+
+  it("keeps the title bar sticky when no anchor navigation is provided", () => {
+    const { container } = render(<HeaderTitle title="Titre de la page" />);
+
+    expect(
+      container.querySelector(".af-title-bar--sticky"),
+    ).toBeInTheDocument();
+    expect(container.querySelector(".af-title-bar-group")).toBeNull();
+  });
+
+  it("keeps the title bar sticky when the anchor navigation is empty", () => {
+    const { container } = render(
+      <HeaderTitle title="Titre de la page" anchorNavBarItems={[]} />,
+    );
+
+    expect(
+      container.querySelector(".af-title-bar--sticky"),
+    ).toBeInTheDocument();
+    expect(container.querySelector(".af-title-bar-group")).toBeNull();
+    expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
   });
 
   it("passes newWindowLabel to the anchor nav bar", () => {
