@@ -10,16 +10,11 @@ export const useMultiSelectStyle = () => {
       width: "100%",
     }),
     control: (provided, state) => {
-      const { isDisabled, isFocused, selectProps } = state;
-      const { "aria-invalid": ariaInvalid } = selectProps;
+      const { isDisabled, isFocused } = state;
       const { borderColor: defaultBorderColor } = provided;
-      const isInvalid = ariaInvalid === true || ariaInvalid === "true";
-      let borderColor = defaultBorderColor;
-      if (isInvalid) {
-        borderColor = "var(--error-color)";
-      } else if (isFocused) {
-        borderColor = "var(--axablue80)";
-      }
+      const borderColor = `var(--select-border-color, ${
+        isFocused ? "var(--axablue80)" : defaultBorderColor
+      })`;
 
       return {
         ...provided,
