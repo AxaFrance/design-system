@@ -152,3 +152,45 @@ export const HeaderTitleWithAnchorNavBar = meta.story({
     ],
   },
 });
+
+export const StickyAnchorNavBarOnScroll = meta.story({
+  render: () => {
+    const [activeItem, setActiveItem] = useState("Accueil");
+    const sections = [
+      { id: "accueil", name: "Accueil" },
+      { id: "apropos", name: "À propos" },
+      { id: "services", name: "Services" },
+      { id: "contact", name: "Contact" },
+    ];
+
+    return (
+      <>
+        <HeaderTitle
+          title="Dossier client"
+          subtitle="Contrat n° 123456789"
+          anchorNavBarItems={sections.map(({ id, name }) => ({
+            name,
+            link: `#${id}`,
+            isActive: name === activeItem,
+            onClick: () => setActiveItem(name),
+          }))}
+        />
+        <main>
+          {sections.map(({ id, name }) => (
+            <section
+              key={id}
+              id={id}
+              style={{ minHeight: "70vh", padding: "2rem" }}
+            >
+              <h2>{name}</h2>
+              <p>
+                Faites défiler la page pour vérifier que le titre et la
+                navigation par ancres restent visibles ensemble.
+              </p>
+            </section>
+          ))}
+        </main>
+      </>
+    );
+  },
+});

@@ -11,7 +11,8 @@
     background: var(--axablue80);
   }
 
-  .af-title-bar--sticky {
+  .af-title-bar--sticky,
+  .af-title-bar-group--sticky {
     position: sticky;
     z-index: 110;
     top: 0;
