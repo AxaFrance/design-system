@@ -2,8 +2,19 @@ import { type ComponentPropsWithRef, useId, useState } from "react";
 import { SelectBase } from "./SelectBase";
 
 type Props = ComponentPropsWithRef<typeof SelectBase> & {
+  /**
+   * Whether to keep the placeholder option after a change when the select is required.
+   * @default false
+   */
   forceDisplayPlaceholder?: boolean;
+  /**
+   * Label of the empty option displayed when the select is not required or has no value yet.
+   * @default "- Select -"
+   */
   placeholder?: string;
+  /**
+   * Options of the select.
+   */
   children?: React.ReactNode;
 };
 

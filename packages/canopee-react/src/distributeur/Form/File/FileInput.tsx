@@ -1,19 +1,25 @@
 import "@axa-fr/canopee-css/distributeur/Form/File/File.css";
-import { type ComponentPropsWithoutRef, type ReactNode, useId } from "react";
+import { type ReactNode, useId } from "react";
 
 import { type ConsumerFieldProps, Field } from "../core";
-import { type CustomFile, File } from "./File";
-import { FileTable } from "./FileTable";
+import { type CustomFile, File, type FileProps } from "./File";
+import { FileTable, type FileTableProps } from "./FileTable";
 
-type FileProps = ComponentPropsWithoutRef<typeof File>;
-type FileTableProps = ComponentPropsWithoutRef<typeof FileTable>;
-
-type Props = ConsumerFieldProps &
+export type FileInputProps = ConsumerFieldProps &
   FileProps &
   Pick<FileTableProps, "values" | "errors"> & {
+    /**
+     * Label of the browse button.
+     */
     fileLabel?: string;
+    /**
+     * Help message displayed below the input.
+     */
     helpMessage?: ReactNode;
   } & {
+    /**
+     * Additional class name(s) to apply to the table of files.
+     */
     tableClassName?: string;
   };
 const FileInput = ({
@@ -26,7 +32,7 @@ const FileInput = ({
   fileLabel,
   children,
   ...otherFileProps
-}: Props) => {
+}: FileInputProps) => {
   const onDeleteClick = (selectedId: string, selectInputId: string) => {
     const newValues = values.filter(
       (element: CustomFile) => element.id !== selectedId,

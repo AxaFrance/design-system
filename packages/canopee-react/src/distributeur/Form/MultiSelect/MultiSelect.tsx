@@ -13,15 +13,33 @@ import { useMultiSelectStyle } from "./useMultiSelectStyle";
 import { ValueContainer } from "./ValueContainer";
 
 type Option = { value: string; label: string };
-type Props = Omit<
+export type MultiSelectProps = Omit<
   AsyncProps<Option, true, GroupBase<Option>>,
   "value" | "isDisabled" | "onChange"
 > & {
+  /**
+   * Callback fired when the selection changes, with `values` when `values` is provided, `value` otherwise.
+   */
   onChange?: (data: onChangeProps) => void;
+  /**
+   * Values of the selected options. When provided, the component allows multiple selection.
+   */
   values?: string[] | null;
+  /**
+   * Value of the selected option, used for single selection when `values` is not provided.
+   */
   value?: string;
+  /**
+   * Whether the select is disabled.
+   */
   disabled?: boolean;
+  /**
+   * Maximum number of selected options displayed, the other ones being summarized by a counter.
+   */
   selectedLimit?: number;
+  /**
+   * Label displayed after the counter of hidden selected options.
+   */
   selectedLimitLabel?: string;
 };
 type onChangeProps = {
@@ -48,7 +66,7 @@ const MultiSelect = ({
   selectedLimit,
   selectedLimitLabel,
   ...otherProps
-}: Props) => {
+}: MultiSelectProps) => {
   const { styles } = useMultiSelectStyle();
   const generatedId = useId();
   const inputId = id || generatedId;
