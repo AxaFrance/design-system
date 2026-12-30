@@ -132,6 +132,84 @@ export const MultiSelectInputStory = meta.story({
   },
 });
 
+export const MultiSelectInputErrorStory = meta.story({
+  name: "MultiSelectInput with error",
+  render: ({ values, onChange = () => {}, ...args }) => {
+    const [newValues, setNewValues] = useState(values);
+
+    return (
+      <form className="af-form" name="myform">
+        <MultiSelectInput
+          label="Place type"
+          values={newValues}
+          onChange={(data) => {
+            setNewValues(data.values);
+            onChange(data);
+          }}
+          {...args}
+        />
+      </form>
+    );
+  },
+  args: {
+    ...commonArgs,
+    values: selectedValues,
+    id: "uniqueid",
+    label: "Place type",
+    messageType: MessageTypes.error,
+    forceDisplayMessage: true,
+    message: "Le champ est en erreur",
+    className: "",
+    classNameContainerLabel: "col-md-2",
+    classNameContainerInput: "col-md-10",
+    selectedLimit: 3,
+    selectedLimitLabel: "",
+    menuPortalTarget: document.body,
+  },
+  argTypes: {
+    onChange: { action: "onChange" },
+  },
+});
+
+export const MultiSelectInputWarningStory = meta.story({
+  name: "MultiSelectInput with warning",
+  render: ({ values, onChange = () => {}, ...args }) => {
+    const [newValues, setNewValues] = useState(values);
+
+    return (
+      <form className="af-form" name="myform">
+        <MultiSelectInput
+          label="Place type"
+          values={newValues}
+          onChange={(data) => {
+            setNewValues(data.values);
+            onChange(data);
+          }}
+          {...args}
+        />
+      </form>
+    );
+  },
+  args: {
+    ...commonArgs,
+    values: selectedValues,
+    id: "uniqueid",
+    label: "Place type",
+    messageType: MessageTypes.warning,
+    forceDisplayMessage: true,
+    message: "Vérifiez les valeurs sélectionnées",
+    className: "",
+    classNameContainerLabel: "col-md-2",
+    classNameContainerInput: "col-md-10",
+    selectedLimit: 3,
+    selectedLimitLabel: "",
+    menuPortalTarget: document.body,
+  },
+  argTypes: {
+    onChange: { action: "onChange" },
+  },
+});
+
 export const MultiSelectInputWithChildrenStory = meta.story({
   name: "MultiSelectInput with help button",
   render: ({ values, onChange = () => {}, ...args }) => {
