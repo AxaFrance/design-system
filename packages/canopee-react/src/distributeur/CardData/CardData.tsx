@@ -14,14 +14,31 @@ export type CardDataVariant =
   | "gray"
   | "purple";
 
-type CardDataProps = {
+export type CardDataProps = {
+  /** Title displayed in the card header. */
   title: React.ReactNode;
+  /** Subtitle displayed below the title. */
   subTitle?: React.ReactNode;
+  /** Description displayed below the title and subtitle. */
   description?: React.ReactNode;
+  /** Source (URL) of the SVG icon displayed in the card header. */
   icon: string;
+  /**
+   * Color variant of the header icon.
+   * @default "default"
+   */
   variant?: CardDataVariant;
+  /**
+   * Lets the content take all the available size instead of the default content size.
+   * @default false
+   */
   contentFitAllSize?: boolean;
+  /** Content displayed on the right side of the card header. */
   contentRight?: React.ReactNode;
+  /**
+   * Displays a divider between the header and the content.
+   * @default true
+   */
   withDivider?: boolean;
 };
 

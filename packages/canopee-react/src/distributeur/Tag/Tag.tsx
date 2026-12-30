@@ -13,7 +13,7 @@ export type TagVariants =
   | "gray"
   | "white";
 
-type TagProps = ComponentPropsWithRef<"span"> & {
+export type TagProps = ComponentPropsWithRef<"span"> & {
   /**
    * Variant of the tag to apply specific styles.
    * "warning" replaces the deprecated "danger
@@ -21,6 +21,7 @@ type TagProps = ComponentPropsWithRef<"span"> & {
    * @default "default"
    */
   variant?: TagVariants;
+  /** Applies the disabled style, through the `disabled` attribute of the `<span>`. */
   disabled?: boolean;
 };
 

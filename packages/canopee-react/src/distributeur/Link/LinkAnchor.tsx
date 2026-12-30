@@ -7,8 +7,11 @@ import {
 } from "../ClickableGhost";
 
 type AnchorLinkProps = ClickableComponentProps & {
+  /** Additional class name(s) to apply to the link. */
   className?: string;
+  /** Marks the link as disabled with `aria-disabled` (unless `aria-disabled` is set). */
   disabled?: boolean;
+  /** Visual variant of the link. Use `reverse` on dark backgrounds. */
   variant?: "default" | "reverse";
 };
 

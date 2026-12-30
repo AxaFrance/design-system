@@ -14,10 +14,23 @@ import { Svg } from "../Svg";
 import { getClassName } from "../utilities/helpers/getClassName";
 
 export type ButtonMultiActionsProps = {
+  /**
+   * Text of the trigger button.
+   * @default "Actions"
+   */
   label?: string;
+  /**
+   * Accessible name of the actions menu.
+   * @default "Actions supplémentaires"
+   */
   menuLabel?: string;
+  /**
+   * Alignment of the menu relative to the trigger button.
+   * @default "auto"
+   */
   align?: "auto" | "left" | "right";
 } & Omit<ComponentPropsWithoutRef<"button">, "children"> & {
+    /** Actions displayed inside the menu (e.g. `Button` elements). */
     children: ReactNode;
   };
 

@@ -7,8 +7,13 @@ const variantTexts = {
 
 type MandatoryVariant = keyof typeof variantTexts;
 
-type MandatoryMentionProps = {
+export type MandatoryMentionProps = {
+  /**
+   * Text to display: `all` for "Tous les champs sont obligatoires",
+   * `one` for "Champs obligatoires *".
+   */
   variant: MandatoryVariant;
+  /** Id of the paragraph, e.g. to reference it with `aria-describedby`. */
   id?: string;
 };
 

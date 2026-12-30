@@ -9,18 +9,26 @@ import "@fontsource/source-sans-pro/400.css";
 import "@fontsource/source-sans-pro/600.css";
 import "@fontsource/source-sans-pro/700.css";
 
-export { Action } from "./distributeur/Action/Action";
+export { Action, type ActionProps } from "./distributeur/Action/Action";
 export { Button } from "./distributeur/Button/Button";
-export type { ButtonVariant } from "./distributeur/Button/Button";
-export { Card } from "./distributeur/Card/Card";
-export { Divider } from "./distributeur/Divider/Divider";
+export type { ButtonProps, ButtonVariant } from "./distributeur/Button/Button";
+export { Card, type CardProps } from "./distributeur/Card/Card";
+export { Divider, type DividerProps } from "./distributeur/Divider/Divider";
 export {
   Checkbox,
   CheckboxInput,
   CheckboxItem,
   CheckboxModes,
+  type CheckboxProps,
+  type CheckboxInputProps,
+  type CheckboxItemProps,
 } from "./distributeur/Form/Checkbox";
-export { Choice, ChoiceInput } from "./distributeur/Form/Choice";
+export {
+  Choice,
+  ChoiceInput,
+  type ChoiceProps,
+  type ChoiceInputProps,
+} from "./distributeur/Form/Choice";
 export {
   Field,
   FieldError,
@@ -28,28 +36,73 @@ export {
   HelpMessage,
   InputList,
   MessageTypes,
+  type FieldProps,
+  type FieldErrorProps,
+  type HelpMessageProps,
 } from "./distributeur/Form/core";
-export { Date, DateInput } from "./distributeur/Form/Date";
+export {
+  Date,
+  DateInput,
+  type DateProps,
+  type DateInputProps,
+} from "./distributeur/Form/Date";
 export {
   File,
   FileInput,
   FileTable,
   type FilePreview,
+  type FileProps,
+  type FileInputProps,
+  type FileTableProps,
 } from "./distributeur/Form/File";
-export { MultiSelect, MultiSelectInput } from "./distributeur/Form/MultiSelect";
-export { NestedQuestion } from "./distributeur/Form/NestedQuestion/NestedQuestion";
-export { Number, NumberInput } from "./distributeur/Form/Number";
+export {
+  MultiSelect,
+  MultiSelectInput,
+  type MultiSelectProps,
+  type MultiSelectInputProps,
+} from "./distributeur/Form/MultiSelect";
+export {
+  NestedQuestion,
+  type NestedQuestionProps,
+} from "./distributeur/Form/NestedQuestion/NestedQuestion";
+export {
+  Number,
+  NumberInput,
+  type NumberProps,
+  type NumberInputProps,
+} from "./distributeur/Form/Number";
 export {
   Radio,
   RadioInput,
   RadioItem,
   RadioModes,
+  type RadioProps,
+  type RadioInputProps,
+  type RadioItemProps,
 } from "./distributeur/Form/Radio";
-export { Select, SelectInput } from "./distributeur/Form/Select";
-export { Text, TextInput } from "./distributeur/Form/Text";
-export { Textarea, TextareaInput } from "./distributeur/Form/Textarea";
-export { Footer } from "./distributeur/Layout/Footer";
-export { FileDownload } from "./distributeur/FileDownload/FileDownload";
+export {
+  Select,
+  SelectInput,
+  type SelectProps,
+  type SelectInputProps,
+} from "./distributeur/Form/Select";
+export {
+  Text,
+  TextInput,
+  type TextProps,
+  type TextInputProps,
+} from "./distributeur/Form/Text";
+export {
+  Textarea,
+  TextareaInput,
+  type TextareaProps,
+  type TextareaInputProps,
+} from "./distributeur/Form/Textarea";
+export { Footer, type FooterProps } from "./distributeur/Layout/Footer";
+export {
+  FileDownload,
+  type FileDownloadProps,
+} from "./distributeur/FileDownload/FileDownload";
 export {
   Header,
   HeaderTitle,
@@ -64,14 +117,33 @@ export {
   ToggleButton,
   User,
   type AnchorNavBarItem,
+  type HeaderProps,
+  type HeaderTitleProps,
+  type InfosProps,
+  type MenuTitleWrapperProps,
+  type NameProps,
+  type NavBarProps,
+  type NavBarBaseProps,
+  type NavBarItemProps,
+  type NavBarItemBaseProps,
+  type NavBarItemLinkProps,
+  type TInfo,
+  type ToggleButtonProps,
+  type UserProps,
 } from "./distributeur/Layout/Header";
-export { MainContainer } from "./distributeur/Layout/MainContainer/MainContainer";
+export {
+  MainContainer,
+  type MainContainerProps,
+} from "./distributeur/Layout/MainContainer/MainContainer";
 export { Link, type LinkProps } from "./distributeur/Link/Link";
 export {
   ButtonMultiActions,
   type ButtonMultiActionsProps,
 } from "./distributeur/ButtonMultiActions";
-export { MandatoryMention } from "./distributeur/MandatoryMention/MandatoryMention";
+export {
+  MandatoryMention,
+  type MandatoryMentionProps,
+} from "./distributeur/MandatoryMention/MandatoryMention";
 export {
   BooleanModal,
   Modal,
@@ -79,6 +151,12 @@ export {
   ModalFooter,
   ModalHeader,
   ModalHeaderBase,
+  type BooleanModalProps,
+  type ModalProps,
+  type ModalBodyProps,
+  type ModalFooterProps,
+  type ModalHeaderProps,
+  type ModalHeaderBaseProps,
 } from "./distributeur/ModalAgent";
 export {
   ArticleRestitution,
@@ -89,6 +167,14 @@ export {
   SectionRestitutionColumn,
   SectionRestitutionRow,
   SectionRestitutionTitle,
+  type ArticleRestitutionProps,
+  type HeaderRestitutionProps,
+  type RestitutionProps,
+  type RestitutionListProps,
+  type SectionRestitutionProps,
+  type SectionRestitutionColumnProps,
+  type SectionRestitutionRowProps,
+  type SectionRestitutionTitleProps,
 } from "./distributeur/Restitution";
 export {
   Step,
@@ -97,15 +183,19 @@ export {
   VerticalStep,
   type StepLinkOnClickHandler,
   type StepMode,
+  type StepProps,
+  type StepBaseProps,
+  type StepsProps,
+  type VerticalStepProps,
 } from "./distributeur/Steps";
 export type { VerticalStepMode } from "./distributeur/Steps/types";
-export { Summary } from "./distributeur/Summary";
-export { Svg } from "./distributeur/Svg";
-export { Tabs } from "./distributeur/Tabs/Tabs";
-export { Title } from "./distributeur/Title/Title";
+export { Summary, type SummaryProps } from "./distributeur/Summary";
+export { Svg, type SvgProps } from "./distributeur/Svg";
+export { Tabs, type TabsProps, type TabProps } from "./distributeur/Tabs/Tabs";
+export { Title, type TitleProps } from "./distributeur/Title/Title";
 export { getClassName } from "./distributeur/utilities";
 
-export type { TagVariants } from "./distributeur/Tag/Tag";
+export type { TagProps, TagVariants } from "./distributeur/Tag/Tag";
 export { Tag } from "./distributeur/Tag/Tag";
 
 export * from "./distributeur/Accordion";
@@ -117,8 +207,8 @@ export * from "./distributeur/Popover";
 export * from "./distributeur/Table";
 export { Message } from "./distributeur/Messages/Message";
 
-export { HelpButton } from "./distributeur/HelpButton";
-export { Loader } from "./distributeur/Loader/Loader";
+export { HelpButton, type HelpButtonProps } from "./distributeur/HelpButton";
+export { Loader, type LoaderProps } from "./distributeur/Loader/Loader";
 export {
   SquareLoader,
   type SquareLoaderProps,
@@ -126,10 +216,14 @@ export {
 } from "./distributeur/Loader/SquareLoader";
 export {
   ItemLoader,
+  type ItemLoaderProps,
   type ItemLoaderVariant,
 } from "./distributeur/Loader/ItemLoader";
 export { CardData } from "./distributeur/CardData/CardData";
-export type { CardDataVariant } from "./distributeur/CardData/CardData";
+export type {
+  CardDataProps,
+  CardDataVariant,
+} from "./distributeur/CardData/CardData";
 
 export {
   EditorialMessage,

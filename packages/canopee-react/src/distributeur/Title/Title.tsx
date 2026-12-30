@@ -10,10 +10,20 @@ import { getClassName } from "../utilities/helpers/getClassName";
 
 type Headings = "h2" | "h3" | "h4";
 
-type TitleProps = ComponentPropsWithRef<"h2"> & {
+export type TitleProps = ComponentPropsWithRef<"h2"> & {
+  /**
+   * Heading level of the title.
+   * @default "h2"
+   */
   heading?: Headings;
+  /** Element displayed inside the heading, right after the title text. */
   contentLeft?: ReactElement;
+  /** Content displayed on the right side of the title, outside the heading. */
   contentRight?: ReactNode;
+  /**
+   * Displays a divider below the title.
+   * @default true
+   */
   withDivider?: boolean;
 };
 

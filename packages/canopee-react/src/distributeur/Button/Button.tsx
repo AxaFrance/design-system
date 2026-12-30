@@ -10,10 +10,17 @@ import {
 export type ButtonVariant =
   "primary" | "secondary" | "validated" | "danger" | "ghost" | "ghost-reverse";
 
-type ButtonProps = ClickableComponentProps &
+export type ButtonProps = ClickableComponentProps &
   PropsWithChildren<
     {
+      /**
+       * Visual variant of the button. `ghost` and `ghost-reverse` render a link-styled button.
+       * @default "primary"
+       */
       variant?: ButtonVariant;
+      /**
+       * Renders a smaller button. Has no effect on `ghost` and `ghost-reverse` variants.
+       */
       small?: boolean;
     } & ComponentPropsWithRef<"button">
   >;
