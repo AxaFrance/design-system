@@ -106,4 +106,6 @@ The properties accepts a ReactNode to give you the flexibility to add any conten
 
 This story includes several tall sections so you can scroll and verify that the title bar and anchor navigation remain visible together.
 
+The sticky banner (title bar and anchors) is about 120px tall and covers the top of the viewport. When an anchor is clicked, the target section would end up under it, so set `scroll-margin-top` (for example `8rem`, adjusted to the banner height) on the elements targeted by `anchorNavBarItems`.
+
 <Canvas of={HeaderTitleStories.StickyAnchorNavBarOnScroll} />

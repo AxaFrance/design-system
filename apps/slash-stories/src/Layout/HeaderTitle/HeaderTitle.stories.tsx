@@ -180,7 +180,11 @@ export const StickyAnchorNavBarOnScroll = meta.story({
             <section
               key={id}
               id={id}
-              style={{ minHeight: "70vh", padding: "2rem" }}
+              style={{
+                minHeight: "70vh",
+                padding: "2rem",
+                scrollMarginTop: "8rem",
+              }}
             >
               <h2>{name}</h2>
               <p>
