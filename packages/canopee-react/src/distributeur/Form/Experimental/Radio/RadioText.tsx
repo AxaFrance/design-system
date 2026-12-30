@@ -2,6 +2,9 @@ import type { ReactNode } from "react";
 import { RadioItem, type RadioItemProps } from "./RadioItem";
 
 export type RadioTextProps = {
+  /**
+   * The text displayed next to the radio.
+   */
   label: ReactNode;
 } & RadioItemProps;
 

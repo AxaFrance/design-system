@@ -2,6 +2,9 @@ import type { ReactNode } from "react";
 import { getClassName } from "../../utilities/helpers/getClassName";
 
 export type ExperimentalRestitutionValueListProps = {
+  /**
+   * The values to display, each rendered in a list item.
+   */
   items: ReactNode[];
 } & React.ComponentProps<"ul">;
 

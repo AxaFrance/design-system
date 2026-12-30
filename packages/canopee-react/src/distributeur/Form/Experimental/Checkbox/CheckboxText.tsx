@@ -2,7 +2,13 @@ import type { ReactNode } from "react";
 import { CheckboxItem, type CheckboxItemProps } from "./CheckboxItem";
 
 export type CheckboxTextProps = CheckboxItemProps & {
+  /**
+   * The text displayed next to the checkbox.
+   */
   label: ReactNode;
+  /**
+   * The name of the checkbox input, submitted with its value.
+   */
   name: string;
 };
 

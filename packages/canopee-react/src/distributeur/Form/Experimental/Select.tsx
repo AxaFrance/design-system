@@ -5,11 +5,9 @@ import icon from "@material-symbols/svg-700/rounded/arrow_drop_down-fill.svg";
 import { getClassName } from "../../utilities/helpers/getClassName";
 import { Svg } from "../../Svg";
 
-const Select = ({
-  className,
-  children,
-  ...otherProps
-}: ComponentPropsWithRef<"select">) => {
+export type SelectProps = ComponentPropsWithRef<"select">;
+
+const Select = ({ className, children, ...otherProps }: SelectProps) => {
   const componentClassName = getClassName({
     baseClassName: "af-input__input",
     className,
