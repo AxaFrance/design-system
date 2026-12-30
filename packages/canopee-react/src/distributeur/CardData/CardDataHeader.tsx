@@ -39,7 +39,7 @@ export const CardDataHeader = ({
       >
         <Svg src={icon} />
       </span>
-      <Title heading="h3">
+      <Title heading="h3" withDivider={false}>
         {title}
         {subTitle ? (
           <span className={`${defaultClassName}-subtitle`}>{subTitle}</span>
